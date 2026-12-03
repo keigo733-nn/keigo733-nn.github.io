@@ -66,30 +66,17 @@ footer .logo { width: 34px; height: 34px; margin: -3px -2px; }
 .sheet { background: var(--card); border: 1px solid var(--line); border-radius: 6px 6px 18px 6px; box-shadow: 0 1px 2px rgba(25,34,46,.05), 0 14px 34px -18px rgba(25,34,46,.28);
   display: flex; flex-direction: column; overflow: hidden; transition: transform .25s, box-shadow .25s; }
 .sheet:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(25,34,46,.05), 0 22px 44px -20px rgba(25,34,46,.34); }
-.motif { height: 118px; position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
-/* 書房：清晨的窗＋一排座位 */
-.m-shufang { background: linear-gradient(180deg, #CFE2F4, #EEF4FA); }
-.m-shufang .win { position: absolute; left: 22px; top: 16px; width: 74px; height: 64px; border: 3px solid #fff; border-radius: 6px 6px 2px 2px;
-  background: linear-gradient(180deg, #F6D9B5, #FBEBD6); box-shadow: inset 0 0 0 1px rgba(47,111,168,.15); }
-.m-shufang .win::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 3px solid #fff; }
-.m-shufang .win::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 3px solid #fff; }
-.m-shufang .seats { position: absolute; right: 18px; bottom: 16px; display: grid; grid-template-columns: repeat(6, 13px); gap: 6px; }
-.m-shufang .seats i { width: 13px; height: 13px; border-radius: 3px; background: rgba(47,111,168,.18); }
-.m-shufang .seats i.on { background: var(--blue); } .m-shufang .seats i.me { background: var(--seal); }
-/* 六法：申論試卷的橫線＋記分欄＋條號 */
-.m-liufa { background: #fff; }
-.m-liufa .score { position: absolute; left: 16px; top: 14px; bottom: -2px; width: 18px; border: 1.5px solid #8a8172; border-bottom: 0; }
-.m-liufa .rule { position: absolute; left: 44px; right: 16px; top: 14px; bottom: -2px; border: 1.5px solid #8a8172; border-bottom: 0;
-  background: repeating-linear-gradient(transparent 0 21px, #b9b2a4 21px 22px); }
-.m-liufa .w { position: absolute; left: 54px; top: 18px; font-family: var(--hand); font-size: .95rem; color: #2a3340; line-height: 22px; white-space: nowrap; }
-.m-liufa .chip { display: inline-block; font-family: var(--sans); font-size: .72rem; padding: 0 6px; border-radius: 4px; background: var(--blue-soft); color: var(--blue); line-height: 18px; margin: 0 2px; }
-/* 手邊：桌上的便利貼 */
-.m-shoubian { background: linear-gradient(135deg, #EFE6D6, #F6F0E5); }
-.m-shoubian .note { position: absolute; width: 96px; height: 78px; padding: 8px 10px; font-family: var(--hand); font-size: .82rem; line-height: 1.45; color: #3a2f14;
-  border-radius: 3px 3px 12px 3px; box-shadow: 0 8px 16px -8px rgba(0,0,0,.35); }
-.m-shoubian .n1 { left: 22px; top: 18px; background: #fef08a; transform: rotate(-4deg); }
-.m-shoubian .n2 { left: 128px; top: 26px; background: #bbf7d0; transform: rotate(3deg); }
-.m-shoubian .n3 { right: 18px; top: 14px; background: #bfdbfe; transform: rotate(-2deg); width: 70px; }
+.motif { height: 205px; position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
+/* 真實畫面：像一扇從底部探出來的視窗 */
+.motif .scr { position: absolute; left: 20px; right: 20px; top: 20px; height: 240px; background: #fff; border-radius: 10px 10px 0 0; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(25,34,46,.08), 0 14px 30px -12px rgba(25,34,46,.35); padding-top: 16px; transition: transform .35s var(--ease, ease); }
+.motif .scr > i { position: absolute; top: 5px; width: 6px; height: 6px; border-radius: 50%; background: #D7DDE4; }
+.motif .scr > i:nth-child(1) { left: 9px; } .motif .scr > i:nth-child(2) { left: 19px; } .motif .scr > i:nth-child(3) { left: 29px; }
+.motif .scr img { display: block; width: 100%; height: auto; border-top: 1px solid #EEF1F4; }
+.sheet:hover .motif .scr { transform: translateY(-6px); }
+.m-shufang { background: linear-gradient(160deg, #CFE2F4, #F6E7D6); }
+.m-liufa { background: linear-gradient(160deg, #E3EEF8, #F3F6F9); }
+.m-shoubian { background: linear-gradient(160deg, #EFE6D6, #E2ECE6); }
 
 .plogo { flex: none; display: block; line-height: 0; } .plogo svg { border-radius: 9px; box-shadow: 0 3px 8px -3px rgba(25,34,46,.35); }
 .sheet .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
@@ -171,8 +158,7 @@ footer .thanks { margin-top: 10px; line-height: 1.7; }
     <div class="sheets">
       <!-- 白紙書房 -->
       <article class="sheet" id="shufang">
-        <div class="motif m-shufang" aria-hidden="true"><div class="win"></div>
-          <div class="seats"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="me"></i><i></i><i class="on"></i><i></i></div></div>
+        <div class="motif m-shufang"><div class="scr"><i></i><i></i><i></i><img src="img/shufang.webp" alt="白紙書房的計時畫面：看書・聽課中 47 分鐘" loading="lazy" width="800" height="464"></div></div>
         <div class="body">
           <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2F6FA8"/><path d="M12 8h12l6 6v18H12z" fill="#fff"/><path d="M24 8v6h6" fill="#C9DAEA"/><path d="M16 18h9M16 22h6" stroke="#2F6FA8" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M22 31l10-10" stroke="#E0592A" stroke-width="3.2" stroke-linecap="round"/></svg></span><div><h2>白紙書房</h2><div class="role">讀書的書桌</div></div></div>
           <p class="line">讀完闔上書，在白紙上寫下你記得的——寫得出來，才算真的讀過。</p>
@@ -190,8 +176,7 @@ footer .thanks { margin-top: 10px; line-height: 1.7; }
 
       <!-- 白紙六法 -->
       <article class="sheet" id="liufa">
-        <div class="motif m-liufa" aria-hidden="true"><div class="score"></div><div class="rule"></div>
-          <div class="w">一、爭點：契約之撤銷<br>　　依據：<span class="chip">民 88</span><span class="chip">民 92</span><br>　　結論：得撤銷</div></div>
+        <div class="motif m-liufa"><div class="scr"><i></i><i></i><i></i><img src="img/liufa.webp" alt="白紙六法的法條頁：民法第 184 條，考過 61 次" loading="lazy" width="800" height="464"></div></div>
         <div class="body">
           <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2F6FA8"/><rect x="27" y="9.0" width="5" height="3.2" rx="1" fill="#E0592A"/><rect x="27" y="13.2" width="5" height="3.2" rx="1" fill="#F2A640"/><rect x="27" y="17.4" width="5" height="3.2" rx="1" fill="#FEF08A"/><rect x="27" y="21.6" width="5" height="3.2" rx="1" fill="#8FC09D"/><rect x="27" y="25.8" width="5" height="3.2" rx="1" fill="#9EC5E8"/><rect x="27" y="30.0" width="5" height="3.2" rx="1" fill="#C9B6E4"/><rect x="9" y="7" width="20" height="27" rx="1.5" fill="#fff"/><path d="M13 13h11M13 17h11M13 21h11M13 25h7" stroke="#2F6FA8" stroke-width="1.8" stroke-linecap="round" opacity=".75"/></svg></span><div><h2>白紙六法</h2><div class="role">準備考試的六法與題庫</div></div></div>
           <p class="line">每一條法條，都看得到它考過幾次。</p>
@@ -210,7 +195,7 @@ footer .thanks { margin-top: 10px; line-height: 1.7; }
 
       <!-- 白紙手邊 -->
       <article class="sheet" id="shoubian">
-        <div class="motif m-shoubian" aria-hidden="true"><div class="note n1">王經理來電<br>週四前回報</div><div class="note n2">尾牙摸彩品<br>30 份？</div><div class="note n3">10:00<br>專案會議</div></div>
+        <div class="motif m-shoubian"><div class="scr"><i></i><i></i><i></i><img src="img/shoubian.webp" alt="白紙手邊的今天頁：兩週日期條、待辦和便利貼" loading="lazy" width="800" height="464"></div></div>
         <div class="body">
           <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2F6FA8"/><path d="M9 7h12l6 6v18H9z" fill="#fff"/><path d="M21 7v6h6" fill="#C9DAEA"/><path d="M13 16h8M13 20h5" stroke="#2F6FA8" stroke-width="2" stroke-linecap="round" opacity=".8"/><g transform="rotate(-7 26 27)"><rect x="19" y="19.5" width="14" height="14" rx="1.5" fill="#FEF08A"/><path d="M29 33.5l4-4v4z" fill="#E8D66A"/><path d="M22 24.5h7M22 28h4.5" stroke="#E0592A" stroke-width="2" stroke-linecap="round"/></g></svg></span><div><h2>白紙手邊</h2><div class="role">上班的工作台</div></div></div>
           <p class="line">把雜亂的工作收在手邊，心裡就輕鬆了。</p>
