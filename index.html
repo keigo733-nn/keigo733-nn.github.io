@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>白紙系列｜書房・六法・手邊</title>
+<meta name="description" content="把熟悉的那張紙，做成好用的工具。白紙書房是讀書的書桌，白紙六法是準備考試的六法與題庫，白紙手邊是上班時放在手邊的工作台。免費、沒有廣告、不用註冊。">
+<meta property="og:title" content="白紙系列｜書房・六法・手邊">
+<meta property="og:description" content="先有書桌，再有題庫；考上了，還有一張放在手邊的紙。免費、沒有廣告、不用註冊。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20x%3D%2216%22%20y%3D%224%22%20width%3D%2223%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%238DB2D6%22%20transform%3D%22rotate%2814%2027.5%2019%29%22/%3E%3Crect%20x%3D%2212%22%20y%3D%226%22%20width%3D%2223%22%20height%3D%2231%22%20rx%3D%223%22%20fill%3D%22%232F6FA8%22%20transform%3D%22rotate%287%2023.5%2021.5%29%22/%3E%3Cpath%20d%3D%22M9%2011h17l7%207v22a3%203%200%200%201-3%203H9a3%203%200%200%201-3-3V14a3%203%200%200%201%203-3z%22%20fill%3D%22%23fff%22%20stroke%3D%22%2319222E%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M26%2011v5a2%202%200%200%200%202%202h5%22%20fill%3D%22%23E0592A%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F3F6F9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 白紙系列共同配色：晨光（跟白紙書房、白紙六法、白紙手邊同一組） */
+:root {
+  --paper: #F3F6F9; --card: #FFFFFF; --ink: #19222E; --sub: #5D6977; --line: #DCE3EA;
+  --blue: #2F6FA8; --blue-soft: #E3EEF8; --seal: #E0592A; --seal-soft: #FBE6DC;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --hand: "BiauKai", "DFKai-SB", "標楷體", "Kaiti TC", "TW-Kai", var(--serif);   /* 台灣標準字形的楷體（電腦內建的標楷體）；沒有的裝置用明體 */
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--sans); color: var(--ink); line-height: 1.75; letter-spacing: .02em;
+  background: linear-gradient(180deg, #DDEBF7 0, rgba(243,246,249,0) 520px), var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+.seal { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 7px; background: var(--seal); color: #fff;
+  font-family: var(--serif); font-weight: 800; font-size: 1.05rem; line-height: 1; box-shadow: 0 3px 8px -3px rgba(224,89,42,.6); flex: none; }
+
+/* 頂端 */
+.nav { display: flex; align-items: center; gap: 12px; padding: 18px 0; }
+.nav .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-weight: 800; font-size: 1.15rem; letter-spacing: .12em; }
+.nav .sp { flex: 1; }
+.logo { width: 42px; height: 42px; flex: none; overflow: visible; margin: -4px -2px; filter: drop-shadow(0 2px 3px rgba(25,34,46,.18)); }
+footer .logo { width: 34px; height: 34px; margin: -3px -2px; }
+.nav a.lk { text-decoration: none; font-size: .9rem; color: var(--sub); padding: 4px 10px; border-radius: 99px; }
+.nav a.lk:hover { color: var(--blue); background: var(--blue-soft); }
+
+/* 開場 */
+.hero { padding: 64px 0 40px; text-align: center; position: relative; }
+.hero h1 { margin: 0; font-family: var(--serif); font-weight: 800; font-size: clamp(1.9rem, 5.2vw, 3.2rem); line-height: 1.4; letter-spacing: .08em; }
+.hero h1 em { font-style: normal; color: var(--seal); }
+.hero .hand { font-family: var(--hand); font-size: clamp(1.1rem, 2.6vw, 1.45rem); color: var(--sub); margin: 18px 0 0; }
+.hero .tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.tag { font-size: .85rem; padding: 4px 14px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); color: var(--sub); }
+.tag b { color: var(--ink); font-weight: 700; }
+
+/* 一路陪你：準備 → 考上 → 上班 */
+.path { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 34px auto 8px; max-width: 760px; position: relative; }
+.path::before { content: ""; position: absolute; left: 16.6%; right: 16.6%; top: 17px; border-top: 2px dashed var(--line); }
+.step { text-align: center; position: relative; }
+.step .dot { width: 36px; height: 36px; margin: 0 auto 8px; border-radius: 50%; background: var(--card); border: 2px solid var(--blue); display: grid; place-items: center;
+  font-family: var(--serif); font-weight: 800; color: var(--blue); position: relative; }
+.step:nth-child(2) .dot { border-color: var(--seal); color: var(--seal); }
+.step b { display: block; font-family: var(--serif); letter-spacing: .1em; }
+.step span { font-size: .85rem; color: var(--sub); }
+
+/* 三張紙 */
+.sheets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 30px 0 20px; align-items: stretch; }
+.sheet { background: var(--card); border: 1px solid var(--line); border-radius: 6px 6px 18px 6px; box-shadow: 0 1px 2px rgba(25,34,46,.05), 0 14px 34px -18px rgba(25,34,46,.28);
+  display: flex; flex-direction: column; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+.sheet:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(25,34,46,.05), 0 22px 44px -20px rgba(25,34,46,.34); }
+.motif { height: 118px; position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
+/* 書房：清晨的窗＋一排座位 */
+.m-shufang { background: linear-gradient(180deg, #CFE2F4, #EEF4FA); }
+.m-shufang .win { position: absolute; left: 22px; top: 16px; width: 74px; height: 64px; border: 3px solid #fff; border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #F6D9B5, #FBEBD6); box-shadow: inset 0 0 0 1px rgba(47,111,168,.15); }
+.m-shufang .win::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 3px solid #fff; }
+.m-shufang .win::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 3px solid #fff; }
+.m-shufang .seats { position: absolute; right: 18px; bottom: 16px; display: grid; grid-template-columns: repeat(6, 13px); gap: 6px; }
+.m-shufang .seats i { width: 13px; height: 13px; border-radius: 3px; background: rgba(47,111,168,.18); }
+.m-shufang .seats i.on { background: var(--blue); } .m-shufang .seats i.me { background: var(--seal); }
+/* 六法：申論試卷的橫線＋記分欄＋條號 */
+.m-liufa { background: #fff; }
+.m-liufa .score { position: absolute; left: 16px; top: 14px; bottom: -2px; width: 18px; border: 1.5px solid #8a8172; border-bottom: 0; }
+.m-liufa .rule { position: absolute; left: 44px; right: 16px; top: 14px; bottom: -2px; border: 1.5px solid #8a8172; border-bottom: 0;
+  background: repeating-linear-gradient(transparent 0 21px, #b9b2a4 21px 22px); }
+.m-liufa .w { position: absolute; left: 54px; top: 18px; font-family: var(--hand); font-size: .95rem; color: #2a3340; line-height: 22px; white-space: nowrap; }
+.m-liufa .chip { display: inline-block; font-family: var(--sans); font-size: .72rem; padding: 0 6px; border-radius: 4px; background: var(--blue-soft); color: var(--blue); line-height: 18px; margin: 0 2px; }
+/* 手邊：桌上的便利貼 */
+.m-shoubian { background: linear-gradient(135deg, #EFE6D6, #F6F0E5); }
+.m-shoubian .note { position: absolute; width: 96px; height: 78px; padding: 8px 10px; font-family: var(--hand); font-size: .82rem; line-height: 1.45; color: #3a2f14;
+  border-radius: 3px 3px 12px 3px; box-shadow: 0 8px 16px -8px rgba(0,0,0,.35); }
+.m-shoubian .n1 { left: 22px; top: 18px; background: #fef08a; transform: rotate(-4deg); }
+.m-shoubian .n2 { left: 128px; top: 26px; background: #bbf7d0; transform: rotate(3deg); }
+.m-shoubian .n3 { right: 18px; top: 14px; background: #bfdbfe; transform: rotate(-2deg); width: 70px; }
+
+.plogo { flex: none; display: block; line-height: 0; } .plogo svg { border-radius: 9px; box-shadow: 0 3px 8px -3px rgba(25,34,46,.35); }
+.sheet .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+.sheet .hd { display: flex; align-items: center; gap: 10px; }
+.sheet h2 { margin: 0; font-family: var(--serif); font-weight: 800; font-size: 1.35rem; letter-spacing: .1em; }
+.sheet .role { font-size: .8rem; color: var(--blue); font-weight: 700; letter-spacing: .08em; }
+.sheet .line { font-family: var(--hand); font-size: 1.12rem; margin: 12px 0 8px; color: var(--ink); }
+.sheet ul { margin: 4px 0 14px; padding-left: 1.15em; color: var(--sub); font-size: .92rem; }
+.sheet li { margin: 3px 0; } .sheet li b { color: var(--ink); font-weight: 600; }
+.sheet .who { font-size: .82rem; color: var(--sub); background: var(--paper); border-radius: 8px; padding: 6px 10px; margin-bottom: 12px; }
+.sheet .where { font-size: .78rem; color: var(--sub); border-top: 1px dashed var(--line); padding-top: 10px; margin-top: auto; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 12px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 10px; font-weight: 700; font-size: .92rem; text-decoration: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.btn:hover { border-color: var(--blue); color: var(--blue); }
+.btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+.btn.primary:hover { background: #255d8f; color: #fff; }
+.btn.soon { background: var(--paper); color: var(--sub); border-style: dashed; cursor: default; }
+.btn.soon:hover { border-color: var(--line); color: var(--sub); }
+
+/* 共同的承諾 */
+section.band { padding: 54px 0 20px; }
+.band h3 { text-align: center; font-family: var(--serif); font-weight: 800; font-size: 1.5rem; letter-spacing: .12em; margin: 0 0 6px; }
+.band .lead { text-align: center; color: var(--sub); margin: 0 0 26px; }
+.promise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pc { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.pc .k { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 800; font-size: 1.1rem; letter-spacing: .08em; margin-bottom: 6px; }
+.pc .k i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; background: var(--seal-soft); color: var(--seal); display: grid; place-items: center; font-size: .95rem; }
+.pc p { margin: 0; color: var(--sub); font-size: .92rem; }
+.data { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 10px; padding: 14px 18px; font-size: .9rem; color: var(--sub); }
+.data b { color: var(--ink); }
+.data ul { margin: 6px 0 0; padding-left: 1.2em; } .data li { margin: 3px 0; }
+
+/* 從哪裡開始 */
+.start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.st { text-decoration: none; display: block; padding: 18px 20px; border-radius: 14px; border: 1px dashed #c9d4df; background: rgba(255,255,255,.6); }
+.st:hover { border-style: solid; border-color: var(--blue); background: var(--card); }
+.st .q { font-family: var(--hand); font-size: 1.15rem; }
+.st .a { color: var(--blue); font-weight: 700; margin-top: 4px; }
+
+footer { padding: 54px 0 40px; text-align: center; color: var(--sub); font-size: .85rem; }
+footer .brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 800; color: var(--ink); letter-spacing: .12em; margin-bottom: 8px; }
+footer .seal { width: 26px; height: 26px; font-size: .85rem; border-radius: 6px; }
+footer a { color: var(--blue); }
+
+@media (max-width: 900px) {
+  .sheets, .promise, .start { grid-template-columns: minmax(0, 1fr); }
+  .sheets { max-width: 560px; margin-inline: auto; }
+  .hero { padding-top: 36px; }
+  .nav a.lk { display: none; }
+}
+@media (max-width: 520px) {
+  .path .step span { display: none; }
+  .wrap { width: calc(100% - 28px); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="#"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="4" width="23" height="30" rx="3" fill="#8DB2D6" transform="rotate(14 27.5 19)"/><rect x="12" y="6" width="23" height="31" rx="3" fill="#2F6FA8" transform="rotate(7 23.5 21.5)"/><path d="M9 11h17l7 7v22a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z" fill="#fff" stroke="#19222E" stroke-width="1.6"/><path d="M26 11v5a2 2 0 0 0 2 2h5" fill="#E0592A"/><path d="M11 24h14M11 29h17M11 34h10" stroke="#C9D6E3" stroke-width="2" stroke-linecap="round"/></svg>白紙系列</a>
+    <span class="sp"></span>
+    <a class="lk" href="#shufang">白紙書房</a><a class="lk" href="#liufa">白紙六法</a><a class="lk" href="#shoubian">白紙手邊</a>
+  </nav>
+
+  <header class="hero">
+    <h1>把熟悉的那張<em>紙</em>，<br>做成好用的工具。</h1>
+    <p class="hand">先有書桌，再有題庫；考上了，還有一張放在手邊的紙。</p>
+    <div class="tags"><span class="tag"><b>免費</b></span><span class="tag"><b>沒有廣告</b></span><span class="tag"><b>不用註冊</b></span><span class="tag">打開就是一張白紙，內容由你自己寫</span></div>
+    <div class="path" aria-label="白紙系列陪你走的三段路">
+      <div class="step"><div class="dot">一</div><b>準備</b><span>白紙書房</span></div>
+      <div class="step"><div class="dot">二</div><b>考上</b><span>白紙六法</span></div>
+      <div class="step"><div class="dot">三</div><b>上班</b><span>白紙手邊</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="sheets">
+      <!-- 白紙書房 -->
+      <article class="sheet" id="shufang">
+        <div class="motif m-shufang" aria-hidden="true"><div class="win"></div>
+          <div class="seats"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="me"></i><i></i><i class="on"></i><i></i></div></div>
+        <div class="body">
+          <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2F6FA8"/><path d="M12 8h12l6 6v18H12z" fill="#fff"/><path d="M24 8v6h6" fill="#C9DAEA"/><path d="M16 18h9M16 22h6" stroke="#2F6FA8" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M22 31l10-10" stroke="#E0592A" stroke-width="3.2" stroke-linecap="round"/></svg></span><div><h2>白紙書房</h2><div class="role">讀書的書桌</div></div></div>
+          <p class="line">讀完闔上書，在白紙上寫下你記得的——寫得出來，才算真的讀過。</p>
+          <ul>
+            <li><b>線上讀書室</b>：取個暱稱就能入座，看得到其他考生也在讀</li>
+            <li><b>計時讀書</b>：正計時、25／50 分鐘，記下每科讀了多久</li>
+            <li><b>白紙提取</b>：讀完一段先默寫，這段時間才算數</li>
+            <li><b>盲點清單、讀書月曆、勳章</b>：看見自己的進度</li>
+          </ul>
+          <div class="who">適合：高普考、地方特考、初考、學測、會考考生</div>
+          <div class="acts" data-links="shufang"></div>
+          <div class="where">資料存在你的瀏覽器，並備份到雲端（Google Firebase 台灣機房），換手機用備份碼就能找回座位。閱覽室會公開暱稱和讀書時數，所以請不要用真實姓名。</div>
+        </div>
+      </article>
+
+      <!-- 白紙六法 -->
+      <article class="sheet" id="liufa">
+        <div class="motif m-liufa" aria-hidden="true"><div class="score"></div><div class="rule"></div>
+          <div class="w">一、爭點：契約之撤銷<br>　　依據：<span class="chip">民 88</span><span class="chip">民 92</span><br>　　結論：得撤銷</div></div>
+        <div class="body">
+          <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2F6FA8"/><rect x="27" y="9.0" width="5" height="3.2" rx="1" fill="#E0592A"/><rect x="27" y="13.2" width="5" height="3.2" rx="1" fill="#F2A640"/><rect x="27" y="17.4" width="5" height="3.2" rx="1" fill="#FEF08A"/><rect x="27" y="21.6" width="5" height="3.2" rx="1" fill="#8FC09D"/><rect x="27" y="25.8" width="5" height="3.2" rx="1" fill="#9EC5E8"/><rect x="27" y="30.0" width="5" height="3.2" rx="1" fill="#C9B6E4"/><rect x="9" y="7" width="20" height="27" rx="1.5" fill="#fff"/><path d="M13 13h11M13 17h11M13 21h11M13 25h7" stroke="#2F6FA8" stroke-width="1.8" stroke-linecap="round" opacity=".75"/></svg></span><div><h2>白紙六法</h2><div class="role">準備考試的六法與題庫</div></div></div>
+          <p class="line">每一條法條，都看得到它考過幾次。</p>
+          <ul>
+            <li><b>法條隨時是最新版</b>：從全國法規資料庫自動更新</li>
+            <li><b>歷屆考古題</b>：題目裡的條號、釋字點了就看得到</li>
+            <li><b>每日一練</b>：整科考古題洗牌，每天往下掃，錯題反推最不熟的法條</li>
+            <li><b>申論與作文</b>：照國考試卷格式寫爭點、用稿紙練作文</li>
+            <li><b>自己的筆記和複習</b>：錯題改寫成一句話，排進複習</li>
+          </ul>
+          <div class="who">適合：國家考試考生，法科、非法科都能用</div>
+          <div class="acts" data-links="liufa"></div>
+          <div class="where">筆記、作答紀錄、複習排程都只存在你自己的裝置，不上傳；可以下載備份檔自己保存。</div>
+        </div>
+      </article>
+
+      <!-- 白紙手邊 -->
+      <article class="sheet" id="shoubian">
+        <div class="motif m-shoubian" aria-hidden="true"><div class="note n1">王經理來電<br>週四前回報</div><div class="note n2">尾牙摸彩品<br>30 份？</div><div class="note n3">10:00<br>專案會議</div></div>
+        <div class="body">
+          <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2F6FA8"/><path d="M9 7h12l6 6v18H9z" fill="#fff"/><path d="M21 7v6h6" fill="#C9DAEA"/><path d="M13 16h8M13 20h5" stroke="#2F6FA8" stroke-width="2" stroke-linecap="round" opacity=".8"/><g transform="rotate(-7 26 27)"><rect x="19" y="19.5" width="14" height="14" rx="1.5" fill="#FEF08A"/><path d="M29 33.5l4-4v4z" fill="#E8D66A"/><path d="M22 24.5h7M22 28h4.5" stroke="#E0592A" stroke-width="2" stroke-linecap="round"/></g></svg></span><div><h2>白紙手邊</h2><div class="role">上班的工作台</div></div></div>
+          <p class="line">把雜亂的工作收在手邊，心裡就輕鬆了。</p>
+          <ul>
+            <li><b>今天</b>：兩週日期條，行程和待辦一眼看完</li>
+            <li><b>便利貼</b>：接電話當下隨手記，之後轉成待辦或筆記</li>
+            <li><b>行事曆</b>：國定假日、農曆，可匯出到手機日曆</li>
+            <li><b>筆記、密碼庫、休假、報表</b>：一個人的工作都收在這裡</li>
+          </ul>
+          <div class="who">適合：剛上班的新鮮人、公務員、一個人管很多事的上班族</div>
+          <div class="acts" data-links="shoubian"></div>
+          <div class="where">一個檔案，下載到電腦就能用。資料只存在這台電腦的瀏覽器裡，不會送到任何地方；記得定期在設定裡下載備份。</div>
+        </div>
+      </article>
+    </div>
+
+    <section class="band">
+      <h3>三張紙，共同的約定</h3>
+      <p class="lead">不管你用哪一個，這幾件事都一樣。</p>
+      <div class="promise">
+        <div class="pc"><div class="k"><i>免</i>免費，沒有廣告</div><p>不賣會員、不放廣告，也不會把你的資料拿去做別的用途。</p></div>
+        <div class="pc"><div class="k"><i>名</i>不用註冊</div><p>不用信箱、不用手機號碼。書房取個暱稱就能進來，六法和手邊連暱稱都不用。</p></div>
+        <div class="pc"><div class="k"><i>白</i>打開是一張白紙</div><p>沒有塞滿的範本。內容由你自己寫，寫出來的才是你的。</p></div>
+      </div>
+      <div class="data"><b>你的資料在哪裡？</b>
+        <ul>
+          <li><b>白紙六法、白紙手邊</b>：只存在你自己的裝置，不上傳。換裝置或清除瀏覽器資料前，請先下載備份檔。</li>
+          <li><b>白紙書房</b>：存在你的瀏覽器，並備份到雲端，讓你換手機也找得回紀錄；白紙提取、日誌只有你看得到，閱覽室只公開暱稱和讀書時數。</li>
+        </ul></div>
+    </section>
+
+    <section class="band">
+      <h3>從哪一張開始？</h3>
+      <p class="lead">挑最像你現在的那一句。</p>
+      <div class="start">
+        <a class="st" href="#shufang"><div class="q">「我需要有人陪我坐下來讀書。」</div><div class="a">→ 白紙書房</div></a>
+        <a class="st" href="#liufa"><div class="q">「我想知道哪幾條最常考，每天練題。」</div><div class="a">→ 白紙六法</div></a>
+        <a class="st" href="#shoubian"><div class="q">「考上了，工作好多事情要記。」</div><div class="a">→ 白紙手邊</div></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="4" width="23" height="30" rx="3" fill="#8DB2D6" transform="rotate(14 27.5 19)"/><rect x="12" y="6" width="23" height="31" rx="3" fill="#2F6FA8" transform="rotate(7 23.5 21.5)"/><path d="M9 11h17l7 7v22a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z" fill="#fff" stroke="#19222E" stroke-width="1.6"/><path d="M26 11v5a2 2 0 0 0 2 2h5" fill="#E0592A"/><path d="M11 24h14M11 29h17M11 34h10" stroke="#C9D6E3" stroke-width="2" stroke-linecap="round"/></svg>白紙系列</div>
+    <div>by Yellow 的思考路徑</div>
+    <div id="fb"></div>
+  </footer>
+</div>
+
+<script>
+/* ===== 網址都在這裡改 =====
+   還沒公開的留空字串，按鈕會顯示「即將推出」；公開那天把網址填進來就好。 */
+const LINKS = {
+  shufang: 'https://baizhi-shufang.netlify.app/',
+  liufa: 'https://keigo733-nn.github.io/study-system/',                                   // 白紙六法公開後填入，例如 'https://keigo733-nn.github.io/study-system/'
+  liufaDemo: 'https://keigo733-nn.github.io/study-system/demo.html',                               // 六法示範版（可留空）
+  shoubianDemo: 'shoubian/workdesk-demo.html', // 手邊示範版：把 workdesk-demo.html 放在這個網站的 shoubian 資料夾
+  shoubianZip: 'shoubian/白紙手邊.zip',          // 手邊下載檔：把壓縮檔放在同一個資料夾
+  feedback: ''                                 // 意見回饋的網址或 mailto:（可留空）
+};
+const btn = (href, text, primary, extra = '') => href
+  ? `<a class="btn${primary ? ' primary' : ''}" href="${href}" ${extra}>${text}</a>` : '';
+const box = k => document.querySelector(`[data-links="${k}"]`);
+box('shufang').innerHTML = btn(LINKS.shufang, '進入書房 →', true, 'target="_blank" rel="noopener"') || '<span class="btn soon">即將推出</span>';
+box('liufa').innerHTML = LINKS.liufa
+  ? btn(LINKS.liufa, '打開六法 →', true, 'target="_blank" rel="noopener"') + btn(LINKS.liufaDemo, '看示範版', false, 'target="_blank" rel="noopener"')
+  : '<span class="btn soon">即將推出</span>';
+box('shoubian').innerHTML = (btn(LINKS.shoubianDemo, '試用示範版 →', true, 'target="_blank" rel="noopener"') + btn(LINKS.shoubianZip, '下載', false, 'download'))
+  || '<span class="btn soon">即將推出</span>';
+if (LINKS.feedback) document.getElementById('fb').innerHTML = `<a href="${LINKS.feedback}" target="_blank" rel="noopener">意見回饋</a>`;
+</script>
+</body>
+</html>
