@@ -9,6 +9,12 @@
 <meta name="description" content="把熟悉的那張紙，做成好用的工具。白紙書房是讀書的書桌，白紙六法是準備考試的六法與題庫，白紙手邊是上班時放在手邊的工作台。免費、沒有廣告、不用註冊。">
 <meta property="og:title" content="白紙系列｜書房・六法・手邊">
 <meta property="og:description" content="先有書桌，再有題庫；考上了，還有一張放在手邊的紙。免費、沒有廣告、不用註冊。">
+<meta property="og:image" content="https://keigo733-nn.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://keigo733-nn.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20x%3D%2216%22%20y%3D%224%22%20width%3D%2223%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%238DB2D6%22%20transform%3D%22rotate%2814%2027.5%2019%29%22/%3E%3Crect%20x%3D%2212%22%20y%3D%226%22%20width%3D%2223%22%20height%3D%2231%22%20rx%3D%223%22%20fill%3D%22%232F6FA8%22%20transform%3D%22rotate%287%2023.5%2021.5%29%22/%3E%3Cpath%20d%3D%22M9%2011h17l7%207v22a3%203%200%200%201-3%203H9a3%203%200%200%201-3-3V14a3%203%200%200%201%203-3z%22%20fill%3D%22%23fff%22%20stroke%3D%22%2319222E%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M26%2011v5a2%202%200%200%200%202%202h5%22%20fill%3D%22%23E0592A%22/%3E%3C/svg%3E">
 <meta name="theme-color" content="#F3F6F9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +59,7 @@ footer .logo { width: 34px; height: 34px; margin: -3px -2px; }
 .tag { font-size: .85rem; padding: 4px 14px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); color: var(--sub); }
 .tag b { color: var(--ink); font-weight: 700; }
 
-/* 一路陪你：準備 → 考上 → 上班 */
+/* 一路陪你：坐下來讀 → 對準考點 → 考上之後 */
 .path { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 34px auto 8px; max-width: 760px; position: relative; }
 .path::before { content: ""; position: absolute; left: 16.6%; right: 16.6%; top: 17px; border-top: 2px dashed var(--line); }
 .step { text-align: center; position: relative; }
@@ -102,6 +108,19 @@ footer .logo { width: 34px; height: 34px; margin: -3px -2px; }
 section.band { padding: 54px 0 20px; }
 .band h3 { text-align: center; font-family: var(--serif); font-weight: 800; font-size: 1.5rem; letter-spacing: .12em; margin: 0 0 6px; }
 .band .lead { text-align: center; color: var(--sub); margin: 0 0 26px; }
+.band .lead b { color: var(--ink); }
+.vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; max-width: 820px; margin: 0 auto; }
+.vs-c { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
+.vs-c ul { margin: 8px 0 0; padding-left: 1.2em; line-height: 1.9; }
+.vs-h { font-family: var(--serif); font-weight: 800; letter-spacing: .08em; }
+.vs-c.no { color: var(--sub); } .vs-c.no .vs-h { color: var(--sub); } .vs-c.no li { text-decoration: line-through; text-decoration-color: rgba(25,34,46,.25); }
+.vs-c.yes { border-color: var(--blue); box-shadow: 0 10px 24px -18px rgba(47,111,168,.6); } .vs-c.yes .vs-h { color: var(--blue); }
+.vs-arr { align-self: center; font-size: 1.6rem; color: var(--seal); font-weight: 800; }
+.vs-foot { text-align: center; margin: 22px auto 0; max-width: 640px; line-height: 1.8; }
+/* App 內建瀏覽器提示 */
+.inapp { position: sticky; top: 0; z-index: 50; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 16px; background: #FFF6E5; border-bottom: 1px solid #F0D9A8; font-size: .92rem; line-height: 1.6; }
+.inapp span { flex: 1 1 240px; } .inapp .btn { flex: none; padding: 6px 14px; } .inapp .hint { color: var(--sub); flex: none; }
+@media (max-width: 680px) { section.why { padding-left: 18px; padding-right: 18px; } .vs { grid-template-columns: 1fr; } .vs-arr { justify-self: center; transform: rotate(90deg); } }
 .promise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .pc { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
 .pc .k { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 800; font-size: 1.1rem; letter-spacing: .08em; margin-bottom: 6px; }
@@ -150,9 +169,9 @@ footer .thanks { margin-top: 10px; line-height: 1.7; }
     <p class="hand">先有書桌，再有題庫；考上了，還有一張放在手邊的紙。</p>
     <div class="tags"><span class="tag"><b>免費</b></span><span class="tag"><b>沒有廣告</b></span><span class="tag"><b>不用註冊</b></span><span class="tag">打開就是一張白紙，內容由你自己寫</span></div>
     <div class="path" aria-label="白紙系列陪你走的三段路">
-      <div class="step"><div class="dot">一</div><b>準備</b><span>白紙書房</span></div>
-      <div class="step"><div class="dot">二</div><b>考上</b><span>白紙六法</span></div>
-      <div class="step"><div class="dot">三</div><b>上班</b><span>白紙手邊</span></div>
+      <div class="step"><div class="dot">一</div><b>坐下來讀</b><span>白紙書房</span></div>
+      <div class="step"><div class="dot">二</div><b>對準考點</b><span>白紙六法</span></div>
+      <div class="step"><div class="dot">三</div><b>考上之後</b><span>白紙手邊</span></div>
     </div>
   </header>
 
@@ -178,20 +197,20 @@ footer .thanks { margin-top: 10px; line-height: 1.7; }
 
       <!-- 白紙六法 -->
       <article class="sheet" id="liufa">
-        <div class="motif m-liufa"><div class="scr"><i></i><i></i><i></i><img src="img/liufa.webp" alt="白紙六法的法條頁：民法第 184 條，考過 61 次" loading="lazy" width="800" height="464"></div></div>
+        <div class="motif m-liufa"><div class="scr"><i></i><i></i><i></i><img src="img/liufa.webp" alt="白紙六法的法條頁：行政程序法第 117 條，「得」「不得」「或」自動上顏色" loading="lazy" width="800" height="464"></div></div>
         <div class="body">
           <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2F6FA8"/><rect x="27" y="9.0" width="5" height="3.2" rx="1" fill="#E0592A"/><rect x="27" y="13.2" width="5" height="3.2" rx="1" fill="#F2A640"/><rect x="27" y="17.4" width="5" height="3.2" rx="1" fill="#FEF08A"/><rect x="27" y="21.6" width="5" height="3.2" rx="1" fill="#8FC09D"/><rect x="27" y="25.8" width="5" height="3.2" rx="1" fill="#9EC5E8"/><rect x="27" y="30.0" width="5" height="3.2" rx="1" fill="#C9B6E4"/><rect x="9" y="7" width="20" height="27" rx="1.5" fill="#fff"/><path d="M13 13h11M13 17h11M13 21h11M13 25h7" stroke="#2F6FA8" stroke-width="1.8" stroke-linecap="round" opacity=".75"/></svg></span><div><h2>白紙六法</h2><div class="role">準備考試的六法與題庫</div></div></div>
           <p class="line">每一條法條，都看得到它考過幾次。</p>
           <ul>
-            <li><b>法條隨時是最新版</b>：從全國法規資料庫自動更新</li>
-            <li><b>歷屆考古題</b>：題目裡的條號、釋字點了就看得到</li>
-            <li><b>每日一練</b>：整科考古題洗牌，每天往下掃，錯題反推最不熟的法條</li>
-            <li><b>申論與作文</b>：照國考試卷格式寫爭點、用稿紙練作文</li>
-            <li><b>自己的筆記和複習</b>：錯題改寫成一句話，排進複習</li>
+            <li><b>白紙默寫</b>：期間、數字、「得／應」自動挖空，平常讀也會上顏色；忘記的條文排進複習，還會推出考這一條的題目</li>
+            <li><b>列舉條文排行</b>：「有下列情形之一」的清單依考過次數排好，列舉默寫一款一款翻開</li>
+            <li><b>閱讀模式</b>：片尾（整段往上捲）、聚光（一次亮一小塊）兩種讀法，可調速度和遮暗，讀完接默寫</li>
+            <li><b>歷屆考古題與每日一練</b>：題目裡的條號、釋字點了就看得到，錯題反推最不熟的法條</li>
+            <li><b>法條隨時是最新版</b>：從全國法規資料庫自動更新；申論、作文也能照國考格式練</li>
           </ul>
           <div class="who">適合：國家考試考生，法科、非法科都能用</div>
           <div class="acts" data-links="liufa"></div>
-          <div class="where">筆記、作答紀錄、複習排程都只存在你自己的裝置，不上傳；可以下載備份檔自己保存。</div>
+          <div class="where">筆記、作答紀錄、複習排程預設只存在你自己的裝置。想在手機和電腦之間接著用，可以開「同步碼」：資料先在裝置上加密才上傳，沒有同步碼的人打不開。也可以下載備份檔自己保存。</div>
         </div>
       </article>
 
@@ -214,6 +233,17 @@ footer .thanks { margin-top: 10px; line-height: 1.7; }
       </article>
     </div>
 
+    <section class="band why">
+      <h3>為什麼都叫「白紙」</h3>
+      <p class="lead">判斷一個讀書方法有沒有用，只要問一句：<b>有沒有逼你自己想起來？</b></p>
+      <div class="vs">
+        <div class="vs-c no"><div class="vs-h">看起來很努力</div><ul><li>重讀很多遍，越讀越眼熟</li><li>螢光筆畫滿整頁</li><li>照著書抄筆記、畫心智圖</li><li>看完詳解就做下一題</li></ul></div>
+        <div class="vs-arr" aria-hidden="true">→</div>
+        <div class="vs-c yes"><div class="vs-h">真的會記住</div><ul><li>闔上書，在白紙上寫一次</li><li>把重點挖掉，自己填回去</li><li>闔上書，憑記憶畫架構</li><li>先寫自己的理由，錯了回到法條</li></ul></div>
+      </div>
+      <p class="vs-foot">三張白紙做的都是同一件事：<b>讓你寫出來、對答案、隔幾天再寫一次。</b>寫得出來，才算真的讀過。</p>
+    </section>
+
     <section class="band">
       <h3>三張紙，共同的約定</h3>
       <p class="lead">不管你用哪一個，這幾件事都一樣。</p>
@@ -224,7 +254,8 @@ footer .thanks { margin-top: 10px; line-height: 1.7; }
       </div>
       <div class="data"><b>你的資料在哪裡？</b>
         <ul>
-          <li><b>白紙六法、白紙手邊</b>：只存在你自己的裝置，不上傳。換裝置或清除瀏覽器資料前，請先下載備份檔。</li>
+          <li><b>白紙六法</b>：預設只存在你自己的裝置。開了「同步碼」才會上傳，而且是先加密的亂碼，連館長也看不到內容。</li>
+          <li><b>白紙手邊</b>：只存在這台電腦的瀏覽器裡，不會送到任何地方。換電腦或清除瀏覽器資料前，請先下載備份檔。</li>
           <li><b>白紙書房</b>：存在你的瀏覽器，並備份到雲端，讓你換手機也找得回紀錄；白紙提取、日誌只有你看得到，閱覽室只公開暱稱和讀書時數。</li>
         </ul></div>
     </section>
@@ -259,8 +290,20 @@ const LINKS = {
   shoubianZip: 'shoubian/白紙手邊.zip',          // 手邊下載檔：把壓縮檔放在同一個資料夾
   feedback: ''                                 // 意見回饋的網址或 mailto:（可留空）
 };
+/* 在 LINE、Facebook 等 App 裡打開：資料存不久、也不能加到主畫面 → 提醒換到手機瀏覽器 */
+const UA = navigator.userAgent;
+const IN_APP = /\bLine\//.test(UA) ? 'LINE' : /Instagram/.test(UA) ? 'Instagram' : /FBAN|FBAV|FB_IAB|Messenger/.test(UA) ? 'Facebook' : '';
+const IS_IOS = /iP(hone|ad|od)/.test(UA);
+const ext = u => { try { const x = new URL(u, location.href); x.searchParams.set('openExternalBrowser', '1'); return x.href; } catch (e) { return u; } };
+const outLink = u => IN_APP === 'LINE' && /^https?:/.test(u) ? ext(u) : u;      // LINE 裡點出去，直接跳到手機瀏覽器
+if (IN_APP) {
+  const bar = document.createElement('div'); bar.className = 'inapp';
+  bar.innerHTML = `<span>你現在是在 ${IN_APP} 裡打開的。書房、六法的紀錄存在瀏覽器裡，建議改用${IS_IOS ? ' Safari' : '手機瀏覽器（Chrome）'}開啟，才不會不見、也能加到主畫面。</span>`
+    + (IN_APP === 'LINE' ? `<a class="btn primary" href="${ext(location.href)}">用瀏覽器開啟</a>` : `<span class="hint">按右上角 ⋯ →「${IS_IOS ? '在 Safari 中開啟' : '在瀏覽器中開啟'}」</span>`);
+  document.body.prepend(bar);
+}
 const btn = (href, text, primary, extra = '') => href
-  ? `<a class="btn${primary ? ' primary' : ''}" href="${href}" ${extra}>${text}</a>` : '';
+  ? `<a class="btn${primary ? ' primary' : ''}" href="${outLink(href)}" ${extra}>${text}</a>` : '';
 const box = k => document.querySelector(`[data-links="${k}"]`);
 box('shufang').innerHTML = btn(LINKS.shufang, '進入書房 →', true, 'target="_blank" rel="noopener"') || '<span class="btn soon">即將推出</span>';
 box('liufa').innerHTML = LINKS.liufa
