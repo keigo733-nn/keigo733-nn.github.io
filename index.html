@@ -6,7 +6,7 @@
 <title>白紙系列｜書房・六法・手邊</title>
 <meta name="google-site-verification" content="POKcm0wgKLv0LsbxmHXf5LX9Td517GutooaxD7MOfjI" />
 <link rel="canonical" href="https://keigo733-nn.github.io/">
-<meta name="description" content="把熟悉的那張紙，做成好用的工具。白紙書房是讀書的書桌，白紙六法是準備考試的六法與題庫，白紙手邊是上班時放在手邊的工作台。免費、沒有廣告、不用註冊。">
+<meta name="description" content="把熟悉的那張紙，做成好用的工具。白紙書房是讀書的書桌，白紙六法是準備考試的六法與題庫，白紙手邊是上班時放在手邊的工作台，白紙技檢是技術士證照的學科題庫。免費、沒有廣告、不用註冊。">
 <meta property="og:title" content="白紙系列｜書房・六法・手邊">
 <meta property="og:description" content="先有書桌，再有題庫；考上了，還有一張放在手邊的紙。免費、沒有廣告、不用註冊。">
 <meta property="og:image" content="https://keigo733-nn.github.io/og.jpg">
@@ -88,14 +88,14 @@ footer .logo { width: 34px; height: 34px; margin: -3px -2px; }
 
 .plogo { flex: none; display: block; line-height: 0; } .plogo svg { border-radius: 9px; box-shadow: 0 3px 8px -3px rgba(25,34,46,.35); }
 .sheet .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
-.sheet .hd { display: flex; align-items: center; gap: 10px; }
-.sheet h2 { margin: 0; font-family: var(--serif); font-weight: 800; font-size: 1.35rem; letter-spacing: .1em; }
-.sheet .role { font-size: .8rem; color: var(--blue); font-weight: 700; letter-spacing: .08em; }
-.sheet .line { font-family: var(--hand); font-size: 1.12rem; margin: 12px 0 8px; color: var(--ink); }
-.sheet ul { margin: 4px 0 14px; padding-left: 1.15em; color: var(--sub); font-size: .92rem; }
-.sheet li { margin: 3px 0; } .sheet li b { color: var(--ink); font-weight: 600; }
-.sheet .who { font-size: .82rem; color: var(--sub); background: var(--paper); border-radius: 8px; padding: 6px 10px; margin-bottom: 12px; }
-.sheet .where { font-size: .78rem; color: var(--sub); border-top: 1px dashed var(--line); padding-top: 10px; margin-top: auto; }
+.sheet .hd, .jj .hd { display: flex; align-items: center; gap: 10px; }
+.sheet h2, .jj h2 { margin: 0; font-family: var(--serif); font-weight: 800; font-size: 1.35rem; letter-spacing: .1em; }
+.sheet .role, .jj .role { font-size: .8rem; color: var(--blue); font-weight: 700; letter-spacing: .08em; }
+.sheet .line, .jj .line { font-family: var(--hand); font-size: 1.12rem; margin: 12px 0 8px; color: var(--ink); }
+.sheet ul, .jj ul { margin: 4px 0 14px; padding-left: 1.15em; color: var(--sub); font-size: .92rem; }
+.sheet li, .jj li { margin: 3px 0; } .sheet li b, .jj li b { color: var(--ink); font-weight: 600; }
+.sheet .who, .jj .who { font-size: .82rem; color: var(--sub); background: var(--paper); border-radius: 8px; padding: 6px 10px; margin-bottom: 12px; }
+.sheet .where, .jj .where { font-size: .78rem; color: var(--sub); border-top: 1px dashed var(--line); padding-top: 10px; margin-top: auto; }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 12px; }
 .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 10px; font-weight: 700; font-size: .92rem; text-decoration: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
 .btn:hover { border-color: var(--blue); color: var(--blue); }
@@ -131,7 +131,18 @@ section.band { padding: 54px 0 20px; }
 .data ul { margin: 6px 0 0; padding-left: 1.2em; } .data li { margin: 3px 0; }
 
 /* 從哪裡開始 */
-.start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.start { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+/* 白紙技檢：國考以外的新成員，獨立一條橫幅 */
+.jj { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin: 8px 0 10px; }
+.jj .mock { background: linear-gradient(160deg, #E1F2E8, #E3EEF8); padding: 22px; display: flex; align-items: center; }
+.jj .q { background: #fff; border-radius: 12px; padding: 14px 16px; width: 100%; box-shadow: 0 6px 20px rgba(25,34,46,.08); font-size: .86rem; line-height: 1.6; }
+.jj .q .t { color: var(--sub); font-size: .74rem; display: flex; justify-content: space-between; }
+.jj .q .o { border: 1.5px solid var(--line); border-radius: 9px; padding: 5px 10px; margin-top: 6px; }
+.jj .q .o.r { border-color: #2E8B57; background: #E1F2E8; } .jj .q .o.w { border-color: #C0392B; background: #FBE3E0; }
+.jj .q .v { margin-top: 8px; color: #C0392B; font-weight: 700; font-size: .8rem; }
+.jj .body { padding: 22px 24px; }
+@media (max-width: 860px) { .jj { grid-template-columns: minmax(0, 1fr); } }
+
 .st { text-decoration: none; display: block; padding: 18px 20px; border-radius: 14px; border: 1px dashed #c9d4df; background: rgba(255,255,255,.6); }
 .st:hover { border-style: solid; border-color: var(--blue); background: var(--card); }
 .st .q { font-family: var(--hand); font-size: 1.15rem; }
@@ -161,7 +172,7 @@ footer .thanks { margin-top: 10px; line-height: 1.7; }
   <nav class="nav">
     <a class="brand" href="#"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="4" width="23" height="30" rx="3" fill="#8DB2D6" transform="rotate(14 27.5 19)"/><rect x="12" y="6" width="23" height="31" rx="3" fill="#2F6FA8" transform="rotate(7 23.5 21.5)"/><path d="M9 11h17l7 7v22a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z" fill="#fff" stroke="#19222E" stroke-width="1.6"/><path d="M26 11v5a2 2 0 0 0 2 2h5" fill="#E0592A"/><path d="M11 24h14M11 29h17M11 34h10" stroke="#C9D6E3" stroke-width="2" stroke-linecap="round"/></svg>白紙系列</a>
     <span class="sp"></span>
-    <a class="lk" href="#shufang">白紙書房</a><a class="lk" href="#liufa">白紙六法</a><a class="lk" href="#shoubian">白紙手邊</a>
+    <a class="lk" href="#shufang">白紙書房</a><a class="lk" href="#liufa">白紙六法</a><a class="lk" href="#shoubian">白紙手邊</a><a class="lk" href="#jijian">白紙技檢</a>
   </nav>
 
   <header class="hero">
@@ -233,6 +244,27 @@ footer .thanks { margin-top: 10px; line-height: 1.7; }
       </article>
     </div>
 
+    <!-- 白紙技檢：考證照的人，跟國考是不同的路，所以獨立一條 -->
+    <article class="jj" id="jijian">
+      <div class="mock" aria-hidden="true"><div class="q"><div class="t"><span>職業安全衛生</span><span>之前做錯過</span></div>
+        <div>依勞動基準法規定，雇主延長勞工之工作時間連同正常工作時間，每日不得超過多少小時？</div>
+        <div class="o">1　15 小時</div><div class="o w">2　10 小時</div><div class="o r">3　12 小時</div><div class="o">4　11 小時</div>
+        <div class="v">✗ 正確答案是 3・連續答對 2 次才從錯題本畢業</div></div></div>
+      <div class="body">
+        <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2E8B57"/><path d="M9 7h12l6 6v18H9z" fill="#fff"/><path d="M21 7v6h6" fill="#CDE7D8"/><path d="M12.5 21l4 4 7.5-8.5" fill="none" stroke="#2E8B57" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h2>白紙技檢</h2><div class="role">技術士證照的學科題庫</div></div></div>
+        <p class="line">學科考的就是公開題庫，那就把每一題都做到對。</p>
+        <ul>
+          <li><b>全部職類</b>：技檢中心公告的學科題庫全部收錄，共同科目四科一起練</li>
+          <li><b>選項每次重新排列</b>：背「答案是 3」沒有用，要真的認得答案</li>
+          <li><b>錯題本</b>：做錯的自動收進來，隔幾題再考一次，連續對 2 次才畢業</li>
+          <li><b>模擬考</b>：照甲乙丙級的題數和配分，60 分及格</li>
+        </ul>
+        <div class="who">適合：準備技術士檢定的學生、轉職的人、要考證照的上班族</div>
+        <div class="acts" data-links="jijian"></div>
+        <div class="where">打開網頁就能練，不用註冊。紀錄存在你這台裝置的瀏覽器裡。附圖的題目暫時沒有收錄。</div>
+      </div>
+    </article>
+
     <section class="band why">
       <h3>為什麼都叫「白紙」</h3>
       <p class="lead">判斷一個讀書方法有沒有用，只要問一句：<b>有沒有逼你自己想起來？</b></p>
@@ -241,21 +273,22 @@ footer .thanks { margin-top: 10px; line-height: 1.7; }
         <div class="vs-arr" aria-hidden="true">→</div>
         <div class="vs-c yes"><div class="vs-h">真的會記住</div><ul><li>闔上書，在白紙上寫一次</li><li>把重點挖掉，自己填回去</li><li>闔上書，憑記憶畫架構</li><li>先寫自己的理由，錯了回到法條</li></ul></div>
       </div>
-      <p class="vs-foot">三張白紙做的都是同一件事：<b>讓你寫出來、對答案、隔幾天再寫一次。</b>寫得出來，才算真的讀過。</p>
+      <p class="vs-foot">每一張白紙做的都是同一件事：<b>讓你寫出來、對答案、隔幾天再寫一次。</b>寫得出來，才算真的讀過。</p>
     </section>
 
     <section class="band">
-      <h3>三張紙，共同的約定</h3>
+      <h3>每一張紙，共同的約定</h3>
       <p class="lead">不管你用哪一個，這幾件事都一樣。</p>
       <div class="promise">
         <div class="pc"><div class="k"><i>免</i>免費，沒有廣告</div><p>不賣會員、不放廣告，也不會把你的資料拿去做別的用途。</p></div>
-        <div class="pc"><div class="k"><i>名</i>不用註冊</div><p>不用信箱、不用手機號碼。書房取個暱稱就能進來，六法和手邊連暱稱都不用。</p></div>
+        <div class="pc"><div class="k"><i>名</i>不用註冊</div><p>不用信箱、不用手機號碼。書房取個暱稱就能進來，六法、手邊、技檢連暱稱都不用。</p></div>
         <div class="pc"><div class="k"><i>白</i>打開是一張白紙</div><p>沒有塞滿的範本。內容由你自己寫，寫出來的才是你的。</p></div>
       </div>
       <div class="data"><b>你的資料在哪裡？</b>
         <ul>
           <li><b>白紙六法</b>：預設只存在你自己的裝置。開了「同步碼」才會上傳，而且是先加密的亂碼，連館長也看不到內容。</li>
           <li><b>白紙手邊</b>：只存在這台電腦的瀏覽器裡，不會送到任何地方。換電腦或清除瀏覽器資料前，請先下載備份檔。</li>
+          <li><b>白紙技檢</b>：作答紀錄只存在你這台裝置的瀏覽器裡，不會送到任何地方。</li>
           <li><b>白紙書房</b>：存在你的瀏覽器，並備份到雲端，讓你換手機也找得回紀錄；白紙提取、日誌只有你看得到，閱覽室只公開暱稱和讀書時數。</li>
         </ul></div>
     </section>
@@ -267,6 +300,7 @@ footer .thanks { margin-top: 10px; line-height: 1.7; }
         <a class="st" href="#shufang"><div class="q">「我需要有人陪我坐下來讀書。」</div><div class="a">→ 白紙書房</div></a>
         <a class="st" href="#liufa"><div class="q">「我想知道哪幾條最常考，每天練題。」</div><div class="a">→ 白紙六法</div></a>
         <a class="st" href="#shoubian"><div class="q">「考上了，工作好多事情要記。」</div><div class="a">→ 白紙手邊</div></a>
+        <a class="st" href="#jijian"><div class="q">「我要考技術士證照，學科題庫好多。」</div><div class="a">→ 白紙技檢</div></a>
       </div>
     </section>
   </main>
@@ -288,6 +322,7 @@ const LINKS = {
   liufaDemo: 'https://keigo733-nn.github.io/study-system/demo.html',                               // 六法示範版（可留空）
   shoubianDemo: 'shoubian/workdesk-demo.html', // 手邊示範版：把 workdesk-demo.html 放在這個網站的 shoubian 資料夾
   shoubianZip: 'shoubian/白紙手邊.zip',          // 手邊下載檔：把壓縮檔放在同一個資料夾
+  jijian: 'https://keigo733-nn.github.io/baizhi-jijian/',   // 白紙技檢
   feedback: ''                                 // 意見回饋的網址或 mailto:（可留空）
 };
 /* 在 LINE、Facebook 等 App 裡打開：資料存不久、也不能加到主畫面 → 提醒換到手機瀏覽器 */
@@ -311,6 +346,7 @@ box('liufa').innerHTML = LINKS.liufa
   : '<span class="btn soon">即將推出</span>';
 box('shoubian').innerHTML = (btn(LINKS.shoubianDemo, '試用示範版 →', true, 'target="_blank" rel="noopener"') + btn(LINKS.shoubianZip, '下載', false, 'download'))
   || '<span class="btn soon">即將推出</span>';
+box('jijian').innerHTML = btn(LINKS.jijian, '開始練題 →', true, 'target="_blank" rel="noopener"') || '<span class="btn soon">即將推出</span>';
 if (LINKS.feedback) document.getElementById('fb').innerHTML = `<a href="${LINKS.feedback}" target="_blank" rel="noopener">意見回饋</a>`;
 </script>
 </body>
