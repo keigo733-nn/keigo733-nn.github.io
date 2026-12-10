@@ -106,6 +106,21 @@ footer .logo { width: 34px; height: 34px; margin: -3px -2px; }
 
 /* 共同的承諾 */
 section.band { padding: 54px 0 20px; }
+/* 白紙讀書法，照著做：方法的每一步對應到哪張紙 */
+.how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: how; }
+.how .hs { background: var(--card); border: 1px solid var(--line); border-radius: 6px 6px 16px 6px; padding: 18px 16px 16px; position: relative; }
+.how .hs::before { counter-increment: how; content: counter(how); position: absolute; top: -13px; left: 14px; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--seal); color: #fff; display: grid; place-items: center; font: 800 .85rem var(--serif); box-shadow: 0 3px 8px -3px rgba(224,89,42,.6); }
+.how .hs h4 { margin: 4px 0 2px; font-family: var(--hand); font-size: 1.25rem; font-weight: 400; letter-spacing: .06em; }
+.how .hs .q { margin: 0 0 10px; font-size: .86rem; color: var(--sub); }
+.how .hs ul { list-style: none; margin: 0; padding: 0; border-top: 1px dashed var(--line); padding-top: 10px; }
+.how .hs li { font-size: .86rem; margin: 6px 0; line-height: 1.5; }
+.how .hs li a { display: inline-block; font-size: .74rem; font-weight: 700; color: var(--blue); background: var(--blue-soft); border-radius: 99px; padding: 1px 9px; margin-right: 6px; text-decoration: none; }
+.how .hs li a:hover { background: var(--blue); color: #fff; }
+.how-foot { text-align: center; color: var(--sub); font-size: .88rem; margin: 18px 0 0; }
+@media (max-width: 860px) { .how { grid-template-columns: repeat(2, 1fr); row-gap: 24px; } }
+@media (max-width: 520px) { .how { grid-template-columns: 1fr; } }
+
 .band h3 { text-align: center; font-family: var(--serif); font-weight: 800; font-size: 1.5rem; letter-spacing: .12em; margin: 0 0 6px; }
 .band .lead { text-align: center; color: var(--sub); margin: 0 0 26px; }
 .band .lead b { color: var(--ink); }
@@ -298,6 +313,31 @@ footer .thanks { margin-top: 10px; line-height: 1.7; }
       </div>
       <p class="vs-foot">每一張白紙做的都是同一件事：<b>讓你寫出來、對答案、隔幾天再寫一次。</b>寫得出來，才算真的讀過。</p>
     </section>
+
+    <section class="band" id="method">
+      <h3>白紙讀書法，照著做</h3>
+      <p class="lead">道理大家都聽過：<b>闔上書，寫出來</b>。難的是接下來每一步要怎麼做，這裡每一步都有工具接著。</p>
+      <div class="how">
+        <div class="hs"><h4>選範圍</h4><p class="q">今天要寫哪幾條？</p><ul>
+          <li><a href="#liufa">白紙六法</a>必讀 100 條、考古題最常考的條文先寫</li>
+          <li><a href="#liufa">白紙六法</a>「今天的份」幫你排好今天要練的量</li>
+          <li><a href="#jijian">白紙技檢</a>考的就是公開題庫，範圍一題不漏</li></ul></div>
+        <div class="hs"><h4>寫出來</h4><p class="q">不看書，自己想起來</p><ul>
+          <li><a href="#shufang">白紙書房</a>讀完一段先「白紙提取」：寫下記得什麼</li>
+          <li><a href="#liufa">白紙六法</a>「白紙默寫」：法條挖空，自己填回去</li>
+          <li><a href="#liufa">白紙六法</a>刷考古題，先寫自己的理由再看答案</li></ul></div>
+        <div class="hs"><h4>對答案</h4><p class="q">錯在哪，一眼看出來</p><ul>
+          <li><a href="#liufa">白紙六法</a>默寫完馬上對照法條原文，哪裡漏了一看就知道</li>
+          <li><a href="#liufa">白紙六法</a>弱點地圖、易混條文，看出自己常錯在哪</li>
+          <li><a href="#jijian">白紙技檢</a>選項每次重排，背答案位置騙不了自己</li></ul></div>
+        <div class="hs"><h4>隔幾天再寫</h4><p class="q">寫得出來，才算記住</p><ul>
+          <li><a href="#liufa">白紙六法</a>做錯的題，那一條自動排進之後的默寫</li>
+          <li><a href="#jijian">白紙技檢</a>錯題本：隔幾題再考，連對 2 次才畢業</li>
+          <li><a href="#shufang">白紙書房</a>「抽考過去的自己」：翻出以前的提取再考一次</li></ul></div>
+      </div>
+      <p class="how-foot">全部免費、不用註冊。挑一張開始，其他的需要時再拿。</p>
+    </section>
+
 
     <section class="band">
       <h3>每一張紙，共同的約定</h3>
