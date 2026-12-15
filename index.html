@@ -185,16 +185,29 @@ footer .thanks { margin-top: 10px; line-height: 1.7; }
   .wrap { width: calc(100% - 28px); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* 🎄 聖誕配色（跟白紙六法的「聖誕小屋」同一組顏色；按右上角的開關切換，記在這台裝置） */
+:root[data-skin="xmas"]{--paper:#F7F3EC;--card:#FFFDF9;--ink:#1F2A22;--sub:#5E6A60;--line:#E5DCCB;--blue:#1F6B45;--blue-soft:#E0EEE4;--seal:#C62D3A;--seal-soft:#F9E0E1}
+:root[data-skin="xmas"] body{background-image:radial-gradient(circle,rgba(31,107,69,.10) 0 1.6px,transparent 2.2px),radial-gradient(circle,rgba(198,45,58,.09) 0 1.4px,transparent 2px),linear-gradient(180deg,#E2EEE5 0,rgba(247,243,236,0) 420px);background-size:44px 44px,44px 44px,100% 420px;background-position:0 0,22px 22px,0 0;background-repeat:repeat,repeat,no-repeat}
+:root[data-skin="xmas"] body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:50;pointer-events:none;background:repeating-linear-gradient(90deg,#C62D3A 0 16px,#FFFDF9 16px 22px,#1F6B45 22px 38px,#FFFDF9 38px 44px,#C9A24A 44px 52px,#FFFDF9 52px 58px)}
+.xm-btn{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:3px 11px;font:inherit;font-size:.8rem;line-height:1.6;cursor:pointer}
+.xm-btn:hover{border-color:var(--blue);color:var(--blue)}
+.xm-btn[aria-pressed="true"]{background:#1F6B45;border-color:#1F6B45;color:#fff}
+@media (max-width:520px){.xm-btn span{display:none}.xm-btn{padding:3px 8px}}
+@media print{.xm-btn{display:none}:root[data-skin="xmas"] body::before{display:none}}
+.nav .xm-btn{margin-left:14px}
+@media (max-width:900px){.nav .xm-btn{margin-left:auto}}
 </style>
 <script>window.goatcounter={path:"白紙系列首頁"}</script>
 <script data-goatcounter="https://keigo733.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>try{if(localStorage.getItem("skin")==="xmas")document.documentElement.dataset.skin="xmas"}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
   <nav class="nav">
     <a class="brand" href="#"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="4" width="23" height="30" rx="3" fill="#8DB2D6" transform="rotate(14 27.5 19)"/><rect x="12" y="6" width="23" height="31" rx="3" fill="#2F6FA8" transform="rotate(7 23.5 21.5)"/><path d="M9 11h17l7 7v22a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z" fill="#fff" stroke="#19222E" stroke-width="1.6"/><path d="M26 11v5a2 2 0 0 0 2 2h5" fill="#E0592A"/><path d="M11 24h14M11 29h17M11 34h10" stroke="#C9D6E3" stroke-width="2" stroke-linecap="round"/></svg>白紙系列</a>
     <span class="sp"></span>
-    <a class="lk" href="#shufang">白紙書房</a><a class="lk" href="#liufa">白紙六法</a><a class="lk" href="#shoubian">白紙手邊</a><a class="lk" href="#jijian">白紙技檢</a><a class="lk" href="#typing">白紙打字</a>
+    <a class="lk" href="#shufang">白紙書房</a><a class="lk" href="#liufa">白紙六法</a><a class="lk" href="#shoubian">白紙手邊</a><a class="lk" href="#jijian">白紙技檢</a><a class="lk" href="#typing">白紙打字</a><button class="xm-btn" id="xmBtn" type="button" aria-pressed="false" title="聖誕配色：再按一次換回平常的顏色">🎄<span>聖誕</span></button>
   </nav>
 
   <header class="hero">
@@ -414,6 +427,23 @@ box('shoubian').innerHTML = (btn(LINKS.shoubianDemo, '試用示範版 →', true
 box('jijian').innerHTML = btn(LINKS.jijian, '開始練題 →', true, 'target="_blank" rel="noopener"') || '<span class="btn soon">即將推出</span>';
 box('typing').innerHTML = btn(LINKS.typing, '開始練打字 →', true, 'target="_blank" rel="noopener"') || '<span class="btn soon">即將推出</span>';
 if (LINKS.feedback) document.getElementById('fb').innerHTML = `<a href="${LINKS.feedback}" target="_blank" rel="noopener">意見回饋</a>`;
+</script>
+<script>
+/* 🎄 聖誕配色開關：跟白紙六法「風格」共用 localStorage 的 skin；關掉時換回原本選的風格 */
+(function () {
+  var K = 'skin', P = 'skin-before-xmas', r = document.documentElement, b = document.getElementById('xmBtn'), m = document.querySelector('meta[name=theme-color]'), m0 = m && m.content;
+  function on() { try { return localStorage.getItem(K) === 'xmas'; } catch (e) { return false; } }
+  function apply() { var x = on(); if (x) r.dataset.skin = 'xmas'; else if (r.dataset.skin === 'xmas') delete r.dataset.skin; if (b) b.setAttribute('aria-pressed', String(x)); if (m) m.content = x ? '#1F6B45' : m0; }
+  apply();
+  if (b) b.onclick = function () {
+    try {
+      if (on()) { var p = localStorage.getItem(P); if (p) localStorage.setItem(K, p); else localStorage.removeItem(K); localStorage.removeItem(P); }
+      else { var c = localStorage.getItem(K); if (c) localStorage.setItem(P, c); else localStorage.removeItem(P); localStorage.setItem(K, 'xmas'); }
+    } catch (e) {}
+    apply();
+  };
+  addEventListener('storage', function (e) { if (e.key === K) apply(); });
+})();
 </script>
 </body>
 </html>

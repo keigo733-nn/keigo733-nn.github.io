@@ -705,6 +705,9 @@ ul.notice b { color: var(--ink); }
 .gw-filter{gap:6px;flex-wrap:wrap}.gw-ul{margin:0;padding-left:1.3em;line-height:1.85}
 @media (max-width:760px){.gw-grid{grid-template-columns:1fr}.gw-out{position:static}}
 .card .hint a{color:var(--primary);text-underline-offset:3px}
+/* 聖誕配色：最上面一條紅綠金燈串 */
+html[data-pal="xmas"] body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:9999;pointer-events:none;background:repeating-linear-gradient(90deg,#C62D3A 0 16px,#FFFDF9 16px 22px,#1F6B45 22px 38px,#FFFDF9 38px 44px,#C9A24A 44px 52px,#FFFDF9 52px 58px)}
+@media print{html[data-pal="xmas"] body::before{display:none}}
 </style>
 </head>
 <body>
@@ -769,7 +772,7 @@ const IC = {
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 /* ---------- 資料庫（IndexedDB，打不開就退回 localStorage） ---------- */
-const WD_VERSION = '1.3.1・2026-12-03';
+const WD_VERSION = '1.3.2・2026-12-15';
 const REPORT_TO = 'keigo733@gmail.com';             // 回報信寄到哪裡
 const DB = (() => {
     const NAME = 'workdesk_demo', STORE = 'kv', PREFIX = 'workdesk_demo:';   // 示範版用自己的資料庫，不會動到正式版的資料
@@ -870,12 +873,14 @@ const PALETTES = {
     ocean: { name: '海藍', p: '#2d5577', a: '#d0884a' },
     dusk: { name: '暮紫', p: '#5a4a7a', a: '#c49a4a' },
     clay: { name: '赭紅', p: '#8a4b3b', a: '#c79a52' },
-    ink: { name: '墨灰', p: '#3f4448', a: '#b8893f' }
+    ink: { name: '墨灰', p: '#3f4448', a: '#b8893f' },
+    xmas: { name: '聖誕', p: '#1F6B45', a: '#C62D3A', bg: '#F7F3EC' }   // 松綠、聖誕紅，上面掛一條燈串
 };
 function applyTheme() {
     const st = S.settings, P = PALETTES[st.palette] || PALETTES.dawn;
     const dark = st.theme === 'dark' || (st.theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.dataset.pal = PALETTES[st.palette] ? st.palette : 'dawn';
     const r = document.documentElement.style;
     r.setProperty('--primary', dark ? `color-mix(in oklab, ${P.p} 60%, #fff)` : P.p);
     r.setProperty('--accent', P.a);
