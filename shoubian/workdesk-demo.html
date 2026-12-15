@@ -923,7 +923,7 @@ const IC = {
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 /* ---------- 資料庫（IndexedDB，打不開就退回 localStorage） ---------- */
-const WD_VERSION = '1.3.7・2026-12-15';
+const WD_VERSION = '1.3.8・2026-12-15';
 const REPORT_TO = 'keigo733@gmail.com';             // 回報信寄到哪裡
 const DB = (() => {
     const NAME = 'workdesk_demo', STORE = 'kv', PREFIX = 'workdesk_demo:';   // 示範版用自己的資料庫，不會動到正式版的資料
@@ -1897,10 +1897,12 @@ function filesHtml(n) {
             <div class="facts"><button class="icon-btn" data-fa="open" title="打開">${ic('open')}</button><button class="icon-btn" data-fa="dl" title="下載">${ic('download')}</button><button class="icon-btn danger" data-fa="del" title="刪除">${ic('del')}</button></div></div>`).join('')}</div>` : ''}
         <input type="file" id="fpick" multiple hidden><input type="file" id="ipick" accept="image/*" multiple hidden></div>`;
 }
-const blobUrls = {};
+const blobUrls = {}, blobTypes = {};   // blobTypes：檔案「實際」的類型，打開前再核對一次
 // 可以直接在瀏覽器打開的安全檔案（圖片、PDF、純文字、影音）；其他像 .html、.svg 一律只下載
 function safeOpen(f) { const t = String(f.type || '').toLowerCase(), n = String(f.name || '').toLowerCase(); if (/\.(html?|svg|xml|xhtml|js|mht)$/.test(n) || /html|svg|xml|javascript/.test(t)) return false; return /^image\/(png|jpe?g|gif|webp|bmp|avif)$/.test(t) || t === 'application/pdf' || t === 'text/plain' || /^(video|audio)\//.test(t); }
-async function fileUrl(id) { if (blobUrls[id]) return blobUrls[id]; const b = await DB.get('file:' + id, null); if (!b) return null; return (blobUrls[id] = URL.createObjectURL(b)); }
+async function fileUrl(id) { if (blobUrls[id]) return blobUrls[id]; const b = await DB.get('file:' + id, null); if (!b) return null; blobTypes[id] = String(b.type || '').toLowerCase(); return (blobUrls[id] = URL.createObjectURL(b)); }
+// 標示的類型和實際內容都安全才在新分頁打開（防止備份檔把網頁偽裝成圖片）；否則一律改成下載
+const canOpen = f => safeOpen(f) && safeOpen({ type: blobTypes[f.id] || '', name: f.name });
 async function addFiles(n, list) {
     const arr = Array.from(list || []); if (!arr.length) return;
     n.files = n.files || [];
@@ -1975,7 +1977,7 @@ function wireNotes(v, n) {
         if (e.target.closest('[data-link]')) { const sel = getSelection().rangeCount ? getSelection().getRangeAt(0) : null; return dialog({ title: '插入連結', body: '<label class="field">網址<input id="dl_u" placeholder="https://"></label>', ok: '插入', onOk: w => { const u = normUrl($('#dl_u', w).value); if (!u) { toast('網址看起來不對'); return false; } $('#nbody').focus(); if (sel) { getSelection().removeAllRanges(); getSelection().addRange(sel); } if (sel && !sel.collapsed) document.execCommand('createLink', false, u); else document.execCommand('insertHTML', false, `<a href="${esc(u)}" target="_blank">${esc(u)}</a>`); saveBody(); } }); }
         if (e.target.closest('[data-lawlink]')) { const sel = getSelection().rangeCount && $('#nbody').contains(getSelection().anchorNode) ? getSelection().getRangeAt(0).cloneRange() : null; return lawInsertDialog((label, url) => { const b = $('#nbody'); b.focus(); if (sel) { getSelection().removeAllRanges(); getSelection().addRange(sel); } document.execCommand('insertHTML', false, `<a href="${esc(url)}" target="_blank" class="lawlink">${esc(label)}</a>&nbsp;`); saveBody(); }); }
         const li = e.target.closest('.nbody .chk li'); if (li && e.offsetX < 22) { li.classList.toggle('ok'); return saveBody(); }
-        const a = e.target.closest('.nbody a'); if (a && (e.metaKey || e.ctrlKey)) { window.open(a.href, '_blank'); return; }
+        const a = e.target.closest('.nbody a'); if (a && (e.metaKey || e.ctrlKey)) { window.open(a.href, '_blank', 'noopener'); return; }   // noopener：外部網站不能反過來改這個分頁
         const pgd = e.target.closest('[data-pgdel]'); if (pgd) { const pages = notePages(n), p = pages.find(x => x.id === pgd.dataset.pgdel); return confirmDlg('刪除這一頁', `「${p.name}」的內容會一起刪掉，不能復原。`, () => { n.pages = pages.filter(x => x.id !== p.id); n.activePage = n.pages[0].id; touch(); rr(); }, '刪除'); }
         const pgb = e.target.closest('[data-pg]'); if (pgb) { if (n.activePage === pgb.dataset.pg) return; n.activePage = pgb.dataset.pg; save('notes'); return rr(); }
         if (e.target.closest('[data-pgadd]')) { const pages = notePages(n), p = { id: uid('p'), name: '第 ' + (pages.length + 1) + ' 頁', html: '' }; pages.push(p); n.activePage = p.id; touch(); rr(); $('#nbody').focus(); return; }
@@ -1983,10 +1985,10 @@ function wireNotes(v, n) {
         if (e.target.closest('[data-img]')) { const sl = getSelection(); v._imgRange = sl.rangeCount && $('#nbody')?.contains(sl.anchorNode) ? sl.getRangeAt(0).cloneRange() : null; return $('#ipick').click(); }
         const fa = e.target.closest('[data-fa]'); if (fa) {
             const f = n.files.find(x => x.id === fa.closest('[data-fid]').dataset.fid);
-            if (fa.dataset.fa === 'open' || fa.dataset.fa === 'dl') { fileUrl(f.id).then(u => { if (!u) return toast('找不到這個檔案'); if (fa.dataset.fa === 'open' && safeOpen(f)) window.open(u, '_blank'); else { if (fa.dataset.fa === 'open') toast('這種檔案改成下載，下載後再打開'); const a = document.createElement('a'); a.href = u; a.download = f.name; a.click(); } }); return; }
+            if (fa.dataset.fa === 'open' || fa.dataset.fa === 'dl') { fileUrl(f.id).then(u => { if (!u) return toast('找不到這個檔案'); if (fa.dataset.fa === 'open' && canOpen(f)) window.open(u, '_blank', 'noopener'); else { if (fa.dataset.fa === 'open') toast('這種檔案改成下載，下載後再打開'); const a = document.createElement('a'); a.href = u; a.download = f.name; a.click(); } }); return; }
             if (fa.dataset.fa === 'del') return confirmDlg('刪除附件', `確定要刪除「${f.name}」嗎？`, async () => { await DB.del('file:' + f.id); n.files = n.files.filter(x => x.id !== f.id); touch(); rr(); }, '刪除');
         }
-        const fc = e.target.closest('.fthumb'); if (fc) { const f = n.files.find(x => x.id === fc.closest('[data-fid]').dataset.fid); if (!safeOpen(f)) { fc.closest('[data-fid]').querySelector('[data-fa="dl"]').click(); return; } fileUrl(f.id).then(u => u && window.open(u, '_blank')); return; }
+        const fc = e.target.closest('.fthumb'); if (fc) { const f = n.files.find(x => x.id === fc.closest('[data-fid]').dataset.fid); const dl = () => fc.closest('[data-fid]').querySelector('[data-fa="dl"]').click(); if (!safeOpen(f)) { dl(); return; } fileUrl(f.id).then(u => { if (!u) return; if (canOpen(f)) window.open(u, '_blank', 'noopener'); else dl(); }); return; }
         const la = e.target.closest('[data-la]'); if (la) { e.preventDefault(); return linkAct(la.dataset.la, la.closest('[data-lid]'), n, rr); }
     };
     if (!n) return;
@@ -3086,7 +3088,9 @@ function importBackup(file) {
                 S.settings = { ...DEFAULT_SETTINGS, ...(S.settings && typeof S.settings === 'object' ? S.settings : {}) };
                 sanitizeState();
                 for (const k of KEYS) await DB.set(k, S[k]);
-                for (const [id, url] of Object.entries(data.files || {})) { if (!safeId(id) || typeof url !== 'string' || !/^data:/.test(url)) continue; try { const blob = await (await fetch(url)).blob(); await DB.set('file:' + id, blob); } catch (e) {} }
+                const fmeta = {}; S.notes.forEach(n => (n.files || []).forEach(f => { fmeta[f.id] = String(f.type || '').toLowerCase(); }));
+                // 附件實際的類型要和筆記上標示的一樣；對不上（可能是偽裝的網頁）就存成只能下載的檔案
+                for (const [id, url] of Object.entries(data.files || {})) { if (!safeId(id) || typeof url !== 'string' || !/^data:/.test(url)) continue; try { const raw = await (await fetch(url)).blob(); const blob = raw.type && raw.type.toLowerCase() === fmeta[id] ? raw : new Blob([raw], { type: 'application/octet-stream' }); await DB.set('file:' + id, blob); } catch (e) {} }
                 location.reload(); } });
     };
     r.readAsText(file);
