@@ -222,6 +222,10 @@ footer .thanks { margin-top: 10px; line-height: 1.7; }
 :root[data-skin="night"] .vs-c.no li{text-decoration-color:rgba(241,230,210,.3)}
 :root[data-skin="night"] .inapp{background:#3D2C16;border-color:#7A5A2A}
 :root[data-skin="night"] .logo,:root[data-skin="night"] .plogo svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+/* LOGO 跟著風格變色：底色和線條用主色、小印記用印章色，白紙在暗色風格時改成米白（跟白紙六法一樣） */
+.lg-bg{fill:var(--blue)}.lg-line{stroke:var(--blue)}.lg-paper{fill:#fff}.lg-fold{fill:color-mix(in srgb,var(--blue) 25%,#fff)}.lg-seal{fill:var(--seal)}.lg-seal-s{stroke:var(--seal)}
+.lg-back{fill:color-mix(in srgb,var(--blue) 55%,#fff)}.lg-edge{stroke:var(--ink)}.lg-rule{stroke:color-mix(in srgb,var(--blue) 22%,#fff)}
+:root[data-skin="night"] .lg-paper{fill:#E9DDC6}:root[data-skin="night"] .lg-fold{fill:#B9AC93}:root[data-skin="night"] .lg-edge{stroke:#14110D}:root[data-skin="night"] .lg-rule{stroke:#B9AC93}
 /* 右上角的「配色」按鈕與選單 */
 .sk-btn{flex:none;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:3px 11px;font:inherit;font-size:.8rem;line-height:1.6;cursor:pointer;margin-left:14px}
 .sk-btn:hover,.sk-btn[aria-expanded="true"]{border-color:var(--blue);color:var(--blue)}
@@ -288,7 +292,7 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
 <body>
 <div class="wrap">
   <nav class="nav">
-    <a class="brand" href="#"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="4" width="23" height="30" rx="3" fill="#8DB2D6" transform="rotate(14 27.5 19)"/><rect x="12" y="6" width="23" height="31" rx="3" fill="#2F6FA8" transform="rotate(7 23.5 21.5)"/><path d="M9 11h17l7 7v22a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z" fill="#fff" stroke="#19222E" stroke-width="1.6"/><path d="M26 11v5a2 2 0 0 0 2 2h5" fill="#E0592A"/><path d="M11 24h14M11 29h17M11 34h10" stroke="#C9D6E3" stroke-width="2" stroke-linecap="round"/></svg>白紙系列</a>
+    <a class="brand" href="#"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="4" width="23" height="30" rx="3" class="lg-back" transform="rotate(14 27.5 19)"/><rect x="12" y="6" width="23" height="31" rx="3" class="lg-bg" transform="rotate(7 23.5 21.5)"/><path d="M9 11h17l7 7v22a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z" class="lg-paper lg-edge" stroke-width="1.6"/><path d="M26 11v5a2 2 0 0 0 2 2h5" class="lg-seal"/><path d="M11 24h14M11 29h17M11 34h10" class="lg-rule" stroke-width="2" stroke-linecap="round"/></svg>白紙系列</a>
     <span class="sp"></span>
     <a class="lk" href="#shufang">白紙書房</a><a class="lk" href="#liufa">白紙六法</a><a class="lk" href="#shoubian">白紙手邊</a><a class="lk" href="#jijian">白紙技檢</a><a class="lk" href="#typing">白紙打字</a><button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色">🎨<span>配色</span></button>
   </nav>
@@ -311,7 +315,7 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
       <article class="sheet" id="shufang">
         <div class="motif m-shufang"><div class="scr"><i></i><i></i><i></i><img src="img/shufang.webp" alt="白紙書房的計時畫面：看書・聽課中 47 分鐘" loading="lazy" width="800" height="464"></div></div>
         <div class="body">
-          <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2F6FA8"/><path d="M12 8h12l6 6v18H12z" fill="#fff"/><path d="M24 8v6h6" fill="#C9DAEA"/><path d="M16 18h9M16 22h6" stroke="#2F6FA8" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M22 31l10-10" stroke="#E0592A" stroke-width="3.2" stroke-linecap="round"/></svg></span><div><h2>白紙書房</h2><div class="role">讀書的書桌</div></div></div>
+          <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" class="lg-bg"/><path d="M12 8h12l6 6v18H12z" class="lg-paper"/><path d="M24 8v6h6" class="lg-fold"/><path d="M16 18h9M16 22h6" class="lg-line" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M22 31l10-10" class="lg-seal-s" stroke-width="3.2" stroke-linecap="round"/></svg></span><div><h2>白紙書房</h2><div class="role">讀書的書桌</div></div></div>
           <p class="line">讀完闔上書，在白紙上寫下你記得的——寫得出來，才算真的讀過。</p>
           <ul>
             <li><b>線上讀書室</b>：取個暱稱就能入座，看得到其他考生也在讀</li>
@@ -329,7 +333,7 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
       <article class="sheet" id="liufa">
         <div class="motif m-liufa"><div class="scr"><i></i><i></i><i></i><img src="img/liufa.webp" alt="白紙六法的法條頁：行政程序法第 117 條，「得」「不得」「或」自動上顏色" loading="lazy" width="800" height="464"></div></div>
         <div class="body">
-          <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2F6FA8"/><rect x="27" y="9.0" width="5" height="3.2" rx="1" fill="#E0592A"/><rect x="27" y="13.2" width="5" height="3.2" rx="1" fill="#F2A640"/><rect x="27" y="17.4" width="5" height="3.2" rx="1" fill="#FEF08A"/><rect x="27" y="21.6" width="5" height="3.2" rx="1" fill="#8FC09D"/><rect x="27" y="25.8" width="5" height="3.2" rx="1" fill="#9EC5E8"/><rect x="27" y="30.0" width="5" height="3.2" rx="1" fill="#C9B6E4"/><rect x="9" y="7" width="20" height="27" rx="1.5" fill="#fff"/><path d="M13 13h11M13 17h11M13 21h11M13 25h7" stroke="#2F6FA8" stroke-width="1.8" stroke-linecap="round" opacity=".75"/></svg></span><div><h2>白紙六法</h2><div class="role">準備考試的六法與題庫</div></div></div>
+          <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" class="lg-bg"/><rect x="27" y="9.0" width="5" height="3.2" rx="1" fill="#E0592A"/><rect x="27" y="13.2" width="5" height="3.2" rx="1" fill="#F2A640"/><rect x="27" y="17.4" width="5" height="3.2" rx="1" fill="#FEF08A"/><rect x="27" y="21.6" width="5" height="3.2" rx="1" fill="#8FC09D"/><rect x="27" y="25.8" width="5" height="3.2" rx="1" fill="#9EC5E8"/><rect x="27" y="30.0" width="5" height="3.2" rx="1" fill="#C9B6E4"/><rect x="9" y="7" width="20" height="27" rx="1.5" class="lg-paper"/><path d="M13 13h11M13 17h11M13 21h11M13 25h7" class="lg-line" stroke-width="1.8" stroke-linecap="round" opacity=".75"/></svg></span><div><h2>白紙六法</h2><div class="role">準備考試的六法與題庫</div></div></div>
           <p class="line">每一條法條，都看得到它考過幾次。</p>
           <ul>
             <li><b>白紙默寫</b>：期間、數字、「得／應」自動挖空，平常讀也會上顏色；忘記的條文排進複習，還會推出考這一條的題目</li>
@@ -348,7 +352,7 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
       <article class="sheet" id="shoubian">
         <div class="motif m-shoubian"><div class="scr"><i></i><i></i><i></i><img src="img/shoubian.webp" alt="白紙手邊的今天頁：兩週日期條、待辦和便利貼" loading="lazy" width="800" height="464"></div></div>
         <div class="body">
-          <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2F6FA8"/><path d="M9 7h12l6 6v18H9z" fill="#fff"/><path d="M21 7v6h6" fill="#C9DAEA"/><path d="M13 16h8M13 20h5" stroke="#2F6FA8" stroke-width="2" stroke-linecap="round" opacity=".8"/><g transform="rotate(-7 26 27)"><rect x="19" y="19.5" width="14" height="14" rx="1.5" fill="#FEF08A"/><path d="M29 33.5l4-4v4z" fill="#E8D66A"/><path d="M22 24.5h7M22 28h4.5" stroke="#E0592A" stroke-width="2" stroke-linecap="round"/></g></svg></span><div><h2>白紙手邊</h2><div class="role">上班的工作台</div></div></div>
+          <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" class="lg-bg"/><path d="M9 7h12l6 6v18H9z" class="lg-paper"/><path d="M21 7v6h6" class="lg-fold"/><path d="M13 16h8M13 20h5" class="lg-line" stroke-width="2" stroke-linecap="round" opacity=".8"/><g transform="rotate(-7 26 27)"><rect x="19" y="19.5" width="14" height="14" rx="1.5" fill="#FEF08A"/><path d="M29 33.5l4-4v4z" fill="#E8D66A"/><path d="M22 24.5h7M22 28h4.5" class="lg-seal-s" stroke-width="2" stroke-linecap="round"/></g></svg></span><div><h2>白紙手邊</h2><div class="role">上班的工作台</div></div></div>
           <p class="line">把雜亂的工作收在手邊，心裡就輕鬆了。</p>
           <ul>
             <li><b>今天</b>：兩週日期條，行程和待辦一眼看完</li>
@@ -370,7 +374,7 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
         <div class="o">1　15 小時</div><div class="o w">2　10 小時</div><div class="o r">3　12 小時</div><div class="o">4　11 小時</div>
         <div class="v">✗ 正確答案是 3・連續答對 2 次才從錯題本畢業</div></div></div>
       <div class="body">
-        <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2F6FA8"/><path d="M9 7h12l6 6v18H9z" fill="#fff"/><path d="M21 7v6h6" fill="#C9DAEA"/><path d="M13 16h8M13 20h5" stroke="#2F6FA8" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="27" cy="27" r="7.5" fill="#E0592A"/><path d="M23.4 27.3l2.5 2.5 4.8-5.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h2>白紙技檢</h2><div class="role">技術士證照的學科題庫</div></div></div>
+        <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" class="lg-bg"/><path d="M9 7h12l6 6v18H9z" class="lg-paper"/><path d="M21 7v6h6" class="lg-fold"/><path d="M13 16h8M13 20h5" class="lg-line" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="27" cy="27" r="7.5" class="lg-seal"/><path d="M23.4 27.3l2.5 2.5 4.8-5.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h2>白紙技檢</h2><div class="role">技術士證照的學科題庫</div></div></div>
         <p class="line">學科考的就是公開題庫，那就把每一題都做到對。</p>
         <ul>
           <li><b>全部職類</b>：技檢中心公告的學科題庫全部收錄，共同科目四科一起練</li>
@@ -391,7 +395,7 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
         <div class="o">下一個：ㄑ（F 鍵）・左手食指</div>
         <div class="v tip">按錯的鍵會自動記下來，一鍵產生加強練習</div></div></div>
       <div class="body">
-        <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2F6FA8"/><path d="M9 7h12l6 6v18H9z" fill="#fff"/><path d="M21 7v6h6" fill="#C9DAEA"/><path d="M13 16h8M13 20h5" stroke="#2F6FA8" stroke-width="2" stroke-linecap="round" opacity=".8"/><g transform="rotate(-7 26 27)"><rect x="17" y="21" width="17" height="12" rx="2" fill="#E0592A"/><g fill="#fff"><rect x="19.3" y="23.3" width="2.6" height="2.4" rx=".5"/><rect x="22.9" y="23.3" width="2.6" height="2.4" rx=".5"/><rect x="26.5" y="23.3" width="2.6" height="2.4" rx=".5"/><rect x="30.1" y="23.3" width="2.2" height="2.4" rx=".5"/><rect x="21.5" y="28.2" width="9" height="2.4" rx=".5"/></g></g></svg></span><div><h2>白紙打字</h2><div class="role">從指法開始的打字練習</div></div></div>
+        <div class="hd"><span class="plogo"><svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" class="lg-bg"/><path d="M9 7h12l6 6v18H9z" class="lg-paper"/><path d="M21 7v6h6" class="lg-fold"/><path d="M13 16h8M13 20h5" class="lg-line" stroke-width="2" stroke-linecap="round" opacity=".8"/><g transform="rotate(-7 26 27)"><rect x="17" y="21" width="17" height="12" rx="2" class="lg-seal"/><g fill="#fff"><rect x="19.3" y="23.3" width="2.6" height="2.4" rx=".5"/><rect x="22.9" y="23.3" width="2.6" height="2.4" rx=".5"/><rect x="26.5" y="23.3" width="2.6" height="2.4" rx=".5"/><rect x="30.1" y="23.3" width="2.2" height="2.4" rx=".5"/><rect x="21.5" y="28.2" width="9" height="2.4" rx=".5"/></g></g></svg></span><div><h2>白紙打字</h2><div class="role">從指法開始的打字練習</div></div></div>
         <p class="line">不看鍵盤、手指放對位置，打字才會越來越快。</p>
         <ul>
           <li><b>一步一步來</b>：英打指法、數字、數字鍵盤、注音鍵位，一課一課往下</li>
@@ -467,7 +471,7 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
   </main>
 
   <footer>
-    <div class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="4" width="23" height="30" rx="3" fill="#8DB2D6" transform="rotate(14 27.5 19)"/><rect x="12" y="6" width="23" height="31" rx="3" fill="#2F6FA8" transform="rotate(7 23.5 21.5)"/><path d="M9 11h17l7 7v22a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z" fill="#fff" stroke="#19222E" stroke-width="1.6"/><path d="M26 11v5a2 2 0 0 0 2 2h5" fill="#E0592A"/><path d="M11 24h14M11 29h17M11 34h10" stroke="#C9D6E3" stroke-width="2" stroke-linecap="round"/></svg>白紙系列</div>
+    <div class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="4" width="23" height="30" rx="3" class="lg-back" transform="rotate(14 27.5 19)"/><rect x="12" y="6" width="23" height="31" rx="3" class="lg-bg" transform="rotate(7 23.5 21.5)"/><path d="M9 11h17l7 7v22a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z" class="lg-paper lg-edge" stroke-width="1.6"/><path d="M26 11v5a2 2 0 0 0 2 2h5" class="lg-seal"/><path d="M11 24h14M11 29h17M11 34h10" class="lg-rule" stroke-width="2" stroke-linecap="round"/></svg>白紙系列</div>
     <div>by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a></div>
     <div class="thanks">若覺得以上的內容，真的有幫助到您、很實用，歡迎「<a href="https://www.youtube.com/@YellowDebug?sub_confirmation=1" target="_blank" rel="noopener">訂閱</a>」我的頻道，或使用「超級感謝」支持，謝謝</div>
     <div id="fb"></div>

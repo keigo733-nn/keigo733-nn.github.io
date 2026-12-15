@@ -683,6 +683,25 @@ body.hand .st-t { font-family: "LXGW WenKai TC", "Kaiti TC", "BiauKai", "DFKai-S
 /* 白紙系列共同元素：印章、手寫字形 */
 .side-logo.brandmark { background: none; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; }
 .side-logo.brandmark svg { display: block; border-radius: 9px; box-shadow: 0 4px 10px -4px rgba(0,0,0,.45); }
+/* LOGO 跟著風格變色：底色和線條用主色、小印記用印章色，白紙在暗色風格時改成米白（跟白紙六法一樣） */
+.lg-bg{fill:var(--primary)}.lg-line{stroke:var(--primary)}.lg-paper{fill:#fff}.lg-fold{fill:color-mix(in srgb,var(--primary) 25%,#fff)}.lg-seal{fill:var(--accent)}.lg-seal-s{stroke:var(--accent)}
+.lg-back{fill:color-mix(in srgb,var(--primary) 55%,#fff)}.lg-edge{stroke:var(--ink)}.lg-rule{stroke:color-mix(in srgb,var(--primary) 22%,#fff)}
+[data-theme="dark"] .lg-paper{fill:#E9DDC6}[data-theme="dark"] .lg-fold{fill:#B9AC93}[data-theme="dark"] .lg-edge{stroke:#14110D}[data-theme="dark"] .lg-rule{stroke:#B9AC93}
+/* 右上角的「🎨 配色」按鈕與選單：白紙系列每一站同一個樣子，內容跟「設定 > 外觀 > 風格」一樣 */
+.sk-btn[aria-expanded="true"] { border-color: var(--primary); color: var(--primary); }
+@media (max-width: 639px) { .sk-btn span { display: none; } .sk-btn { padding: 6px 10px; margin-left: auto; } }
+.skpop { position: fixed; z-index: 400; overflow: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 32px rgba(0,0,0,.18); padding: 12px 14px 14px; }
+.skpop[hidden] { display: none; }
+.skpop-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.skpop-h b { font-size: 1rem; }
+.skpop-x { border: 0; background: none; color: var(--ink-2); font-size: 1.2rem; line-height: 1; padding: 4px 6px; border-radius: 8px; cursor: pointer; }
+.skpop-x:hover { background: var(--sunken); color: var(--ink); }
+.skpop > p { margin: 2px 0 8px; font-size: .78rem; color: var(--ink-2); line-height: 1.5; }
+.skpop > p.wd-holi { margin-top: 0; }
+.skpop .wd-skins { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 0; }
+.skpop .wd-skin { padding: 7px; }
+.skpop .wd-sw { height: 40px; }
+@media print { .skpop { display: none !important; } }
 .side-logo.seal { background: var(--accent); color: #fff; border-radius: 8px; width: 36px; height: 36px; font-size: 1.15rem; box-shadow: 0 4px 10px -4px rgba(0,0,0,.4); }
 body.nav-lbl .side-logo.seal { align-self: center; }
 body.hand .nbody, body.hand .ntitle, body.hand .lay-b .dayhead h2 { font-family: "LXGW WenKai TC", "Kaiti TC", "BiauKai", "DFKai-SB", "STKaiti", "KaiTi", var(--serif); }
@@ -904,7 +923,7 @@ const IC = {
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 /* ---------- 資料庫（IndexedDB，打不開就退回 localStorage） ---------- */
-const WD_VERSION = '1.3.6・2026-12-15';
+const WD_VERSION = '1.3.7・2026-12-15';
 const REPORT_TO = 'keigo733@gmail.com';             // 回報信寄到哪裡
 const DB = (() => {
     const NAME = 'workdesk_demo', STORE = 'kv', PREFIX = 'workdesk_demo:';   // 示範版用自己的資料庫，不會動到正式版的資料
@@ -1083,6 +1102,40 @@ function applyTheme() {
     r.setProperty('--home-wa', (st.homeWA || 1160) + 'px');
     document.title = st.appName || '白紙手邊';
 }
+/* 「🎨 配色」：白紙系列每一站同一個按鈕和選單（右上角），內容跟「設定 > 外觀 > 風格」一樣 */
+// 選單擺在按鈕旁邊：按鈕在左半邊就靠左對齊、在右半邊就靠右對齊；下面放不下就往上開
+const skPlace = (b, pop) => {
+  const r = b.getBoundingClientRect(), W = innerWidth, H = innerHeight, pw = Math.min(380, W - 24);
+  let x = r.left + r.width / 2 < W / 2 ? r.left : r.right - pw; x = Math.max(12, Math.min(x, W - pw - 12));
+  const below = H - r.bottom - 16, above = r.top - 16;
+  Object.assign(pop.style, { width: pw + 'px', left: x + 'px', right: 'auto' });
+  if (below >= 360 || below >= above) Object.assign(pop.style, { top: (r.bottom + 8) + 'px', bottom: 'auto', maxHeight: below + 'px' });
+  else Object.assign(pop.style, { bottom: (H - r.top + 8) + 'px', top: 'auto', maxHeight: above + 'px' });
+};
+let skPop = null;
+function skRender() {
+    const cur = holiSkin() || skinOf(S.settings);
+    skPop.innerHTML = `<div class="skpop-h"><b>配色</b><button type="button" class="skpop-x" aria-label="關閉">✕</button></div><p>跟白紙六法、白紙書房同一套；「自動切換」白天用晨光自習室、晚上 6 點後換夜讀館。</p>${window.BZ_HOLI && BZ_HOLI.note() ? `<p class="wd-holi">${BZ_HOLI.note()}</p>` : ''}<div class="wd-skins" role="radiogroup" aria-label="配色">${Object.entries(SKINS).map(([k, x]) => `<button type="button" class="wd-skin${cur === k ? ' on' : ''}" role="radio" aria-checked="${cur === k}" data-skp="${k}">${skinSw(x.sw)}<b>${x.name}</b><small>${x.desc}</small></button>`).join('')}</div>`;
+}
+const skPlaceNow = () => { const b = $('#skBtn'); if (b && skPop) skPlace(b, skPop); };
+function skOpen(v) {
+    if (!skPop) {
+        skPop = document.createElement('div'); skPop.className = 'skpop'; skPop.hidden = true;
+        skPop.setAttribute('role', 'dialog'); skPop.setAttribute('aria-label', '配色'); document.body.appendChild(skPop);
+        skPop.addEventListener('click', e => {
+            e.stopPropagation();
+            const b = e.target.closest('[data-skp]');
+            if (b) { const k = b.dataset.skp; if (!window.BZ_HOLI || BZ_HOLI.picked(k)) S.settings.skin = k; save('settings'); applyTheme(); render(); skRender(); skPlaceNow(); const c = skPop.querySelector('.wd-skin.on'); if (c) c.focus(); return; }
+            if (e.target.closest('.skpop-x')) { skOpen(false); const sb = $('#skBtn'); if (sb) sb.focus(); }
+        });
+        document.addEventListener('click', e => { if (!skPop.hidden && !e.target.closest('#skBtn')) skOpen(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !skPop.hidden) { e.stopPropagation(); skOpen(false); const sb = $('#skBtn'); if (sb) sb.focus(); } }, true);
+        addEventListener('resize', () => { if (!skPop.hidden) skPlaceNow(); });
+    }
+    window.__skOpen = !!v; skPop.hidden = !v;
+    const b = $('#skBtn'); if (b) b.setAttribute('aria-expanded', String(!!v));
+    if (v) { skRender(); skPlaceNow(); const c = skPop.querySelector('.wd-skin.on'); if (c) c.focus(); }
+}
 // 自動切換：早上 6 點換晨光、晚上 6 點換夜讀
 setInterval(() => { if (S.settings) applyTheme(); }, 5 * 60 * 1000);   // 節日開始或結束也會跟著換
 
@@ -1178,7 +1231,7 @@ function renderTop() {
         <div class="top-sp"></div>
         <div class="search">${ic('search')}<input type="search" id="gsearch" placeholder="搜尋待辦、行程、筆記…" autocomplete="off"><div class="search-pop hide" id="gpop"></div></div>
         <button class="chip warn" data-go="settings" title="這是示範版，資料都是虛構的">示範版</button>
-        <button class="chip" id="themeBtn" title="切換夜讀館／白天的風格">${ic(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon')}</button>`;
+        <button class="chip sk-btn" id="skBtn" title="換配色" aria-haspopup="true" aria-expanded="${!!window.__skOpen}">🎨<span>配色</span></button>`;
 }
 /** 選單可以隱藏的項目（今天、設定一定在）：不考國考、用不到法規的人可以收起來 */
 const OPTIONAL_VIEWS = [['todo', '待辦'], ['calendar', '行事曆'], ['notes', '筆記'], ['laws', '法規', '常用法規、筆記裡的「§ 法條」按鈕'], ['gw', '公文', '公文範本、用語速查'], ['hx', '核銷', '送件前檢核表、墊付紀錄'], ['vault', '密碼庫'], ['leave', '休假', '首頁的休假小卡也會一起收起來'], ['reports', '報表']];
@@ -1201,7 +1254,7 @@ function updateBadges() {
 function buildShell() {
     document.body.innerHTML = `<div class="app">
         <nav class="side" aria-label="主選單">
-            <div class="side-logo brandmark" title="白紙手邊"><svg width="38" height="38" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2F6FA8"/><path d="M9 7h12l6 6v18H9z" fill="#fff"/><path d="M21 7v6h6" fill="#C9DAEA"/><path d="M13 16h8M13 20h5" stroke="#2F6FA8" stroke-width="2" stroke-linecap="round" opacity=".8"/><g transform="rotate(-7 26 27)"><rect x="19" y="19.5" width="14" height="14" rx="1.5" fill="#FEF08A"/><path d="M29 33.5l4-4v4z" fill="#E8D66A"/><path d="M22 24.5h7M22 28h4.5" stroke="#E0592A" stroke-width="2" stroke-linecap="round"/></g></svg></div>
+            <div class="side-logo brandmark" title="白紙手邊"><svg width="38" height="38" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" class="lg-bg"/><path d="M9 7h12l6 6v18H9z" class="lg-paper"/><path d="M21 7v6h6" class="lg-fold"/><path d="M13 16h8M13 20h5" class="lg-line" stroke-width="2" stroke-linecap="round" opacity=".8"/><g transform="rotate(-7 26 27)"><rect x="19" y="19.5" width="14" height="14" rx="1.5" fill="#FEF08A"/><path d="M29 33.5l4-4v4z" fill="#E8D66A"/><path d="M22 24.5h7M22 28h4.5" class="lg-seal-s" stroke-width="2" stroke-linecap="round"/></g></svg></div>
             ${VIEWS.filter(v => v.id !== 'settings').map(v => `<button class="nav-btn" data-v="${v.id}" title="${v.name}">${ic(v.icon)}<span>${v.name}</span></button>`).join('')}
             <button class="nav-btn" data-v="settings" title="設定">${ic('gear')}<span>設定</span></button>
             <button class="nav-toggle" id="navToggle" title="顯示／隱藏選單文字" aria-label="顯示或隱藏選單文字">${ic('right')}</button></nav>
@@ -1219,13 +1272,7 @@ function buildShell() {
         if (e.target.closest('#navToggle')) { S.settings.navLabels = !S.settings.navLabels; save('settings'); return applyNavLabels(); }
         const lay = e.target.closest('[data-lay]');
         if (lay) { S.settings.layout = lay.dataset.lay; save('settings'); return render(); }
-        if (e.target.closest('#themeBtn')) {
-            const dark = document.documentElement.dataset.theme === 'dark';
-            const st = S.settings, hi = window.BZ_HOLI && BZ_HOLI.info();
-            if (dark) { st.skin = SKINS[st.daySkin] && st.daySkin !== 'night' ? st.daySkin : 'morning'; if (hi && st.holiMoon === hi.id) BZ_HOLI.picked(hi.skin); delete st.holiMoon; }
-            else { st.daySkin = st.skin === 'auto' ? 'morning' : st.skin; st.skin = 'night'; if (hi && BZ_HOLI.active()) { st.holiMoon = hi.id; BZ_HOLI.picked('night'); } }
-            save('settings'); applyTheme(); return render();
-        }
+        if (e.target.closest('#skBtn')) return skOpen(!skPop || skPop.hidden);
         if (!e.target.closest('.search')) { const p = $('#gpop'); if (p) p.classList.add('hide'); }
     });
     document.addEventListener('input', e => { if (e.target.id === 'gsearch') globalSearch(e.target.value); });
