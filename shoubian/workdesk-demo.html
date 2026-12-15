@@ -708,6 +708,54 @@ ul.notice b { color: var(--ink); }
 /* 聖誕配色：最上面一條紅綠金燈串 */
 html[data-pal="xmas"] body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:9999;pointer-events:none;background:repeating-linear-gradient(90deg,#C62D3A 0 16px,#FFFDF9 16px 22px,#1F6B45 22px 38px,#FFFDF9 38px 44px,#C9A24A 44px 52px,#FFFDF9 52px 58px)}
 @media print{html[data-pal="xmas"] body::before{display:none}}
+/* 公文紙預覽：照《文書處理手冊》附件 7、《政府文書格式參考規範》 */
+.gw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gw-paperwrap { overflow: hidden; border-radius: 10px; background: var(--sunken); border: 1px solid var(--line); padding: 10px; margin-bottom: 12px; }
+.gw-out { position: static !important; }
+.gw-grid > * { min-width: 0; }
+@media (max-width: 760px) { .gw-grid { grid-template-columns: minmax(0, 1fr) !important; } .gw-two { grid-template-columns: 1fr; gap: 0; } }
+/* 英數字用 Times New Roman，中文和「○」交給楷書 */
+@font-face { font-family: "GwLatin"; src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Tinos"); unicode-range: U+0020-007E; }
+.gw-paper {
+    page: gwA4; position: relative; box-sizing: border-box; width: 210mm; min-height: 297mm; margin: 0 auto;
+    padding: 2.5cm 2.5cm 2.5cm 2.5cm; background: #fff; color: #111; box-shadow: 0 1px 6px rgba(0,0,0,.18);
+    font-family: "GwLatin", "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", "TW-Kai", "AR PL UKai TW", "LXGW WenKai TC", serif;
+    font-size: 16pt; line-height: 28pt; text-align: left; word-break: break-all;
+}
+.gw-paper small { font-size: 9pt; color: #888; font-family: var(--sans); }
+.gp-bind { position: absolute; left: 1.5cm; top: 2.5cm; bottom: 2.5cm; border-left: 1px dashed #bbb; display: flex; flex-direction: column; justify-content: space-around; }
+.gp-bind span { font-size: 9pt; line-height: 1; color: #bbb; margin-left: -.5em; background: #fff; }
+.gp-file { position: absolute; right: 2.5cm; top: 1.4cm; font-size: 10pt; line-height: 13pt; width: 6.2cm; }
+.gp-title { font-size: 20pt; line-height: 36pt; text-align: center; margin: 4pt 0 6pt; letter-spacing: .05em; }
+.gp-qtitle { font-size: 20pt; line-height: 36pt; margin-bottom: 2pt; }
+.gp-qtitle small { font-size: 16pt; color: inherit; font-family: inherit; }
+.gp-s16 { font-size: 16pt; line-height: 28pt; }
+.gp-s12 { font-size: 12pt; line-height: 18pt; }
+.gp-addr { margin-left: 55%; margin-bottom: 6pt; }
+.gp-ph { margin-bottom: 2pt; }
+.gp-hang { display: flex; }
+.gp-hang > .gp-lb { flex: none; white-space: nowrap; }
+.gp-hang > span:last-child { flex: 1; min-width: 0; }
+.gp-meta { margin-top: 2pt; }
+.gp-body { margin-top: 10pt; }
+.gp-sec + .gp-sec { margin-top: 2pt; }
+.gp-items { padding-left: 1em; }
+.gp-it { display: flex; }
+.gp-mk { flex: none; white-space: nowrap; }
+.gp-tx { flex: 1; min-width: 0; }
+.gp-close { margin-top: 10pt; }
+.gp-tail { margin-top: 18pt; }
+.gp-seal { text-align: right; padding-right: 2cm; font-size: 12pt; color: #c33; margin: 4pt 0; }
+.gp-sign { margin-top: 22pt; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2pt; }
+@page gwA4 { size: A4; margin: 0; }
+#gwPrintBox { display: none; }
+@media print {
+    html.gw-printing body > *:not(#gwPrintBox) { display: none !important; }
+    html.gw-printing #gwPrintBox { display: block !important; }
+    html.gw-printing body { background: #fff !important; margin: 0; }
+    html.gw-printing .gw-paper { zoom: 1 !important; box-shadow: none; margin: 0; }
+    html.gw-printing .gp-bind, html.gw-printing .gp-sign small { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -772,7 +820,7 @@ const IC = {
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 /* ---------- 資料庫（IndexedDB，打不開就退回 localStorage） ---------- */
-const WD_VERSION = '1.3.2・2026-12-15';
+const WD_VERSION = '1.3.3・2026-12-15';
 const REPORT_TO = 'keigo733@gmail.com';             // 回報信寄到哪裡
 const DB = (() => {
     const NAME = 'workdesk_demo', STORE = 'kv', PREFIX = 'workdesk_demo:';   // 示範版用自己的資料庫，不會動到正式版的資料
@@ -2246,53 +2294,161 @@ function barChart(series, labels, colors, h = 220) {
     return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
 }
 /* ============ 公文：範本、用語速查、格式重點 ============
-   依行政院《文書處理手冊》（112 年 6 月 8 日修正）第 18 點用語、第 15～17 點結構、附錄的數字使用原則，
-   以及各機關通行的公文用語表整理。機關另有規定時，以機關規定為準。 */
+   依行政院《文書處理手冊》（112 年 6 月 8 日修正）第 15～19 點、第 31 點、第 40 點、附件 3（分項標號）、
+   附件 7（公文紙格式）、附錄 4（數字使用原則），以及國發會《政府文書格式參考規範》（105 年 4 月修正）的版面和字級整理。
+   機關另有規定時，以機關規定為準。 */
 const GW_DIR = {
-    up: { name: '上級機關（有隸屬）', ex: '例：區公所對市政府、學校對教育部', call: '鈞', hope: ['請　鑒核', '請　核示', '請　核備'], attach: '檢陳', cite: '奉', d: '上行' },
-    upx: { name: '上級機關（無隸屬）', ex: '例：部會對立法院、監察院', call: '大', hope: ['請　查照', '請　核示'], attach: '檢陳', cite: '准', d: '上行' },
-    peer: { name: '平行或不相隸屬機關', ex: '例：部會之間、縣市政府之間', call: '貴', hope: ['請查照', '請查照見復', '請查明見復', '請辦理見復'], attach: '檢送', cite: '准', d: '平行' },
-    down: { name: '下級機關', ex: '例：市政府對區公所、教育部對學校', call: '貴', hope: ['請查照', '請照辦', '請辦理見復', '請轉行照辦', '希查照', '希照辦'], attach: '檢送', cite: '據', d: '下行' },
-    ppl: { name: '人民、團體', ex: '例：機關回復民眾陳情、函公司或協會', call: '臺端', hope: ['請查照', '請查明見復'], attach: '檢送', cite: '據', d: '對人民' },
+    up: { name: '上級機關（有隸屬）', ex: '例：區公所對市政府、學校對教育部', call: '鈞', hope: ['請　鑒核', '請　核示', '請　核備'], attach: '檢陳', cite: '奉', d: '上行', seal: '署機關首長職銜、姓名，蓋職章' },
+    upx: { name: '上級機關（無隸屬）', ex: '例：部會對立法院、監察院', call: '大', hope: ['請　查照', '請　核示'], attach: '檢陳', cite: '准', d: '上行', seal: '署機關首長職銜、姓名，蓋職章' },
+    peer: { name: '平行或不相隸屬機關', ex: '例：部會之間、縣市政府之間', call: '貴', hope: ['請查照', '請查照見復', '請查明見復', '請辦理見復'], attach: '檢送', cite: '准', d: '平行', seal: '蓋機關首長職銜簽字章' },
+    down: { name: '下級機關', ex: '例：市政府對區公所、教育部對學校', call: '貴', hope: ['請查照', '請照辦', '請辦理見復', '請轉行照辦', '希查照', '希照辦'], attach: '檢送', cite: '據', d: '下行', seal: '蓋機關首長職銜簽字章' },
+    ppl: { name: '人民、團體', ex: '例：機關回復民眾陳情、函公司或協會', call: '臺端', hope: ['請查照', '請查明見復'], attach: '檢送', cite: '據', d: '對人民', seal: '蓋機關首長職銜簽字章' },
 };
 const GW_TYPES = { han: '函', shuhan: '書函', qian: '簽', notice: '公告' };
-let gwTab = 'tpl', gwType = 'han', gwDir = 'up', gwF = { to: '', subj: '', hope: '', att: '', ref: '', desc: '', act: '', unit: '', basis: '' };
+const GW_SPEED = ['普通件', '速件', '最速件', '（限期公文，不填）'];
+const GW_SECRET = [['', '一般公文（不填）'], ['密', '密（一般公務機密）'], ['機密', '機密（國家機密）'], ['極機密', '極機密（國家機密）'], ['絕對機密', '絕對機密（國家機密）']];
+let gwTab = 'tpl', gwType = 'han', gwDir = 'up', gwF = { org: '', to: '', subj: '', hope: '', att: '', ref: '', desc: '', act: '', unit: '', basis: '', cc: '', speed: '', secret: '', scond: '' };
 /** 挪抬：「鈞、大、貴」在一行中間時前面空一格；在段落開頭就不必空 */
 const gwNt = t => t.replace(/([^\n：　])(鈞|大|貴)(?=[部院府局處署會校長座])/g, '$1　$2');
-const gwCn = n => '一二三四五六七八九十'[n - 1] || String(n);
-function gwItems(txt) {
-    const ls = String(txt || '').split('\n').map(x => x.trim()).filter(Boolean);
-    if (ls.length <= 1) return ls[0] || '';
-    return '\n' + ls.map((x, i) => `${gwCn(i + 1)}、${x.replace(/^[一二三四五六七八九十]+、/, '')}`).join('\n');
+const gwCn = n => n <= 10 ? '一二三四五六七八九十'[n - 1] : n < 20 ? '十' + '一二三四五六七八九'[n - 11] : String(n);
+const gwFw = n => String(n).replace(/[0-9]/g, d => String.fromCharCode(d.charCodeAt(0) + 0xFEE0));
+/** 手冊第 16 點(四)：中文和中文裡的標點用全形；阿拉伯數字、外文字母用半形 */
+function gwNorm(s) {
+    const CJK = '[\\u3400-\\u9fff\\uff08\\uff09「」『』○]';
+    return String(s || '')
+        .replace(/[０-９Ａ-Ｚａ-ｚ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+        .replace(new RegExp(`(${CJK})\\s*,\\s*|\\s*,\\s*(?=${CJK})`, 'g'), (m, a) => (a || '') + '，')
+        .replace(new RegExp(`(${CJK});|;(?=${CJK})`, 'g'), (m, a) => (a || '') + '；')
+        .replace(new RegExp(`(${CJK}):(?!\\d)|:(?=${CJK})`, 'g'), (m, a) => (a || '') + '：')
+        .replace(new RegExp(`(${CJK})\\?|\\?(?=${CJK})`, 'g'), (m, a) => (a || '') + '？')
+        .replace(new RegExp(`(${CJK})!|!(?=${CJK})`, 'g'), (m, a) => (a || '') + '！')
+        .replace(/\(([^()]*[㐀-鿿][^()]*)\)/g, '（$1）');
 }
-function gwBuild() {
-    const D = GW_DIR[gwDir], f = gwF, hope = f.hope || D.hope[0];
-    const attach = gwType === 'qian' ? '檢陳' : D.attach;
-    let subj = (f.subj || '').trim().replace(/[。，,]+$/, '');
-    const att = gwType === 'notice' ? '' : (f.att || '').trim().replace(/^(檢陳|檢送|附陳|附送|檢附)/, '');
+/** 分項：一、→(一)→１、→(１)。一行一點；行首打「-」或空兩格往下一層，已經自己編號的也認得。
+    手冊附件 3：分項標號另列縮格、全形書寫，但括號用半形。只有一點時不編號，緊接段名冒號寫。 */
+function gwItems(txt) {
+    const rows = String(txt || '').split('\n').map(raw => {
+        let lv = 0, x = raw.replace(/\s+$/, '');
+        const ind = x.match(/^(?:\t|  |　)+/); if (ind) { lv = (ind[0].match(/\t|  |　/g) || []).length; x = x.slice(ind[0].length); }
+        const dash = x.match(/^-+\s*/); if (dash) { lv = Math.max(lv, dash[0].trim().length); x = x.slice(dash[0].length); }
+        let m;
+        if ((m = x.match(/^[一二三四五六七八九十]+[、，,]\s*/))) { lv = 0; x = x.slice(m[0].length); }
+        else if ((m = x.match(/^[（(][一二三四五六七八九十]+[）)]\s*/))) { lv = 1; x = x.slice(m[0].length); }
+        else if ((m = x.match(/^[0-9０-９]+[、．.]\s*/))) { lv = 2; x = x.slice(m[0].length); }
+        else if ((m = x.match(/^[（(][0-9０-９]+[）)]\s*/))) { lv = 3; x = x.slice(m[0].length); }
+        return { lv: Math.min(lv, 3), text: gwNorm(x.trim()) };
+    }).filter(r => r.text);
+    if (!rows.length) return { inline: '', items: [] };
+    if (rows.length === 1 && rows[0].lv === 0) return { inline: rows[0].text, items: [] };
+    const cnt = [0, 0, 0, 0];
+    const items = rows.map(r => {
+        cnt[r.lv]++; for (let k = r.lv + 1; k < 4; k++) cnt[k] = 0;
+        const n = cnt[r.lv], mk = [gwCn(n) + '、', '(' + gwCn(n) + ')', gwFw(n) + '、', '(' + gwFw(n) + ')'][r.lv];
+        return { lv: r.lv, mk, text: r.text };
+    });
+    return { inline: '', items };
+}
+/** 依種類組出公文的各個欄位（預覽、複製、存筆記共用） */
+function gwModel() {
+    const D = GW_DIR[gwDir], f = gwF, isQ = gwType === 'qian', isN = gwType === 'notice', isS = gwType === 'shuhan';
+    const hope = f.hope || (isQ ? '請　核示' : D.hope[0]);
+    const attach = isQ ? '檢陳' : D.attach;
+    let subj = gwNorm((f.subj || '').trim()).replace(/[。，,]+$/, '');
+    const att = isN ? '' : gwNorm((f.att || '').trim()).replace(/^(檢陳|檢送|附陳|附送|檢附)/, '');
     if (att) subj = `${attach}${att}${subj ? '，' + subj.replace(/^(檢陳|檢送)/, '') : ''}`;
     if (!subj) subj = '○○○○';
-    if (gwType === 'qian') {
-        const lines = [`簽　於${f.unit || '○○單位'}　中華民國○年○月○日`, '', `主旨：${subj}，${f.hope || '請　核示'}。`];
-        if (f.desc) lines.push(`說明：${gwItems(f.desc)}`);
-        lines.push(`擬辦：${gwItems(f.act) || '○○○○。'}`, '', '敬陳', '○長');
-        return gwNt(lines.join('\n'));
+    const org = gwNorm((f.org || '').trim()) || '○○○○';
+    const to = gwNorm((f.to || '').trim());
+    const M = { type: gwType, org, sections: [], meta: [], tail: [], sign: '', seal: '', fileNo: true };
+    const sec = (label, txt, nt) => { const it = gwItems(txt); if (nt) { it.inline = gwNt(it.inline); it.items.forEach(i => i.text = gwNt(i.text)); } M.sections.push({ label, ...it }); };
+    if (isQ) {
+        M.title = '簽'; M.unit = gwNorm(f.unit) || '○○單位'; M.date = '中華民國○年○月○日';
+        M.sections.push({ label: '主旨', inline: gwNt(`${subj}，${hope}。`), items: [] });
+        if ((f.desc || '').trim()) sec('說明', f.desc, true);
+        sec('擬辦', (f.act || '').trim() || '○○○○。', true);
+        M.close = ['敬陳', '○長'];
+        M.sign = '○○○'; M.seal = '承辦人簽名或蓋職名章';
+        return M;
     }
-    if (gwType === 'notice') {
-        const lines = ['○○○○（機關全銜）　公告', '發文日期：中華民國○年○月○日', '發文字號：○○字第○○○○號', '',
-            `主旨：${subj}。`, `依據：${f.basis || '○○法第○條。'}`, `公告事項：${gwItems(f.act) || '○○○○。'}`, '', '○長　○○○'];
-        return lines.join('\n');
+    if (isN) {
+        M.title = `${org}　公告`;
+        M.meta = [['發文日期', '中華民國○年○月○日'], ['發文字號', '○○字第○○○○○○○○○○○號']];
+        M.sections.push({ label: '主旨', inline: `${subj}。`, items: [] });
+        sec('依據', (f.basis || '').trim() || '○○法第○條。');
+        sec('公告事項', (f.act || '').trim() || '○○○○。');
+        M.sign = '○長　○○○'; M.seal = '蓋機關印信、首長職銜簽字章；登報或電子公布欄免用印、免署名';
+        return M;
     }
-    const head = `○○○○（機關全銜）　${GW_TYPES[gwType]}`;
-    const lines = [head, '', `受文者：${f.to || '○○○○'}`, '發文日期：中華民國○年○月○日', '發文字號：○○字第○○○○號', '速別：普通件', `附件：${att ? '如主旨' : ''}`, '',
-        `主旨：${subj}，${hope}。`];
+    M.title = `${org}　${GW_TYPES[gwType]}`;
+    M.addr = ['地址：○○○○○○', '聯絡方式：（承辦人、電話、傳真、e-mail）'];
+    M.toAddr = '（郵遞區號）（地址）';
+    M.to = to || (gwDir === 'ppl' ? '○○○君' : '○○○○');
+    const speed = f.speed || GW_SPEED[0];
+    const sc = (f.scond || '').trim();
+    M.meta = [['發文日期', '中華民國○年○月○日'], ['發文字號', '○○字第○○○○○○○○○○○號'],
+        ['速別', speed.startsWith('（') ? '' : speed],
+        ['密等及解密條件或保密期限', f.secret ? `${f.secret}（${sc ? gwNorm(sc) : '本件至○年○月○日解密'}）` : ''],
+        ['附件', att ? '如主旨' : '']];
+    M.sections.push({ label: '主旨', inline: gwNt(`${subj}，${hope}。`), items: [] });
     // 引述來文：「奉　鈞府」「准　貴部」「據　貴校」；對人民寫「臺端」
-    const short = (() => { const t = (f.to || '').trim(); if (/學$|學校$/.test(t)) return '校'; const m = t.match(/(部|院|府|局|處|署|會|校|所|館|隊|公司|協會)$/); return m ? m[1] : '○'; })();
-    const desc = [f.ref ? (D.call === '臺端' ? `${D.cite}臺端${f.ref}辦理。` : `${D.cite}　${D.call}${short}${f.ref}辦理。`) : '', ...String(f.desc || '').split('\n').map(x => x.trim()).filter(Boolean)].filter(Boolean);
-    if (desc.length) lines.push(`說明：${gwItems(desc.join('\n'))}`);
-    if (f.act) lines.push(`辦法：${gwItems(f.act)}`);
-    lines.push('', `正本：${f.to || '○○○○'}`, '副本：', '', '○長　○○○');
-    return gwNt(lines.join('\n'));
+    const short = (() => { if (/學$|學校$/.test(to)) return '校'; const m = to.match(/(部|院|府|局|處|署|會|校|所|館|隊|公司|協會)$/); return m ? m[1] : '○'; })();
+    const ref = gwNorm((f.ref || '').trim());
+    const descLines = [ref ? (D.call === '臺端' ? `${D.cite}臺端${ref}辦理。` : `${D.cite}　${D.call}${short}${ref}辦理。`) : '', ...String(f.desc || '').split('\n')].filter(x => x.trim());
+    if (descLines.length) sec('說明', descLines.join('\n'), true);
+    if ((f.act || '').trim()) sec('辦法', f.act, true);
+    M.tail = [['正本', M.to], ['副本', gwNorm((f.cc || '').trim())]];
+    if (isS) { M.sign = `（${org === '○○○○' ? '機關或單位' : org}條戳）`; M.seal = '書函蓋機關或承辦單位條戳'; }
+    else { M.sign = '○長　○○○'; M.seal = D.seal; }
+    return M;
+}
+/** 純文字（複製到公文系統、存筆記）：一、對齊段名第二個字，下一層再縮兩格 */
+function gwText(M) {
+    const L = ['檔　　號：', '保存年限：'];
+    if (M.type === 'qian') L.push(`簽　於${M.unit}`, M.date);
+    else L.push(M.title);
+    if (M.addr) L.push(...M.addr);
+    if (M.toAddr) L.push(M.toAddr);
+    if (M.to) L.push(`受文者：${M.to}`);
+    M.meta.forEach(([k, v]) => L.push(`${k}：${v}`));
+    L.push('');
+    M.sections.forEach(s => {
+        L.push(`${s.label}：${s.inline}`);
+        s.items.forEach(i => L.push('　'.repeat(1 + i.lv * 2) + i.mk + i.text));
+    });
+    if (M.close) L.push(...M.close);
+    if (M.tail.length) { L.push(''); M.tail.forEach(([k, v]) => L.push(`${k}：${v}`)); }
+    L.push('', M.sign);
+    return L.join('\n');
+}
+function gwBuild() { return gwText(gwModel()); }
+/** 預覽：照《文書處理手冊》附件 7 公文紙格式排版（A4、楷書、20／16／12／10 點字） */
+function gwPaper(M) {
+    const e = esc, isQ = M.type === 'qian';
+    // 分項巢狀排：一、對齊段名第二個字（「說明」的「明」），下一層對齊上一層的文字
+    const items = s => {
+        const root = { kids: [] }, stack = [root];
+        s.items.forEach(i => { const node = { ...i, kids: [] }; while (stack.length > i.lv + 1) stack.pop(); while (stack.length < i.lv + 1) { const t = stack[stack.length - 1]; const f = t.kids[t.kids.length - 1] || (t.kids.push({ mk: '', text: '', kids: [] }), t.kids[t.kids.length - 1]); stack.push(f); } stack[stack.length - 1].kids.push(node); stack.push(node); });
+        const draw = list => list.map(n => `<div class="gp-it"><span class="gp-mk">${e(n.mk)}</span><span class="gp-tx">${e(n.text)}${n.kids.length ? draw(n.kids) : ''}</span></div>`).join('');
+        return root.kids.length ? `<div class="gp-items">${draw(root.kids)}</div>` : '';
+    };
+    const body = M.sections.map(s => `<div class="gp-sec"><div class="gp-hang"><span class="gp-lb">${e(s.label)}：</span><span>${e(s.inline)}</span></div>${items(s)}</div>`).join('');
+    const meta = M.meta.map(([k, v]) => `<div class="gp-hang"><span class="gp-lb">${e(k)}：</span><span>${e(v)}</span></div>`).join('');
+    const tail = M.tail.map(([k, v]) => `<div class="gp-hang"><span class="gp-lb">${e(k)}：</span><span>${e(v)}</span></div>`).join('');
+    return `<div class="gw-paper gp-${M.type}">
+        <div class="gp-bind"><span>裝</span><span>訂</span><span>線</span></div>
+        <div class="gp-file">檔　　號：<br>保存年限：</div>
+        ${isQ ? `<div class="gp-qtitle">簽　<small>於${e(M.unit)}</small></div><div class="gp-s12">${e(M.date)}</div>`
+              : `<div class="gp-title">${e(M.title)}</div>`}
+        ${M.addr ? `<div class="gp-addr gp-s12">${M.addr.map(e).join('<br>')}</div>` : ''}
+        ${M.toAddr ? `<div class="gp-s12 gp-ph">${e(M.toAddr)}</div>` : ''}
+        ${M.to ? `<div class="gp-s16 gp-hang"><span class="gp-lb">受文者：</span><span>${e(M.to)}</span></div>` : ''}
+        ${meta ? `<div class="gp-s12 gp-meta">${meta}</div>` : ''}
+        ${M.type === 'notice' ? '<div class="gp-seal">（機關印信）</div>' : ''}
+        <div class="gp-s16 gp-body">${body}</div>
+        ${M.close ? `<div class="gp-s16 gp-close">${M.close.map(e).join('<br>')}</div>` : ''}
+        ${tail ? `<div class="gp-s12 gp-tail">${tail}</div>` : ''}
+        <div class="gp-sign"><span class="gp-s16">${e(M.sign)}</span><small>（${e(M.seal)}）</small></div>
+    </div>`;
 }
 const GW_TERMS = [
     ['起首語', '公文開頭的發語詞', [['查、有關、關於、茲', '通用'], ['謹查', '上行']]],
@@ -2307,16 +2463,24 @@ const GW_TERMS = [
     ['期望語', '放在主旨最後（手冊第 18 點：請、希、查照、鑒核、核示、備查、照辦、辦理見復、轉行照辦）', [['請　鑒核、請　核示、請　核備', '上行（期望語也要挪抬）'], ['請查照、請查照見復、請查明見復、請辦理見復', '平行、不相隸屬'], ['請查照、請照辦、請辦理見復、請轉行照辦；希查照、希照辦', '下行'], ['請查照、請查明見復', '對人民、團體']]],
 ];
 const GW_TIPS = [
-    ['函：主旨、說明、辦法', ['<b>主旨</b>是全文精要，說明行文目的和期望，力求具體扼要，<b>不分項、一段完成</b>。有辦理或回復期限的，寫在主旨。', '<b>說明</b>：主旨不能完整表達時才用，寫案情來源、經過、理由；分項時條列並縮格。', '<b>辦法</b>：要受文者做的事；依內容可改稱「建議」「擬辦」「公告事項」「核復事項」。', '一段能說完就用一段，<b>不要硬分成兩段或三段</b>。']],
-    ['簽：主旨、說明、擬辦', ['<b>主旨</b>簡述目的和擬辦要項，不分項，一段完成。', '<b>說明</b>：案情來源、經過、有關法規或前案、分析。', '<b>擬辦</b>：處理意見或解決方案，意見有好幾點就分項。', '三段要分清楚：<b>說明不能寫擬辦的內容，擬辦不要重複說明</b>。']],
-    ['公告：主旨、依據、公告事項', ['段名不必編號。', '<b>依據</b>寫法規名稱和條次，或來文；一般不必寫日期字號。', '<b>公告事項</b>有兩項以上要分項條列；有附件、表格、規章時寫「詳如附件」，不要重抄內容。']],
-    ['數字：什麼時候用阿拉伯數字', ['<b>阿拉伯數字</b>：代碼、身分證號、發文字號（院臺秘字第0930086517號）、日期時間（民國93年7月8日）、序數（第4屆）、電話、郵遞區號、門牌、計量統計（150公分）、引敘法規條次（第62條）。', '<b>中文數字</b>：描述性用語（一律、一致性）、專有名詞（三國演義）、慣用語（星期一、三讀）。', '例外：法制作業的令、函、草案總說明，條次和條數用中文數字。']],
-    ['挪抬（空一格表示尊敬）', ['寫「鈞、大、貴」時，在字前空一格：「請　貴單位依下列方式填寫」。', '對上級的期望語也空一格：「請　鑒核」「請　核示」；平行的「請查照」不必空。', '這個字剛好在一段或一行的開頭時，不必再空格。']],
+    ['函：主旨、說明、辦法', ['<b>主旨</b>是全文精要，說明行文目的和期望，力求具體扼要，<b>不分項、一段完成</b>，文字緊接「主旨：」寫。有辦理或回復期限的，寫在主旨。', '<b>說明</b>：主旨不能完整表達時才用，寫案情來源、經過、理由。只有一點就緊接冒號寫；分項時<b>另起一行、縮格條列</b>。', '<b>辦法</b>：要受文者做的事；依內容可改稱「建議」「擬辦」「公告事項」「核復事項」。', '一段能說完就用一段，<b>不要硬分成兩段或三段</b>。']],
+    ['版面：公文紙格式（手冊附件 7）', ['由上而下：右上角<b>檔號、保存年限</b> → 置中的<b>機關全銜＋文別</b> → 機關地址、聯絡方式 → 受文者郵遞區號、地址 → <b>受文者</b> → 發文日期、發文字號、速別、<b>密等及解密條件或保密期限</b>、附件 → 本文 → 正本、副本 → 署名蓋章。', '公告不寫受文者、地址、速別、密等、正副本；令連附件也不寫。', '字級（政府文書格式參考規範）：機關全銜和文別 20 點置中；受文者、主旨、說明等本文 16 點；地址、發文日期字號、速別、密等、附件、正副本 12 點；檔號、保存年限、頁碼 10 點。中文用楷書，英數字用 Times New Roman。', '邊界上下左右各 2.5 公分，左邊另留裝訂線。兩頁以上要在騎縫處蓋章、每頁下緣置中加頁碼。']],
+    ['速別、密等（手冊第 31 點）', ['<b>速別</b>：最速件、速件、普通件，是希望受文者辦理的速度。訂有期限的限期公文不必填。', '<b>密等</b>：絕對機密、極機密、機密（國家機密），或密（一般公務機密）；<b>解密條件或保密期限寫在後面的括號裡</b>，例如「密（本件至116年12月31日解密）」。不是機密文書就空白。', '<b>附件</b>：寫內容名稱、媒體型式、數量；常見寫法「如主旨」「如說明二」「如文」。']],
+    ['署名、蓋章（手冊第 40 點）', ['<b>函</b>：上行文署機關首長職銜、姓名，蓋職章；平行、下行文蓋職銜簽字章。', '<b>書函</b>、開會通知單等事務性公文：蓋機關或承辦單位條戳。', '<b>公告</b>：蓋機關印信和首長職銜簽字章；登報或登在電子公布欄的免用印、免署名。', '首長不能視事由代理人代行時，署「首長姓名＋事由」，再附署代行人職銜姓名並加註「代行」。']],
+    ['簽：主旨、說明、擬辦', ['<b>簽</b>要寫明年月日和單位（「簽　於○○單位」）。', '<b>主旨</b>簡述目的和擬辦要項，不分項，一段完成。', '<b>說明</b>：案情來源、經過、有關法規或前案、分析。', '<b>擬辦</b>：處理意見或解決方案，意見有好幾點就分項。', '三段要分清楚：<b>說明不能寫擬辦的內容，擬辦不要重複說明</b>。']],
+    ['公告：主旨、依據、公告事項', ['段名不冠數字。', '<b>依據</b>寫法規名稱和條次，或來文；一般不必寫日期字號。兩項以上要分項。', '<b>公告事項</b>有兩項以上要分項條列；有附件、表格、規章時寫「詳如附件」，不要重抄內容。']],
+    ['分項標號和全形半形（手冊第 16 點、附件 3）', ['分項順序：<b>一、→(一)→１、→(１)</b>，另起一行縮格書寫：「一、」對齊段名的第二個字（「說明」的「明」），換行的字對齊上一行的文字，下一層對齊上一層的文字。標號用全形，<b>但括號用半形</b>。', '中文和中文裡的標點用<b>全形</b>（，。：；「」）；<b>阿拉伯數字、英文字母用半形</b>。', '在範本裡一行一點；行首打「-」或空兩格就往下一層，會自動編號。']],
+    ['數字：什麼時候用阿拉伯數字', ['<b>阿拉伯數字</b>：代碼、身分證號、發文字號（院臺秘字第0930086517號）、日期時間（民國93年7月8日）、序數（第4屆）、電話、郵遞區號、門牌、計量統計（150公分）、引敘法規條次（第62條）。', '<b>中文數字</b>：描述性用語（一律、一致性）、專有名詞（三國演義）、慣用語（星期一、三讀）。', '例外：法制作業的令、函、草案總說明，條次和條數用中文數字。', '發文字號 11 碼：年度 3 碼、流水號 7 碼、支號 1 碼。']],
+    ['挪抬（空一格表示尊敬）', ['寫「鈞、大、貴」時，在字前空一格：「請　貴單位依下列方式填寫」。', '對上級的期望語也空一格：「請　鑒核」「請　核示」；平行的「請查照」不必空。', '這個字剛好在一段或一行的開頭時，不必再空格。', '挪抬是各機關沿用的慣例，手冊沒有明文規定；你的機關不用就照機關的寫法。']],
 ];
+function gwFit(v) {
+    const w = $('.gw-paperwrap', v), p = w && $('.gw-paper', w); if (!p) return;
+    p.style.zoom = ''; const z = Math.min(1, (w.clientWidth - 2) / p.offsetWidth); p.style.zoom = z;
+}
 RENDER.gw = function (v) {
     const D = GW_DIR[gwDir];
     const tabs = `<div class="seg gw-tabs">${[['tpl', '範本'], ['terms', '用語速查'], ['tips', '格式重點']].map(([k, n]) => `<button data-gwt="${k}" class="${gwTab === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
-    const src = '<p class="hint gw-src">依行政院《文書處理手冊》（112 年 6 月 8 日修正）和各機關通行的公文用語表整理。你的機關另有規定時，以機關規定為準。</p>';
+    const src = '<p class="hint gw-src">依行政院《文書處理手冊》（112 年 6 月 8 日修正）、國發會《政府文書格式參考規範》和各機關通行的公文用語表整理。你的機關另有規定時，以機關規定為準。</p>';
     let body = '';
     if (gwTab === 'terms') {
         const dirs = [['all', '全部'], ['上行', '上行'], ['平行', '平行'], ['下行', '下行'], ['人民', '對人民']];
@@ -2328,38 +2492,51 @@ RENDER.gw = function (v) {
         const f = gwF, isQ = gwType === 'qian', isN = gwType === 'notice';
         body = `<div class="gw-grid"><div class="card gw-form">
             <div class="field"><b>種類</b><div class="seg">${Object.entries(GW_TYPES).map(([k, n]) => `<button data-gwty="${k}" class="${gwType === k ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+            ${isQ ? `<label class="field"><b>簽的單位</b><input class="inp" data-gw="unit" value="${esc(f.unit)}" placeholder="例：人事室"></label>`
+                  : `<label class="field"><b>發文機關（全銜）</b><input class="inp" data-gw="org" value="${esc(f.org)}" placeholder="例：臺北市政府人事處"></label>`}
             ${isQ || isN ? '' : `<label class="field"><b>受文者是</b><select class="inp" id="gwDir">${Object.entries(GW_DIR).map(([k, d]) => `<option value="${k}"${gwDir === k ? ' selected' : ''}>${d.name}（${d.d}）</option>`).join('')}</select><small class="hint">${D.ex}。稱謂用「${D.call}」，附件用「${D.attach}」</small></label>
-            <label class="field"><b>受文者</b><input class="inp" data-gw="to" value="${esc(f.to)}" placeholder="例：臺北市政府"></label>`}
-            ${isQ ? `<label class="field"><b>簽的單位</b><input class="inp" data-gw="unit" value="${esc(f.unit)}" placeholder="例：人事室"></label>` : ''}
+            <label class="field"><b>受文者</b><input class="inp" data-gw="to" value="${esc(f.to)}" placeholder="${gwDir === 'ppl' ? '例：王大明君' : '例：臺北市政府'}"></label>
+            <div class="gw-two"><label class="field"><b>速別</b><select class="inp" data-gw="speed">${GW_SPEED.map(s => `<option${(f.speed || GW_SPEED[0]) === s ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
+            <label class="field"><b>密等</b><select class="inp" data-gw="secret" data-gwre="1">${GW_SECRET.map(([k, n]) => `<option value="${k}"${(f.secret || '') === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
+            ${f.secret ? `<label class="field"><b>解密條件或保密期限</b><small class="hint">會寫在密等後面的括號裡</small><input class="inp" data-gw="scond" value="${esc(f.scond)}" placeholder="例：本件至116年12月31日解密"></label>` : ''}`}
             <label class="field"><b>主旨</b><small class="hint">要對方做什麼、為什麼，一句話。期望語會自動接在後面</small><textarea class="inp" rows="2" data-gw="subj" placeholder="例：請於4月30日前回報辦理情形（只是送附件，可以不填）">${esc(f.subj)}</textarea></label>
             ${isN ? '' : `<label class="field"><b>期望語</b><select class="inp" data-gw="hope">${(isQ ? ['請　核示', '請　鑒核', '請　核閱'] : D.hope).map(h => `<option${(f.hope || '') === h ? ' selected' : ''}>${h}</option>`).join('')}</select></label>`}
             ${isN ? '' : `<label class="field"><b>附件</b><small class="hint">有附件才填，會自動用「${isQ ? '檢陳' : D.attach}」開頭</small><input class="inp" data-gw="att" value="${esc(f.att)}" placeholder="例：本處114年度員工教育訓練計畫1份"></label>`}
             ${isQ || isN ? '' : `<label class="field"><b>依據的來文</b><small class="hint">回復來文時填，會用「${D.cite}」引述</small><input class="inp" data-gw="ref" value="${esc(f.ref)}" placeholder="例：114年3月5日府人字第1140012345號函"></label>`}
-            ${isN ? `<label class="field"><b>依據</b><input class="inp" data-gw="basis" value="${esc(f.basis)}" placeholder="例：○○法第○條。"></label>` : `<label class="field"><b>說明</b><small class="hint">一行一點，會自動編「一、二、三」</small><textarea class="inp" rows="3" data-gw="desc">${esc(f.desc)}</textarea></label>`}
+            ${isN ? `<label class="field"><b>依據</b><small class="hint">兩項以上一行一項</small><textarea class="inp" rows="2" data-gw="basis" placeholder="例：○○法第○條。">${esc(f.basis)}</textarea></label>` : `<label class="field"><b>說明</b><small class="hint">一行一點，會自動編「一、二、三」；行首打「-」是下一層 (一)(二)</small><textarea class="inp" rows="3" data-gw="desc">${esc(f.desc)}</textarea></label>`}
             <label class="field"><b>${isQ ? '擬辦' : isN ? '公告事項' : '辦法（可不填）'}</b><small class="hint">一行一點</small><textarea class="inp" rows="3" data-gw="act">${esc(f.act)}</textarea></label>
+            ${isQ || isN ? '' : `<label class="field"><b>副本（可不填）</b><small class="hint">有附件也要給副本時，在機關名稱後面加「（含附件）」</small><input class="inp" data-gw="cc" value="${esc(f.cc)}" placeholder="例：本府人事處（含附件）"></label>`}
             <div class="row"><button class="btn sm ghost" id="gwClear">清空</button></div>
         </div>
         <div class="card gw-out"><div class="card-h"><span class="ic">${ic('note')}</span><h3>${GW_TYPES[gwType]}的樣子</h3></div>
-            <pre id="gwPre" class="gw-pre"></pre>
-            <div class="row"><button class="btn primary" id="gwCopy">${ic('check')}複製</button><button class="btn" id="gwNote">${ic('note')}存成筆記</button></div>
-            <p class="hint">○ 的地方換成實際內容。格式細節（字型、字級、蓋章）照你機關的公文系統。</p></div></div>`;
+            <div class="gw-paperwrap"></div>
+            <div class="row"><button class="btn primary" id="gwCopy">${ic('check')}複製文字</button><button class="btn" id="gwPrint">列印／存成 PDF</button><button class="btn" id="gwNote">${ic('note')}存成筆記</button></div>
+            <p class="hint">版面照手冊附件 7 的公文紙格式（A4）。○ 的地方換成實際內容；括號裡灰色的蓋章說明不會複製出去。字型、檔號和蓋章照你機關的公文系統。</p></div></div>`;
     }
     v.innerHTML = `<div class="page gw">${tabs}${src}${body}</div>`;
     $$('[data-gwt]', v).forEach(b => b.onclick = () => { gwTab = b.dataset.gwt; render(); });
     $$('[data-gwtf]', v).forEach(b => b.onclick = () => { gwF.tf = b.dataset.gwtf; render(); });
     if (gwTab !== 'tpl') return;
-    const upd = () => { const p = $('#gwPre', v); if (p) p.textContent = gwBuild(); };
+    const upd = () => { const w = $('.gw-paperwrap', v); if (w) { w.innerHTML = gwPaper(gwModel()); gwFit(v); } };
     $$('[data-gwty]', v).forEach(b => b.onclick = () => { gwType = b.dataset.gwty; gwF.hope = ''; render(); });
     const sel = $('#gwDir', v); if (sel) sel.onchange = () => { gwDir = sel.value; gwF.hope = ''; render(); };
-    $$('[data-gw]', v).forEach(el => el.oninput = el.onchange = () => { gwF[el.dataset.gw] = el.value; upd(); });
+    $$('[data-gw]', v).forEach(el => el.oninput = el.onchange = () => { gwF[el.dataset.gw] = el.value; if (el.dataset.gwre && el.type !== 'text') render(); else upd(); });
     $('#gwClear', v).onclick = () => { gwF = { tf: gwF.tf }; render(); };
     $('#gwCopy', v).onclick = () => { copyText(gwBuild()); toast('已複製，貼到公文系統再改'); };
+    $('#gwPrint', v).onclick = () => {
+        let box = document.getElementById('gwPrintBox'); if (!box) { box = document.createElement('div'); box.id = 'gwPrintBox'; document.body.appendChild(box); }
+        box.innerHTML = gwPaper(gwModel());
+        document.documentElement.classList.add('gw-printing');
+        const done = () => { document.documentElement.classList.remove('gw-printing'); box.innerHTML = ''; removeEventListener('afterprint', done); };
+        addEventListener('afterprint', done); window.print(); setTimeout(done, 1500);
+    };
     $('#gwNote', v).onclick = () => {
         const n = newNote('text'); n.title = `${GW_TYPES[gwType]}：${(gwF.subj || '未命名').slice(0, 30)}`;
         n.pages[0].html = gwBuild().split('\n').map(l => `<p>${esc(l) || '<br>'}</p>`).join(''); n.updated = Date.now(); save('notes');
         toast('已存成筆記'); go('notes');
     };
     upd();
+    if (!window.__gwFitBound) { window.__gwFitBound = 1; addEventListener('resize', () => { const g = document.querySelector('.page.gw'); if (g) gwFit(g); }); }
 };
 
 RENDER.reports = function (v) {
