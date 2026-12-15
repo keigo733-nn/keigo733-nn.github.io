@@ -923,7 +923,7 @@ const IC = {
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 /* ---------- 資料庫（IndexedDB，打不開就退回 localStorage） ---------- */
-const WD_VERSION = '1.3.8・2026-12-15';
+const WD_VERSION = '1.3.9・2026-12-15';
 const REPORT_TO = 'keigo733@gmail.com';             // 回報信寄到哪裡
 const DB = (() => {
     const NAME = 'workdesk_demo', STORE = 'kv', PREFIX = 'workdesk_demo:';   // 示範版用自己的資料庫，不會動到正式版的資料
@@ -1171,7 +1171,7 @@ const FIRSTWEEK_HTML = `<ol class="firstweek">
     <li><b>每天早上：</b>打開「今天」，把今天要做的事打進待辦（打完按 Enter 就加好），做完就打勾。</li>
     <li><b>開完會：</b>在「筆記」新增一則「會議紀錄」，每場會議加一頁，寫下決議和自己要做的事（可以用「☐ 勾選」）。</li>
     <li><b>每週五：</b>到「設定」按「下載完整備份」。</li>
-</ol><p class="hint" style="margin:4px 0 0">行事曆、休假、密碼庫等這三件事變成習慣再慢慢加。兩三個月後，「報表」就看得到自己這段時間做了多少事。</p>`;
+</ol><p class="hint" style="margin:4px 0 0">行事曆、休假、密碼庫等這三件事變成習慣再慢慢加。兩三個月後，「報表」就看得到自己這段時間做了多少事；換位子或請完長假回來，翻筆記就接得上。</p>`;
 const NOTICE_HTML = `<ul class="notice">
     <li><b>資料存在哪：</b>只存在<b>這台電腦的這個瀏覽器</b>裡。沒有帳號、不用登入，也不會上傳到任何伺服器。</li>
     <li><b>什麼時候會看不到資料：</b>換電腦、換瀏覽器、用無痕視窗、清除瀏覽資料。放好位置後，這個檔案也<b>不要再搬或改名</b>（有些瀏覽器會因此讀不到舊資料）。</li>
@@ -3399,7 +3399,7 @@ const Sticky = (() => {
     }
     if (!S.meta.welcomed) {
         S.meta.welcomed = true; save('meta');
-        dialog({ title: '白紙手邊・示範版', cancel: '', ok: '開始逛逛', body: `<div class="brand-tag">把雜亂的工作收在手邊，心裡就輕鬆了</div><div style="background:var(--tint);border-radius:12px;padding:10px 14px;margin-bottom:12px;color:var(--ink);line-height:1.8">這是<b>示範版</b>：裡面是虛構人物「雅婷」（行銷企劃）用了半年多的樣子——待辦、行程、會議紀錄、休假、報表都有。<br>可以隨便點、隨便改，「設定」裡可以一鍵重設。密碼庫主密碼：<b>demo1234</b>。</div><div style="color:var(--ink-2);line-height:1.9">這是一個人用的工作台，所有東西都在這一個檔案裡：<br>・<b>今天</b>：上面是接下來幾天，下面是這一天的行程和待辦<br>・<b>待辦、行事曆、筆記、密碼庫、休假、報表</b>在左邊<br>・按 <b>Ctrl／⌘ + K</b> 可以搜尋全部內容<br>・右下角的黃色小方塊是<b>便利貼</b>（或按 Alt＋S），接電話時隨手記，之後再轉成待辦或筆記<br>・<b>法規</b>：把工作常翻的條文存起來，點一下就看最新版<br>・久坐、喝水、待辦、行程提醒可以在「設定」打開</div><div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><b style="color:var(--ink)">第一週只要做這三件事</b>${FIRSTWEEK_HTML}</div><div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><b style="color:var(--ink)">開始前請先看完這幾點</b>${NOTICE_HTML}<div class="hint">之後在「設定」可以再看一次。</div></div>`, wide: true });
+        dialog({ title: '白紙手邊・示範版', cancel: '', ok: '開始逛逛', body: `<div class="brand-tag">事情記在這裡，腦袋留給想事情</div><div style="background:var(--tint);border-radius:12px;padding:10px 14px;margin-bottom:12px;color:var(--ink);line-height:1.8">這是<b>示範版</b>：裡面是虛構人物「雅婷」（行銷企劃）用了半年多的樣子——待辦、行程、會議紀錄、休假、報表都有。<br>可以隨便點、隨便改，「設定」裡可以一鍵重設。密碼庫主密碼：<b>demo1234</b>。</div><div style="color:var(--ink-2);line-height:1.9">這是你上班的<b>第二大腦</b>：事情不用硬記在腦袋裡，<b>記下來</b>、要用時<b>找得到</b>、時間到了<b>會提醒你</b>。所有東西都在這一個檔案裡：<br>・<b>今天</b>：上面是接下來幾天，下面是這一天的行程和待辦<br>・<b>待辦、行事曆、筆記、法規、公文、核銷、密碼庫、休假、報表</b>在左邊（用不到的可以在「設定」收起來）<br>・按 <b>Ctrl／⌘ + K</b> 可以搜尋全部內容<br>・右下角的黃色小方塊是<b>便利貼</b>（或按 Alt＋S），接電話時隨手記，之後再轉成待辦或筆記<br>・<b>法規</b>：把工作常翻的條文存起來，點一下就看最新版<br>・久坐、喝水、待辦、行程提醒可以在「設定」打開</div><div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><b style="color:var(--ink)">第一週只要做這三件事</b>${FIRSTWEEK_HTML}</div><div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><b style="color:var(--ink)">開始前請先看完這幾點</b>${NOTICE_HTML}<div class="hint">之後在「設定」可以再看一次。</div></div>`, wide: true });
     }
     setInterval(() => { if (current === 'today' && !document.querySelector('.dlg-wrap') && !document.activeElement.matches('input,textarea')) { const t = today(); if (t !== boot.day) { boot.day = t; selDay = t; render(); } } }, 60000);
     boot.day = today();
