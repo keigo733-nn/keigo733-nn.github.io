@@ -121,6 +121,13 @@
       <button class="chip" data-preset="inv3">調查局三等</button>
       <button class="chip" data-preset="cus4">關務四等</button>
       <button class="chip" data-preset="cus3">關務三等</button>
+      <button class="chip" data-preset="cg3">海巡三等</button>
+      <button class="chip" data-preset="cg4">海巡四等</button>
+      <button class="chip" data-preset="jBail">司法四等 法警</button>
+      <button class="chip" data-preset="jJail">司法四等 監所管理員</button>
+      <button class="chip" data-preset="jProb">司法三等 觀護人</button>
+      <button class="chip" data-preset="jFam">司法三等 家事調查官</button>
+      <button class="chip" data-preset="jPros">司法三等 檢察事務官</button>
     </div>
     <div id="presetNote"></div>
   </div>
@@ -535,6 +542,12 @@ var DATA = {
      v:{duty:[9700,8730,7760], crim:0.8, heavy:{'雙北':1.3,'桃中南高':1,'其他縣市':0.4}}},
     {k:'fire', label:'消防人員危險職務加給：一級 9,700、二級 7,760', eff:'115.8.1', src:'內政部消防署 危險職務加給表',
      url:'https://www.nfa.gov.tw/cht/index.php?act=download&ids=26353', when:'不定期，行政院核定', v:{danger:[9700,7760]}},
+    {k:'cga', label:'海巡人員危險職務加給：一級 9,700（直屬船隊、海巡隊、岸巡隊、特勤隊、偵防查緝隊等專業人員）、二級 7,760（其他海巡專業人員）；選領海上職務加給者改支 2,590。海巡特考起敘：三等 薦任第六職等本俸一級、四等 委任第三職等本俸一級，專業加給依表（二）',
+     eff:'危險職務加給表 115.8.1；海巡署招募頁 114.5.21', src:'消防、海巡、空中勤務、入出國移民及航空測量機關專業人員危險職務加給表；海洋委員會海巡署 人才招募網「海巡特考」福利待遇',
+     url:'https://www.cga.gov.tw/GipOpen/wSite/ct?ctNode=10326&mp=hr&xItem=123751', when:'不定期，行政院核定', v:{danger:[9700,7760,2590]}},
+    {k:'judExtra', label:'矯正與法警增支專業加給（俗稱危險加給）：監所直接戒護 一級 4,500、二級 4,000（108.1.1 起）；法警 2,700。這是法務部 108 年的公開說明，之後有沒有調整，官方沒有公告可查',
+     eff:'108.1.1（法務部 108 年說明）', src:'法務部 於公共政策網路參與平臺 回應（108 年）', url:'https://join.gov.tw/', when:'不定期，行政院個案核定',
+     v:{jail:[4500,4000], bailiff:2700}},
     {k:'policeStart', label:'警察起敘：四等 警佐三階本俸三級（俸額 150 = 21,990）；三等 警正四階本俸三級（俸額 245 = 29,270）', eff:'107.6.6 俸表；俸額 114.1.1',
      src:'警察人員人事條例第 23 條與附表一警察人員俸表；俸額表「教育、警察人員」欄', url:'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=S0020005', when:'修法時',
      v:{g4:{grade:'委3',point:290}, g3:{grade:'薦6',point:385}}},
@@ -942,12 +955,29 @@ var PRESETS = {
   cus4:{grade:'委3', point:280, pro:'custom', proCustom:'', duty:'0', extra:'0',
       note:'關務四等：關務員三階本俸一級，依關務人員官職等階及俸給表，俸點與委任第三職等本俸一級相同（280 點 = 21,220 元）。關務人員專業加給現行金額官方未公開，請自己填。'},
   cus3:{grade:'薦6', point:385, pro:'custom', proCustom:'', duty:'0', extra:'0',
-      note:'關務三等：高級關務員三階本俸一級，俸點與薦任第六職等本俸一級相同（385 點 = 29,270 元）。關務人員專業加給現行金額官方未公開，請自己填。'}
+      note:'關務三等：高級關務員三階本俸一級，俸點與薦任第六職等本俸一級相同（385 點 = 29,270 元）。關務人員專業加給現行金額官方未公開，請自己填。'},
+  cg3:{grade:'薦6', point:385, pro:'t2', duty:'cg1', extra:'0',
+      note:'海巡三等（偵查員、技士）：薦任第六職等本俸一級 29,270 元；專業加給依表（二）（115.7.1 起 27,890 元）；危險職務加給依服務單位，一級 9,700 元、二級 7,760 元，選領海上職務加給者改支 2,590 元（115.8.1 表）。海上職務加給按實際出海天數另計，官方沒有公開日額，沒有算進來；有的話請在「職務加給」自己加。出處：海巡署人才招募網（114.5.21）、危險職務加給表。'},
+  cg4:{grade:'委3', point:280, pro:'t2', duty:'cg2', extra:'0',
+      note:'海巡四等（辦事員、技術助理員）：委任第三職等本俸一級 21,220 元；專業加給依表（二）（115.7.1 起 23,750 元）；危險職務加給依海巡署招募頁列 7,760 元，服務一級單位者可能為 9,700 元，選領海上職務加給者改支 2,590 元。海上職務加給按出海天數另計，沒有算進來。'},
+  jBail:{grade:'委3', point:280, pro:'custom', proCustom:'', duty:'0', extra:'bailiff',
+      note:'司法四等法警：委任第三職等本俸一級 21,220 元（公務人員任用法第 13 條：特考四等取得委任第三職等任用資格）。專業加給適用表（十一），現行金額官方未公開，請填你的薪資單或向人事單位詢問。增支 2,700 元是法務部 108 年說明的數字，之後是否調整查不到官方公告。'},
+  jJail:{grade:'委3', point:280, pro:'custom', proCustom:'', duty:'0', extra:'jail1',
+      note:'司法四等監所管理員：委任第三職等本俸一級 21,220 元。專業加給適用表（十一），現行金額官方未公開，請自己填。直接戒護增支一級 4,500、二級 4,000 元是法務部 108 年說明（108.1.1 起），之後是否調整查不到官方公告；間接戒護金額官方未公開。值勤費、深夜外出戒護津貼（114.7.1 起每小時 100 元）依實際勤務另計，沒有算進來。'},
+  jProb:{grade:'薦6', point:385, pro:'custom', proCustom:'', duty:'0', extra:'0',
+      note:'司法三等觀護人：依公務人員任用法第 13 條，特考三等及格取得薦任第六職等任用資格，這裡用薦任第六職等本俸一級 29,270 元。實際派任職務與起敘以分發機關與銓敘部審定為準。觀護人專業加給（表（二十七）之二）現行金額官方未公開，請自己填。'},
+  jFam:{grade:'薦6', point:385, pro:'custom', proCustom:'', duty:'0', extra:'0',
+      note:'司法三等家事調查官：特考三等取得薦任第六職等任用資格，這裡用薦任第六職等本俸一級 29,270 元；實際起敘以銓敘部審定為準。家事調查官專業加給（表（二十七）之二）現行金額官方未公開，請自己填。'},
+  jPros:{grade:'薦6', point:385, pro:'custom', proCustom:'', duty:'0', extra:'0',
+      note:'司法三等檢察事務官：法院組織法列薦任第七至第九職等，但特考三等及格取得的是薦任第六職等任用資格，這裡用薦任第六職等本俸一級 29,270 元；實際起敘（含權理）以銓敘部審定為準。專業加給適用表（二十八），現行金額官方未公開，請自己填。'}
 };
 var DUTY_OPTS = {'0':['沒有',0], p1:['警勤加給 第一級（分局等外勤）',D.police.duty[0]], p2:['警勤加給 第二級（保安中隊等）',D.police.duty[1]],
-  p3:['警勤加給 第三級（其他警察官）',D.police.duty[2]], f1:['消防 危險職務加給 第一級',D.fire.danger[0]], f2:['消防 危險職務加給 第二級',D.fire.danger[1]], custom:['自己填金額',null]};
+  p3:['警勤加給 第三級（其他警察官）',D.police.duty[2]], f1:['消防 危險職務加給 第一級',D.fire.danger[0]], f2:['消防 危險職務加給 第二級',D.fire.danger[1]],
+  cg1:['海巡 危險職務加給 第一級',D.cga.danger[0]], cg2:['海巡 危險職務加給 第二級',D.cga.danger[1]], cg3:['海巡 選領海上職務加給者 危險加給',D.cga.danger[2]], custom:['自己填金額',null]};
 var EXTRA_OPTS = {'0':['沒有',0], clerk:['紀錄書記官 增支',D.proExtra.clerk], auditW:['審計人員 委任 增支',D.proExtra.audit.w], auditJ:['審計人員 薦任 增支',D.proExtra.audit.j],
-  auditS:['審計人員 簡任 增支',D.proExtra.audit.s], lawJ:['公職律師 薦任 增支',D.proExtra.lawyer.j], lawS:['公職律師 簡任 增支',D.proExtra.lawyer.s], custom:['自己填金額',null]};
+  auditS:['審計人員 簡任 增支',D.proExtra.audit.s], lawJ:['公職律師 薦任 增支',D.proExtra.lawyer.j], lawS:['公職律師 簡任 增支',D.proExtra.lawyer.s],
+  jail1:['監所直接戒護 增支 一級（法務部 108 年說明）',D.judExtra.jail[0]], jail2:['監所直接戒護 增支 二級（法務部 108 年說明）',D.judExtra.jail[1]],
+  bailiff:['法警 增支（法務部 108 年說明）',D.judExtra.bailiff], custom:['自己填金額',null]};
 var PRO_NAME={t2:'表（二）',t3:'表（三）',t5:'表（五）',t6:'表（六）',t7:'表（七）',custom:'自己填'};
 
 function fillSelect(id, obj){ var s=$(id); s.innerHTML=''; Object.keys(obj).forEach(function(k){ var o=document.createElement('option'); o.value=k;
