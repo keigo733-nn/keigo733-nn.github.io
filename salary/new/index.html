@@ -1453,8 +1453,6 @@ function init(){
       if(id==='evP') $('evOfficial').checked=false; if(id==='evIncome') $('evMode').value='custom'; render(); }); $(id).addEventListener('change',render); });
   render();
 }
-init();
-
 /* ===== 簡化版：第一屏的三個數字（只讀現有計算結果，不改算法） ===== */
 var HERO_NAME={'薦6':'高考三級','委3':'普考','委1':'初考','薦7':'高考二級','薦9':'高考一級'};
 function heroLabel(o){
@@ -1496,8 +1494,9 @@ function renderHero(o,c){
   [].forEach.call(document.querySelectorAll('details.acc'),function(d){ d.addEventListener('toggle',function(){
     if(!d.open) return; [].forEach.call(document.querySelectorAll('details.acc'),function(x){ if(x!==d && x.open) x.open=false; });
     if(d.getBoundingClientRect().top<0) d.scrollIntoView({behavior:'smooth',block:'start'}); }); });
-  renderHero(opts(), (function(){ try{ return calc(opts()); }catch(e){ return null; } })());
 })();
+
+init();
 
 </script>
 
