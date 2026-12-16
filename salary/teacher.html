@@ -516,8 +516,12 @@ function calcT(o){
   var nh = nhiSelf(gross, deps, y), nhGov = rnd(nh.grade*NHI_RATE*0.7*NHI_AVG);
   var top = p===EDU[o.edu||'b'].max;
   var mA = top?2:1, mB = top?1.5:0.5, m = o.merit==='B'?mB:mA;
-  E.merit = rnd(gross*m); E.meritMonths = m; E.top = top;
-  E.F.merit = '薪給總額 '+nf(gross)+' × '+m+' 個月';
+  // 考核獎金（成績考核辦法§17Ⅱ）：本薪、學術研究費用次學年度 8/1 晉級後的薪點；職務加給（導師費、主管）、地域加給用考核年度 7/31 所支
+  var TL = tLadder(o.edu||'b'), ti = TL.indexOf(p), np = (!top && ti>=0 && ti<TL.length-1) ? TL[ti+1] : p;
+  var mBase = np===p ? base : raise(TPAY[np], r), mAcad = np===p ? acad : (o.acadOverride || raise(academic(np), r));
+  var mGross = mBase+mAcad+tutor+chief+region;
+  E.merit = rnd(mGross*m); E.meritMonths = m; E.top = top; E.meritGross = mGross; E.meritPoint = np;
+  E.F.merit = (np===p ? '薪給總額 '+nf(mGross) : '（次學年度 8/1 晉到 '+np+' 薪點：本薪 '+nf(mBase)+' ＋ 學術研究 '+nf(mAcad)+(tutor+chief+region?' ＋ 7/31 的導師費、主管與地域加給 '+nf(tutor+chief+region):'')+'）= '+nf(mGross))+' × '+m+' 個月';
   E.gongbao=gp; E.gongbaoTotal=gpTotal; E.gongbaoGov=gpGov; E.gongbaoRate=rate;
   E.pension=pf; E.pensionTotal=pfTotal; E.pensionGov=pfGov; E.vol=vol; E.volPct=volPct;
   E.nhi=nh.total; E.nhiGrade=nh.grade; E.nhiPer=nh.per; E.nhiGov=nhGov;
@@ -544,7 +548,7 @@ function tProject(o, pct){
     var c=calcT(ext(o,{point:L[i], rOverride:(1+r0)*Math.pow(g,t)-1}));
     var cn=calcT(ext(o,{point:L[j], rOverride:(1+r0)*Math.pow(g,t+1)-1}));
     var top=(j===L.length-1), m=o.merit==='B'?(top?1.5:0.5):(top?2:1);
-    var annual=c.gross*12+c.yearEnd+rnd(cn.gross*m);
+    var annual=c.gross*12+c.yearEnd+rnd((cn.base+cn.acad+c.tutor+c.chief+c.region)*m); // §17Ⅱ：本薪、學研費用次學年度，其他加給用 7/31
     cum+=annual;
     rows.push({year:t+1, point:L[i], name:tStepName(o.edu,L[i]), gross:c.gross, net:c.net, annual:annual, cum:cum, top:i===L.length-1});
   }
@@ -629,7 +633,7 @@ function render(){
   }
   h += '<div class="sec">獎金與一年收入</div>';
   h += kv('年終工作獎金', nf(E.yearEnd), '', E.F.yearEnd+'（不含導師費、地域加給）');
-  if(S.role==='reg') h += kv('成績考核獎金', nf(E.merit), '', E.F.merit+'（含導師費、地域加給；'+(E.top?'已在年功薪最高級，':'')+'實際用次學年度 8 月 1 日的薪級算）');
+  if(S.role==='reg') h += kv('成績考核獎金', nf(E.merit), '', E.F.merit+'（成績考核辦法第 17 條：本薪與學術研究費用次學年度 8 月 1 日晉級後的金額，導師費、主管與地域加給用 7 月 31 日所支'+(E.top?'；已在年功薪最高級，不再晉級':'')+'）');
   h += kv('一年應發合計', nf(E.annual), 'total', E.F.annual);
   $('detail').innerHTML = h;
   if(S.role==='reg') renderGrow(o);
@@ -647,7 +651,10 @@ function renderCmp(o, E){
   var sub = calcT(ext(o,{role:'sub', cert:true, months:12, tutor:false, duty:'', region:''}));
   var gov = calc({grade:'薦6', point:385, pro:'t2', chief:false, seniorHalf:0, region:0, deps:o.deps,
     pension:o.pension==='old'?'old':'newF', vol:0, year:S.year, topStep:false});
-  var govAnnual = gov.gross*12+gov.yearEnd+gov.meritA;
+  var gL = ladder('薦6'), gi = stepIndex('薦6',385);
+  var govNext = calc({grade:'薦6', point:gL[Math.min(gi+1,gL.length-1)], pro:'t2', chief:false, seniorHalf:0, region:0, deps:o.deps,
+    pension:o.pension==='old'?'old':'newF', vol:0, year:S.year, topStep:false});
+  var govAnnual = gov.gross*12+gov.yearEnd+rnd(govNext.gross*1);   // 考績法施行細則：次年 1/1 晉級後俸給總額
   var cols=[['正式教師', reg.gross, reg.net, reg.yearEnd, reg.annual],
             ['代理教師', sub.gross, sub.net, sub.yearEnd, sub.annual],
             ['公務員高考三級', gov.gross, gov.net, gov.yearEnd, govAnnual]];
@@ -655,7 +662,7 @@ function renderCmp(o, E){
   [['月應發',1],['月實領',2],['年終',3],['一年合計',4]].forEach(function(row){
     t+='<tr><td>'+row[0]+'</td>'+cols.map(function(c){return '<td class="n">'+nf(c[row[1]])+'</td>';}).join('')+'</tr>';
   });
-  t+='</table><p class="note">正式教師欄用你選的薪點與職務'+(S.role==='reg'?'':'（不含導師、行政與地域加給）')+'，一年合計含考核獎金一個月；公務員一年合計含考績甲等獎金一個月；代理教師沒有考核獎金，年終按在職月數。</p>';
+  t+='</table><p class="note">正式教師欄用你選的薪點與職務'+(S.role==='reg'?'':'（不含導師、行政與地域加給）')+'，一年合計含考核獎金一個月（以次學年度 8 月 1 日晉級後的本薪與學術研究費計）；公務員一年合計含考績甲等獎金一個月（以次年 1 月 1 日晉級後的俸給總額計，和本站〈公務人員薪資試算〉相同）；代理教師沒有考核獎金，年終按在職月數。</p>';
   $('cmp').innerHTML = t;
 }
 function setRole(r){
