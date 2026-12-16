@@ -71,34 +71,78 @@
   .tw{overflow-x:auto}
   small{color:var(--muted)}
   tr.total td{font-weight:700}
+
+  /* ===== 簡化版 ===== */
+  .hero{padding:16px 14px}
+  .q{font-size:1.25rem;margin:0 0 4px}
+  .hero .grp{font-weight:700;font-size:.9rem;color:var(--muted);margin:10px 0 6px}
+  .bigbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .bb{border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:14px;
+    padding:10px 4px;font-size:1rem;font-weight:700;cursor:pointer;min-height:56px;line-height:1.25}
+  .bb small{display:block;font-weight:400;font-size:.76rem;color:var(--muted)}
+  .bb.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .bb.on small{color:var(--accent)}
+  .pick{margin:12px 0 4px;font-size:.92rem;color:var(--muted)}
+  .pick b{color:var(--text)}
+  .nums{display:grid;gap:8px;margin-top:6px}
+  .num{display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:12px;
+    background:var(--bg);padding:10px 12px}
+  .num .l{font-weight:700;font-size:.98rem}
+  .num .l small{display:block;font-weight:400;font-size:.76rem;color:var(--muted);line-height:1.35}
+  .num .v{font-size:1.55rem;font-weight:800;color:var(--good);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .num.main .v{font-size:1.9rem}
+  .num.na .v{font-size:1.05rem;color:var(--muted);font-weight:700}
+  details.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0}
+  details.acc > summary{list-style:none;padding:15px 16px;font-size:1.05rem;font-weight:700;color:var(--text);
+    display:flex;justify-content:space-between;align-items:center;gap:8px}
+  details.acc > summary::-webkit-details-marker{display:none}
+  details.acc > summary::after{content:"＋";color:var(--accent);font-weight:700}
+  details.acc[open] > summary::after{content:"－"}
+  details.acc > .body{padding:0 16px 16px}
+  .inner{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+  .inner:first-child,.plain + .inner{border-top:none;padding-top:0;margin-top:0}
+  .inner h3{font-size:1rem;margin:0 0 8px}
+  .plain{font-size:.88rem;background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:0 0 10px;line-height:1.6}
+  .bigbtns.small .bb{min-height:42px;font-size:.98rem;padding:8px 4px}
+  .hero .bigbtns .chip{border-radius:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>公立中小學教師薪資試算</h1>
-  <p class="sub">資料版本：115 年 12 月 16 日整理。教師薪級表（114.1.1 起數額，115 年沿用）、115.7.1 學術研究加給、導師職務加給 4,000 元（114.9.1 起）、115 年公保健保費率。116 年為估算。</p>
+  <p class="sub">資料更新至 <b>115 年 12 月</b>，用現行公告金額。每個數字的來源在最下面。</p>
 
-  <div class="card">
-    <h2>年度</h2>
-    <div class="chips" id="yearChips">
-      <button class="chip on" data-year="now">現行（115 年）<span class="tag ok">已公告</span></button>
-      <button class="chip" data-year="116">116 年<span class="tag est">估算</span></button>
+
+  <div class="card hero" id="hero">
+    <h2 class="q">你是哪一種老師？</h2>
+    <div class="bigbtns" id="roleChips">
+      <button type="button" class="chip bb on" data-role="reg">正式教師<small>公立中小學</small></button>
+      <button type="button" class="chip bb" data-role="sub">代理教師<small>按月，一年一聘</small></button>
+      <button type="button" class="chip bb" data-role="hour">鐘點代課<small>按節數</small></button>
     </div>
-    <p class="note" id="yearNote"></p>
+    <div id="heroEdu">
+      <div class="grp">學歷</div>
+      <div class="bigbtns small">
+        <button type="button" class="bb on" data-edu="b">學士</button>
+        <button type="button" class="bb" data-edu="m">碩士</button>
+        <button type="button" class="bb" data-edu="d">博士</button>
+      </div>
+    </div>
+    <p class="pick" id="heroPick">目前：<b>正式教師</b></p>
+    <div class="nums" id="heroNums">
+      <div class="num main"><div class="l"><span id="hNetL">每月實領</span><small id="hNetNote">扣完保險和退休金，進戶頭的錢</small></div><div class="v" id="hNet">—</div></div>
+      <div class="num" id="hYearBox"><div class="l">一年合計<small id="hYearNote">實領 × 12 ＋ 年終 ＋ 考核獎金</small></div><div class="v" id="hYear">—</div></div>
+      <div class="num" id="hTenBox"><div class="l">10 年後每月實領<small id="hTenNote">每年考核晉一級、不調薪</small></div><div class="v" id="hTen">—</div></div>
+    </div>
+    <p class="note">要算導師費、兼行政、偏遠加給或改年資，點開下面第一段。實際金額以學校人事室的薪資單為準。</p>
   </div>
 
-  <div class="card">
-    <h2>你的身分</h2>
-    <div class="chips" id="roleChips">
-      <button class="chip on" data-role="reg">正式教師</button>
-      <button class="chip" data-role="sub">代理教師（按月）</button>
-      <button class="chip" data-role="hour">鐘點代課</button>
-    </div>
-    <p class="note" id="roleNote"></p>
-  </div>
-
-  <div class="card box" id="box-pay">
-    <h2>學歷與薪級</h2>
+  <details class="acc" name="acc" id="aCond">
+    <summary>改成你的情況（年資、導師、兼行政、偏遠）</summary>
+    <div class="body">
+      <p class="plain" id="roleNote"></p>
+  <div class="inner box" id="box-pay">
+    <h3>學歷與薪級</h3>
     <div class="row">
       <div><label for="edu">學歷</label>
         <select id="edu">
@@ -111,9 +155,8 @@
     <p class="note" id="payNote">正式教師每學年成績考核列四條一款或二款，都晉本薪或年功薪一級。可以直接選薪點，或照年資往下選幾級。</p>
     <label class="check hidden" id="certWrap"><input type="checkbox" id="cert" checked> 具代理科別的合格教師證書（沒有的話，學術研究加給按 8 成）</label>
   </div>
-
-  <div class="card box" id="box-duty">
-    <h2>職務與地區</h2>
+  <div class="inner box" id="box-duty">
+    <h3>導師、兼行政、偏遠地區</h3>
     <label class="check"><input type="checkbox" id="tutor"> 擔任導師（每月 4,000 元）</label>
     <div id="dutyWrap">
       <label for="duty">兼任行政職務</label>
@@ -142,9 +185,79 @@
     </div>
     <p class="note" id="dutyNote"></p>
   </div>
-
-  <div class="card box" id="box-ins">
-    <h2>保險與退休</h2>
+  <div class="inner box hidden" id="box-hour">
+    <h3>鐘點代課</h3>
+    <div class="row">
+      <div><label for="stage">學校</label>
+        <select id="stage"><option value="es">國小（每節 405 元）</option><option value="js">國中（每節 455 元）</option><option value="hs">高中（每節 505 元）</option></select></div>
+      <div><label for="periods">每週幾節</label><input type="number" id="periods" value="10" min="1" max="40"></div>
+    </div>
+    <p class="note">鐘點費依「公立中小學兼任及代課教師鐘點費支給基準表」（114.9.1 起）。月額以每月 4 週估算；實際照上課節數核實發給，國定假日與停課等情形各校處理不同。勞保、健保要看是否符合投保條件，這裡只算應發。</p>
+  </div>
+    </div>
+  </details>
+  <details class="acc" name="acc" id="aMonth">
+    <summary>每個月怎麼算的？扣了哪些錢？</summary>
+    <div class="body">
+      <p class="plain"><b>本薪</b>：依薪點（學歷和年資）的基本薪水。<b>學術研究加給</b>：每位老師都有的加給，依薪點分四級。<br><b>應發</b>：扣錢之前的月薪。<b>實領</b>：扣完保險和退休金，真正進戶頭的錢。<br>正式教師扣<b>公保</b>、<b>健保</b>和<b>退撫</b>（退休金，自己出 35%、政府出 65%）。代理教師扣<b>勞保</b>和<b>健保</b>，學校另外幫你存 <b>6% 勞退</b>。</p>
+  <div class="inner" id="result">
+    <h3>每月薪資明細 <span id="yearTag"></span></h3>
+    <div class="big hidden" id="net"></div>
+    <div id="detail"></div>
+  </div>
+    </div>
+  </details>
+  <details class="acc" name="acc" id="growCard">
+    <summary>幾年到頂？10 年後領多少？</summary>
+    <div class="body">
+      <p class="plain"><b>薪點</b>：老師的薪水等級，每年考核通過晉一級。<b>到頂</b>：晉到你學歷的年功薪最高級，之後不再加薪。<b>考核獎金</b>：四條一款 1 個月、四條二款半個月，到頂後是 2 個月、1.5 個月。</p>
+  <div class="inner">
+    <p class="note" id="growNote"></p>
+    <div class="tw" id="grow"></div>
+  </div>
+    </div>
+  </details>
+  <details class="acc" name="acc" id="cmpCard">
+    <summary>跟代理教師、公務員比</summary>
+    <div class="body">
+  <div class="inner">
+    <p class="note">同年度、同眷屬人數、同退休制度。公務員以高考三級薦任第六職等本俸一級（385 俸點）、一般行政專業加給計；代理教師以同一薪點、具合格教師證、聘期 12 個月計。</p>
+    <div class="tw" id="cmp"></div>
+  </div>
+    </div>
+  </details>
+  <details class="acc" name="acc" id="aOther">
+    <summary>薪水以外的差別（寒暑假、甄選、調動）</summary>
+    <div class="body">
+  <div class="inner">
+    <p class="note" style="margin-top:0">以下是制度面的事實，沒有好壞評價，給你自己衡量。</p>
+    <div class="kv"><span>寒暑假</span><span></span></div>
+    <div class="f">正式教師寒暑假不必每天到校，但要配合返校、備課、研習與學校活動；公務員沒有寒暑假，照一般休假制度。代理教師寒暑假有沒有薪水，看聘期（例如臺北市為 12 個月完整聘期，其他縣市可能不同）。</div>
+    <div class="kv"><span>工作內容</span><span></span></div>
+    <div class="f">上課節數依各級學校規定，加上備課、批改、班級經營與親師溝通；擔任導師或兼行政會多出不少工作量，也才有導師費或主管加給。</div>
+    <div class="kv"><span>進用方式</span><span></span></div>
+    <div class="f">教師要先取得教師證，再參加各縣市或學校的教師甄選，名額每年依科別與地區變動很大；公務員走國家考試，按考試類科分發。代理教師是一年一聘，隔年要重新甄選。</div>
+    <div class="kv"><span>退休制度</span><span></span></div>
+    <div class="f">112 年 7 月 1 日以後新進的公立學校教師，和新進公務員一樣改為個人專戶制（確定提撥），退休時領個人帳戶累積的本金與收益；之前已任職者仍是退撫基金制度。代理教師適用勞保與勞退新制。</div>
+    <div class="kv"><span>調動</span><span></span></div>
+    <div class="f">教師調校多透過縣市介聘或甄選；公務員可透過調任或商調。偏遠地區學校有地域加給，但通常有服務年限規定。</div>
+  </div>
+    </div>
+  </details>
+  <details class="acc" name="acc" id="aAdv">
+    <summary>進階設定（年度、退休制度、健保眷屬、考核）</summary>
+    <div class="body">
+      <p class="plain">不懂可以不用動，預設就是一般情況。改了這裡，上面的大數字和每一段都會跟著變。</p>
+  <div class="inner">
+    <h3>年度</h3>
+    <div class="chips" id="yearChips">
+      <button class="chip on" data-year="now">現行（115 年）<span class="tag ok">已公告</span></button>
+      <button class="chip" data-year="116">116 年<span class="tag est">估算</span></button>
+    </div>
+    <p class="note" id="yearNote"></p>
+  </div>
+  <div class="inner box" id="box-ins">
+    <h3>保險、退休與考核</h3>
     <div class="row">
       <div id="pensionWrap"><label for="pension">退休制度</label>
         <select id="pension">
@@ -160,52 +273,12 @@
       <div id="monthsWrap" class="hidden"><label for="months">一年支薪幾個月（看縣市與聘期）</label><input type="number" id="months" value="12" min="1" max="12"></div>
     </div>
   </div>
-
-  <div class="card box hidden" id="box-hour">
-    <h2>鐘點代課</h2>
-    <div class="row">
-      <div><label for="stage">學校</label>
-        <select id="stage"><option value="es">國小（每節 405 元）</option><option value="js">國中（每節 455 元）</option><option value="hs">高中（每節 505 元）</option></select></div>
-      <div><label for="periods">每週幾節</label><input type="number" id="periods" value="10" min="1" max="40"></div>
     </div>
-    <p class="note">鐘點費依「公立中小學兼任及代課教師鐘點費支給基準表」（114.9.1 起）。月額以每月 4 週估算；實際照上課節數核實發給，國定假日與停課等情形各校處理不同。勞保、健保要看是否符合投保條件，這裡只算應發。</p>
-  </div>
-
-  <div class="card" id="result">
-    <h2>每月實領 <span id="yearTag"></span></h2>
-    <div class="big" id="net"></div>
-    <div id="detail"></div>
-  </div>
-
-  <div class="card" id="growCard">
-    <h2>年資成長（每年晉一級）</h2>
-    <p class="note" id="growNote"></p>
-    <div class="tw" id="grow"></div>
-  </div>
-
-  <div class="card" id="cmpCard">
-    <h2>並排比較</h2>
-    <p class="note">同年度、同眷屬人數、同退休制度。公務員以高考三級薦任第六職等本俸一級（385 俸點）、一般行政專業加給計；代理教師以同一薪點、具合格教師證、聘期 12 個月計。</p>
-    <div class="tw" id="cmp"></div>
-  </div>
-
-  <div class="card">
-    <h2>薪水以外的差別</h2>
-    <p class="note" style="margin-top:0">以下是制度面的事實，沒有好壞評價，給你自己衡量。</p>
-    <div class="kv"><span>寒暑假</span><span></span></div>
-    <div class="f">正式教師寒暑假不必每天到校，但要配合返校、備課、研習與學校活動；公務員沒有寒暑假，照一般休假制度。代理教師寒暑假有沒有薪水，看聘期（例如臺北市為 12 個月完整聘期，其他縣市可能不同）。</div>
-    <div class="kv"><span>工作內容</span><span></span></div>
-    <div class="f">上課節數依各級學校規定，加上備課、批改、班級經營與親師溝通；擔任導師或兼行政會多出不少工作量，也才有導師費或主管加給。</div>
-    <div class="kv"><span>進用方式</span><span></span></div>
-    <div class="f">教師要先取得教師證，再參加各縣市或學校的教師甄選，名額每年依科別與地區變動很大；公務員走國家考試，按考試類科分發。代理教師是一年一聘，隔年要重新甄選。</div>
-    <div class="kv"><span>退休制度</span><span></span></div>
-    <div class="f">112 年 7 月 1 日以後新進的公立學校教師，和新進公務員一樣改為個人專戶制（確定提撥），退休時領個人帳戶累積的本金與收益；之前已任職者仍是退撫基金制度。代理教師適用勞保與勞退新制。</div>
-    <div class="kv"><span>調動</span><span></span></div>
-    <div class="f">教師調校多透過縣市介聘或甄選；公務員可透過調任或商調。偏遠地區學校有地域加給，但通常有服務年限規定。</div>
-  </div>
-
-  <div class="card">
-    <h2>資料來源與版本</h2>
+  </details>
+  <details class="acc" name="acc" id="aSrc">
+    <summary>資料來源</summary>
+    <div class="body">
+  <div class="inner">
     <table>
       <tr><th>項目</th><th>依據</th></tr>
       <tr><td>本薪、年功薪數額</td><td>公立各級學校專任教師薪級表；全國軍公教員工待遇支給要點簡明表（115.7.1，教育人員欄，數額自 114.1.1 起未變）</td></tr>
@@ -224,7 +297,10 @@
     </table>
     <div class="warnbox">估算的部分：116 年整體加薪 4%（列在 116 年度總預算，立法院還在審）；兼行政的主管加給是依職等對照推算；地域加給在採合理化方案的縣市會不同；學校另發的行政工作獎勵沒有列入。實際金額以學校人事室的薪資單為準。</div>
   </div>
+    </div>
+  </details>
 </div>
+
 <script id="core">
 /* ===== 資料 ===== */
 // 俸額表（114.1.1 起，115 年沿用）俸點 → 月支數額
@@ -590,7 +666,7 @@ function render(){
     h += kv('每節鐘點費', nf(H.fee)) + kv('每週', nf(H.week), '', nf(H.fee)+' × '+(Number($('periods').value)||0)+' 節');
     h += kv('每月（以 4 週估）', nf(H.month), 'total', '每週 '+nf(H.week)+' × 4');
     h += '<p class="note">鐘點費是另外的支給基準，116 年沒有隨待遇調整就不會變，這裡兩個年度用同一個數字。</p>';
-    $('detail').innerHTML = h; $('growCard').classList.add('hidden'); $('cmpCard').classList.add('hidden'); return;
+    $('detail').innerHTML = h; $('growCard').classList.add('hidden'); $('cmpCard').classList.add('hidden'); renderHero(o,null,H); return;
   }
   $('growCard').classList.toggle('hidden', S.role!=='reg'); $('cmpCard').classList.remove('hidden');
   var E=calcT(o);
@@ -638,6 +714,7 @@ function render(){
   $('detail').innerHTML = h;
   if(S.role==='reg') renderGrow(o);
   renderCmp(o, E);
+  renderHero(o,E,null);
 }
 function renderGrow(o){
   var rows=tProject(o, 0), last=rows[rows.length-1], L=tLadder(o.edu), i0=L.indexOf(o.point);
@@ -690,6 +767,48 @@ document.querySelectorAll('#yearChips .chip').forEach(function(b){ b.onclick=fun
 $('edu').onchange=function(){ $('point').value=''; fillPoints(); render(); };
 ['point','tutor','duty','region','regionYears','pension','vol','deps','merit','cert','lpSelf','months','stage','periods'].forEach(function(id){
   $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+/* ===== 簡化版：第一屏的三個數字（只讀現有計算結果，不改算法） ===== */
+function renderHero(o,E,H){
+  var r=S.role, hour=r==='hour';
+  $('heroEdu').classList.toggle('hidden',hour);
+  [].forEach.call(document.querySelectorAll('#heroEdu [data-edu]'),function(b){ b.classList.toggle('on',b.dataset.edu===o.edu); });
+  var nm={reg:'正式教師',sub:'代理教師',hour:'鐘點代課'}[r], sub='';
+  if(hour){ var st={es:'國小',js:'國中',hs:'高中'}[$('stage').value]; sub='，'+st+'，每週 '+(Number($('periods').value)||0)+' 節'; }
+  else {
+    sub='，'+EDU[o.edu].name+'，'+o.point+' 薪點';
+    if(r==='reg'){ var Lr=tLadder(o.edu), k=Lr.indexOf(o.point); if(k>=0) sub+='（第 '+(k+1)+' 年）'; }
+    if(o.tutor) sub+='，當導師'; if(r==='reg'&&o.duty) sub+='，兼行政'; if(r==='reg'&&o.region) sub+='，偏遠地區';
+  }
+  $('heroPick').innerHTML='目前：<b>'+nm+'</b>'+sub+(S.year==='116'?'　<span class="tag est">116 年估算</span>':'');
+  function na(id,on){ $(id).classList.toggle('na',on); }
+  if(hour){
+    $('hNetL').textContent='每月鐘點費'; $('hNetNote').textContent='每週節數 × 4 週，還沒扣保險';
+    $('hNet').textContent=nf(H.month)+' 元';
+    na('hYearBox',true); $('hYear').textContent='看學期'; $('hYearNote').textContent='照實際上課節數發，寒暑假沒有課就沒有';
+    na('hTenBox',true); $('hTen').textContent='不會加'; $('hTenNote').textContent='鐘點費每節固定，不看年資';
+    return;
+  }
+  $('hNetL').textContent='每月實領'; $('hNetNote').textContent='扣完保險和退休金，進戶頭的錢';
+  $('hNet').textContent=nf(E.net)+' 元';
+  na('hYearBox',false);
+  if(r==='reg'){
+    $('hYear').textContent=nf(E.net*12+E.yearEnd+E.merit)+' 元';
+    $('hYearNote').textContent='實領 × 12 ＋ 年終 1.5 個月 ＋ 考核獎金（'+(o.merit==='B'?'四條二款':'四條一款')+'，稅前）';
+    var rows=tProject(o,0), x=rows[Math.min(10,rows.length-1)];
+    na('hTenBox',false); $('hTen').textContent=nf(x.net)+' 元';
+    $('hTenNote').textContent='每年考核晉一級、不兼新職務、不調薪'+(x.top?'（已到頂）':'');
+  } else {
+    $('hYear').textContent=nf(E.net*E.months+E.yearEnd)+' 元';
+    $('hYearNote').textContent='實領 × '+E.months+' 個月 ＋ 年終（按在職月數，稅前）';
+    na('hTenBox',true); $('hTen').textContent='算不出來'; $('hTenNote').textContent='代理一年一聘，薪點看每年的聘約';
+  }
+}
+[].forEach.call(document.querySelectorAll('#heroEdu [data-edu]'),function(b){ b.addEventListener('click',function(){
+  $('edu').value=b.dataset.edu; $('edu').onchange(); }); });
+/* 一次只打開一段（舊瀏覽器不支援 details name 時用這段補上） */
+[].forEach.call(document.querySelectorAll('details.acc'),function(d){ d.addEventListener('toggle',function(){
+  if(!d.open) return; [].forEach.call(document.querySelectorAll('details.acc'),function(x){ if(x!==d && x.open) x.open=false; });
+  if(d.getBoundingClientRect().top<0) d.scrollIntoView({behavior:'smooth',block:'start'}); }); });
 setYear('now'); setRole('reg');
 </script>
 
