@@ -110,12 +110,13 @@
   .inner h3{font-size:1rem;margin:0 0 8px}
   .plain{font-size:.88rem;background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:0 0 10px;line-height:1.6}
   #result .big{font-size:1.4rem}
+  .nums.partial .v{color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>公務人員薪資試算</h1>
-  <p class="sub">資料更新至 <b id="dataUpdated">115 年 12 月</b>。俸額依 114.1.1 俸額表（115 年本俸未調），專業加給與主管加給依 115.7.1 新表。每一個數字的來源列在最下面。</p>
+  <p class="sub">資料更新至 <b id="dataUpdated">115 年 12 月</b>，用現行公告金額。每個數字的來源在最下面。</p>
 
 
   <div class="card hero" id="hero">
@@ -1471,13 +1472,15 @@ function renderHero(o,c){
   var B=D.bonus, Ld=ladder(o.grade), idx=stepIndex(o.grade,o.point), top=o.topStep||idx===Ld.length-1;
   var cn = top ? c : calc(ext(o,{point:Ld[Math.min(idx+1,Ld.length-1)]}));
   var bA=rnd(cn.gross*(top?B.Atop:B.A));
-  $('hNet').textContent=fmt(c.net)+' 元';
-  $('hYear').textContent=fmt(c.net*12+c.yearEnd+bA)+' 元';
+  var pre=c.proMissing?'至少 ':'';
+  $('heroNums').classList.toggle('partial',!!c.proMissing);
+  $('hNet').textContent=pre+fmt(c.net)+' 元';
+  $('hYear').textContent=pre+fmt(c.net*12+c.yearEnd+bA)+' 元';
   var pct=Number($('futurePct').value)||0, r=project(o,11,pct)[10];
-  $('hTen').textContent=fmt(r.net)+' 元';
+  $('hTen').textContent=pre+fmt(r.net)+' 元';
   $('hTenNote').textContent='不升官、每年晉一級'+(r.top?'（已到頂）':'')+'、'+(pct?'每年調薪 '+pct+'%（假設）':'不調薪');
   var w=[];
-  if(c.proMissing) w.push('這個職位的專業加給官方沒有公開，上面的數字<b>還沒算專業加給</b>，會比實際少。知道金額的話，到「進階設定 → 加給」填薪資單上的數字。');
+  if(c.proMissing) w.push('這個職位的專業加給官方沒有公開，上面的數字<b>還沒算專業加給</b>，實際會比較多。知道金額的話，到「進階設定 → 加給」填薪資單上的數字。');
   $('heroWarn').innerHTML = w.length ? '<div class="warnbox">'+w.join('<br>')+'</div>' : '';
 }
 (function(){
