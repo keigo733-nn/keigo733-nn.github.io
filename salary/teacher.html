@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公立中小學教師薪資試算｜學士、碩士起薪、導師費、代理教師與實領</title>
+<link rel="canonical" href="https://keigo733-nn.github.io/salary/teacher.html">
+<meta property="og:title" content="公立中小學教師薪資試算｜學士、碩士起薪、導師費、代理教師與實領">
+<meta property="og:description" content="公立國中小、高中教師每月實領試算：薪級、學術研究加給、導師費、兼行政主管加給、地域加給、公保健保退撫、年終與考核獎金，並和代理教師、公務員高考三級比較。">
+<meta property="og:url" content="https://keigo733-nn.github.io/salary/teacher.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="白紙系列">
+<script>window.goatcounter={path:"薪資試算・公立中小學教師"}</script>
+<script data-goatcounter="https://keigo733.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<meta name="description" content="公立國中小、高中教師每月實領試算：薪級、學術研究加給、導師費、兼行政主管加給、地域加給、公保健保退撫、年終與考核獎金，並和代理教師、公務員高考三級比較。">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#5d6575; --line:#e3e6eb;
+    --accent:#2f6fde; --accent-soft:#e8f0fe; --good:#1a8a4a; --warn:#b26a00; --bad:#c23b3b;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14161b; --card:#1d2027; --text:#e8eaef; --muted:#a3a9b6; --line:#2e323b;
+      --accent:#7aa7ff; --accent-soft:#22304a; --good:#5cc98a; --warn:#f0b45a; --bad:#ff8a8a; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    font-size:16px;line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+  h1{font-size:1.45rem;margin:6px 0 2px}
+  .sub{color:var(--muted);font-size:.88rem;margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+  .card h2{font-size:1.08rem;margin:0 0 10px}
+  label{display:block;font-size:.9rem;color:var(--muted);margin:10px 0 4px}
+  select,input[type=number]{width:100%;font-size:1rem;padding:10px;border:1px solid var(--line);
+    border-radius:10px;background:var(--card);color:var(--text)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:480px){ .row{grid-template-columns:1fr} }
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;
+    padding:8px 12px;font-size:.92rem;cursor:pointer}
+  .chip.on,.chip:active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .check{display:flex;align-items:center;gap:8px;margin:10px 0 0;color:var(--text);font-size:.95rem}
+  .check input{width:20px;height:20px}
+  .big{font-size:2rem;font-weight:700;color:var(--good);margin:2px 0}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.96rem}
+  .kv:last-child{border-bottom:none}
+  .kv .v{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .minus .v{color:var(--bad)}
+  .total{font-weight:700}
+  .tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}
+  .tag.est{background:#fff2dc;color:#8a5200}
+  .tag.ok{background:#e3f6ea;color:#16703c}
+  .tag.info{background:var(--accent-soft);color:var(--accent)}
+  @media (prefers-color-scheme: dark){ .tag.est{background:#3b2c12;color:#f0b45a} .tag.ok{background:#173524;color:#5cc98a} }
+  .note{font-size:.84rem;color:var(--muted);margin:8px 0 0}
+  .warnbox{background:#fff6e5;border:1px solid #f1d39b;color:#6b4300;border-radius:10px;padding:10px;font-size:.88rem;margin-top:10px}
+  @media (prefers-color-scheme: dark){ .warnbox{background:#33270f;border-color:#5b4515;color:#f0c98a} }
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cmp > div{border:1px solid var(--line);border-radius:12px;padding:10px}
+  .cmp h3{font-size:.98rem;margin:0 0 6px}
+  details summary{cursor:pointer;color:var(--accent);font-size:.92rem}
+  a{color:var(--accent)}
+  .hidden{display:none}
+  .f{font-size:.76rem;color:var(--muted);margin:-3px 0 6px;line-height:1.4;word-break:break-word}
+  .sec{margin:14px 0 4px;font-weight:700;font-size:.95rem}
+  .tw{overflow-x:auto}
+  small{color:var(--muted)}
+  tr.total td{font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>公立中小學教師薪資試算</h1>
+  <p class="sub">資料版本：115 年 12 月 16 日整理。教師薪級表（114.1.1 起數額，115 年沿用）、115.7.1 學術研究加給、導師職務加給 4,000 元（114.9.1 起）、115 年公保健保費率。116 年為估算。</p>
+
+  <div class="card">
+    <h2>年度</h2>
+    <div class="chips" id="yearChips">
+      <button class="chip on" data-year="now">現行（115 年）<span class="tag ok">已公告</span></button>
+      <button class="chip" data-year="116">116 年<span class="tag est">估算</span></button>
+    </div>
+    <p class="note" id="yearNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>你的身分</h2>
+    <div class="chips" id="roleChips">
+      <button class="chip on" data-role="reg">正式教師</button>
+      <button class="chip" data-role="sub">代理教師（按月）</button>
+      <button class="chip" data-role="hour">鐘點代課</button>
+    </div>
+    <p class="note" id="roleNote"></p>
+  </div>
+
+  <div class="card box" id="box-pay">
+    <h2>學歷與薪級</h2>
+    <div class="row">
+      <div><label for="edu">學歷</label>
+        <select id="edu">
+          <option value="b">學士（190 薪點起敘）</option>
+          <option value="m">碩士（245 薪點起敘）</option>
+          <option value="d">博士（330 薪點起敘）</option>
+        </select></div>
+      <div><label for="point">薪級（薪點）</label><select id="point"></select></div>
+    </div>
+    <p class="note" id="payNote">正式教師每學年成績考核列四條一款或二款，都晉本薪或年功薪一級。可以直接選薪點，或照年資往下選幾級。</p>
+    <label class="check hidden" id="certWrap"><input type="checkbox" id="cert" checked> 具代理科別的合格教師證書（沒有的話，學術研究加給按 8 成）</label>
+  </div>
+
+  <div class="card box" id="box-duty">
+    <h2>職務與地區</h2>
+    <label class="check"><input type="checkbox" id="tutor"> 擔任導師（每月 4,000 元）</label>
+    <div id="dutyWrap">
+      <label for="duty">兼任行政職務</label>
+      <select id="duty">
+        <option value="">不兼行政</option>
+        <option value="leader">組長（依本薪薪點對照職等）</option>
+        <option value="vleader">國中副組長（相當第 5 職等）</option>
+        <option value="es_dir">國小主任（相當第 7 職等）</option>
+        <option value="js_dir">國中主任：未滿 70 班，或本薪 290 薪點以下（相當第 7 職等）</option>
+        <option value="js_dir8">國中主任：70 班以上且本薪 310 薪點以上（相當第 8 職等）</option>
+        <option value="hs_sec">高中科主任（相當第 7 職等）</option>
+        <option value="hs_dir">高中處室主任（相當第 8 職等）</option>
+        <option value="prin9">國中小校長、高中副校長（相當第 9 職等）</option>
+        <option value="hs_prin">高中校長（相當第 10 職等）</option>
+      </select>
+      <div class="row">
+        <div><label for="region">偏遠地區（地域加給）</label>
+          <select id="region">
+            <option value="">一般地區</option>
+            <option value="m1">山僻地區 第一級</option><option value="m2">山僻地區 第二級</option><option value="m3">山僻地區 第三級</option>
+            <option value="h1">高山地區 第一級</option><option value="h2">高山地區 第二級</option><option value="h3">高山地區 第三級</option><option value="h4">高山地區 第四級</option>
+            <option value="i1">離島地區 第一級</option><option value="i2">離島地區 第二級</option><option value="i3">離島地區 第三級</option>
+          </select></div>
+        <div><label for="regionYears">在該地區服務滿幾年</label><input type="number" id="regionYears" value="0" min="0" max="40"></div>
+      </div>
+    </div>
+    <p class="note" id="dutyNote"></p>
+  </div>
+
+  <div class="card box" id="box-ins">
+    <h2>保險與退休</h2>
+    <div class="row">
+      <div id="pensionWrap"><label for="pension">退休制度</label>
+        <select id="pension">
+          <option value="new">112.7.1 以後新進：個人專戶制</option>
+          <option value="old">112.6.30 以前已任職：退撫基金</option>
+        </select></div>
+      <div><label for="deps">健保加保眷屬人數</label>
+        <select id="deps"><option>0</option><option>1</option><option>2</option><option>3</option></select></div>
+      <div id="volWrap"><label for="vol">自願增加提繳（%，0 到 5.25）</label><input type="number" id="vol" value="0" min="0" max="5.25" step="0.25"></div>
+      <div id="meritWrap"><label for="merit">成績考核</label>
+        <select id="merit"><option value="A">四條一款（1 個月）</option><option value="B">四條二款（半個月）</option></select></div>
+      <div id="lpWrap" class="hidden"><label for="lpSelf">勞退自提（%，0 到 6）</label><input type="number" id="lpSelf" value="0" min="0" max="6" step="1"></div>
+      <div id="monthsWrap" class="hidden"><label for="months">一年支薪幾個月（看縣市與聘期）</label><input type="number" id="months" value="12" min="1" max="12"></div>
+    </div>
+  </div>
+
+  <div class="card box hidden" id="box-hour">
+    <h2>鐘點代課</h2>
+    <div class="row">
+      <div><label for="stage">學校</label>
+        <select id="stage"><option value="es">國小（每節 405 元）</option><option value="js">國中（每節 455 元）</option><option value="hs">高中（每節 505 元）</option></select></div>
+      <div><label for="periods">每週幾節</label><input type="number" id="periods" value="10" min="1" max="40"></div>
+    </div>
+    <p class="note">鐘點費依「公立中小學兼任及代課教師鐘點費支給基準表」（114.9.1 起）。月額以每月 4 週估算；實際照上課節數核實發給，國定假日與停課等情形各校處理不同。勞保、健保要看是否符合投保條件，這裡只算應發。</p>
+  </div>
+
+  <div class="card" id="result">
+    <h2>每月實領 <span id="yearTag"></span></h2>
+    <div class="big" id="net"></div>
+    <div id="detail"></div>
+  </div>
+
+  <div class="card" id="growCard">
+    <h2>年資成長（每年晉一級）</h2>
+    <p class="note" id="growNote"></p>
+    <div class="tw" id="grow"></div>
+  </div>
+
+  <div class="card" id="cmpCard">
+    <h2>並排比較</h2>
+    <p class="note">同年度、同眷屬人數、同退休制度。公務員以高考三級薦任第六職等本俸一級（385 俸點）、一般行政專業加給計；代理教師以同一薪點、具合格教師證、聘期 12 個月計。</p>
+    <div class="tw" id="cmp"></div>
+  </div>
+
+  <div class="card">
+    <h2>薪水以外的差別</h2>
+    <p class="note" style="margin-top:0">以下是制度面的事實，沒有好壞評價，給你自己衡量。</p>
+    <div class="kv"><span>寒暑假</span><span></span></div>
+    <div class="f">正式教師寒暑假不必每天到校，但要配合返校、備課、研習與學校活動；公務員沒有寒暑假，照一般休假制度。代理教師寒暑假有沒有薪水，看聘期（例如臺北市為 12 個月完整聘期，其他縣市可能不同）。</div>
+    <div class="kv"><span>工作內容</span><span></span></div>
+    <div class="f">上課節數依各級學校規定，加上備課、批改、班級經營與親師溝通；擔任導師或兼行政會多出不少工作量，也才有導師費或主管加給。</div>
+    <div class="kv"><span>進用方式</span><span></span></div>
+    <div class="f">教師要先取得教師證，再參加各縣市或學校的教師甄選，名額每年依科別與地區變動很大；公務員走國家考試，按考試類科分發。代理教師是一年一聘，隔年要重新甄選。</div>
+    <div class="kv"><span>退休制度</span><span></span></div>
+    <div class="f">112 年 7 月 1 日以後新進的公立學校教師，和新進公務員一樣改為個人專戶制（確定提撥），退休時領個人帳戶累積的本金與收益；之前已任職者仍是退撫基金制度。代理教師適用勞保與勞退新制。</div>
+    <div class="kv"><span>調動</span><span></span></div>
+    <div class="f">教師調校多透過縣市介聘或甄選；公務員可透過調任或商調。偏遠地區學校有地域加給，但通常有服務年限規定。</div>
+  </div>
+
+  <div class="card">
+    <h2>資料來源與版本</h2>
+    <table>
+      <tr><th>項目</th><th>依據</th></tr>
+      <tr><td>本薪、年功薪數額</td><td>公立各級學校專任教師薪級表；全國軍公教員工待遇支給要點簡明表（115.7.1，教育人員欄，數額自 114.1.1 起未變）</td></tr>
+      <tr><td>起敘與薪級上限</td><td>教師待遇條例（學士 190、碩士 245、博士 330 薪點起敘）</td></tr>
+      <tr><td>學術研究加給</td><td>公立中小學教師學術研究加給表（115.7.1 起；行政院 115 年 11 月 20 日核定調增，與公務人員專業加給同步）</td></tr>
+      <tr><td>導師職務加給</td><td>教育部 114 年 12 月公告，自 114.9.1 起每月 4,000 元</td></tr>
+      <tr><td>兼主管職務加給</td><td>公立各級學校校長及教師兼任主管人員主管職務加給表的職等對照，金額用公務人員主管職務加給表（115.7.1）<span class="tag est">推算</span></td></tr>
+      <tr><td>地域加給</td><td>各機關學校公教員工地域加給表（112.9.15 起）；地方政府可另採合理化方案，金額以學校為準</td></tr>
+      <tr><td>年終工作獎金</td><td>115 年軍公教人員年終工作獎金發給注意事項：1.5 個月（本薪＋學術研究加給＋主管加給）</td></tr>
+      <tr><td>成績考核獎金</td><td>公立高級中等以下學校教師成績考核辦法第 4 條、第 17 條（115.10.7 修正）</td></tr>
+      <tr><td>公保費率</td><td>臺灣銀行公保部 115 年費率：個人專戶制初任者 16.33%、退撫基金制度 7.22%，自付 35%</td></tr>
+      <tr><td>退撫提撥</td><td>本薪 × 2 × 15%，自付 35%、政府 65%；個人專戶制自願增提上限 5.25%（教育部個人專戶制問答集）</td></tr>
+      <tr><td>健保</td><td>115 年費率 5.17%、平均眷口 0.56、115 年投保金額分級表</td></tr>
+      <tr><td>代理教師</td><td>中小學代理教師待遇支給基準；中小學兼任代課及代理教師聘任辦法（勞保、健保、勞退）</td></tr>
+      <tr><td>鐘點費</td><td>公立中小學兼任及代課教師鐘點費支給基準表（114.9.1 起）</td></tr>
+    </table>
+    <div class="warnbox">估算的部分：116 年整體加薪 4%（列在 116 年度總預算，立法院還在審）；兼行政的主管加給是依職等對照推算；地域加給在採合理化方案的縣市會不同；學校另發的行政工作獎勵沒有列入。實際金額以學校人事室的薪資單為準。</div>
+  </div>
+</div>
+<script id="core">
+/* ===== 資料 ===== */
+// 俸額表（114.1.1 起，115 年沿用）俸點 → 月支數額
+var PAY = {160:13380,170:13920,180:14460,190:15000,200:15540,210:16090,220:16630,230:17390,240:18160,250:18920,
+  260:19690,270:20460,280:21220,290:21990,300:22750,310:23520,320:24290,330:25050,340:25820,350:26580,360:27350,
+  370:28120,385:29270,400:30410,415:31560,430:32710,445:33860,460:35010,475:36160,490:37310,505:38460,520:39610,
+  535:40760,550:41900,590:44970,610:46500,630:48030,650:49560,670:51100,690:52630,710:54160,730:55690,750:57220,
+  780:59520,790:60290,800:63570};
+
+// 俸表：職等 → 本俸、年功俸俸點
+var SCALE = {
+  '委1':{n:1,b:[160,170,180,190,200,210,220],m:[230,240,250,260,270,280]},
+  '委2':{n:2,b:[230,240,250,260,270],m:[280,290,300,310,320,330]},
+  '委3':{n:3,b:[280,290,300,310,320],m:[330,340,350,360,370,385,400,415]},
+  '委4':{n:4,b:[300,310,320,330,340],m:[350,360,370,385,400,415,430,445]},
+  '委5':{n:5,b:[330,340,350,360,370],m:[385,400,415,430,445,460,475,490,505,520]},
+  '薦6':{n:6,b:[385,400,415,430,445],m:[460,475,490,505,520,535]},
+  '薦7':{n:7,b:[415,430,445,460,475],m:[490,505,520,535,550,590]},
+  '薦8':{n:8,b:[445,460,475,490,505],m:[520,535,550,590,610,630]},
+  '薦9':{n:9,b:[490,505,520,535,550],m:[590,610,630,650,670,690,710]},
+  '簡10':{n:10,b:[590,610,630,650,670],m:[690,710,730,750,780]},
+  '簡11':{n:11,b:[610,630,650,670,690],m:[710,730,750,780,790]},
+  '簡12':{n:12,b:[650,670,690,710,730],m:[750,780,790,800]},
+  '簡13':{n:13,b:[710,730,750],m:[780,790,800]},
+  '簡14':{n:14,b:[800],m:[]}
+};
+var GRADE_NAME = {'委1':'委任第一職等','委2':'委任第二職等','委3':'委任第三職等','委4':'委任第四職等','委5':'委任第五職等',
+  '薦6':'薦任第六職等','薦7':'薦任第七職等','薦8':'薦任第八職等','薦9':'薦任第九職等',
+  '簡10':'簡任第十職等','簡11':'簡任第十一職等','簡12':'簡任第十二職等','簡13':'簡任第十三職等','簡14':'簡任第十四職等'};
+
+// 專業加給（115.7.1 起）
+var PRO = {
+  t2:{1:23500,2:23690,3:23750,4:24110,5:24730,6:27890,7:28830,8:31850,9:32930,10:38660,11:41190,12:45360,13:46660,14:49640},
+  t7:{1:23500,2:23690,3:25450,4:25900,5:27000,6:29750,7:30730,8:33130,9:34240,10:40640,11:43130,12:47260,13:48410,14:51590}
+};
+// 主管職務加給（115.7.1 起）
+var CHIEF = {5:6320,6:6870,7:7930,8:9750,9:12010,10:15510,11:21710,12:32410,13:35730,14:43630};
+
+// 健保投保金額分級（115 年）與每人自付（30%）
+var NHI_G = [29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600,53000,55400,57800,60800,
+  63800,66800,69800,72800,76500,80200,83900,87600,92100,96600,101100,105600,110100,115500,120900,126300,131700,137100,
+  142500,147900,150000,156400,162800,169200,175600,182000,189500,197000,204500,212000,219500,228200,236900,245600,254300,
+  263000,273000,283000,293000,303000,313000];
+var NHI_P = [458,470,493,516,540,563,592,622,651,681,710,748,785,822,859,896,943,990,1036,1083,1129,1187,1244,1301,1359,
+  1428,1498,1568,1638,1708,1791,1875,1959,2043,2126,2210,2294,2327,2426,2525,2624,2724,2823,2939,3055,3172,3288,3404,3539,
+  3674,3809,3944,4079,4234,4389,4544,4700,4855];
+
+// 勞保投保薪資分級
+var LI_115 = [29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800];
+var LI_116 = [30900,31800,33300,34800,36300,38200,40100,42000,43900,45800];
+// 勞退月提繳工資（全時勞工適用部分）：29,500 起與健保級距相同，最高 150,000
+var LP_115 = NHI_G.filter(function(g){return g<=150000;});
+
+/* ===== 計算 ===== */
+// 先修掉浮點誤差（例如 2374.75 被存成 2374.7499…）再四捨五入
+function rnd(x){ return Math.round(Math.round(x*1e6)/1e6); }
+function ceil10(x){ return Math.ceil(Math.round(x*100)/100/10)*10; }
+function nf(x){ return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function pc(r){ return (Math.round(r*1e6)/1e4)+'%'; }
+// 俸點換算（俸額表分段單價），表內俸點直接查表
+function payOfPoint(p){
+  if(PAY[p]) return PAY[p];
+  var s=0, r=p;
+  s += Math.min(r,160)*83.6;
+  if(r>160) s += (Math.min(r,220)-160)*54.1;
+  if(r>220) s += (Math.min(r,790)-220)*76.6;
+  if(r>790) s += (r-790)*327.7;
+  return ceil10(s);
+}
+function raise(x, r){ return r ? ceil10(x*(1+r)) : x; }
+
+var NHI_RATE=0.0517, NHI_AVG=1.56; // 115 年費率、平均眷口數 0.56（113.1.1 起）
+function nhiTable(year){
+  if(year==='116'){ // 估算：第 1 級隨最低工資調為 30,900
+    var g=[30900], p=[rnd(30900*NHI_RATE*0.3)];
+    for(var i=0;i<NHI_G.length;i++){ if(NHI_G[i]>30900){ g.push(NHI_G[i]); p.push(NHI_P[i]); } }
+    return {g:g,p:p};
+  }
+  return {g:NHI_G,p:NHI_P};
+}
+function pick(g, w){ var i=0; while(i<g.length-1 && g[i]<w) i++; return g[i]; }
+function nhiSelf(amount, deps, year){
+  var t=nhiTable(year), i=0;
+  while(i<t.g.length-1 && t.g[i]<amount) i++;
+  return {grade:t.g[i], per:t.p[i], total:t.p[i]*(1+Math.min(deps,3))};
+}
+function laborGrade(w, year){ return pick(year==='116'?LI_116:LI_115, w); }
+// 職災保險投保薪資：第 1 級同勞保，最高 72,800（與健保分級相同的級距）
+function occGrade(w, year){
+  var g=nhiTable(year).g.filter(function(x){return x<=72800;});
+  return pick(g, w);
+}
+function laborPensionGrade(w, year){
+  var g=nhiTable(year).g.filter(function(x){return x<=150000;});
+  return pick(g, w);
+}
+
+/* opts: {grade, point, pro:'t2'|'t7'|'custom', proCustom, chief, seniorHalf, region, deps,
+          pension:'old'|'newF'|'newA', vol, year:'now'|'116'|'custom', customPct, topStep} */
+function calc(o){
+  var r = (o.rOverride!==undefined) ? o.rOverride : yearRate(o);
+  var n = SCALE[o.grade].n;
+  var base0 = payOfPoint(o.point);
+  var pro0 = o.pro==='custom' ? (Number(o.proCustom)||0) : PRO[o.pro][n];
+  var chief0 = 0;
+  if(CHIEF[n]){
+    if(o.chief) chief0 = CHIEF[n];
+    else if(n>=10 && o.seniorHalf>0) chief0 = rnd(CHIEF[n]*o.seniorHalf);
+  }
+  var base = raise(base0,r), pro = raise(pro0,r), chief = raise(chief0,r);
+  var region = Number(o.region)||0;
+  var gross = base+pro+chief+region;
+  var deps = Math.min(Number(o.deps)||0,3);
+
+  // 公保：全月保費 = 本俸 × 費率（四捨五入），自付 35%，其餘政府
+  var rate = o.pension==='old'?0.0722:(o.pension==='newA'?0.1564:0.1633);
+  var gpTotal = rnd(base*rate), gp = rnd(gpTotal*0.35), gpGov = gpTotal-gp;
+  // 退撫：本俸 × 2 × 15%，自付 35%，政府 65%
+  var pfTotal = rnd(base*2*0.15), pf = rnd(pfTotal*0.35), pfGov = pfTotal-pf;
+  var volPct = (o.pension!=='old') ? Math.min(Math.max(Number(o.vol)||0,0),5.25) : 0;
+  var vol = volPct ? rnd(base*2*volPct/100) : 0;
+  // 健保：投保金額 = 俸給總額（本俸＋各項加給），自付 30%，機關 70% × 平均眷口
+  var nh = nhiSelf(gross, deps, o.year==='116'?'116':'115');
+  var nhGov = rnd(nh.grade*NHI_RATE*0.7*NHI_AVG);
+  var deduct = gp+pf+vol+nh.total, net = gross-deduct;
+
+  var bonusBase = base+pro+chief;            // 年終：不含地域加給
+  var yearEnd = rnd(bonusBase*1.5);
+  var meritA = rnd(gross*(o.topStep?2:1));   // 考績：俸給總額，含地域加給
+  var meritB = rnd(gross*(o.topStep?1.5:0.5));
+  var personal = o.pension!=='old';
+  var totalComp = net + pf + vol + pfGov;
+  var govCost = gpGov + pfGov + nhGov;
+
+  var F = {
+    gongbao: nf(base)+' × '+pc(rate)+' = '+nf(gpTotal)+'，自付 35% = '+nf(gp),
+    gongbaoGov: nf(gpTotal)+' − 自付 '+nf(gp)+' = '+nf(gpGov),
+    nhi: '投保 '+nf(nh.grade)+' × 5.17% × 30% = '+nf(nh.per)+(deps?'，× '+(1+deps)+' 人 = '+nf(nh.total):''),
+    nhiGov: '投保 '+nf(nh.grade)+' × 5.17% × 70% × 1.56 = '+nf(nhGov),
+    pension: nf(base)+' × 2 × 15% = '+nf(pfTotal)+'，自付 35% = '+nf(pf),
+    pensionGov: nf(pfTotal)+' − 自付 '+nf(pf)+' = '+nf(pfGov),
+    vol: nf(base)+' × 2 × '+volPct+'% = '+nf(vol),
+    yearEnd: '（本俸 '+nf(base)+' ＋ 專業 '+nf(pro)+(chief?' ＋ 主管 '+nf(chief):'')+'）× 1.5 = '+nf(yearEnd),
+    merit: '俸給總額 '+nf(gross)+' × '+(o.topStep?'2 / 1.5':'1 / 0.5')
+  };
+  return {
+    r:r, base:base, pro:pro, chief:chief, region:region, gross:gross, deps:deps,
+    gongbao:gp, gongbaoTotal:gpTotal, gongbaoGov:gpGov, gongbaoRate:rate,
+    pension:pf, pensionTotal:pfTotal, pensionGov:pfGov, vol:vol, volPct:volPct,
+    nhi:nh.total, nhiGrade:nh.grade, nhiPer:nh.per, nhiGov:nhGov,
+    deduct:deduct, net:net, personal:personal,
+    totalComp:totalComp, govCost:govCost, employerCost:gross+govCost,
+    yearEnd:yearEnd, bonusBase:bonusBase, meritA:meritA, meritB:meritB, F:F
+  };
+}
+function yearRate(o){ return o.year==='116' ? 0.04 : (o.year==='custom' ? (Number(o.customPct)||0)/100 : 0); }
+function ext(a,b){ var o={},k; for(k in a) o[k]=a[k]; for(k in b) o[k]=b[k]; return o; }
+function ladder(grade){ var s=SCALE[grade]; return s.b.concat(s.m); }
+function stepIndex(grade, point){
+  var L=ladder(grade), i=L.indexOf(Number(point)); if(i>=0) return i;
+  for(i=L.length-1;i>=0;i--) if(L[i]<=point) return i; return 0;
+}
+function stepName(grade, i){ var s=SCALE[grade]; return i<s.b.length ? '本俸'+(i+1)+'級' : '年功俸'+(i-s.b.length+1)+'級'; }
+/* 逐年試算：甲、乙等每年都晉一級（考績法§7），差在考績獎金；pct = 之後每年調薪 % */
+function project(o, years, pct){
+  var L=ladder(o.grade), i0=stepIndex(o.grade,o.point), r0=yearRate(o), g=1+(Number(pct)||0)/100;
+  var rows=[], cumA=0, cumB=0;
+  for(var t=0;t<years;t++){
+    var i=Math.min(i0+t,L.length-1), j=Math.min(i0+t+1,L.length-1), top=(i===L.length-1);
+    var c=calc(ext(o,{point:L[i], rOverride:(1+r0)*Math.pow(g,t)-1}));
+    var cn=calc(ext(o,{point:L[j], rOverride:(1+r0)*Math.pow(g,t+1)-1})); // 次年 1/1 俸給總額
+    var base=c.gross*12+c.yearEnd;
+    var A=base+rnd(cn.gross*(top?2:1)), B=base+rnd(cn.gross*(top?1.5:0.5));
+    cumA+=A; cumB+=B;
+    rows.push({year:t+1, point:L[i], name:stepName(o.grade,i), top:top, gross:c.gross, net:c.net, A:A, B:B, cumA:cumA, cumB:cumB});
+  }
+  return rows;
+}
+function toTop(grade, o){
+  var L=ladder(grade), fix={grade:grade, chief:false, seniorHalf:0, pro:'t2', region:0, topStep:true};
+  var s=calc(ext(o,ext(fix,{point:L[0]}))), c=calc(ext(o,ext(fix,{point:L[L.length-1]})));
+  return {steps:L.length-1, start:s.gross, name:stepName(grade,L.length-1), point:L[L.length-1], gross:c.gross, net:c.net,
+    A:c.gross*12+c.yearEnd+rnd(c.gross*2), B:c.gross*12+c.yearEnd+rnd(c.gross*1.5)};
+}
+/* 一般受僱勞工（全時、適用勞退新制）*/
+function calcLabor(w, deps, selfPct, year, occPct){
+  var y = year==='116'?'116':'115';
+  var d = Math.min(Number(deps)||0,3);
+  var nr = y==='116'?0.12:0.115;            // 普通事故（已扣除就保 1%）
+  var g = laborGrade(w,y);
+  var liN=rnd(g*nr*0.2), liE=rnd(g*0.01*0.2), li=liN+liE;
+  var empN=rnd(g*nr*0.7), empE=rnd(g*0.01*0.7);
+  var oR = (occPct===undefined||occPct===''||isNaN(Number(occPct))) ? 0.18 : Number(occPct);
+  var og = occGrade(w,y), occ=rnd(og*oR/100);
+  var arrears = rnd(g*0.00025);
+  var nh = nhiSelf(w, d, y), nhEmp = rnd(nh.grade*NHI_RATE*0.6*NHI_AVG);
+  var lpg = laborPensionGrade(w,y);
+  var sp = Math.min(Math.max(Number(selfPct)||0,0),6);
+  var selfP = rnd(lpg*sp/100), employer6 = rnd(lpg*0.06);
+  var net = w-li-nh.total-selfP;
+  var empTotal = empN+empE+occ+arrears+nhEmp+employer6;
+  var F = {
+    li: '投保 '+nf(g)+' × '+pc(nr)+' × 20% = '+nf(liN)+'；就保 '+nf(g)+' × 1% × 20% = '+nf(liE),
+    nhi: '投保 '+nf(nh.grade)+' × 5.17% × 30% = '+nf(nh.total/(1+d))+(d?'，× '+(1+d)+' 人 = '+nf(nh.total):''),
+    selfP: '提繳工資 '+nf(lpg)+' × '+sp+'% = '+nf(selfP),
+    empN: nf(g)+' × '+pc(nr)+' × 70% = '+nf(empN),
+    empE: nf(g)+' × 1% × 70% = '+nf(empE),
+    occ: '職災投保 '+nf(og)+' × '+oR+'% × 100% = '+nf(occ),
+    arrears: nf(g)+' × 0.025% = '+nf(arrears),
+    nhEmp: '投保 '+nf(nh.grade)+' × 5.17% × 60% × 1.56 = '+nf(nhEmp),
+    employer6: '提繳工資 '+nf(lpg)+' × 6% = '+nf(employer6)
+  };
+  return {wage:w, li:li, liN:liN, liE:liE, liGrade:g, liRate:nr, nhi:nh.total, nhiGrade:nh.grade,
+    lpGrade:lpg, employer6:employer6, selfP:selfP, empN:empN, empE:empE, occ:occ, occGrade:og, occRate:oR,
+    arrears:arrears, nhEmp:nhEmp, empTotal:empTotal, net:net,
+    totalComp:net+selfP+employer6, employerCost:w+empTotal, F:F};
+}
+if(typeof module!=='undefined'){ module.exports={calc:calc,calcLabor:calcLabor,payOfPoint:payOfPoint,SCALE:SCALE,rnd:rnd,project:project,toTop:toTop}; }
+</script>
+<script id="teacher">
+/* ===== 教師資料 ===== */
+// 教師薪點 → 月支數額（114.1.1 起，115 年沿用）
+var TPAY = {120:19690,130:20460,140:21220,150:21990,160:22750,170:23520,180:24290,190:25050,200:25820,210:26580,
+  220:27350,230:28120,245:29270,260:30410,275:31560,290:32710,310:33860,330:35010,350:36160,370:37310,390:38460,
+  410:39610,430:40760,450:41900,475:44970,500:46500,525:48030,550:49560,575:51100,600:52630,625:54160,650:55690,
+  680:57220,710:59520,740:60290,770:63570};
+var TSTEPS = [160,170,180,190,200,210,220,230,245,260,275,290,310,330,350,370,390,410,430,450,475,500,525,550,575,600,625,650,680];
+var EDU = { b:{name:'學士',start:190,baseMax:450,max:625}, m:{name:'碩士',start:245,baseMax:525,max:650}, d:{name:'博士',start:330,baseMax:550,max:680} };
+// 學術研究加給（115.7.1 起）
+function academic(p){ return p>=475?37780 : p>=350?32140 : p>=245?28560 : 25080; }
+var TUTOR = 4000;
+var HOUR_FEE = {es:405, js:455, hs:505};
+// 地域加給（112.9.15 起）：基本數額，年資加成每滿一年加本薪 2%，有上限
+var REGION = {
+  m1:{n:'山僻地區第一級',a:3090,max:0.10}, m2:{n:'山僻地區第二級',a:4120,max:0.20}, m3:{n:'山僻地區第三級',a:6180,max:0.30},
+  h1:{n:'高山地區第一級',a:1030,max:0.10}, h2:{n:'高山地區第二級',a:2060,max:0.10}, h3:{n:'高山地區第三級',a:4120,max:0.20}, h4:{n:'高山地區第四級',a:8240,max:0.30},
+  i1:{n:'離島地區第一級',a:7700,max:0.10}, i2:{n:'離島地區第二級',a:8730,max:0.20}, i3:{n:'離島地區第三級',a:9790,max:0.30}
+};
+function dutyGrade(duty, p){
+  if(!duty) return 0;
+  if(duty==='leader') return p>=290?7 : p>=245?6 : 5;
+  return {vleader:5, es_dir:7, js_dir:7, js_dir8:8, hs_sec:7, hs_dir:8, prin9:9, hs_prin:10}[duty]||0;
+}
+function tLadder(edu){ var e=EDU[edu]; return TSTEPS.filter(function(p){return p>=e.start && p<=e.max;}); }
+function tStepName(edu, p){
+  var e=EDU[edu], L=tLadder(edu), i=L.indexOf(p);
+  if(p<=e.baseMax) return '本薪第 '+(i+1)+' 級';
+  return '年功薪第 '+(i-L.indexOf(e.baseMax))+' 級';
+}
+
+/* 正式教師／代理教師 o:{role:'reg'|'sub', edu, point, tutor, duty, region, regionYears, pension:'new'|'old', vol, deps,
+   merit:'A'|'B', year, cert, lpSelf, months, baseOverride, acadOverride} */
+function calcT(o){
+  var r = (o.rOverride!==undefined) ? o.rOverride : yearRate(o);
+  var p = Number(o.point), y = o.year==='116'?'116':'115';
+  var base = o.baseOverride || raise(TPAY[p], r);
+  var acad0 = o.acadOverride || raise(academic(p), r);
+  var acad = (o.role==='sub' && !o.cert) ? rnd(acad0*0.8) : acad0;
+  var tutor = o.tutor ? TUTOR : 0;
+  var cg = o.role==='reg' ? dutyGrade(o.duty, p) : 0;
+  var chief = cg ? raise(CHIEF[cg], r) : 0;
+  var reg = (o.role==='reg' && o.region && REGION[o.region]) ? REGION[o.region] : null;
+  var regAdd = reg ? rnd(base*Math.min(0.02*(Number(o.regionYears)||0), reg.max)) : 0;
+  var region = reg ? reg.a + regAdd : 0;
+  var gross = base+acad+tutor+chief+region;
+  var deps = Math.min(Number(o.deps)||0,3);
+  var E = { r:r, point:p, base:base, acad:acad, acad0:acad0, tutor:tutor, chief:chief, chiefGrade:cg, region:region, regionBase:reg?reg.a:0, regAdd:regAdd,
+    regionName:reg?reg.n:'', gross:gross, deps:deps, F:{} };
+  E.yearEnd = rnd((base+acad+chief)*1.5);
+  E.F.yearEnd = '（本薪 '+nf(base)+' ＋ 學術研究 '+nf(acad)+(chief?' ＋ 主管 '+nf(chief):'')+'）× 1.5 = '+nf(E.yearEnd);
+  if(reg) E.F.region = '基本數額 '+nf(reg.a)+(regAdd?' ＋ 本薪 '+nf(base)+' × '+Math.round(Math.min(0.02*(Number(o.regionYears)||0),reg.max)*100)+'% = '+nf(region):'');
+  if(o.role==='sub'){
+    var L = calcLabor(gross, deps, o.lpSelf, y);
+    var months = Math.min(Math.max(Number(o.months)||12,1),12);
+    E.labor=L; E.months=months;
+    E.deduct = L.li+L.nhi+L.selfP; E.net = L.net;
+    E.yearEnd = rnd(E.yearEnd*months/12);
+    E.F.yearEnd += (months<12?'，× '+months+'/12 = '+nf(E.yearEnd):'');
+    E.annual = gross*months + E.yearEnd;
+    E.F.annual = '月薪 '+nf(gross)+' × '+months+' 個月 ＋ 年終 '+nf(E.yearEnd);
+    E.employerCost = gross+L.empTotal;
+    return E;
+  }
+  var rate = o.pension==='old'?0.0722:0.1633;
+  var gpTotal = rnd(base*rate), gp = rnd(gpTotal*0.35), gpGov = gpTotal-gp;
+  var pfTotal = rnd(base*2*0.15), pf = rnd(pfTotal*0.35), pfGov = pfTotal-pf;
+  var volPct = o.pension!=='old' ? Math.min(Math.max(Number(o.vol)||0,0),5.25) : 0;
+  var vol = volPct ? rnd(base*2*volPct/100) : 0;
+  var nh = nhiSelf(gross, deps, y), nhGov = rnd(nh.grade*NHI_RATE*0.7*NHI_AVG);
+  var top = p===EDU[o.edu||'b'].max;
+  var mA = top?2:1, mB = top?1.5:0.5, m = o.merit==='B'?mB:mA;
+  E.merit = rnd(gross*m); E.meritMonths = m; E.top = top;
+  E.F.merit = '薪給總額 '+nf(gross)+' × '+m+' 個月';
+  E.gongbao=gp; E.gongbaoTotal=gpTotal; E.gongbaoGov=gpGov; E.gongbaoRate=rate;
+  E.pension=pf; E.pensionTotal=pfTotal; E.pensionGov=pfGov; E.vol=vol; E.volPct=volPct;
+  E.nhi=nh.total; E.nhiGrade=nh.grade; E.nhiPer=nh.per; E.nhiGov=nhGov;
+  E.deduct = gp+pf+vol+nh.total; E.net = gross-E.deduct;
+  E.annual = gross*12 + E.yearEnd + E.merit;
+  E.F.annual = '月薪 '+nf(gross)+' × 12 ＋ 年終 '+nf(E.yearEnd)+' ＋ 考核 '+nf(E.merit);
+  E.govCost = gpGov+pfGov+nhGov; E.employerCost = gross+E.govCost;
+  E.totalComp = E.net+pf+vol+pfGov;
+  E.F.gongbao = nf(base)+' × '+pc(rate)+' = '+nf(gpTotal)+'，自付 35% = '+nf(gp);
+  E.F.gongbaoGov = nf(gpTotal)+' − 自付 '+nf(gp)+' = '+nf(gpGov);
+  E.F.pension = nf(base)+' × 2 × 15% = '+nf(pfTotal)+'，自付 35% = '+nf(pf);
+  E.F.pensionGov = nf(pfTotal)+' − 自付 '+nf(pf)+' = '+nf(pfGov);
+  E.F.vol = nf(base)+' × 2 × '+volPct+'% = '+nf(vol);
+  E.F.nhi = '投保 '+nf(nh.grade)+' × 5.17% × 30% = '+nf(nh.per)+(deps?'，× '+(1+deps)+' 人 = '+nf(nh.total):'');
+  E.F.nhiGov = '投保 '+nf(nh.grade)+' × 5.17% × 70% × 1.56 = '+nf(nhGov);
+  return E;
+}
+/* 年資成長：每年晉一級直到年功最高；考核獎金用次學年度 8/1 的薪給總額 */
+function tProject(o, pct){
+  var L=tLadder(o.edu), i0=Math.max(L.indexOf(Number(o.point)),0), r0=yearRate(o), g=1+(Number(pct)||0)/100, rows=[], cum=0;
+  var n = L.length-i0+2;
+  for(var t=0;t<n;t++){
+    var i=Math.min(i0+t,L.length-1), j=Math.min(i0+t+1,L.length-1);
+    var c=calcT(ext(o,{point:L[i], rOverride:(1+r0)*Math.pow(g,t)-1}));
+    var cn=calcT(ext(o,{point:L[j], rOverride:(1+r0)*Math.pow(g,t+1)-1}));
+    var top=(j===L.length-1), m=o.merit==='B'?(top?1.5:0.5):(top?2:1);
+    var annual=c.gross*12+c.yearEnd+rnd(cn.gross*m);
+    cum+=annual;
+    rows.push({year:t+1, point:L[i], name:tStepName(o.edu,L[i]), gross:c.gross, net:c.net, annual:annual, cum:cum, top:i===L.length-1});
+  }
+  return rows;
+}
+function calcHour(stage, periods, year){
+  var r = year==='116'?0.04:0, fee = HOUR_FEE[stage];
+  var week = fee*periods, month = week*4;
+  return {fee:fee, week:week, month:month, r:r};
+}
+if(typeof module!=='undefined'){ module.exports.calcT=calcT; module.exports.tProject=tProject; module.exports.tLadder=tLadder; module.exports.calcHour=calcHour; module.exports.academic=academic; }
+</script>
+<script>
+var S = {year:'now', role:'reg'};
+function $(id){ return document.getElementById(id); }
+function kv(label,val,cls,f){ return '<div class="kv '+(cls||'')+'"><span>'+label+'</span><span class="v">'+val+'</span></div>'+(f?'<div class="f">'+f+'</div>':''); }
+function fillPoints(){
+  var edu=$('edu').value, cur=Number($('point').value), sub=S.role==='sub';
+  var L = sub ? TSTEPS.filter(function(p){return p<=EDU[edu].max;}) : tLadder(edu);
+  if(L.indexOf(cur)<0) cur = sub ? EDU[edu].start : L[0];
+  $('point').innerHTML = L.map(function(p,k){
+    var nm = sub ? (p<EDU[edu].start?'低於起敘':(p<=EDU[edu].baseMax?'本薪':'年功薪')) : tStepName(edu,p)+'，第 '+(k+1)+' 年';
+    return '<option value="'+p+'"'+(p===cur?' selected':'')+'>'+p+' 薪點（'+nm+'）</option>';
+  }).join('');
+}
+function input(){
+  return {role:S.role, year:S.year, edu:$('edu').value, point:Number($('point').value), tutor:$('tutor').checked,
+    duty:$('duty').value, region:$('region').value, regionYears:$('regionYears').value, pension:$('pension').value,
+    vol:$('vol').value, deps:$('deps').value, merit:$('merit').value, cert:$('cert').checked, lpSelf:$('lpSelf').value, months:$('months').value};
+}
+function show(id, on){ $(id).classList.toggle('hidden', !on); }
+function tag(){ return S.year==='116'?'<span class="tag est">116 年估算</span>':'<span class="tag ok">115 年現行</span>'; }
+function render(){
+  var o=input(), h='';
+  $('yearTag').innerHTML = tag();
+  if(S.role==='hour'){
+    var H=calcHour($('stage').value, Number($('periods').value)||0, S.year);
+    $('net').textContent = nf(H.month)+' 元（應發）';
+    h += kv('每節鐘點費', nf(H.fee)) + kv('每週', nf(H.week), '', nf(H.fee)+' × '+(Number($('periods').value)||0)+' 節');
+    h += kv('每月（以 4 週估）', nf(H.month), 'total', '每週 '+nf(H.week)+' × 4');
+    h += '<p class="note">鐘點費是另外的支給基準，116 年沒有隨待遇調整就不會變，這裡兩個年度用同一個數字。</p>';
+    $('detail').innerHTML = h; $('growCard').classList.add('hidden'); $('cmpCard').classList.add('hidden'); return;
+  }
+  $('growCard').classList.toggle('hidden', S.role!=='reg'); $('cmpCard').classList.remove('hidden');
+  var E=calcT(o);
+  $('net').textContent = nf(E.net)+' 元';
+  h += '<div class="sec">應發</div>';
+  h += kv('本薪（'+E.point+' 薪點）', nf(E.base));
+  h += kv('學術研究加給', nf(E.acad), '', (S.role==='sub'&&!o.cert)?'沒有該科合格教師證：'+nf(E.acad0)+' × 80% = '+nf(E.acad):'');
+  if(E.tutor) h += kv('導師職務加給', nf(E.tutor));
+  if(E.chief) h += kv('主管職務加給（相當第 '+E.chiefGrade+' 職等）', nf(E.chief), '', '依職等對照推算');
+  if(E.region) h += kv('地域加給（'+E.regionName+'）', nf(E.region), '', E.F.region);
+  h += kv('每月應發', nf(E.gross), 'total');
+  h += '<div class="sec">扣款</div>';
+  if(S.role==='reg'){
+    h += kv('公保', '−'+nf(E.gongbao), 'minus', E.F.gongbao);
+    h += kv(o.pension==='old'?'退撫基金':'個人專戶提繳', '−'+nf(E.pension), 'minus', E.F.pension);
+    if(E.vol) h += kv('自願增加提繳', '−'+nf(E.vol), 'minus', E.F.vol);
+    h += kv('健保', '−'+nf(E.nhi), 'minus', E.F.nhi);
+  } else {
+    var L=E.labor;
+    h += kv('勞保（含就保）', '−'+nf(L.li), 'minus', L.F.li);
+    h += kv('健保', '−'+nf(L.nhi), 'minus', L.F.nhi);
+    if(L.selfP) h += kv('勞退自提', '−'+nf(L.selfP), 'minus', L.F.selfP);
+  }
+  h += kv('扣款合計', '−'+nf(E.deduct), 'minus total');
+  h += kv('每月實領', nf(E.net), 'total');
+  h += '<p class="note">所得稅依個人狀況不同，沒有列入。'+(E.tutor?'導師費免納所得稅。':'')+'</p>';
+  h += '<div class="sec">政府（學校）負擔</div>';
+  if(S.role==='reg'){
+    h += kv('公保 65%', nf(E.gongbaoGov), '', E.F.gongbaoGov);
+    h += kv(o.pension==='old'?'退撫基金 65%':'個人專戶 65%（雇主提繳，進你的帳戶）', nf(E.pensionGov), '', E.F.pensionGov);
+    h += kv('健保', nf(E.nhiGov), '', E.F.nhiGov);
+    h += kv('每月總人事成本', nf(E.employerCost), 'total', '應發 '+nf(E.gross)+' ＋ 負擔 '+nf(E.govCost));
+  } else {
+    var L2=E.labor;
+    h += kv('勞保（含就保）', nf(L2.empN+L2.empE), '', L2.F.empN+'；'+L2.F.empE);
+    h += kv('職災保險', nf(L2.occ), '', L2.F.occ);
+    h += kv('健保（以 60% 估）', nf(L2.nhEmp), '', L2.F.nhEmp);
+    h += kv('勞退 6%', nf(L2.employer6), '', L2.F.employer6);
+    h += kv('每月總人事成本', nf(E.employerCost), 'total');
+  }
+  h += '<div class="sec">獎金與一年收入</div>';
+  h += kv('年終工作獎金', nf(E.yearEnd), '', E.F.yearEnd+'（不含導師費、地域加給）');
+  if(S.role==='reg') h += kv('成績考核獎金', nf(E.merit), '', E.F.merit+'（含導師費、地域加給；'+(E.top?'已在年功薪最高級，':'')+'實際用次學年度 8 月 1 日的薪級算）');
+  h += kv('一年應發合計', nf(E.annual), 'total', E.F.annual);
+  $('detail').innerHTML = h;
+  if(S.role==='reg') renderGrow(o);
+  renderCmp(o, E);
+}
+function renderGrow(o){
+  var rows=tProject(o, 0), last=rows[rows.length-1], L=tLadder(o.edu), i0=L.indexOf(o.point);
+  $('growNote').textContent = '從目前的薪級起，每年考核晉一級，再過 '+(L.length-1-i0)+' 年到'+EDU[o.edu].name+'年功薪最高的 '+EDU[o.edu].max+' 薪點。之後不再晉級，考核獎金'+(o.merit==='B'?'改發 1.5 個月':'改發 2 個月')+'。金額不含之後的調薪。';
+  var t='<table><tr><th>第幾年</th><th>薪級</th><th class="n">月應發</th><th class="n">月實領</th><th class="n">一年收入</th><th class="n">累計</th></tr>';
+  rows.forEach(function(r){ t+='<tr'+(r.top?' class="total"':'')+'><td>'+r.year+'</td><td>'+r.point+'<br><small>'+r.name+'</small></td><td class="n">'+nf(r.gross)+'</td><td class="n">'+nf(r.net)+'</td><td class="n">'+nf(r.annual)+'</td><td class="n">'+nf(r.cum)+'</td></tr>'; });
+  $('grow').innerHTML = t+'</table>';
+}
+function renderCmp(o, E){
+  var reg = S.role==='reg' ? E : calcT(ext(o,{role:'reg', tutor:false, duty:'', region:''}));
+  var sub = calcT(ext(o,{role:'sub', cert:true, months:12, tutor:false, duty:'', region:''}));
+  var gov = calc({grade:'薦6', point:385, pro:'t2', chief:false, seniorHalf:0, region:0, deps:o.deps,
+    pension:o.pension==='old'?'old':'newF', vol:0, year:S.year, topStep:false});
+  var govAnnual = gov.gross*12+gov.yearEnd+gov.meritA;
+  var cols=[['正式教師', reg.gross, reg.net, reg.yearEnd, reg.annual],
+            ['代理教師', sub.gross, sub.net, sub.yearEnd, sub.annual],
+            ['公務員高考三級', gov.gross, gov.net, gov.yearEnd, govAnnual]];
+  var t='<table><tr><th></th>'+cols.map(function(c){return '<th class="n">'+c[0]+'</th>';}).join('')+'</tr>';
+  [['月應發',1],['月實領',2],['年終',3],['一年合計',4]].forEach(function(row){
+    t+='<tr><td>'+row[0]+'</td>'+cols.map(function(c){return '<td class="n">'+nf(c[row[1]])+'</td>';}).join('')+'</tr>';
+  });
+  t+='</table><p class="note">正式教師欄用你選的薪點與職務'+(S.role==='reg'?'':'（不含導師、行政與地域加給）')+'，一年合計含考核獎金一個月；公務員一年合計含考績甲等獎金一個月；代理教師沒有考核獎金，年終按在職月數。</p>';
+  $('cmp').innerHTML = t;
+}
+function setRole(r){
+  S.role=r;
+  document.querySelectorAll('#roleChips .chip').forEach(function(b){ b.classList.toggle('on', b.dataset.role===r); });
+  var reg=r==='reg', sub=r==='sub', hour=r==='hour';
+  show('box-pay', !hour); show('box-duty', !hour); show('box-ins', !hour); show('box-hour', hour);
+  show('certWrap', sub); show('dutyWrap', reg); show('pensionWrap', reg); show('volWrap', reg); show('meritWrap', reg);
+  show('lpWrap', sub); show('monthsWrap', sub);
+  $('roleNote').textContent = reg ? '公立國中小與高中的專任教師，適用公保與退撫（112.7.1 以後新進為個人專戶制）。'
+    : sub ? '代理教師按月支薪，本薪與學術研究加給比照專任教師；沒有該科合格教師證的，學術研究加給按 8 成。保險是勞保、健保，學校提繳勞退 6%。起敘薪點各縣市規定不同（例如沒有教師證的從 170 或 180 薪點起），請選你聘約上的薪點。原則上不擔任導師，主管機關核准的才有導師費。'
+    : '鐘點代課照實際上課節數支給。';
+  $('dutyNote').textContent = '兼行政的主管加給依教師職務對照公務人員職等，金額用 115.7.1 主管職務加給表推算。另外 114 學年起學校對兼行政教師的工作獎勵依學校規模不同，這裡沒有列入。地域加給在採合理化方案的縣市金額會不同。';
+  fillPoints(); render();
+}
+function setYear(y){
+  S.year=y;
+  document.querySelectorAll('#yearChips .chip').forEach(function(b){ b.classList.toggle('on', b.dataset.year===y); });
+  $('yearNote').textContent = y==='116' ? '116 年估算：本薪、學術研究加給、主管加給各加 4%，個位數進位到十位。這是行政院列入 116 年度總預算的調幅，立法院還在審查，通過前都只是估計。導師費、地域加給、鐘點費不在調幅內，維持原數。'
+    : '115 年 7 月 1 日起學術研究加給調增 2,000 元，12 月補發。本薪 115 年沒有調整。';
+  render();
+}
+document.querySelectorAll('#roleChips .chip').forEach(function(b){ b.onclick=function(){ setRole(b.dataset.role); }; });
+document.querySelectorAll('#yearChips .chip').forEach(function(b){ b.onclick=function(){ setYear(b.dataset.year); }; });
+$('edu').onchange=function(){ $('point').value=''; fillPoints(); render(); };
+['point','tutor','duty','region','regionYears','pension','vol','deps','merit','cert','lpSelf','months','stage','periods'].forEach(function(id){
+  $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+setYear('now'); setRole('reg');
+</script>
+
+<nav id="bzSalaryNav" style="max-width:760px;margin:28px auto 40px;padding:16px 18px 0;border-top:1px solid rgba(127,127,127,.35);font-size:.95rem;line-height:1.9">
+<div style="font-weight:700">其他薪資試算</div>
+<div><a href="https://keigo733-nn.github.io/salary/">公務人員</a>・<a href="https://keigo733-nn.github.io/salary/nurse-social-worker.html">護理師、社工師</a>・<b>公立中小學教師</b>・<a href="https://keigo733-nn.github.io/salary/military.html">志願役軍人</a></div>
+<div style="margin-top:8px"><a href="https://keigo733-nn.github.io/">← 白紙系列首頁</a>（白紙六法、白紙技檢、白紙手邊等免費工具）</div>
+<div style="font-size:.85rem;opacity:.75;margin-top:4px">by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a></div>
+</nav>
+</body>
+</html>
