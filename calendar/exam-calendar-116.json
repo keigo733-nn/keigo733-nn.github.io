@@ -1,0 +1,776 @@
+{
+ "version": 1,
+ "updated": "2026-12-17",
+ "rocYear": 116,
+ "notice": "表列日期都是官方公布的預定日期，實際報名與考試日期以考選部、技檢中心的考試公告為準。",
+ "sources": [
+  {
+   "name": "考選部 考試期日計畫表",
+   "url": "https://wwwc.moex.gov.tw/main/exam/wFrmExamInformation.aspx?menu_id=145"
+  },
+  {
+   "name": "勞動部勞動力發展署技能檢定中心 116年全國技術士技能檢定實施日期",
+   "url": "https://www.wdasec.gov.tw/News_Content.aspx?n=F240F6BB01FE46BA&s=B3CEE56F2F368C17&sms=DD855C7DF840A224"
+  },
+  {
+   "name": "技術士技能檢定 報名網站 職類查詢",
+   "url": "https://skill.tcte.edu.tw/skill_query.php"
+  }
+ ],
+ "jijianExcluded": "不含按摩乙丙級、職業安全衛生管理乙級、鍋爐操作技術（模擬機具）甲級、國貿業務丙級、就業服務乙級、門市服務乙級，這些另有電腦化測驗日期。",
+ "exams": [
+  {
+   "id": "moex-116010",
+   "code": "116010",
+   "name": "初等考試",
+   "group": "公務",
+   "signup": {
+    "from": "2026-10-27",
+    "to": "2026-11-05"
+   },
+   "exam": {
+    "from": "2027-01-09",
+    "to": "2027-01-09"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116010",
+   "keywords": [
+    "初考",
+    "初等"
+   ],
+   "result": "2027-03-10"
+  },
+  {
+   "id": "moex-116020",
+   "code": "116020",
+   "name": "第一次專技高考 醫師牙醫師中醫師藥師（分階段）、醫檢師、醫放師、物治師",
+   "group": "專技",
+   "signup": {
+    "from": "2026-10-06",
+    "to": "2026-10-15"
+   },
+   "exam": {
+    "from": "2027-01-16",
+    "to": "2027-01-18"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116020",
+   "keywords": [
+    "醫師",
+    "藥師",
+    "醫事"
+   ]
+  },
+  {
+   "id": "moex-116030",
+   "code": "116030",
+   "name": "第一次專技高考 營養師、護理師、社工師",
+   "group": "專技",
+   "signup": {
+    "from": "2026-10-20",
+    "to": "2026-10-29"
+   },
+   "exam": {
+    "from": "2027-02-20",
+    "to": "2027-02-21"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116030",
+   "keywords": [
+    "護理師",
+    "社工師",
+    "營養師"
+   ]
+  },
+  {
+   "id": "moex-116040",
+   "code": "116040",
+   "name": "關務特考、身心障礙特考、國軍上校以上軍官轉任",
+   "group": "公務",
+   "signup": {
+    "from": "2026-12-21",
+    "to": "2026-12-30"
+   },
+   "exam": {
+    "from": "2027-04-17",
+    "to": "2027-04-18"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116040",
+   "keywords": [
+    "關務",
+    "身障"
+   ],
+   "result": "2027-06-08"
+  },
+  {
+   "id": "moex-116050",
+   "code": "116050",
+   "name": "專技 驗船師、引水人、第一次食品技師、消防設備人員、地政士、專責報關人員、保險代理人經紀人公證人",
+   "group": "專技",
+   "signup": {
+    "from": "2027-02-23",
+    "to": "2027-03-04"
+   },
+   "exam": {
+    "from": "2027-06-05",
+    "to": "2027-06-07"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116050",
+   "keywords": [
+    "地政士",
+    "報關",
+    "保險經紀人",
+    "消防設備"
+   ]
+  },
+  {
+   "id": "moex-116060",
+   "code": "116060",
+   "name": "一般警察特考、警察特考",
+   "group": "公務",
+   "signup": {
+    "from": "2027-03-09",
+    "to": "2027-03-18"
+   },
+   "exam": {
+    "from": "2027-06-12",
+    "to": "2027-06-13"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060",
+   "keywords": [
+    "警察",
+    "一般警察",
+    "警特"
+   ],
+   "stages": [
+    {
+     "label": "外事警察外語口試",
+     "from": "2027-06-14",
+     "to": "2027-06-14"
+    },
+    {
+     "label": "一般警察第二試體能測驗",
+     "from": "2027-10-09",
+     "to": "2027-10-12"
+    }
+   ]
+  },
+  {
+   "id": "moex-116060n",
+   "code": "116060",
+   "name": "國安局特考、移民特考",
+   "group": "公務",
+   "signup": {
+    "from": "2027-03-09",
+    "to": "2027-03-18"
+   },
+   "exam": {
+    "from": "2027-06-12",
+    "to": "2027-06-13"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060",
+   "keywords": [
+    "國安",
+    "移民"
+   ],
+   "stages": [
+    {
+     "label": "第二試體能測驗",
+     "from": "2027-10-13",
+     "to": "2027-10-13"
+    },
+    {
+     "label": "第三試口試",
+     "from": "2027-11-13",
+     "to": "2027-11-13"
+    }
+   ]
+  },
+  {
+   "id": "moex-116060v",
+   "code": "116060",
+   "name": "退除役軍人轉任考試",
+   "group": "公務",
+   "signup": {
+    "from": "2027-03-09",
+    "to": "2027-03-18"
+   },
+   "exam": {
+    "from": "2027-06-12",
+    "to": "2027-06-13"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116060",
+   "keywords": [
+    "退除役"
+   ]
+  },
+  {
+   "id": "moex-116070",
+   "code": "116070",
+   "name": "第二次專技高考 醫師中醫師（第二階段）",
+   "group": "專技",
+   "signup": {
+    "from": "2027-03-16",
+    "to": "2027-03-25"
+   },
+   "exam": {
+    "from": "2027-06-19",
+    "to": "2027-06-20"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116070",
+   "keywords": [
+    "醫師"
+   ]
+  },
+  {
+   "id": "moex-116080",
+   "code": "116080",
+   "name": "高考三級暨普考",
+   "group": "公務",
+   "signup": {
+    "from": "2027-03-09",
+    "to": "2027-03-18"
+   },
+   "exam": {
+    "from": "2027-07-02",
+    "to": "2027-07-06"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116080",
+   "keywords": [
+    "高普考",
+    "高考",
+    "普考",
+    "高考三級"
+   ],
+   "stages": [
+    {
+     "label": "普考",
+     "from": "2027-07-02",
+     "to": "2027-07-03"
+    },
+    {
+     "label": "高考三級",
+     "from": "2027-07-04",
+     "to": "2027-07-06"
+    },
+    {
+     "label": "第二試口試（部分類科）",
+     "from": "2027-10-23",
+     "to": "2027-10-24"
+    }
+   ]
+  },
+  {
+   "id": "moex-116090",
+   "code": "116090",
+   "name": "第二次專技高考 醫師中醫師（第一階段）、牙醫師藥師、醫檢、醫放、物治、職治、呼治、獸醫師、助產師",
+   "group": "專技",
+   "signup": {
+    "from": "2027-04-13",
+    "to": "2027-04-22"
+   },
+   "exam": {
+    "from": "2027-07-24",
+    "to": "2027-07-26"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116090",
+   "keywords": [
+    "醫師",
+    "藥師",
+    "獸醫"
+   ]
+  },
+  {
+   "id": "moex-116100",
+   "code": "116100",
+   "name": "第二次專技高考 營養師、護理師、社工師、心理師、語言治療師、聽力師、牙體技術師、公衛師、驗光人員等",
+   "group": "專技",
+   "signup": {
+    "from": "2027-04-13",
+    "to": "2027-04-22"
+   },
+   "exam": {
+    "from": "2027-07-31",
+    "to": "2027-08-03"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116100",
+   "keywords": [
+    "護理師",
+    "社工師",
+    "心理師"
+   ]
+  },
+  {
+   "id": "moex-116110",
+   "code": "116110",
+   "name": "司法官、律師 第一試",
+   "group": "專技",
+   "signup": {
+    "from": "2027-04-19",
+    "to": "2027-04-28"
+   },
+   "exam": {
+    "from": "2027-08-07",
+    "to": "2027-08-07"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116110",
+   "keywords": [
+    "律師",
+    "司法官"
+   ]
+  },
+  {
+   "id": "moex-116111",
+   "code": "116111",
+   "name": "司法官、律師 第二試",
+   "group": "專技",
+   "signup": {
+    "from": "2027-09-07",
+    "to": "2027-09-13"
+   },
+   "exam": {
+    "from": "2027-10-24",
+    "to": "2027-10-25"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116111",
+   "keywords": [
+    "律師",
+    "司法官"
+   ]
+  },
+  {
+   "id": "moex-116112",
+   "code": "116112",
+   "name": "司法官 第三試（口試）",
+   "group": "公務",
+   "signup": {
+    "from": null,
+    "to": null,
+    "text": "依第二試榜示日期而定"
+   },
+   "exam": {
+    "from": "2028-02-12",
+    "to": "2028-02-12"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116112",
+   "keywords": [
+    "司法官"
+   ],
+   "note": "考試期日計畫表寫 117/2/12；考選部本考試頁寫 116/2/12，兩處不一致，以考試公告為準。"
+  },
+  {
+   "id": "moex-116120",
+   "code": "116120",
+   "name": "司法人員、調查人員、海巡人員特考、法官遴選資格考試",
+   "group": "公務",
+   "signup": {
+    "from": "2027-05-04",
+    "to": "2027-05-13"
+   },
+   "exam": {
+    "from": "2027-08-14",
+    "to": "2027-08-16"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116120",
+   "keywords": [
+    "司法特考",
+    "調查局",
+    "海巡",
+    "書記官"
+   ],
+   "stages": [
+    {
+     "label": "第二試體能測驗",
+     "from": "2027-11-27",
+     "to": "2027-11-28"
+    },
+    {
+     "label": "第二試或第三試口試",
+     "from": "2027-12-24",
+     "to": "2027-12-25"
+    }
+   ]
+  },
+  {
+   "id": "moex-116130",
+   "code": "116130",
+   "name": "專技高考 會計師、不動產估價師、專利師、植物醫師",
+   "group": "專技",
+   "signup": {
+    "from": "2027-05-18",
+    "to": "2027-05-27"
+   },
+   "exam": {
+    "from": "2027-08-21",
+    "to": "2027-08-23"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116130",
+   "keywords": [
+    "會計師",
+    "估價師",
+    "專利師"
+   ]
+  },
+  {
+   "id": "moex-116140",
+   "code": "116140",
+   "name": "外交領事、國際經濟商務、民航、原住民族特考",
+   "group": "公務",
+   "signup": {
+    "from": "2027-06-02",
+    "to": "2027-06-11"
+   },
+   "exam": {
+    "from": "2027-09-11",
+    "to": "2027-09-12"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116140",
+   "keywords": [
+    "外交",
+    "原住民",
+    "原民",
+    "民航"
+   ],
+   "stages": [
+    {
+     "label": "外交、國貿、民航 口試",
+     "from": "2027-09-13",
+     "to": "2027-09-13"
+    },
+    {
+     "label": "原民第二試體能測驗",
+     "from": "2027-11-27",
+     "to": "2027-11-27"
+    },
+    {
+     "label": "第二試口試",
+     "from": "2027-12-11",
+     "to": "2027-12-12"
+    }
+   ],
+   "note": "第二試口試若遇立委選舉投票日會調整，以考試公告為準。"
+  },
+  {
+   "id": "moex-116150",
+   "code": "116150",
+   "name": "高考一級暨二級",
+   "group": "公務",
+   "signup": {
+    "from": "2027-07-09",
+    "to": "2027-07-19"
+   },
+   "exam": {
+    "from": "2027-10-02",
+    "to": "2027-10-03"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116150",
+   "keywords": [
+    "高考一級",
+    "高考二級"
+   ],
+   "stages": [
+    {
+     "label": "二級第二試口試",
+     "from": "2027-12-18",
+     "to": "2027-12-19"
+    },
+    {
+     "label": "一級第三試口試",
+     "from": "2028-01-15",
+     "to": "2028-01-15"
+    }
+   ]
+  },
+  {
+   "id": "moex-116160",
+   "code": "116160",
+   "name": "公務人員升官等、關務升官等、鐵路升資、港務升資",
+   "group": "公務",
+   "signup": {
+    "from": "2027-07-27",
+    "to": "2027-08-05"
+   },
+   "exam": {
+    "from": "2027-11-06",
+    "to": "2027-11-08"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116160",
+   "keywords": [
+    "升官等",
+    "升資"
+   ]
+  },
+  {
+   "id": "moex-116170",
+   "code": "116170",
+   "name": "第三次專技高考 護理師",
+   "group": "專技",
+   "signup": {
+    "from": "2027-09-03",
+    "to": "2027-09-09"
+   },
+   "exam": {
+    "from": "2027-11-07",
+    "to": "2027-11-07"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116170",
+   "keywords": [
+    "護理師"
+   ]
+  },
+  {
+   "id": "moex-116180",
+   "code": "116180",
+   "name": "專技高考 建築師、技師（含第二次食品技師）、不動產經紀人、記帳士",
+   "group": "專技",
+   "signup": {
+    "from": "2027-08-03",
+    "to": "2027-08-12"
+   },
+   "exam": {
+    "from": "2027-11-20",
+    "to": "2027-11-22"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116180",
+   "keywords": [
+    "建築師",
+    "技師",
+    "記帳士",
+    "不動產經紀人"
+   ]
+  },
+  {
+   "id": "moex-116190",
+   "code": "116190",
+   "name": "地方特考、離島特考",
+   "group": "公務",
+   "signup": {
+    "from": "2027-09-07",
+    "to": "2027-09-16"
+   },
+   "exam": {
+    "from": "2027-12-04",
+    "to": "2027-12-06"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116190",
+   "keywords": [
+    "地特",
+    "地方特考",
+    "離島"
+   ],
+   "stages": [
+    {
+     "label": "第二試口試（部分類科）",
+     "from": "2028-04-08",
+     "to": "2028-04-09"
+    }
+   ]
+  },
+  {
+   "id": "moex-116200",
+   "code": "116200",
+   "name": "國防法務官考試",
+   "group": "公務",
+   "signup": {
+    "from": "2027-10-01",
+    "to": "2027-10-07"
+   },
+   "exam": {
+    "from": "2027-12-18",
+    "to": "2027-12-19"
+   },
+   "tentative": true,
+   "source": "https://wwwc.moex.gov.tw/main/exam/wFrmExamDetail.aspx?c=116200",
+   "keywords": [
+    "法務官"
+   ],
+   "stages": [
+    {
+     "label": "第二試口試",
+     "from": "2028-03-18",
+     "to": "2028-03-18"
+    }
+   ],
+   "note": "筆試若遇立委選舉投票日，暫訂改為 116/12/11~12/12，以考試公告為準。"
+  },
+  {
+   "id": "jijian-116-1",
+   "code": "116-1",
+   "name": "技能檢定 全國技術士 第1梯次",
+   "group": "技檢",
+   "signup": {
+    "from": "2027-01-04",
+    "to": "2027-01-13",
+    "text": "網路報名 9:00~17:00"
+   },
+   "exam": {
+    "from": "2027-03-14",
+    "to": "2027-03-14"
+   },
+   "result": "2027-04-09",
+   "tentative": true,
+   "stages": [
+    {
+     "label": "簡章發售",
+     "from": "2026-12-28",
+     "to": "2027-01-13"
+    },
+    {
+     "label": "准考證寄出",
+     "from": "2027-02-23",
+     "to": "2027-02-23"
+    },
+    {
+     "label": "試場公告",
+     "from": "2027-03-11",
+     "to": "2027-03-11"
+    },
+    {
+     "label": "試題疑義",
+     "from": "2027-03-15",
+     "to": "2027-03-21"
+    },
+    {
+     "label": "成績單寄出",
+     "from": "2027-04-13",
+     "to": "2027-04-13"
+    }
+   ],
+   "note": "日期指學科測試；術科日期依各職類另行安排。不是每個職類每梯都辦，請到技檢中心查詢。",
+   "source": "https://www.wdasec.gov.tw/News_Content.aspx?n=F240F6BB01FE46BA&s=B3CEE56F2F368C17&sms=DD855C7DF840A224",
+   "keywords": [
+    "技檢",
+    "丙級",
+    "乙級",
+    "甲級",
+    "技術士"
+   ]
+  },
+  {
+   "id": "jijian-116-2",
+   "code": "116-2",
+   "name": "技能檢定 全國技術士 第2梯次",
+   "group": "技檢",
+   "signup": {
+    "from": "2027-04-26",
+    "to": "2027-05-06",
+    "text": "網路報名 9:00~17:00"
+   },
+   "exam": {
+    "from": "2027-07-04",
+    "to": "2027-07-04"
+   },
+   "result": "2027-07-30",
+   "tentative": true,
+   "stages": [
+    {
+     "label": "簡章發售",
+     "from": "2027-04-19",
+     "to": "2027-05-06"
+    },
+    {
+     "label": "准考證寄出",
+     "from": "2027-06-15",
+     "to": "2027-06-15"
+    },
+    {
+     "label": "試場公告",
+     "from": "2027-07-01",
+     "to": "2027-07-01"
+    },
+    {
+     "label": "試題疑義",
+     "from": "2027-07-05",
+     "to": "2027-07-11"
+    },
+    {
+     "label": "成績單寄出",
+     "from": "2027-08-03",
+     "to": "2027-08-03"
+    }
+   ],
+   "note": "日期指學科測試；術科日期依各職類另行安排。不是每個職類每梯都辦，請到技檢中心查詢。",
+   "source": "https://www.wdasec.gov.tw/News_Content.aspx?n=F240F6BB01FE46BA&s=B3CEE56F2F368C17&sms=DD855C7DF840A224",
+   "keywords": [
+    "技檢",
+    "丙級",
+    "乙級",
+    "甲級",
+    "技術士"
+   ]
+  },
+  {
+   "id": "jijian-116-3",
+   "code": "116-3",
+   "name": "技能檢定 全國技術士 第3梯次",
+   "group": "技檢",
+   "signup": {
+    "from": "2027-08-27",
+    "to": "2027-09-07",
+    "text": "網路報名 9:00~17:00"
+   },
+   "exam": {
+    "from": "2027-11-07",
+    "to": "2027-11-07"
+   },
+   "result": "2027-12-03",
+   "tentative": true,
+   "stages": [
+    {
+     "label": "簡章發售",
+     "from": "2027-08-20",
+     "to": "2027-09-07"
+    },
+    {
+     "label": "准考證寄出",
+     "from": "2027-10-19",
+     "to": "2027-10-19"
+    },
+    {
+     "label": "試場公告",
+     "from": "2027-11-04",
+     "to": "2027-11-04"
+    },
+    {
+     "label": "試題疑義",
+     "from": "2027-11-08",
+     "to": "2027-11-14"
+    },
+    {
+     "label": "成績單寄出",
+     "from": "2027-12-07",
+     "to": "2027-12-07"
+    }
+   ],
+   "note": "日期指學科測試；術科日期依各職類另行安排。不是每個職類每梯都辦，請到技檢中心查詢。",
+   "source": "https://www.wdasec.gov.tw/News_Content.aspx?n=F240F6BB01FE46BA&s=B3CEE56F2F368C17&sms=DD855C7DF840A224",
+   "keywords": [
+    "技檢",
+    "丙級",
+    "乙級",
+    "甲級",
+    "技術士"
+   ]
+  }
+ ]
+}

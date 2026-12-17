@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>116 年國考技檢行事曆</title>
+<meta name="claude:search" content="台灣 116 年國家考試與技術士技能檢定的報名日、考試日行事曆。可以依公務、專技、技檢篩選或搜尋考試名稱，追蹤想考的考試看倒數，也能依月份看日程。白底藍字的手機友善頁面，類似考試日程表或考試倒數。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#F3F6F9,#14110D);--card:light-dark(#fff,#1F1A14);--ink:light-dark(#19222E,#F1E6D2);--sub:light-dark(#5D6977,#A8987F);
+--line:light-dark(#DCE3EA,#3A3026);--blue:light-dark(#2F6FA8,#8FC09D);--blue-soft:light-dark(#E3EEF8,#22302A);--on:light-dark(#fff,#1A1208);
+--seal:light-dark(#E0592A,#F08A5D);--seal-soft:light-dark(#FBE6DC,#3A2418);--ok:light-dark(#2E8B57,#8FC09D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2{font-family:"Noto Serif TC",serif;line-height:1.15;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{background:var(--blue);color:var(--on);padding:28px 0 92px}
+header .home{color:var(--on);opacity:.85;font-size:14px;display:inline-block;margin-bottom:10px;min-height:32px}
+header h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+header p{margin:8px 0 0;max-width:62ch;opacity:.92}
+.next{margin-top:-70px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.nx{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 6px 20px rgb(0 0 0/.08);border-top:5px solid var(--blue)}
+.nx.urgent{border-top-color:var(--seal)}
+.nx small{color:var(--sub);display:block}
+.nx b{font-size:17px;display:block;margin:2px 0 6px}
+.big{font-family:"Noto Serif TC",serif;font-size:44px;font-weight:800;line-height:1;color:var(--blue)}
+.urgent .big{color:var(--seal)}
+.big span{font-size:16px;font-family:"Noto Sans TC";font-weight:500;color:var(--sub);margin-left:4px}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);padding:14px 0 10px;margin-top:18px;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip,.tab{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true],.tab[aria-selected=true]{background:var(--blue);color:var(--on);border-color:var(--blue)}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;flex:1 1 220px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.tabs{margin-top:10px}
+.list{display:grid;gap:12px;padding:16px 0}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.ex.past{opacity:.6}
+.ex h2{font-size:19px;margin:6px 0 10px}
+.tag{display:inline-block;font-size:13px;padding:1px 10px;border-radius:10px;background:var(--blue-soft);color:var(--blue);margin-right:6px}
+.tag.s{background:var(--seal-soft);color:var(--seal)}
+.tag.on{background:var(--ok);color:var(--on)}
+.dates{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:4px 10px;margin:0}
+.dates dt{color:var(--sub)}.dates dd{margin:0}
+.dates em{font-style:normal;color:var(--seal);font-weight:700;margin-left:6px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--blue);min-height:32px}
+.note{font-size:14px;color:var(--sub);margin:8px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts a,.acts button{font:inherit;font-size:14px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;cursor:pointer}
+.acts .star[aria-pressed=true]{background:var(--seal);border-color:var(--seal);color:#fff}
+.month h2{font-size:22px;margin:22px 0 8px}
+.ev{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ev time{font-weight:700}.ev .k{font-size:13px;color:var(--sub)}
+.ev.ex-day time{color:var(--seal)}
+.empty{color:var(--sub);padding:24px 0}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;font-size:14px;color:var(--sub)}
+footer li{margin:4px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="home" href="https://keigo733-nn.github.io/">← 白紙系列首頁</a>
+<h1>116 年國考＋技檢行事曆</h1>
+<p>報名日、考試日一次看。點星號追蹤你要考的，倒數會放在最上面。日期都是考選部和技檢中心公布的預定日期，實際以考試公告為準。</p>
+</div></header>
+<main class="wrap">
+<section class="next" id="next" aria-label="接下來的日期"></section>
+<div class="bar">
+<div class="row" role="group" aria-label="考試種類">
+<button class="chip" data-g="全部" aria-pressed="true">全部</button>
+<button class="chip" data-g="公務" aria-pressed="false">公務人員</button>
+<button class="chip" data-g="專技" aria-pressed="false">專技人員</button>
+<button class="chip" data-g="技檢" aria-pressed="false">技能檢定</button>
+<button class="chip" data-g="追蹤" aria-pressed="false">我追蹤的</button>
+</div>
+<div class="row tabs">
+<input type="search" id="q" placeholder="搜尋考試，例如 高普考、護理師、丙級" aria-label="搜尋考試">
+<button class="tab" id="tExam" role="tab" aria-selected="true">依考試</button>
+<button class="tab" id="tMonth" role="tab" aria-selected="false">依月份</button>
+</div>
+</div>
+<section id="list" class="list" aria-live="polite"><p class="empty">讀取考試日程中…</p></section>
+<section id="months" hidden></section>
+</main>
+<footer><div class="wrap">
+<p id="notice"></p>
+<p id="excl"></p>
+<ul id="srcs"></ul>
+<p>資料檔：exam-calendar-116.json，白紙各站可以共用。資料整理日 <span id="upd"></span>。</p>
+</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const days=s=>Math.round((pd(s)-today)/864e5);
+const wk='日一二三四五六';
+const roc=s=>{const d=pd(s);return `${d.getFullYear()-1911}/${d.getMonth()+1}/${d.getDate()}（${wk[d.getDay()]}）`};
+const md=s=>{const d=pd(s);return `${d.getMonth()+1}/${d.getDate()}（${wk[d.getDay()]}）`};
+const rng=r=>!r||!r.from?esc(r?.text||'未公布'):(r.from===r.to?roc(r.from):`${roc(r.from)} ~ ${md(r.to)}`);
+let D=null,grp='全部',view='exam',star=[];
+try{star=JSON.parse(localStorage.getItem('bz-cal-star')||'[]')}catch(e){}
+const saveStar=()=>{try{localStorage.setItem('bz-cal-star',JSON.stringify(star))}catch(e){}};
+try{const v=localStorage.getItem('bz-cal-view');if(v==='month')view='month'}catch(e){}
+
+function signupState(e){const s=e.signup;if(!s||!s.from)return null;
+ const a=days(s.from),b=days(s.to);
+ if(b<0)return{t:'報名已截止',c:''};
+ if(a<=0)return{t:`報名中，剩 ${b} 天`,c:'on',n:b,label:'報名截止',date:s.to};
+ return{t:`${a} 天後開始報名`,c:'s',n:a,label:'報名開始',date:s.from}}
+function events(e){const L=[];
+ if(e.signup?.from){L.push({d:e.signup.from,k:'報名開始'});if(e.signup.to!==e.signup.from)L.push({d:e.signup.to,k:'報名截止'})}
+ L.push({d:e.exam.from,k:e.group==='技檢'?'學科測試':'考試',x:1});
+ (e.stages||[]).forEach(s=>L.push({d:s.from,k:s.label}));
+ if(e.result)L.push({d:e.result,k:e.group==='技檢'?'成績公告':'預定榜示'});
+ return L.map(v=>({...v,e}))}
+function nextDate(e){const f=events(e).filter(v=>days(v.d)>=0).sort((a,b)=>a.d<b.d?-1:1)[0];return f}
+function shown(){const q=$('#q').value.trim().toLowerCase();
+ return D.exams.filter(e=>(grp==='全部'||(grp==='追蹤'?star.includes(e.id):e.group===grp))&&
+  (!q||(e.name+' '+e.keywords.join(' ')+' '+e.group).toLowerCase().includes(q)))}
+function gcal(e){const t=e.exam.from.replace(/-/g,''),end=pd(e.exam.to);end.setDate(end.getDate()+1);
+ const u=`${end.getFullYear()}${String(end.getMonth()+1).padStart(2,'0')}${String(end.getDate()).padStart(2,'0')}`;
+ return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'116年'+e.name,dates:t+'/'+u,details:'預定日期，以官方考試公告為準：'+e.source})}
+function liufa(e){return 'https://keigo733-nn.github.io/study-system/#settings?'+new URLSearchParams({examName:'116年'+e.name,examDate:e.exam.from})}
+function shufang(e){return 'https://baizhi-shufang.netlify.app/?'+new URLSearchParams({from:'calendar',examName:'116年'+e.name,examDate:e.exam.from})}
+function card(e){const st=signupState(e),ed=days(e.exam.to)<0,ex=days(e.exam.from),on=star.includes(e.id);
+ const grpTag=e.group==='技檢'?'技能檢定':e.group==='專技'?'專技人員':'公務人員';
+ return `<article class="ex${ed?' past':''}">
+ <span class="tag">${grpTag}</span>${st?`<span class="tag ${st.c}">${esc(st.t)}</span>`:''}
+ <h2>${esc(e.name)}</h2>
+ <dl class="dates"><dt>報名</dt><dd>${rng(e.signup)}${e.signup?.text&&e.signup.from?`<br><span class="k">${esc(e.signup.text)}</span>`:''}</dd>
+ <dt>${e.group==='技檢'?'學科':'考試'}</dt><dd>${rng(e.exam)}${!ed&&ex>=0?`<em>${ex===0?'今天':'倒數 '+ex+' 天'}</em>`:''}</dd>
+ ${e.result?`<dt>${e.group==='技檢'?'成績':'榜示'}</dt><dd>${roc(e.result)}</dd>`:''}</dl>
+ ${e.stages?.length?`<details><summary>其他日程（${e.stages.length}）</summary><dl class="dates">${e.stages.map(s=>`<dt></dt><dd>${esc(s.label)}：${rng(s)}</dd>`).join('')}</dl></details>`:''}
+ ${e.note?`<p class="note">${esc(e.note)}</p>`:''}
+ <div class="acts">
+ <button class="star" data-id="${esc(e.id)}" aria-pressed="${on}">${on?'★ 已追蹤':'☆ 追蹤'}</button>
+ ${ed?'':`<a href="${esc(gcal(e))}" target="_blank" rel="noopener">加到 Google 日曆</a>`}
+ ${ed?'':e.group==='技檢'?`<a href="https://keigo733-nn.github.io/baizhi-jijian/" target="_blank" rel="noopener">到白紙技檢設定倒數</a>`:`<a href="${esc(liufa(e))}" target="_blank" rel="noopener">帶到白紙六法</a><a href="${esc(shufang(e))}" target="_blank" rel="noopener">帶到白紙書房</a>`}
+ <a href="${esc(e.source)}" target="_blank" rel="noopener">官方來源</a>
+ </div></article>`}
+function drawNext(){const pool=(star.length?D.exams.filter(e=>star.includes(e.id)):D.exams);
+ const ev=pool.flatMap(events).filter(v=>days(v.d)>=0&&!/口試|體能|簡章|准考證|試場|疑義|成績單/.test(v.k)).sort((a,b)=>a.d<b.d?-1:1);
+ const seen=new Set(),pick=[];for(const v of ev){if(seen.has(v.e.id))continue;seen.add(v.e.id);pick.push(v);if(pick.length===3)break}
+ // 正在報名的，截止日優先
+ const open=pool.filter(e=>{const s=signupState(e);return s&&s.c==='on'});
+ open.forEach(e=>{if(!pick.find(p=>p.e.id===e.id)){if(pick.length>=3)pick.pop();pick.unshift({d:e.signup.to,k:'報名截止',e})}});
+ $('#next').innerHTML=pick.slice(0,3).map(v=>{const n=days(v.d);
+  return `<div class="nx${/截止/.test(v.k)&&n<=14?' urgent':''}"><small>${star.length?'你追蹤的・':''}${esc(v.k)}・${roc(v.d)}</small><b>${esc(v.e.name)}</b><div class="big">${n===0?'今天':n}<span>${n===0?'':'天後'}</span></div></div>`}).join('')||'<div class="nx"><b>116 年的日程都過了</b></div>'}
+function drawList(){const L=shown().map(e=>({e,n:nextDate(e)})).sort((a,b)=>(!a.n)-(!b.n)||(a.n&&b.n?(a.n.d<b.n.d?-1:1):0));
+ $('#list').innerHTML=L.length?L.map(x=>card(x.e)).join(''):`<p class="empty">${grp==='追蹤'?'還沒追蹤任何考試，點考試卡片上的「追蹤」就會出現在這裡。':'找不到符合的考試，換個關鍵字試試。'}</p>`}
+function drawMonths(){const ev=shown().flatMap(events).sort((a,b)=>a.d<b.d?-1:1);const by={};
+ ev.forEach(v=>{const d=pd(v.d),k=`${d.getFullYear()-1911} 年 ${d.getMonth()+1} 月`;(by[k]=by[k]||[]).push(v)});
+ $('#months').innerHTML=Object.keys(by).length?Object.entries(by).map(([k,vs])=>`<div class="month"><h2>${k}</h2>${vs.map(v=>`<div class="ev${v.x?' ex-day':''}${days(v.d)<0?' past':''}"><time>${md(v.d)}</time><div><span class="k">${esc(v.k)}</span><br>${esc(v.e.name)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">找不到符合的考試。</p>'}
+function draw(){drawNext();$('#list').hidden=view!=='exam';$('#months').hidden=view!=='month';
+ $('#tExam').setAttribute('aria-selected',view==='exam');$('#tMonth').setAttribute('aria-selected',view==='month');
+ view==='exam'?drawList():drawMonths()}
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{grp=b.dataset.g;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+$('#q').oninput=draw;
+$('#tExam').onclick=()=>{view='exam';try{localStorage.setItem('bz-cal-view',view)}catch(e){}draw()};
+$('#tMonth').onclick=()=>{view='month';try{localStorage.setItem('bz-cal-view',view)}catch(e){}draw()};
+$('#list').onclick=ev=>{const b=ev.target.closest('.star');if(!b)return;const id=b.dataset.id;
+ star=star.includes(id)?star.filter(x=>x!==id):[...star,id];saveStar();draw()};
+fetch('exam-calendar-116.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;
+ $('#notice').textContent=j.notice;$('#excl').textContent='技能檢定'+j.jijianExcluded;$('#upd').textContent=j.updated;
+ $('#srcs').innerHTML=j.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('');
+ draw()}).catch(()=>{$('#list').innerHTML='<p class="empty">考試資料沒有讀到，請重新整理再試一次。</p>'});
+}
+</script>
+</body>
+</html>
