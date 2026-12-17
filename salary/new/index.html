@@ -314,21 +314,21 @@
   .civ.s2{--cc:color-mix(in srgb,var(--civ) 72%,var(--text))} .civ.s3{--cc:color-mix(in srgb,var(--civ) 55%,var(--card))}
   .lab.s2{--cc:color-mix(in srgb,var(--lab) 72%,var(--text))} .lab.s3{--cc:color-mix(in srgb,var(--lab) 55%,var(--card))} .lab.s4{--cc:color-mix(in srgb,var(--lab) 60%,var(--muted))} .lab.s5{--cc:color-mix(in srgb,var(--lab) 45%,var(--text))}
   .cmpw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;margin-top:6px}
-  table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:max-content;font-size:.88rem}
-  table.cmp th,table.cmp td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
-  table.cmp tr:last-child td{border-bottom:0}
-  table.cmp th.rh,table.cmp td.rh{background:var(--card);text-align:left;font-weight:600;min-width:7.2em;max-width:8.6em;white-space:normal;border-right:1px solid var(--line);font-size:.84rem;line-height:1.35}
-  table.cmp thead th{position:relative;text-align:right;min-width:7.4em;max-width:10em;white-space:normal;line-height:1.3;border-top:5px solid var(--cc);background:var(--cs);font-weight:700}
-  table.cmp thead th{background:color-mix(in srgb,var(--cc) 16%,var(--card))}
-  table.cmp thead th.rh{border-top:5px solid transparent;background:var(--card);vertical-align:bottom;color:var(--muted);font-weight:600}
-  table.cmp thead th .k{display:inline-block;font-size:.68rem;font-weight:700;color:var(--text);background:var(--card);border:1.5px solid var(--cc);border-radius:4px;padding:0 5px;margin-bottom:3px}
-  table.cmp thead th small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;margin-top:2px}
-  table.cmp td.c{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;background:color-mix(in srgb,var(--cc) 5%,var(--card))}
-  table.cmp td.c small{display:block;white-space:normal;color:var(--muted);font-size:.72rem}
-  table.cmp tr.tot td{font-weight:700;border-top:1.5px solid var(--line)}
-  table.cmp tr.tot td.c{font-size:1.02em}
-  table.cmp tr.dif td.c.up{color:var(--good)} table.cmp tr.dif td.c.dn{color:var(--bad)}
-  table.cmp td.na{color:var(--muted)}
+  table.cmpt{border-collapse:separate;border-spacing:0;width:100%;min-width:max-content;font-size:.88rem}
+  table.cmpt th,table.cmpt td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.cmpt tr:last-child td{border-bottom:0}
+  table.cmpt th.rh,table.cmpt td.rh{position:sticky;left:0;z-index:2;background:var(--card);text-align:left;font-weight:600;min-width:7.2em;max-width:8.6em;white-space:normal;border-right:1px solid var(--line);font-size:.84rem;line-height:1.35}
+  table.cmpt thead th{position:relative;text-align:right;min-width:7.4em;max-width:10em;white-space:normal;line-height:1.3;border-top:5px solid var(--cc);background:var(--cs);font-weight:700}
+  table.cmpt thead th{background:color-mix(in srgb,var(--cc) 16%,var(--card))}
+  table.cmpt thead th.rh{border-top:5px solid transparent;background:var(--card);vertical-align:bottom;color:var(--muted);font-weight:600}
+  table.cmpt thead th .k{display:inline-block;font-size:.68rem;font-weight:700;color:var(--text);background:var(--card);border:1.5px solid var(--cc);border-radius:4px;padding:0 5px;margin-bottom:3px}
+  table.cmpt thead th small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;margin-top:2px}
+  table.cmpt td.c{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;background:color-mix(in srgb,var(--cc) 5%,var(--card))}
+  table.cmpt td.c small{display:block;white-space:normal;color:var(--muted);font-size:.72rem}
+  table.cmpt tr.tot td{font-weight:700;border-top:1.5px solid var(--line)}
+  table.cmpt tr.tot td.c{font-size:1.02em}
+  table.cmpt tr.dif td.c.up{color:var(--good)} table.cmpt tr.dif td.c.dn{color:var(--bad)}
+  table.cmpt td.na{color:var(--muted)}
   .cmphint{font-size:.76rem;color:var(--muted);margin:4px 2px 0}
   @media (min-width:700px){ .cmphint.sw{display:none} }
 </style>
@@ -1947,7 +1947,7 @@ function renderCareer(o){
   var h='<div class="sec">'+age+' 歲開始上班，做到 '+R+' 歲（'+(R-age)+' 年）</div>';
   var row=function(label,fn,cls){ return '<tr'+(cls?' class="'+cls+'"':'')+'><td class="rh">'+label+'</td>'+res.map(function(r){ var v=fn(r), x=(typeof v==='object'&&v)?v:{v:v};
     return '<td class="c '+r.c.kind+' s'+r.s+(x.na?' na':'')+(x.cls?' '+x.cls:'')+'">'+x.v+'</td>'; }).join('')+'</tr>'; };
-  var t='<table class="cmp"><thead><tr><th class="rh">比較項目</th>'+res.map(function(r,i){ var c=r.c;
+  var t='<table class="cmpt"><thead><tr><th class="rh">比較項目</th>'+res.map(function(r,i){ var c=r.c;
     return '<th class="'+c.kind+' s'+r.s+'" scope="col"><span class="k">'+(i+1)+' '+(c.kind==='civ'?'公務員':'勞工')+'</span><br>'+c.name+'<small>'+c.sub+'</small></th>'; }).join('')+'</tr></thead><tbody>';
   t+=row('第一年月薪（還沒扣）', function(r){ return r.A ? fmt(r.A.rows[0].gross) : fmt(r.L.rows[0].wage); });
   t+=row('第一年每月實領', function(r){ return r.A ? fmt(r.A.rows[0].net) : fmt(r.L.rows[0].net); });
