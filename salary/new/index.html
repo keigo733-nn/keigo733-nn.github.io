@@ -310,6 +310,7 @@
   .ctag button{border:0;background:none;color:var(--muted);font:inherit;font-size:.95rem;line-height:1;padding:2px 4px;border-radius:6px;cursor:pointer}
   .ctag button:hover{background:var(--line);color:var(--text)}
   .colpick select{width:auto;max-width:100%;font-size:.86rem;padding:6px 8px}
+  .multi{display:block;width:100%;margin:10px 0 4px;padding:11px 14px;border:1.5px dashed var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--text);font:inherit;font-weight:700;text-align:left;cursor:pointer;line-height:1.4}
   .cmphow{margin:0 0 4px;font-size:.88rem;color:var(--muted)}
   .colpick .cadd{border:1.5px dashed var(--accent);background:transparent;color:var(--text);border-radius:999px;padding:4px 11px;font:inherit;font-size:.84rem;line-height:1.35;cursor:pointer}
   .colpick .cadd:hover{background:color-mix(in srgb,var(--accent) 14%,var(--card))}
@@ -367,7 +368,7 @@
   </section>
   <section class="fstep" id="fs3">
     <h2 class="q">想跟什麼工作比？</h2>
-    <p class="note" style="margin:-4px 0 10px">可以不選。都是政府統計的數字，會寫出來源和年份。</p>
+    <p class="note" style="margin:-4px 0 10px">可以不選。都是政府統計的數字，會寫出來源和年份。這裡先挑一種，看結果時可以再並排比到 5 種。</p>
     <div class="jquick" id="jQuick"></div>
     <details class="morejob" id="moreJob"><summary>更多行業、職業、新鮮人起薪 ▾</summary>
     <label for="jobSel" class="vh">更多行業、職業、新鮮人起薪</label>
@@ -378,6 +379,7 @@
     <div class="rsum" id="rsum"></div>
     <div class="rcols" id="rcols"></div>
     <p class="rline" id="rline"></p>
+    <button type="button" class="multi" data-sub="aAge">想一次比更多？並排比 5 種：高考、普考、新鮮人、其他工作 ›</button>
     <p class="rsrc" id="rmeNote"></p>
     <p class="rsrc" id="rsrc"></p>
     <div id="fsRWarn"></div>
