@@ -657,7 +657,7 @@ var TAXUI=(function(){
     d+=row('薪資合計', F(r.total));
     d+=row('薪資所得特別扣除額', '−'+F(r.sd),'minus','每個有薪資的人最多扣 227,000 元');
     d+=row('免稅額（'+r.persons+' 人）', '−'+F(r.ex),'minus','每人 101,000 元；未滿 18 歲子女、70 歲以上父母每人 151,500 元');
-    d+=row(r.useItem?'列舉扣除額':'標準扣除額', '−'+F(r.ded),'minus', r.useItem ? '保險費 '+F(p.ins)+' ＋ 你填的 '+F(Number(p.item)||0)+'（健保、公保、勞保、軍保保費都可以全額列舉），比標準扣除額 '+F(r.std)+' 多' : '比列舉多（保險費 '+F(p.ins)+(Number(p.item)?' ＋ 你填的 '+F(Number(p.item)):'')+' = '+F(r.item)+'）');
+    d+=row(r.useItem?'列舉扣除額':'標準扣除額', '−'+F(r.ded),'minus', r.useItem ? '保險費 '+F(p.ins)+' ＋ 你填的 '+F(Number(p.item)||0)+'（健保、公保、勞保、軍保保費都可以全額列舉），比標準扣除額 '+F(r.std)+' 多' : '比列舉扣除多（列舉只有保險費 '+F(p.ins)+(Number(p.item)?' ＋ 你填的 '+F(Number(p.item))+'，共 '+F(r.item):'')+'）');
     if(r.kidDed) d+=row('幼兒學前特別扣除額','−'+F(r.kidDed),'minus','第 1 個 150,000 元，第 2 個起每人 225,000 元');
     if(r.disDed) d+=row('身心障礙特別扣除額','−'+F(r.disDed),'minus','每人 227,000 元');
     if(r.rent||r.ltcDed){ if(k.lrDenied) d+=row('房租、長照特別扣除額','不能扣','', '扣完以後稅率到 20% 以上，依規定不能扣');
