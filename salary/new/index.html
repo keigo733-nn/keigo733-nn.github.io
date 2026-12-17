@@ -313,14 +313,14 @@
   .civ{--cc:var(--civ);--cs:var(--civ-soft)} .lab{--cc:var(--lab);--cs:var(--lab-soft)}
   .civ.s2{--cc:color-mix(in srgb,var(--civ) 72%,var(--text))} .civ.s3{--cc:color-mix(in srgb,var(--civ) 55%,var(--card))}
   .lab.s2{--cc:color-mix(in srgb,var(--lab) 72%,var(--text))} .lab.s3{--cc:color-mix(in srgb,var(--lab) 55%,var(--card))} .lab.s4{--cc:color-mix(in srgb,var(--lab) 60%,var(--muted))} .lab.s5{--cc:color-mix(in srgb,var(--lab) 45%,var(--text))}
-  .cmpw{overflow:auto;max-height:min(80vh,720px);-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;margin-top:6px}
+  .cmpw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;margin-top:6px}
   table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:max-content;font-size:.88rem}
   table.cmp th,table.cmp td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
   table.cmp tr:last-child td{border-bottom:0}
   table.cmp th.rh,table.cmp td.rh{position:sticky;left:0;z-index:2;background:var(--card);text-align:left;font-weight:600;min-width:7.2em;max-width:8.6em;white-space:normal;border-right:1px solid var(--line);font-size:.84rem;line-height:1.35}
-  table.cmp thead th{position:sticky;top:0;z-index:3;text-align:right;min-width:7.4em;max-width:10em;white-space:normal;line-height:1.3;border-top:5px solid var(--cc);background:var(--cs);font-weight:700}
+  table.cmp thead th{position:relative;text-align:right;min-width:7.4em;max-width:10em;white-space:normal;line-height:1.3;border-top:5px solid var(--cc);background:var(--cs);font-weight:700}
   table.cmp thead th{background:color-mix(in srgb,var(--cc) 16%,var(--card))}
-  table.cmp thead th.rh{left:0;z-index:4;border-top:5px solid transparent;background:var(--card);vertical-align:bottom;color:var(--muted);font-weight:600}
+  table.cmp thead th.rh{border-top:5px solid transparent;background:var(--card);vertical-align:bottom;color:var(--muted);font-weight:600}
   table.cmp thead th .k{display:inline-block;font-size:.68rem;font-weight:700;color:var(--text);background:var(--card);border:1.5px solid var(--cc);border-radius:4px;padding:0 5px;margin-bottom:3px}
   table.cmp thead th small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;margin-top:2px}
   table.cmp td.c{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;background:color-mix(in srgb,var(--cc) 5%,var(--card))}
@@ -1964,7 +1964,7 @@ function renderCareer(o){
   if(res.length>1) t+=row('跟第 1 欄比', function(r,i){ if(r===res[0]) return {v:'基準', na:1}; var d=r.total-base;
     return {v:(d>0?'多 ':d<0?'少 ':'')+fmt(Math.abs(d)), cls:d>0?'up':d<0?'dn':''}; }, 'dif');
   t+='</tbody></table>';
-  h+='<div class="cmpw">'+t+'</div>'+(res.length>2?'<p class="cmphint sw">表格可以左右、上下滑，左邊項目和上面欄名固定不動。</p>':'');
+  h+='<div class="cmpw">'+t+'</div>'+(res.length>2?'<p class="cmphint sw">手機上表格可以左右滑，左邊的項目固定不動。</p>':'');
   // 說明
   var f0=res.filter(function(r){return r.A;})[0], l0=res.filter(function(r){return r.L;})[0];
   h+='<div class="f" style="margin-top:8px">公務員：每年 = 實領 × 12 ＋ 年終 ＋ 考績獎金，獎金未扣所得稅；'+GRADE_NAME[ex.grade]+'要晉 '+steps+' 級才到年功俸最高級，假設每年考績晉一級，初任當年任職未滿一年不能晉級時，會再晚一年。個人專戶：每月本俸 × 2 × 15%（自付 35%＋政府 65%）存入，年報酬率 '+ci.ret+'%（估計）。'
