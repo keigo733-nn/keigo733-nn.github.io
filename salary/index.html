@@ -15,12 +15,14 @@
 <script data-goatcounter="https://keigo733.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
   :root{
-    --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#5d6575; --line:#e3e6eb;
-    --accent:#2f6fde; --accent-soft:#e8f0fe; --good:#1a8a4a; --warn:#b26a00; --bad:#c23b3b;
+    --bg:#eef3f2; --card:#fff; --text:#16262b; --muted:#56696e; --line:#d7e2e0;
+    --accent:#0d7470; --accent-soft:#dff1ee; --good:#13703f; --warn:#a85f00; --bad:#bf3434;
+    --brand:#0f3d40; --brand2:#14595a; --hi:#e8a317; --hi-soft:#fff3d4; --row:#f5f9f8;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#14161b; --card:#1d2027; --text:#e8eaef; --muted:#a3a9b6; --line:#2e323b;
-      --accent:#7aa7ff; --accent-soft:#22304a; --good:#5cc98a; --warn:#f0b45a; --bad:#ff8a8a; }
+    :root{ --bg:#0d1617; --card:#152224; --text:#e4eeec; --muted:#9db2b0; --line:#28393b;
+      --accent:#4cc3b9; --accent-soft:#163a38; --good:#5fd08f; --warn:#f0b45a; --bad:#ff8a8a;
+      --brand:#0a2a2c; --brand2:#0f3d3f; --hi:#f3c14b; --hi-soft:#3a2e10; --row:#182a2c; }
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);
@@ -191,12 +193,70 @@
   }
 
   @media print{ body.v-sub #flow{display:block !important} }
+
+  /* ===== 介面整理 v3：自己的配色、層次更清楚 ===== */
+  body{background:var(--bg)}
+  .wrap{padding-top:0}
+  header.top{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;margin:0 -14px 14px;padding:18px 18px 16px;border-radius:0 0 18px 18px}
+  @media (min-width:789px){ header.top{margin:12px 0 14px;border-radius:18px} }
+  header.top .kick{font-size:.72rem;letter-spacing:.08em;color:var(--hi);font-weight:700}
+  header.top h1{color:#fff;font-size:1.5rem;margin:4px 0 4px}
+  header.top .sub{color:rgba(255,255,255,.82);margin:0}
+  header.top .sub b{color:#fff}
+  .card{border-radius:16px;box-shadow:0 1px 2px rgba(15,61,64,.06),0 4px 14px rgba(15,61,64,.05)}
+  .stepdots{gap:4px;margin:0 0 14px}
+  .stepdots span{border:none;border-radius:999px;background:var(--row);padding:6px 0;font-weight:600}
+  .stepdots span.on{background:var(--accent);color:#fff}
+  .stepdots span.done{background:var(--accent-soft);color:var(--accent)}
+  .q{font-size:1.3rem;font-weight:800}
+  .bb{border-width:1.5px;transition:border-color .12s,background .12s}
+  @media (hover:hover){ .bb:hover{border-color:var(--accent)} }
+  .bb.on{box-shadow:inset 0 0 0 1px var(--accent)}
+  .nextbtn{background:var(--accent);border-color:var(--accent);border-radius:14px;padding:14px}
+  .skiprow{text-align:center;margin-top:8px}
+  .linkbtn{border:none;background:none;color:var(--muted);text-decoration:underline;font-size:.9rem;cursor:pointer;padding:6px}
+  details.morejob{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 12px}
+  details.morejob > summary{list-style:none;padding:11px 0;color:var(--accent);font-size:.92rem;font-weight:600}
+  details.morejob > summary::-webkit-details-marker{display:none}
+  details.morejob[open]{padding-bottom:12px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .rsum button{background:var(--card);border-color:var(--line)}
+  .rc{background:var(--row);border:1px solid var(--line)}
+  .rc.me{background:var(--accent-soft);border-color:var(--accent)}
+  .rc.me .rh{color:var(--accent)}
+  .rc .rv{color:var(--good)}
+  .rline{background:var(--hi-soft);border-left:4px solid var(--hi);border-radius:10px;padding:10px 12px;font-size:1.02rem}
+  .rline b{font-size:1.1em;white-space:nowrap}
+  .fnav .backbtn{flex:0 0 32%}
+  .nextbtn small{display:block;font-weight:400;font-size:.8rem;opacity:.9;margin-top:2px}
+  .fstep .grp{margin:16px 0 8px;font-weight:600;color:var(--text);font-size:.9rem}
+  .kv.total{border-top:1.5px solid var(--line);margin-top:2px}
+  .kv.total .v{font-size:1.08em}
+  .yrs button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .lk{border-left:4px solid var(--accent);border-radius:12px}
+  .lk.small{border-left-width:1px}
+  .plain{background:var(--accent-soft);border-left:4px solid var(--accent)}
+  .subbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+  .subbar h2{font-size:1.25rem;font-weight:800}
+  th{background:var(--row)}
+  tbody tr:nth-child(even) td{background:var(--row)}
+  .tw{border:1px solid var(--line);border-radius:10px}
+  .tw table th:first-child,.tw table td:first-child{padding-left:8px}
+  .num{background:var(--row);border:1px solid var(--line)}
+  .num.main{background:var(--accent-soft);border-color:var(--accent)}
+  p.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .foldbtn{border:none;background:none;color:var(--accent);font-size:.82rem;padding:2px 0 6px;cursor:pointer;display:block}
+  label{color:var(--text);font-weight:600;font-size:.88rem}
+  select,input[type=number],input[type=text]{border-radius:12px;min-height:46px}
+  select:focus,input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  #bzSalaryNav a{color:var(--accent)}
+  @media print{ header.top{background:none;color:#000} header.top h1,header.top .sub,header.top .kick{color:#000} p.clamp{display:block;-webkit-line-clamp:unset} .foldbtn,.subbar{display:none !important} }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>公務人員薪資試算</h1>
-  <p class="sub">資料更新至 <b id="dataUpdated">115 年 12 月</b>，用現行公告金額。每個數字的來源在最下面。</p>
+  <header class="top"><div class="kick">YELLOW 思考路徑・薪資試算</div><h1>公務人員薪資試算</h1>
+  <p class="sub">資料更新至 <b id="dataUpdated">115 年 12 月</b>，用現行公告金額。每個數字的來源在最下面。</p></header>
 
 
 
@@ -223,9 +283,10 @@
     <h2 class="q">想跟什麼工作比？</h2>
     <p class="note" style="margin:-4px 0 10px">可以不選。都是政府統計的數字，會寫出來源和年份。</p>
     <div class="jquick" id="jQuick"></div>
-    <label for="jobSel">更多行業、職業、新鮮人起薪</label>
-    <select id="jobSel"><option value="">（不比，或從清單選）</option><optgroup label="剛畢業的第一份工作（起薪）"><option value="f_u" selected>大學畢業新鮮人</option><option value="f_g">研究所畢業新鮮人</option><option value="f_jc">專科畢業新鮮人</option><option value="f_hs">高中職畢業新鮮人</option><option value="fu_med">大學畢業，進醫療保健、社福業</option><option value="fu_pub">大學畢業，進公共行政業</option><option value="fu_fin">大學畢業，進金融保險業</option><option value="fu_ict">大學畢業，進資通訊業</option><option value="fu_edu">大學畢業，進教育業</option><option value="fu_mfg">大學畢業，進製造業</option><option value="fu_ret">大學畢業，進批發零售業</option><option value="fu_food">大學畢業，進住宿餐飲業</option><option value="fg_ict">研究所畢業，進資通訊業</option><option value="fg_mfg">研究所畢業，進製造業</option><option value="fg_fin">研究所畢業，進金融保險業</option></optgroup><optgroup label="各行業（全體員工平均，不分年資）"><option value="i_all">所有行業平均（工業及服務業）</option><option value="i_fin">金融及保險業</option><option value="i_bank">銀行業</option><option value="i_tel">電信業</option><option value="i_ict">出版影音及資通訊業</option><option value="i_it">資訊服務業</option><option value="i_prog">電腦程式設計、諮詢業</option><option value="i_elec">電子零組件製造業（半導體、面板等）</option><option value="i_mfg">製造業</option><option value="i_pow">電力及燃氣供應業</option><option value="i_pro">專業、科學及技術服務業</option><option value="i_med">醫療保健及社會工作服務業</option><option value="i_trn">運輸及倉儲業</option><option value="i_ret">批發及零售業</option><option value="i_re">不動產業</option><option value="i_con">營建工程業</option><option value="i_sup">支援服務業</option><option value="i_oth">其他服務業</option><option value="i_food">住宿及餐飲業</option></optgroup><optgroup label="職業（不分行業、不分年資）"><option value="o_ee">電機、電子工程師（多數 RD 研發工程師）</option><option value="o_ict">軟體工程師、程式設計師（資訊及通訊專業人員）</option><option value="o_cpa">會計師、審計師</option><option value="o_nurse">護理人員</option><option value="o_sales">業務（工商業銷售代表）</option><option value="o_acc">會計人員</option><option value="o_sw">社工師、心理專業人員</option><option value="o_chef">廚師</option><option value="o_office">行政、文書（辦公室綜合事務人員）</option><option value="o_shop">門市、店員（商店銷售人員）</option><option value="o_waiter">餐飲服務人員（外場、櫃台）</option><option value="o_guard">保全、大樓管理員</option></optgroup><optgroup label="其他"><option value="min">領最低工資的全職工作</option><option value="foreign">外商公司</option></optgroup></select>
-    <div class="fnav"><button type="button" class="backbtn" id="fs3Back">上一步</button><button type="button" class="nextbtn" id="fs3Skip">先不比，看結果</button></div>
+    <details class="morejob" id="moreJob"><summary>更多行業、職業、新鮮人起薪 ▾</summary>
+    <label for="jobSel" class="vh">更多行業、職業、新鮮人起薪</label>
+    <select id="jobSel"><option value="">（不比，或從清單選）</option><optgroup label="剛畢業的第一份工作（起薪）"><option value="f_u" selected>大學畢業新鮮人</option><option value="f_g">研究所畢業新鮮人</option><option value="f_jc">專科畢業新鮮人</option><option value="f_hs">高中職畢業新鮮人</option><option value="fu_med">大學畢業，進醫療保健、社福業</option><option value="fu_pub">大學畢業，進公共行政業</option><option value="fu_fin">大學畢業，進金融保險業</option><option value="fu_ict">大學畢業，進資通訊業</option><option value="fu_edu">大學畢業，進教育業</option><option value="fu_mfg">大學畢業，進製造業</option><option value="fu_ret">大學畢業，進批發零售業</option><option value="fu_food">大學畢業，進住宿餐飲業</option><option value="fg_ict">研究所畢業，進資通訊業</option><option value="fg_mfg">研究所畢業，進製造業</option><option value="fg_fin">研究所畢業，進金融保險業</option></optgroup><optgroup label="各行業（全體員工平均，不分年資）"><option value="i_all">所有行業平均（工業及服務業）</option><option value="i_fin">金融及保險業</option><option value="i_bank">銀行業</option><option value="i_tel">電信業</option><option value="i_ict">出版影音及資通訊業</option><option value="i_it">資訊服務業</option><option value="i_prog">電腦程式設計、諮詢業</option><option value="i_elec">電子零組件製造業（半導體、面板等）</option><option value="i_mfg">製造業</option><option value="i_pow">電力及燃氣供應業</option><option value="i_pro">專業、科學及技術服務業</option><option value="i_med">醫療保健及社會工作服務業</option><option value="i_trn">運輸及倉儲業</option><option value="i_ret">批發及零售業</option><option value="i_re">不動產業</option><option value="i_con">營建工程業</option><option value="i_sup">支援服務業</option><option value="i_oth">其他服務業</option><option value="i_food">住宿及餐飲業</option></optgroup><optgroup label="職業（不分行業、不分年資）"><option value="o_ee">電機、電子工程師（多數 RD 研發工程師）</option><option value="o_ict">軟體工程師、程式設計師（資訊及通訊專業人員）</option><option value="o_cpa">會計師、審計師</option><option value="o_nurse">護理人員</option><option value="o_sales">業務（工商業銷售代表）</option><option value="o_acc">會計人員</option><option value="o_sw">社工師、心理專業人員</option><option value="o_chef">廚師</option><option value="o_office">行政、文書（辦公室綜合事務人員）</option><option value="o_shop">門市、店員（商店銷售人員）</option><option value="o_waiter">餐飲服務人員（外場、櫃台）</option><option value="o_guard">保全、大樓管理員</option></optgroup><optgroup label="其他"><option value="min">領最低工資的全職工作</option><option value="foreign">外商公司</option></optgroup></select></details>
+    <div class="fnav"><button type="button" class="backbtn" id="fs3Back">上一步</button><button type="button" class="nextbtn" id="fs3Go">看結果</button></div><div class="skiprow"><button type="button" class="linkbtn" id="fs3Skip">不跟工作比，只看公職</button></div>
   </section>
   <section class="fstep" id="fsR">
     <div class="rsum" id="rsum"></div>
@@ -291,6 +352,13 @@
     <div id="pointWarn"></div>
     <div id="govside"></div>
   </div>
+    </div>
+  </details>
+  <details class="acc" name="acc" id="aTrain">
+    <summary>考上後還在受訓時，每個月領多少？</summary>
+    <div class="body">
+      <p class="plain">考上以後要先受訓（基礎訓練＋實務訓練），訓練及格才正式任用。受訓期間領的是<b>津貼</b>，比照某個職等俸級發，不是正式薪水。<br><b>不扣退撫</b>：受訓期間不繳退休金，所以實領不一定比較少，但這段時間也<b>不算退休年資</b>、帳戶裡不會存錢。</p>
+      <div class="inner" id="trainBox"></div>
     </div>
   </details>
   <details class="acc" name="acc" id="aYear">
@@ -442,6 +510,7 @@
     <div class="row"><div><label for="ageGrow">升遷和年資加薪</label>
       <select id="ageGrow"><option value="both" selected>兩邊都算：公務員每 3 年升一個職等（到同官等最高），勞工照各年齡薪資中位數成長</option><option value="none">兩邊都不算：公務員只晉級不升職等，勞工只跟著整體薪資成長</option></select></div></div>
     <label class="check"><input type="checkbox" id="ageSame" checked> 公務員調薪和勞工加薪用一樣的幅度（只比薪水結構，不比誰加薪快）</label>
+    <label class="check"><input type="checkbox" id="ageTrain"> 把考上後的受訓期間算進去（4 個月領津貼、不存退休金）</label>
     <div class="chart" id="critOut"></div>
   </div>
     </div>
@@ -1287,6 +1356,7 @@ function evaluate(e){
                      : laborCareer(LM, startAge, R, e.ret);
       car.rows.forEach(function(x){ path.push(x.annual); });
       total += car.cum + car.acc;
+      if(pass && e.train){ var tc=trainCost(e.exam, e.o, R-startAge, e.ret); total -= tc.total; path[years] -= tc.cash; }
     }
     branches.push({k:k, pass:pass, prob:prob, startAge:startAge, total:total, path:path});
     ev += prob*total;
@@ -1333,9 +1403,38 @@ function criticalCurve(e, from, to){
   return {pts:pts, cross:cross};
 }
 
+
+/* ===== 受訓期間（考試錄取人員訓練）=====
+   依公務人員考試錄取人員訓練辦法 §26 與各年度訓練計畫：受訓期間領「津貼」，比照某職等俸級；
+   106 年以後錄取者參加公保、健保；103 年以後錄取者受訓期間不繳退撫、不算退休年資。
+   ph = {grade, point, full:true(俸給＝本俸＋專業加給)|false(只有本俸俸額), pro:表 key | null(未公開) | undefined(同正式), duty:bool} */
+var TRAIN_EXAM = {'高':{grade:'委5', point:370, m:4}, '普':{grade:'委3', point:280, m:4}, '初':{grade:'委1', point:160, m:4}};
+function calcTrainee(o, ph){
+  var q=ext(o,{grade:ph.grade, point:ph.point, chief:false, seniorHalf:0, vol:0, topStep:false, proExtra:0,
+    duty: (ph.full && ph.duty) ? o.duty : 0, region: ph.full ? o.region : 0, pension: o.pension==='old' ? 'newF' : o.pension});
+  var missing=false;
+  if(!ph.full){ q.pro='custom'; q.proCustom=0; }
+  else if(ph.pro===null){ q.pro='custom'; q.proCustom=0; missing=true; }
+  else if(ph.pro){ q.pro=ph.pro; }
+  var c=calc(q);
+  if(ph.full && ph.pro===undefined && c.proMissing) missing=true;
+  var deduct=c.gongbao+c.nhi;
+  return {base:c.base, pro:ph.full&&!missing?c.pro:0, duty:c.duty, region:c.region, gross:c.gross, gongbao:c.gongbao, nhi:c.nhi,
+    gongbaoRate:c.gongbaoRate, deduct:deduct, net:c.gross-deduct, yearEnd:ph.full?c.yearEnd:0, proMissing:missing};
+}
+/* 把受訓期間換成正式任用來比：考上那年頭幾個月是受訓，少領的錢（現金）＋沒存進退休帳戶的錢（到退休的本利和） */
+function trainCost(exam, o0, years, ret){
+  var t=TRAIN_EXAM[exam], g=EXAM[exam].grade, r=(Number(ret)||0)/100;
+  var o=ext(o0,{pro:'t2', proExtra:0, duty:0, chief:false, seniorHalf:0, region:0, pension:o0.pension==='old'?'newF':o0.pension, vol:0});
+  var f=calc(ext(o,{grade:g, point:ladder(g)[0]})), tr=calcTrainee(o,{grade:t.grade, point:t.point, full:true, pro:'t2'});
+  var cash=t.m*(f.net-tr.net)+rnd((f.yearEnd-tr.yearEnd)*t.m/12);
+  var contrib=t.m*(f.pensionTotal+f.vol);
+  var accLoss=rnd(contrib*Math.pow(1+r, Math.max(0,(years||1)-1)));
+  return {months:t.m, cash:cash, contrib:contrib, accLoss:accLoss, total:cash+accLoss, formal:f, trainee:tr};
+}
 if(typeof module!=='undefined'){ module.exports={DATA:DATA,D:D,calc:calc,calcLabor:calcLabor,payOfPoint:payOfPoint,SCALE:SCALE,rnd:rnd,
   project:project,toTop:toTop,selfLabor:selfLabor,selfCivil:selfCivil,laborWageAt:laborWageAt,liPension:liPension,
-  laborCareer:laborCareer,civilCareer:civilCareer,projectPromo:projectPromo,promoStep:promoStep,evaluate:evaluate,criticalCurve:criticalCurve,needP:needP,needCurve:needCurve,ext:ext,stepIndex:stepIndex,ladder:ladder}; }
+  laborCareer:laborCareer,civilCareer:civilCareer,projectPromo:projectPromo,promoStep:promoStep,evaluate:evaluate,criticalCurve:criticalCurve,needP:needP,needCurve:needCurve,ext:ext,stepIndex:stepIndex,ladder:ladder,calcTrainee:calcTrainee,trainCost:trainCost,TRAIN_EXAM:TRAIN_EXAM}; }
 
 </script>
 <script>
@@ -1555,6 +1654,7 @@ function render(){
   h+=kv('扣款合計', '−'+fmt(c.deduct),'minus total');
   h+=kv('每月實領', fmt(c.net),'total');
   $('breakdown').innerHTML=h;
+  renderTrain(o,c);
   var w2=[]; if(warn) w2.push(warn);
   if(c.proMissing) w2.push(o.pro==='custom'?'專業加給還沒填，上面的應發與實領都少算了專業加給。':'這張專業加給表沒有'+GRADE_NAME[o.grade]+'，請改選其他表或自己填。');
   $('pointWarn').innerHTML = w2.length ? '<div class="warnbox">'+w2.join('<br>')+'</div>' : '';
@@ -1737,7 +1837,7 @@ function renderCareer(o){
   var pOff=D.passRate[ci.exam];
   if($('evOfficial').checked) $('evP').value=(pOff*100).toFixed(2);
   var e=ext(ci,{prepAge:num('evAge',22), tries:num('evTries',3), p:num('evP',pOff*100)/100, prepIncome:num('evIncome',0), prepCost:num('evCost',0),
-    merit:$('evMerit').value, labor:lm, workFrom:num('evWork',22)});
+    merit:$('evMerit').value, labor:lm, workFrom:num('evWork',22), train:$('ageTrain').checked});
   if(!(e.prepAge>=18 && e.prepAge<R-1)){ $('evOut').innerHTML='<div class="warnbox">開始準備的年齡要在 18 歲到退休前 2 年之間。</div>'; $('critOut').innerHTML=''; return; }
   var ev=evaluate(e), M=Math.round(e.tries);
   var v='';
@@ -1862,6 +1962,109 @@ function applyPreset(k){
   state.preset=k;
 }
 
+
+/* ===== 受訓期間：各考試的訓練期間與津貼（保訓會各年度訓練計畫；查不到的寫未查到） ===== */
+var TP_GEN='115 年公務人員高等暨普通考試錄取人員訓練計畫（保訓會 115.7.30 公訓字第1150021256號）';
+var TP_LOC='114 年地方特考錄取人員訓練計畫（保訓會 115.1.20 公訓字第1150001003號）';
+var TP_POL='115 年一般警察特考、警察特考錄取人員訓練計畫（保訓會 115.3.31 公訓字第1150006105號等）';
+var TL={3:{grade:'委5',point:370,t:'委任第五職等本俸五級'}, 4:{grade:'委3',point:280,t:'委任第三職等本俸一級'}, 5:{grade:'委1',point:160,t:'委任第一職等本俸一級'}};
+function tph(m,label,lv,extra){ var x=ext({m:m,label:label,full:true},TL[lv]); return extra?ext(x,extra):x; }
+function tlv(lv,src,m,label,extra){ return {src:src, paths:[{label:'', phases:[tph(m||4,label||'基礎訓練＋實務訓練',lv,extra)]}]}; }
+var TRAIN={
+  'g:薦6':{src:TP_GEN, paths:[{label:'',phases:[tph(4,'基礎訓練 4 週＋實務訓練',3)]}], note:'高考三級受訓比照委任第五職等本俸五級，比正式任用的薦任第六職等本俸一級低。'},
+  'g:委3':{src:TP_GEN, paths:[{label:'',phases:[tph(4,'基礎訓練 4 週＋實務訓練',4)]}], note:'普考受訓的俸級和正式任用一樣。'},
+  'g:委1':{src:'115 年初等考試錄取人員訓練計畫（保訓會公訓字第1150000557號）', paths:[{label:'',phases:[tph(4,'基礎訓練 4 週＋實務訓練',5)]}], note:'初考受訓的俸級和正式任用一樣。'},
+  'g:薦7':{src:TP_GEN, paths:[{label:'',phases:[{m:4,label:'基礎訓練 4 週＋實務訓練',full:true,grade:'薦6',point:415,t:'薦任第六職等本俸三級'}]}]},
+  'g:薦9':{src:TP_GEN, paths:[{label:'',phases:[{m:4,label:'基礎訓練 4 週＋實務訓練',full:true,grade:'薦8',point:490,t:'薦任第八職等本俸四級'}]}]},
+  p3:{src:TP_POL, paths:[
+    {label:'一般警察特考三等（沒有讀過警大）', phases:[tph(22,'中央警察大學教育訓練（供膳宿、服裝）',3,{full:false}), tph(2,'實務訓練',3,{pro:'t2',duty:true,t:'警佐一階本俸一級'})]},
+    {label:'警察特考三等（警大畢業，免教育訓練）', phases:[tph(2,'實務訓練',3,{pro:'t2',duty:true,t:'警佐一階本俸一級'})]}],
+    note:'警大畢業超過 3 年或跨考不同類別，警察特考也要先受教育訓練。實務訓練的警勤加給依分配單位，這裡用你選的等級。'},
+  p4:{src:TP_POL, paths:[
+    {label:'一般警察特考四等（沒有讀過警專）', phases:[tph(12,'臺灣警察專科學校教育訓練（供膳宿、服裝）',4,{full:false}), {m:6,label:'實務訓練',full:true,grade:'委3',point:290,pro:'t2',duty:true,t:'警佐三階本俸三級'}]},
+    {label:'警察特考四等（警專畢業，免教育訓練）', phases:[{m:2,label:'實務訓練',full:true,grade:'委3',point:290,pro:'t2',duty:true,t:'警佐三階本俸三級'}]}],
+    note:'警專畢業超過 3 年或跨考不同類別，警察特考也要先受 12 個月教育訓練。實務訓練的警勤加給依分配單位，這裡用你選的等級。'},
+  cg3:{src:'115 年海巡特考錄取人員訓練計畫（保訓會 115.6.26 公訓字第1150018538號）', paths:[{label:'',phases:[tph(8,'專業訓練（海巡署教育訓練測考中心，供膳宿、服裝）',3,{full:false}), tph(4,'實務訓練',3,{pro:'t2',duty:true})]}], note:'實務訓練期間可依規定支領危險職務加給，這裡用你選的等級。'},
+  cg4:{src:'115 年海巡特考錄取人員訓練計畫（保訓會 115.6.26 公訓字第1150018538號）', paths:[{label:'',phases:[tph(8,'專業訓練（海巡署教育訓練測考中心，供膳宿、服裝）',4,{full:false}), tph(4,'實務訓練',4,{pro:'t2',duty:true})]}], note:'實務訓練期間可依規定支領危險職務加給，這裡用你選的等級。'},
+  inv3:tlv(3,'114 年調查人員特考錄取人員訓練計畫（保訓會 114.12.31 公訓字第1140022753號）',12,'專業訓練 1 年（住宿）',{pro:'t2'}),
+  cus3:tlv(3,'115 年關務特考錄取人員訓練計畫（保訓會 115.4.28 公訓字第1150011544號）',4,null,{pro:null,proName:'專業加給表（十八）'}),
+  cus4:tlv(4,'115 年關務特考錄取人員訓練計畫（保訓會 115.4.28 公訓字第1150011544號）',4,null,{pro:null,proName:'專業加給表（十八）'}),
+  j4:tlv(4,'115 年司法特考四等法院書記官訓練計畫（保訓會 115.8.27 公訓字第1150023433號）',4,'專業訓練＋實務訓練',{pro:null,proName:'專業加給表（十一）'}),
+  j4x:tlv(4,'114 年司法特考四等執行員訓練計畫',4,'專業訓練＋實務訓練',{pro:'t2'}),
+  jBail:tlv(4,'115 年司法特考四等法警訓練計畫（保訓會 115.9.23 公訓字第1150024603號）',4,'專業訓練＋實務訓練',{pro:null,proName:'專業加給表（十一）'}),
+  jJail:{src:'115 年司法特考四等監所管理員訓練計畫（保訓會 115.10.15 公訓字第1150025624號）', paths:[{label:'',phases:[tph(2,'專業訓練（矯正署，住宿）',4,{pro:'t2'}), tph(2,'實習訓練',4,{pro:'t2'})]}], note:'實習期間實際擔任直接戒護的人，另可支領危險職務加給，這裡沒有算。'},
+  jProb:tlv(3,'司法特考三等觀護人訓練計畫（保訓會 113.12.30 公訓字第1130021166號）',4,'專業訓練＋實務訓練',{pro:null,proName:'專業加給表（二十七）之二'}),
+  jFam:tlv(3,'司法特考三等家事調查官訓練計畫（保訓會 114.12.11 公訓字第1140021523號）',4,'專業訓練＋實務訓練',{pro:null,proName:'專業加給表（二十七）之二'}),
+  dip3:tlv(3,'115 年外交特考錄取人員訓練計畫',6,'專業訓練 3 個月＋實習 3 個月',{pro:null,proName:'外交人員專業加給'}),
+  dip4:tlv(4,'115 年外交特考錄取人員訓練計畫',4,null,{pro:null,proName:'外交人員專業加給'})
+};
+TRAIN.f3=ext(TRAIN.p3,{note:'消防警察類別依同一份警察訓練計畫，實務訓練領消防危險職務加給，這裡用你選的等級。教育訓練地點可能是消防署訓練中心。'});
+TRAIN.f4=ext(TRAIN.p4,{note:TRAIN.f3.note});
+['lt6','lt3','lt7','le'].forEach(function(k){ [3,4,5].forEach(function(lv){ TRAIN[k+'_'+lv]=tlv(lv, (k==='lt7'&&lv===5)?'115 年初等考試錄取人員訓練計畫（保訓會公訓字第1150000557號）':TP_LOC); }); });
+TRAIN.le_3.note=TRAIN.le_4.note=TRAIN.le_5.note='工程人員增支加給與工程獎金受訓期間能不能領，依分配機關規定，這裡沒有算。';
+[3,4,5].forEach(function(lv){
+  TRAIN['ind'+lv]=tlv(lv,'115 年原住民族特考錄取人員訓練計畫（保訓會 115.10.13 公訓字第1150026148號）');
+  TRAIN['dis'+lv]=tlv(lv,'115 年身心障礙特考錄取人員訓練計畫（保訓會 115.5.12 公訓字第1150015027號）'); });
+var TRAIN_MISS={j3:'司法特考三等法院書記官', jPros:'司法特考三等檢察事務官', nsb3:'國安特考三等', nsb4:'國安特考四等', nsb5:'國安特考五等'};
+
+function trainKey(o){
+  if(state.preset) return state.preset;
+  var plain=!$('usePoint').checked && $('step').selectedIndex===0;
+  return plain ? 'g:'+o.grade : '';
+}
+function renderTrain(o,c){
+  var box=$('trainBox'); if(!box) return;
+  var k=trainKey(o), T=TRAIN[k];
+  if(!T){
+    var h0;
+    if(TRAIN_MISS[k]) h0='<p class="plain">'+TRAIN_MISS[k]+'的訓練計畫，我還沒查到官方的訓練期間和津貼標準，這裡先不算。</p><p class="note">一般規則（訓練辦法第 26 條）：三等考試比照委任第五職等本俸五級、四等比照委任第三職等本俸一級、五等比照委任第一職等本俸一級，期間與加給以該考試的訓練計畫為準。</p>';
+    else h0='<p class="plain">受訓的津貼是依「考哪一種考試」決定的。請在第 1 步選考試（高考、普考、初考或特考），這裡就會算出受訓期間的津貼。</p>';
+    box.innerHTML=h0; return;
+  }
+  var formalOk=!c.proMissing, h='';
+  T.paths.forEach(function(P,pi){
+    var M=0, sum=0, miss=false, dLabel=DUTY_OPTS[$('dutySel').value]?DUTY_OPTS[$('dutySel').value][0]:'職務加給';
+    if(P.label) h+='<div class="sec">'+P.label+'</div>';
+    P.phases.forEach(function(ph,i){
+      var t=calcTrainee(o,ph); M+=ph.m; sum+=t.net*ph.m; if(t.proMissing) miss=true;
+      var proName = ph.proName || (ph.pro ? '專業加給'+PRO_NAME[ph.pro] : '專業加給'+PRO_NAME[o.pro]);
+      h+='<div class="kv total"><span>'+(P.phases.length>1?'第 '+(i+1)+' 段：':'')+ph.label+'</span><span class="v">'+ph.m+' 個月</span></div>';
+      h+=kv('本俸（比照'+ph.t+(ph.t.charAt(0)==='警'?'，金額等同 '+ph.point+' 俸點':'，'+ph.point+' 點')+'）', fmt(t.base));
+      if(!ph.full) h+=kv('專業加給', '不發','','這段只發本俸的俸額，另外供給膳宿、服裝');
+      else h+=kv(proName+'（比照'+GRADE_NAME[ph.grade]+'）', t.proMissing?'<b style="color:var(--bad)">未公開</b>':fmt(t.pro));
+      if(t.duty) h+=kv(dLabel, fmt(t.duty));
+      if(t.region) h+=kv('地域加給', fmt(t.region));
+      h+=kv('每月應發', fmt(t.gross)+(t.proMissing?'<br><small>（未含專業加給）</small>':''));
+      h+=kv('公保（只用本俸算）','−'+fmt(t.gongbao),'minus');
+      h+=kv('健保','−'+fmt(t.nhi),'minus');
+      h+=kv('退撫','不扣','','受訓期間不繳退撫，也不算退休年資');
+      h+=kv('每月實領', fmt(t.net)+(t.proMissing?'<br><small>（未含專業加給）</small>':''),'total');
+    });
+    if(!miss && formalOk){
+      var d=sum-c.net*M;
+      h+='<div class="sec">跟正式任用比</div>';
+      h+=kv('正式任用後每月實領', fmt(c.net),'','第 1 步選的考試、正式起敘的實領（已扣退撫）');
+      h+=kv('受訓 '+M+' 個月共實領', fmt(sum));
+      h+=kv('同樣 '+M+' 個月如果已正式任用', fmt(c.net*M));
+      h+=kv(d<0?'受訓期間現金少領':'受訓期間現金多領', fmt(Math.abs(d)),'total', d>=0?'受訓不扣退撫，所以現金反而多；但正式任用每月會存進退休帳戶 '+fmt(c.pensionTotal)+' 元（自付＋政府），受訓期間這筆是 0。':'正式任用另外每月會存進退休帳戶 '+fmt(c.pensionTotal)+' 元（自付＋政府），受訓期間這筆是 0。');
+    } else if(miss){
+      h+='<p class="note">專業加給的現行金額官方沒有公開，所以沒辦法算出受訓和正式任用差多少。</p>';
+    } else {
+      h+='<p class="note">正式任用的專業加給還沒填，填了才能比較差多少。</p>';
+    }
+  });
+  if(T.note) h+='<p class="note">'+T.note+'</p>';
+  h+='<p class="note"><b>年終獎金</b>：受訓人員也比照發，依在職月數比例計算；11 月 30 日前停止訓練的人不發。<br><b>其他</b>：受訓期間參加公保、健保，可比照現職人員領婚喪生育、子女教育補助。原本就是公務員、銓敘級俸比較高的人，照原來的級俸領。曠課或事假超過規定的天數會按日扣津貼。</p>';
+  // 對 10 年、幾歲的影響（一般行政，高普初）
+  var ex = {'g:薦6':'高','g:委3':'普','g:委1':'初'}[k];
+  if(ex){
+    var tc=trainCost(ex, ext(o,{deps:0}), 40, num('tlRet',2));
+    h+='<div class="sec">對「10 年後」和「幾歲考上」的影響</div>';
+    h+='<p class="plain">「10 年後與升官」的表從正式任用那個月開始算，受訓在它前面，所以表裡的數字不變。<br>「幾歲考上」預設也是考上當年就領 12 個月正式薪水。把受訓 '+tc.months+' 個月換進去，考上那年'+(tc.cash>=0?'現金少 '+fmt(tc.cash):'現金反而多 '+fmt(-tc.cash))+' 元（含年終依月數比例的差額），退休帳戶少存 '+fmt(tc.contrib)+' 元。和一輩子幾百萬的差距比，影響很小；想看實際差多少，可以在「幾歲考上划不划算」勾選「把受訓期間算進去」。</p>';
+  }
+  h+='<p class="note">來源：公務人員考試錄取人員訓練辦法第 26、27 條；'+T.src+'；銓敘部 102.7.23 部退三字第1023743222號令（受訓期間不繳退撫）；保訓會 108.9.6 公訓字第1080009752號函（專業加給比照所適用的表）。實際金額以分配機關人事單位為準。</p>';
+  box.innerHTML=h;
+}
 function init(){
   renderData();
   fillGrades(); $('grade').value='薦6'; fillSteps(); $('pension').value='newF';
@@ -1889,7 +2092,7 @@ function init(){
   $('grade').addEventListener('change',function(){ state.preset=null; fillSteps(); render(); });
   ['step','usePoint','point','proTable','proCustom','isChief','seniorHalf','region','deps','pension','vol','customPct','topStep','laborWage','laborSelf','laborSync','occRate','futurePct',
    'dutySel','dutyAdd','dutyCustom','extraSel','proExtra','taxRate','selfLaborPct','selfCivilPct','selfWage','selfSync',
-   'ltStages','ltW0','ltGrowth','ltBonus','ltSelf','tlAge','tlExam','tlRetire','tlRet','tlRaise','tlPromo','tlCap','tlChief','ppEvery','ppCap','ppChief','ppYears','evAge','evTries','evP','evOfficial','evIncome','evCost','evMerit','evMode','evHourly','evHours','evWork','ageSame','ageGrow']
+   'ltStages','ltW0','ltGrowth','ltBonus','ltSelf','tlAge','tlExam','tlRetire','tlRet','tlRaise','tlPromo','tlCap','tlChief','ppEvery','ppCap','ppChief','ppYears','evAge','evTries','evP','evOfficial','evIncome','evCost','evMerit','evMode','evHourly','evHours','evWork','ageSame','ageGrow','ageTrain']
     .forEach(function(id){ $(id).addEventListener('input',function(){ if(id==='laborWage') $('laborSync').checked=false; if(id==='selfWage') $('selfSync').checked=false;
       if(id==='evP') $('evOfficial').checked=false; if(id==='evIncome') $('evMode').value='custom'; render(); }); $(id).addEventListener('change',render); });
   render();
@@ -2212,7 +2415,7 @@ function jobFigures(job, year){
 }
 </script>
 <script id="flowjs">
-window.FLOWCFG={"auto": "[data-h]:not(#moreBtn),[data-hp]", "subs": [["aMonth", "扣了哪些錢"], ["aTen", "10 年後與升官"], ["aAge", "幾歲考上划不划算"], ["aTax", "要繳多少所得稅"], ["aSoe", "跟國營事業比"]], "more": [["aYear", "一年怎麼算（年終、考績甲乙等）"], ["aLabor", "跟一般上班族比（勞保、勞退怎麼扣）"], ["aSelf", "自提退休金要不要"], ["aOther", "薪水以外的差別"], ["aAdv", "改職等、俸級、加給"], ["aSave", "存設定、分享、列印"], ["aSrc", "資料來源"]]
+window.FLOWCFG={"auto": "[data-h]:not(#moreBtn),[data-hp]", "subs": [["aMonth", "扣了哪些錢"], ["aTrain", "受訓期間領多少"], ["aTen", "10 年後與升官"], ["aAge", "幾歲考上划不划算"], ["aTax", "要繳多少所得稅"], ["aSoe", "跟國營事業比"]], "more": [["aYear", "一年怎麼算（年終、考績甲乙等）"], ["aLabor", "跟一般上班族比（勞保、勞退怎麼扣）"], ["aSelf", "自提退休金要不要"], ["aOther", "薪水以外的差別"], ["aAdv", "改職等、俸級、加給"], ["aSave", "存設定、分享、列印"], ["aSrc", "資料來源"]]
 ,onJob:function(job,y){
   var $=function(id){ return document.getElementById(id); };
   if(!this._chips){ this._chips=1;
@@ -2303,10 +2506,13 @@ window.FLOWCFG={"auto": "[data-h]:not(#moreBtn),[data-hp]", "subs": [["aMonth", 
   /* 第 3 步：跟什麼工作比 */
   var sel=$('jobSel'), q=$('jQuick');
   q.innerHTML=JOB_QUICK.map(function(id,i){ var j=jobById(id); return '<button type="button" class="bb'+(i===JOB_QUICK.length-1&&JOB_QUICK.length%2?' wide':'')+'" data-j="'+id+'">'+j.n.replace(/（.*）/,'')+'</button>'; }).join('');
-  function markJ(){ [].forEach.call(q.children,function(b){ b.classList.toggle('on',b.dataset.j===sel.value); }); }
+  function markJ(){ var hit=false; [].forEach.call(q.children,function(b){ var on=b.dataset.j===sel.value; if(on) hit=true; b.classList.toggle('on',on); });
+    var g=$('fs3Go'); if(g){ var jj=jobById(sel.value); g.innerHTML=jj?'看結果<small>比：'+jj.n.replace(/（.*）/,'')+'</small>':'看結果'; }
+    if(sel.value && !hit && $('moreJob')) $('moreJob').open=true; }
   q.addEventListener('click',function(e){ var b=e.target.closest('.bb'); if(!b) return; sel.value=b.dataset.j; onJob(); setTimeout(function(){ next('q3'); },120); });
   sel.addEventListener('change',function(){ onJob(); if(sel.value && VIEW==='q3') setTimeout(function(){ next('q3'); },120); });
   $('fs3Skip').onclick=function(){ sel.value=''; onJob(); next('q3'); };
+  $('fs3Go').onclick=function(){ onJob(); next('q3'); };
   $('fs3Back').onclick=function(){ show('q2'); };
   function onJob(){ markJ(); if(C.onJob) C.onJob(jobById(sel.value), curYear()); }
 
@@ -2366,6 +2572,24 @@ window.FLOWCFG={"auto": "[data-h]:not(#moreBtn),[data-hp]", "subs": [["aMonth", 
 document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e.target.closest('[data-h]'); if(!b) return;
   var m={'薦6':'高','委3':'普','委1':'初'}[b.dataset.h], t=document.getElementById('tlExam');
   if(m && t.value!==m){ t.value=m; t.dispatchEvent(new Event('change')); } });
+</script>
+<script>
+/* 介面：長的說明文字先收起來，點一下看完整 */
+(function(){
+  var MIN=90;
+  function fold(root){
+    [].forEach.call((root||document).querySelectorAll('p.note, p.rsrc'),function(p){
+      if(p.dataset.fold) return;
+      if((p.textContent||'').length<MIN || p.closest('#fs2, #fs3')) return;
+      p.dataset.fold='1'; p.classList.add('clamp');
+      var b=document.createElement('button'); b.type='button'; b.className='foldbtn'; b.textContent='看完整說明 ▾';
+      b.onclick=function(){ var o=p.classList.toggle('clamp'); b.textContent=o?'看完整說明 ▾':'收起說明 ▴'; };
+      p.parentNode.insertBefore(b,p.nextSibling);
+    });
+  }
+  fold();
+  var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(fold,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 <nav id="bzSalaryNav" style="max-width:760px;margin:28px auto 40px;padding:16px 18px 0;border-top:1px solid rgba(127,127,127,.35);font-size:.95rem;line-height:1.9">
 <div style="font-weight:700">其他薪資試算</div>
