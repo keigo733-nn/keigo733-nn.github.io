@@ -14,7 +14,7 @@
 <script>window.goatcounter={path:"薪資試算・護理師、社工師・預覽"}</script>
 <script data-goatcounter="https://keigo733.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <meta name="description" content="護理師、社工師每月實領試算：公職、院聘、私立醫院、聘用與民間社工，含勞保、健保、勞退 6%、公保、退撫與夜班費。">
-<script>(function(){var m=location.search.match(/[?&]pal=(\d)/),p=m?m[1]:(function(){try{return localStorage.getItem('bzPal')}catch(e){}})()||'1';document.documentElement.dataset.pal=p;})();</script>
+<script>(function(){try{var L=['teal','navy','wine','forest','violet','charcoal','morning','night','kraft','ink','matcha'],m=location.search.match(/[?&]skin=([a-z]+)/),k=m?m[1]:localStorage.getItem('salarySkin');if(!k){var b=localStorage.getItem('skin');if(['night','kraft','ink','matcha'].indexOf(b)>=0)k=b;}if(k&&k!=='teal'&&L.indexOf(k)>=0)document.documentElement.dataset.skin=k;}catch(e){}})();</script>
 <style>
   :root{
     --bg:#eef3f2; --card:#fff; --text:#16262b; --muted:#56696e; --line:#d7e2e0;
@@ -244,29 +244,54 @@
   #bzSalaryNav a{color:var(--accent)}
   @media print{ header.top{background:none;color:#000} header.top h1,header.top .sub,header.top .kick{color:#000} p.clamp{display:block;-webkit-line-clamp:unset} .foldbtn,.subbar{display:none !important} }
 
-  /* ===== 預覽：配色選擇 ===== */
-  html[data-pal="1"]{--bg:#eef2f7;--line:#d6dee9;--row:#f4f7fb;--accent:#1f4e8c;--accent-soft:#e3ecf8;--brand:#13294b;--brand2:#1f3f73;--hi:#f08c2e;--hi-soft:#fff1e2;--good:#17733f}
-  @media (prefers-color-scheme: dark){ html[data-pal="1"]{--bg:#0e1420;--card:#161e2d;--line:#273349;--row:#1a2436;--accent:#7fb0ff;--accent-soft:#1c2c48;--brand:#0b1a33;--brand2:#14305a;--hi:#f6a35a;--hi-soft:#3a2614} }
-  html[data-pal="2"]{--bg:#f6f0f0;--line:#e6d9da;--row:#faf5f5;--accent:#8c2440;--accent-soft:#f7e6eb;--brand:#4a1426;--brand2:#7a2340;--hi:#c99a2e;--hi-soft:#fbf1d9;--good:#17733f}
-  @media (prefers-color-scheme: dark){ html[data-pal="2"]{--bg:#170e11;--card:#22161a;--line:#3b2a2f;--row:#2a1b20;--accent:#f08aa5;--accent-soft:#3d1a26;--brand:#2a0b16;--brand2:#4f1a2c;--hi:#e6bd5c;--hi-soft:#3a2c10} }
-  html[data-pal="3"]{--bg:#f2f1ea;--line:#dcd9cb;--row:#f8f7f1;--accent:#2f6b4f;--accent-soft:#e4efe7;--brand:#1f3a2e;--brand2:#2f5644;--hi:#d6a04c;--hi-soft:#f8ecd8;--good:#1f6b3f}
-  @media (prefers-color-scheme: dark){ html[data-pal="3"]{--bg:#10140f;--card:#181e17;--line:#2c352a;--row:#1c241b;--accent:#7fd0a3;--accent-soft:#1b3326;--brand:#0f2018;--brand2:#1d3a2b;--hi:#e3b26b;--hi-soft:#38290f} }
-  html[data-pal="4"]{--bg:#f3f1f8;--line:#dfdaec;--row:#f8f6fc;--accent:#5b3fa0;--accent-soft:#ece6f8;--brand:#2e1f57;--brand2:#4a3388;--hi:#e0609a;--hi-soft:#fce6f0;--good:#17733f}
-  @media (prefers-color-scheme: dark){ html[data-pal="4"]{--bg:#110e1a;--card:#1a1626;--line:#312a45;--row:#201a30;--accent:#b49cff;--accent-soft:#2a2047;--brand:#1c1338;--brand2:#33245f;--hi:#f58ab8;--hi-soft:#3d1a2b} }
-  html[data-pal="5"]{--bg:#f1f1f0;--line:#dddcd9;--row:#f7f7f6;--accent:#c4410f;--accent-soft:#fbe9e1;--brand:#26282c;--brand2:#3b3e44;--hi:#f2a20c;--hi-soft:#fff2d6;--good:#17733f}
-  @media (prefers-color-scheme: dark){ html[data-pal="5"]{--bg:#121212;--card:#1c1c1d;--line:#333335;--row:#222224;--accent:#ff8a5c;--accent-soft:#3a2219;--brand:#1a1b1d;--brand2:#2c2e32;--hi:#f5b83d;--hi-soft:#3a2c10} }
-  #palBar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--line);padding:8px 10px;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.82rem;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
-  #palBar b{color:var(--muted);font-weight:600;margin-right:2px}
-  #palBar button{border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 10px;font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:5px}
-  #palBar button i{display:inline-block;width:12px;height:12px;border-radius:50%}
-  #palBar button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
-  body{padding-bottom:70px}
-  @media print{ #palBar{display:none} }
+  /* ===== 配色：觀眾自己選，記在這台裝置（跟白紙系列一樣是右上角 🎨 配色） ===== */
+  :root{--on-accent:#fff}
+  @media (prefers-color-scheme: dark){ :root{--on-accent:#06201f} }
+  .nextbtn,.stepdots span.on{color:var(--on-accent)}
+  header.top .kick{color:var(--kick,var(--hi))}
+  html[data-skin="navy"]{--bg:#eef2f7;--line:#d6dee9;--row:#f4f7fb;--accent:#1f4e8c;--accent-soft:#e3ecf8;--brand:#13294b;--brand2:#1f3f73;--hi:#f08c2e;--hi-soft:#fff1e2}
+  @media (prefers-color-scheme: dark){ html[data-skin="navy"]{--bg:#0e1420;--card:#161e2d;--line:#273349;--row:#1a2436;--accent:#7fb0ff;--accent-soft:#1c2c48;--brand:#0b1a33;--brand2:#14305a;--hi:#f6a35a;--hi-soft:#3a2614;--kick:var(--hi);--on-accent:#111} }
+  html[data-skin="wine"]{--bg:#f6f0f0;--line:#e6d9da;--row:#faf5f5;--accent:#8c2440;--accent-soft:#f7e6eb;--brand:#4a1426;--brand2:#7a2340;--hi:#c99a2e;--hi-soft:#fbf1d9;--kick:#e6bd5c}
+  @media (prefers-color-scheme: dark){ html[data-skin="wine"]{--bg:#170e11;--card:#22161a;--line:#3b2a2f;--row:#2a1b20;--accent:#f08aa5;--accent-soft:#3d1a26;--brand:#2a0b16;--brand2:#4f1a2c;--hi:#e6bd5c;--hi-soft:#3a2c10;--kick:var(--hi);--on-accent:#111} }
+  html[data-skin="forest"]{--bg:#f2f1ea;--line:#dcd9cb;--row:#f8f7f1;--accent:#2f6b4f;--accent-soft:#e4efe7;--brand:#1f3a2e;--brand2:#2f5644;--hi:#c58b3a;--hi-soft:#f8ecd8;--kick:#f0c987}
+  @media (prefers-color-scheme: dark){ html[data-skin="forest"]{--bg:#10140f;--card:#181e17;--line:#2c352a;--row:#1c241b;--accent:#7fd0a3;--accent-soft:#1b3326;--brand:#0f2018;--brand2:#1d3a2b;--hi:#e3b26b;--hi-soft:#38290f;--kick:var(--hi);--on-accent:#111} }
+  html[data-skin="violet"]{--bg:#f3f1f8;--line:#dfdaec;--row:#f8f6fc;--accent:#5b3fa0;--accent-soft:#ece6f8;--brand:#2e1f57;--brand2:#4a3388;--hi:#e0609a;--hi-soft:#fce6f0;--kick:#f7a8cb}
+  @media (prefers-color-scheme: dark){ html[data-skin="violet"]{--bg:#110e1a;--card:#1a1626;--line:#312a45;--row:#201a30;--accent:#b49cff;--accent-soft:#2a2047;--brand:#1c1338;--brand2:#33245f;--hi:#f58ab8;--hi-soft:#3d1a2b;--kick:var(--hi);--on-accent:#111} }
+  html[data-skin="charcoal"]{--bg:#f1f1f0;--line:#dddcd9;--row:#f7f7f6;--accent:#c4410f;--accent-soft:#fbe9e1;--brand:#26282c;--brand2:#3b3e44;--hi:#f2a20c;--hi-soft:#fff2d6}
+  @media (prefers-color-scheme: dark){ html[data-skin="charcoal"]{--bg:#121212;--card:#1c1c1d;--line:#333335;--row:#222224;--accent:#ff8a5c;--accent-soft:#3a2219;--brand:#1a1b1d;--brand2:#2c2e32;--hi:#f5b83d;--hi-soft:#3a2c10;--kick:var(--hi);--on-accent:#111} }
+  html[data-skin="morning"]{--bg:#F3F6F9;--card:#FFFFFF;--text:#19222E;--muted:#5D6977;--line:#DCE3EA;--row:#F8FAFC;--accent:#2F6FA8;--accent-soft:#E3EEF8;--brand:#1d4a75;--brand2:#275f92;--hi:#E0592A;--hi-soft:#FBE6DC;--kick:#FFC9AE;--good:#13703f;--warn:#a85f00;--bad:#bf3434;--on-accent:#fff;color-scheme:light}
+  html[data-skin="night"]{--bg:#14110D;--card:#1F1A14;--text:#F1E6D2;--muted:#A8987F;--line:#3A3026;--row:#1A1611;--accent:#8FC09D;--accent-soft:#22302A;--brand:#2A231B;--brand2:#3D3224;--hi:#F2A640;--hi-soft:#3D2C16;--kick:#F2A640;--good:#8FD3A0;--warn:#f0b45a;--bad:#F08C7A;--on-accent:#1A1208;color-scheme:dark}
+  html[data-skin="kraft"]{--bg:#E8DAC0;--card:#F3E9D6;--text:#33281D;--muted:#6B5A46;--line:#D2BF9E;--row:#EEE2CB;--accent:#3F5E52;--accent-soft:#D8DFCF;--brand:#2C443B;--brand2:#3F5E52;--hi:#A8432F;--hi-soft:#EED4C6;--kick:#F3D9A8;--good:#13703f;--warn:#a85f00;--bad:#bf3434;--on-accent:#fff;color-scheme:light}
+  html[data-skin="ink"]{--bg:#F6F6F3;--card:#FFFFFF;--text:#141414;--muted:#6B6B66;--line:#DCDCD7;--row:#FAFAF8;--accent:#1A1A1A;--accent-soft:#ECECE8;--brand:#141414;--brand2:#2E2E2E;--hi:#C8102E;--hi-soft:#F7E1E4;--kick:#F28B98;--good:#13703f;--warn:#a85f00;--bad:#bf3434;--on-accent:#fff;color-scheme:light}
+  html[data-skin="matcha"]{--bg:#F2F0E4;--card:#FBFAF3;--text:#2E3326;--muted:#62685A;--line:#DEDCC9;--row:#F6F5EC;--accent:#55733A;--accent-soft:#E3EAD3;--brand:#3B5228;--brand2:#4f6b33;--hi:#C0533A;--hi-soft:#F4DED4;--kick:#F1D9A0;--good:#13703f;--warn:#a85f00;--bad:#bf3434;--on-accent:#fff;color-scheme:light}
+  html[data-skin="morning"] .tag.est,html[data-skin="kraft"] .tag.est,html[data-skin="ink"] .tag.est,html[data-skin="matcha"] .tag.est{background:#fff2dc;color:#8a5200}
+  html[data-skin="morning"] .tag.ok,html[data-skin="kraft"] .tag.ok,html[data-skin="ink"] .tag.ok,html[data-skin="matcha"] .tag.ok{background:#e3f6ea;color:#16703c}
+  html[data-skin="morning"] .warnbox,html[data-skin="kraft"] .warnbox,html[data-skin="ink"] .warnbox,html[data-skin="matcha"] .warnbox{background:#fff6e5;border-color:#f1d39b;color:#6b4300}
+  html[data-skin="night"] .tag.est{background:#3b2c12;color:#f0b45a} html[data-skin="night"] .tag.ok{background:#173524;color:#5cc98a} html[data-skin="night"] .warnbox{background:#33270f;border-color:#5b4515;color:#f0c98a}
+  header.top{position:relative}
+  header.top .kick{padding-right:84px}
+  .sk-btn{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:.8rem;line-height:1.5;cursor:pointer}
+  .sk-btn:hover,.sk-btn[aria-expanded="true"]{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.6)}
+  .skpop{position:fixed;z-index:60;top:var(--skt,60px);right:12px;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - var(--skt,60px) - 16px);overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.18);padding:12px 14px 14px;line-height:1.5}
+  .skpop[hidden]{display:none}
+  .skpop-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .skpop-h b{font-size:1rem}
+  .skpop-x{border:0;background:none;color:var(--muted);font-size:1.2rem;line-height:1;padding:4px 6px;border-radius:8px;cursor:pointer}
+  .skpop-x:hover{background:var(--accent-soft);color:var(--text)}
+  .skpop p{margin:2px 0 8px;font-size:.78rem;color:var(--muted);line-height:1.5}
+  .skpop h4{margin:10px 0 6px;font-size:.8rem;color:var(--muted);font-weight:700}
+  .skins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .skin{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);padding:7px;text-align:left;display:flex;flex-direction:column;gap:4px;cursor:pointer;font:inherit}
+  .skin[aria-checked=true]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+  .skin .sw{height:36px;border-radius:7px;position:relative;overflow:hidden;border:1px solid rgba(0,0,0,.08)}
+  .skin .sw i{position:absolute;bottom:7px;height:10px;border-radius:3px}
+  .skin b{font-size:.86rem}.skin small{font-size:.7rem;color:var(--muted);line-height:1.35}
+  @media print{ .sk-btn,.skpop{display:none} }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><div class="kick">YELLOW 思考路徑・薪資試算</div><h1>護理師、社工師薪資試算</h1>
+  <header class="top"><button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色">🎨<span>配色</span></button><div class="kick">YELLOW 思考路徑・薪資試算</div><h1>護理師、社工師薪資試算</h1>
   <p class="sub">資料更新至 <b>115 年 12 月</b>，用現行公告金額與補助標準。每個數字的來源在最下面。</p></header>
 
 
@@ -1630,14 +1655,36 @@ window.FLOWCFG={"auto": "[data-role]", "subs": [["aCond", "改成你的情況（
   var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(fold,30); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<div id="palBar"><b>配色</b><button type="button" data-pal="1"><i style="background:linear-gradient(135deg,#1f4e8c 50%,#f08c2e 50%)"></i>1 深海藍＋橘</button><button type="button" data-pal="2"><i style="background:linear-gradient(135deg,#8c2440 50%,#c99a2e 50%)"></i>2 酒紅＋金</button><button type="button" data-pal="3"><i style="background:linear-gradient(135deg,#2f6b4f 50%,#c58b3a 50%)"></i>3 墨綠＋米</button><button type="button" data-pal="4"><i style="background:linear-gradient(135deg,#5b3fa0 50%,#e0609a 50%)"></i>4 紫＋粉</button><button type="button" data-pal="5"><i style="background:linear-gradient(135deg,#c4410f 50%,#26282c 50%)"></i>5 炭灰＋橘紅</button></div>
-<script>(function(){var bar=document.getElementById('palBar');function mark(){[].forEach.call(bar.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.pal===document.documentElement.dataset.pal);});}
-mark();bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;document.documentElement.dataset.pal=b.dataset.pal;try{localStorage.setItem('bzPal',b.dataset.pal)}catch(err){}mark();});})();</script>
 <nav id="bzSalaryNav" style="max-width:760px;margin:28px auto 40px;padding:16px 18px 0;border-top:1px solid rgba(127,127,127,.35);font-size:.95rem;line-height:1.9">
 <div style="font-weight:700">其他薪資試算</div>
 <div><a href="https://keigo733-nn.github.io/salary/new/">公務人員</a>・<b>護理師、社工師</b>・<a href="https://keigo733-nn.github.io/salary/new/teacher.html">公立中小學教師</a>・<a href="https://keigo733-nn.github.io/salary/new/military.html">志願役軍人</a></div>
 <div style="margin-top:8px"><a href="https://keigo733-nn.github.io/">← 白紙系列首頁</a>（白紙六法、白紙技檢、白紙手邊等免費工具）</div>
 <div style="font-size:.85rem;opacity:.75;margin-top:4px">by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a></div>
 </nav>
+<div class="skpop" id="skPop" hidden role="dialog" aria-label="配色"></div>
+<script>
+/* 配色選單：跟白紙系列一樣在右上角，選了記在這台裝置（localStorage 的 salarySkin）；沒選過就用藍綠，若在白紙系列選過夜讀館、牛皮紙、墨白、抹茶就沿用 */
+(function(){
+  var OWN=[["teal", "藍綠", "預設：藍綠＋琥珀", ["#eef3f2", "#0d7470", "#0f3d40", "#e8a317"]], ["navy", "深海藍", "深藍＋橘", ["#eef2f7", "#1f4e8c", "#13294b", "#f08c2e"]], ["wine", "酒紅", "酒紅＋金", ["#f6f0f0", "#8c2440", "#4a1426", "#c99a2e"]], ["forest", "墨綠", "墨綠＋米金", ["#f2f1ea", "#2f6b4f", "#1f3a2e", "#d6a04c"]], ["violet", "紫羅蘭", "紫＋粉", ["#f3f1f8", "#5b3fa0", "#2e1f57", "#e0609a"]], ["charcoal", "炭灰", "炭灰＋橘紅", ["#f1f1f0", "#c4410f", "#26282c", "#f2a20c"]]], BZ=[["morning", "晨光自習室", "明亮的新式圖書館", ["#F3F6F9", "#2F6FA8", "#D8BE98", "#E0592A"]], ["night", "夜讀館", "深色木頭與暖黃檯燈", ["#14110D", "#8FC09D", "#6B4A2E", "#F2A640"]], ["kraft", "牛皮紙書房", "牛皮紙、鋼筆墨與舊書香", ["#E8DAC0", "#3F5E52", "#B8925F", "#A8432F"]], ["ink", "墨白極簡", "黑白分明，只留一抹朱紅", ["#F6F6F3", "#1A1A1A", "#D8D8D4", "#C8102E"]], ["matcha", "抹茶和室", "和紙米白、抹茶綠與朱紅印", ["#F2F0E4", "#5E7D3E", "#C9B48A", "#C0533A"]]], ALL=OWN.concat(BZ), K='salarySkin', r=document.documentElement, btn=document.getElementById('skBtn'), pop=document.getElementById('skPop');
+  function cur(){ return r.dataset.skin||'teal'; }
+  function mark(){ [].forEach.call(pop.querySelectorAll('.skin'),function(b){ b.setAttribute('aria-checked',String(b.getAttribute('data-k')===cur())); }); }
+  function set(k){ if(k==='teal') delete r.dataset.skin; else r.dataset.skin=k; try{ localStorage.setItem(K,k); }catch(e){} mark(); }
+  function sw(c){ return '<span class="sw" style="background:'+c[0]+'"><i style="left:7px;width:38%;background:'+c[1]+'"></i><i style="left:calc(38% + 12px);width:22%;background:'+c[2]+'"></i><i style="right:7px;width:12%;background:'+c[3]+'"></i></span>'; }
+  function grid(list){ return '<div class="skins" role="radiogroup" aria-label="配色">'+list.map(function(x){ return '<button type="button" class="skin" role="radio" data-k="'+x[0]+'" aria-checked="false">'+sw(x[3])+'<b>'+x[1]+'</b><small>'+x[2]+'</small></button>'; }).join('')+'</div>'; }
+  pop.innerHTML='<div class="skpop-h"><b>配色</b><button type="button" class="skpop-x" aria-label="關閉">✕</button></div><p>選了會記在這台裝置，下次打開還是這個配色。只換顏色，數字不會變。</p><h4>薪資試算配色</h4>'+grid(OWN)+'<h4>白紙系列風格</h4>'+grid(BZ);
+  function open(v){
+    if(v){ var br=btn.getBoundingClientRect(); pop.style.setProperty('--skt',Math.max(12,Math.round(br.bottom+10))+'px'); pop.style.right=Math.max(12,Math.round(innerWidth-br.right))+'px'; }
+    pop.hidden=!v; btn.setAttribute('aria-expanded',String(v));
+    if(v){ var c=pop.querySelector('.skin[aria-checked=true]'); if(c) c.focus(); }
+  }
+  btn.onclick=function(e){ e.stopPropagation(); open(pop.hidden); };
+  pop.onclick=function(e){ e.stopPropagation(); var b=e.target.closest('.skin'); if(b) set(b.getAttribute('data-k')); if(e.target.closest('.skpop-x')){ open(false); btn.focus(); } };
+  document.addEventListener('click',function(){ if(!pop.hidden) open(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!pop.hidden){ open(false); btn.focus(); } },true);
+  addEventListener('scroll',function(){ if(!pop.hidden) open(false); },{passive:true});
+  addEventListener('storage',function(e){ if(e.key===K){ var k=e.newValue; if(!k||k==='teal') delete r.dataset.skin; else if(ALL.some(function(x){return x[0]===k;})) r.dataset.skin=k; mark(); } });
+  mark();
+})();
+</script>
 </body>
 </html>
