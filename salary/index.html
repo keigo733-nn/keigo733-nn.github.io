@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="白紙系列">
 <script>window.goatcounter={path:"薪資試算・公務人員"}</script>
 <script data-goatcounter="https://keigo733.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>(function(){try{var L=['teal','navy','wine','forest','violet','charcoal','morning','night','kraft','ink','matcha'],m=location.search.match(/[?&]skin=([a-z]+)/),k=m?m[1]:localStorage.getItem('salarySkin');if(!k){var b=localStorage.getItem('skin');if(['night','kraft','ink','matcha'].indexOf(b)>=0)k=b;}if(k&&k!=='teal'&&L.indexOf(k)>=0)document.documentElement.dataset.skin=k;}catch(e){}})();</script>
+<script>(function(){try{var L=['teal','navy','wine','forest','violet','charcoal','yb','morning','night','kraft','ink','matcha'],m=location.search.match(/[?&]skin=([a-z]+)/),k=m?m[1]:localStorage.getItem('salarySkin');if(!k){var b=localStorage.getItem('skin');if(['night','kraft','ink','matcha'].indexOf(b)>=0)k=b;}if(k&&k!=='teal'&&L.indexOf(k)>=0)document.documentElement.dataset.skin=k;}catch(e){}})();</script>
 <style>
   :root{
     --bg:#eef3f2; --card:#fff; --text:#16262b; --muted:#56696e; --line:#d7e2e0;
@@ -268,6 +268,7 @@
   @media (prefers-color-scheme: dark){ html[data-skin="violet"]{--bg:#110e1a;--card:#1a1626;--line:#312a45;--row:#201a30;--accent:#b49cff;--accent-soft:#2a2047;--brand:#1c1338;--brand2:#33245f;--hi:#f58ab8;--hi-soft:#3d1a2b;--kick:var(--hi);--on-accent:#111} }
   html[data-skin="charcoal"]{--bg:#f1f1f0;--line:#dddcd9;--row:#f7f7f6;--accent:#c4410f;--accent-soft:#fbe9e1;--brand:#26282c;--brand2:#3b3e44;--hi:#f2a20c;--hi-soft:#fff2d6}
   @media (prefers-color-scheme: dark){ html[data-skin="charcoal"]{--bg:#121212;--card:#1c1c1d;--line:#333335;--row:#222224;--accent:#ff8a5c;--accent-soft:#3a2219;--brand:#1a1b1d;--brand2:#2c2e32;--hi:#f5b83d;--hi-soft:#3a2c10;--kick:var(--hi);--on-accent:#111} }
+  html[data-skin="yb"]{--bg:#0a0a0a;--card:#161616;--text:#f5f3e8;--muted:#bdb8a3;--line:#36342b;--row:#1d1c17;--accent:#ffd60a;--accent-soft:#2f2a0b;--brand:#000000;--brand2:#1b1b1b;--hi:#ffd60a;--hi-soft:#2f2a0b;--kick:#ffd60a;--good:#7fe0a6;--warn:#ffb347;--bad:#ff8080;--on-accent:#111;--lab:#f5f3e8;--lab-soft:#2a2924;color-scheme:dark}
   html[data-skin="morning"]{--bg:#F3F6F9;--card:#FFFFFF;--text:#19222E;--muted:#5D6977;--line:#DCE3EA;--row:#F8FAFC;--accent:#2F6FA8;--accent-soft:#E3EEF8;--brand:#1d4a75;--brand2:#275f92;--hi:#E0592A;--hi-soft:#FBE6DC;--kick:#FFC9AE;--good:#13703f;--warn:#a85f00;--bad:#bf3434;--on-accent:#fff;color-scheme:light}
   html[data-skin="night"]{--bg:#14110D;--card:#1F1A14;--text:#F1E6D2;--muted:#A8987F;--line:#3A3026;--row:#1A1611;--accent:#8FC09D;--accent-soft:#22302A;--brand:#2A231B;--brand2:#3D3224;--hi:#F2A640;--hi-soft:#3D2C16;--kick:#F2A640;--good:#8FD3A0;--warn:#f0b45a;--bad:#F08C7A;--on-accent:#1A1208;color-scheme:dark}
   html[data-skin="kraft"]{--bg:#E8DAC0;--card:#F3E9D6;--text:#33281D;--muted:#6B5A46;--line:#D2BF9E;--row:#EEE2CB;--accent:#3F5E52;--accent-soft:#D8DFCF;--brand:#2C443B;--brand2:#3F5E52;--hi:#A8432F;--hi-soft:#EED4C6;--kick:#F3D9A8;--good:#13703f;--warn:#a85f00;--bad:#bf3434;--on-accent:#fff;color-scheme:light}
@@ -277,6 +278,7 @@
   html[data-skin="morning"] .tag.ok,html[data-skin="kraft"] .tag.ok,html[data-skin="ink"] .tag.ok,html[data-skin="matcha"] .tag.ok{background:#e3f6ea;color:#16703c}
   html[data-skin="morning"] .warnbox,html[data-skin="kraft"] .warnbox,html[data-skin="ink"] .warnbox,html[data-skin="matcha"] .warnbox{background:#fff6e5;border-color:#f1d39b;color:#6b4300}
   html[data-skin="night"] .tag.est{background:#3b2c12;color:#f0b45a} html[data-skin="night"] .tag.ok{background:#173524;color:#5cc98a} html[data-skin="night"] .warnbox{background:#33270f;border-color:#5b4515;color:#f0c98a}
+  html[data-skin="yb"] .tag.est{background:#3a300a;color:#ffd60a} html[data-skin="yb"] .tag.ok{background:#173524;color:#7fe0a6} html[data-skin="yb"] .warnbox{background:#2a2408;border-color:#6b5a10;color:#ffe88a}
   header.top{position:relative}
   header.top .kick{padding-right:84px}
   .sk-btn{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:.8rem;line-height:1.5;cursor:pointer}
@@ -296,6 +298,38 @@
   .skin .sw i{position:absolute;bottom:7px;height:10px;border-radius:3px}
   .skin b{font-size:.86rem}.skin small{font-size:.7rem;color:var(--muted);line-height:1.35}
   @media print{ .sk-btn,.skpop{display:none} }
+
+  /* ===== 幾歲考上：並排比較表（公務員一種顏色、勞工一種顏色，跟著配色換） ===== */
+  :root{--civ:var(--accent);--civ-soft:var(--accent-soft);--lab:var(--hi);--lab-soft:var(--hi-soft)}
+  .colpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 8px}
+  .ctag{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--cc);background:var(--cs);border-radius:999px;padding:3px 6px 3px 4px;font-size:.84rem;line-height:1.35;color:var(--text)}
+  .ctag{background:color-mix(in srgb,var(--cc) 14%,var(--card))}
+  .ctag .no{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;background:var(--card);border:2px solid var(--cc);color:var(--text);font-size:.72rem;font-weight:700;box-sizing:border-box}
+  .ctag small{color:var(--muted);font-size:.72rem}
+  .ctag button{border:0;background:none;color:var(--muted);font:inherit;font-size:.95rem;line-height:1;padding:2px 4px;border-radius:6px;cursor:pointer}
+  .ctag button:hover{background:var(--line);color:var(--text)}
+  .colpick select{width:auto;max-width:100%;font-size:.86rem;padding:6px 8px}
+  .civ{--cc:var(--civ);--cs:var(--civ-soft)} .lab{--cc:var(--lab);--cs:var(--lab-soft)}
+  .civ.s2{--cc:color-mix(in srgb,var(--civ) 72%,var(--text))} .civ.s3{--cc:color-mix(in srgb,var(--civ) 55%,var(--card))}
+  .lab.s2{--cc:color-mix(in srgb,var(--lab) 72%,var(--text))} .lab.s3{--cc:color-mix(in srgb,var(--lab) 55%,var(--card))} .lab.s4{--cc:color-mix(in srgb,var(--lab) 60%,var(--muted))} .lab.s5{--cc:color-mix(in srgb,var(--lab) 45%,var(--text))}
+  .cmpw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;margin-top:6px}
+  table.cmpt{border-collapse:separate;border-spacing:0;width:100%;min-width:max-content;font-size:.88rem}
+  table.cmpt th,table.cmpt td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.cmpt tr:last-child td{border-bottom:0}
+  table.cmpt th.rh,table.cmpt td.rh{position:sticky;left:0;z-index:2;background:var(--card);text-align:left;font-weight:600;min-width:7.2em;max-width:8.6em;white-space:normal;border-right:1px solid var(--line);font-size:.84rem;line-height:1.35}
+  table.cmpt thead th{position:relative;text-align:right;min-width:7.4em;max-width:10em;white-space:normal;line-height:1.3;border-top:5px solid var(--cc);background:var(--cs);font-weight:700}
+  table.cmpt thead th{background:color-mix(in srgb,var(--cc) 16%,var(--card))}
+  table.cmpt thead th.rh{border-top:5px solid transparent;background:var(--card);vertical-align:bottom;color:var(--muted);font-weight:600}
+  table.cmpt thead th .k{display:inline-block;font-size:.68rem;font-weight:700;color:var(--text);background:var(--card);border:1.5px solid var(--cc);border-radius:4px;padding:0 5px;margin-bottom:3px}
+  table.cmpt thead th small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;margin-top:2px}
+  table.cmpt td.c{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;background:color-mix(in srgb,var(--cc) 5%,var(--card))}
+  table.cmpt td.c small{display:block;white-space:normal;color:var(--muted);font-size:.72rem}
+  table.cmpt tr.tot td{font-weight:700;border-top:1.5px solid var(--line)}
+  table.cmpt tr.tot td.c{font-size:1.02em}
+  table.cmpt tr.dif td.c.up{color:var(--good)} table.cmpt tr.dif td.c.dn{color:var(--bad)}
+  table.cmpt td.na{color:var(--muted)}
+  .cmphint{font-size:.76rem;color:var(--muted);margin:4px 2px 0}
+  @media (min-width:700px){ .cmphint.sw{display:none} }
 </style>
 </head>
 <body>
@@ -480,7 +514,7 @@
     <h3>考上之後一路算到退休</h3>
     <div class="row">
       <div><label for="tlAge">考上（開始上班）的年齡</label><input type="number" id="tlAge" value="25" min="18" max="64"></div>
-      <div><label for="tlExam">考試</label>
+      <div><label for="tlExam">考試（比較表第一欄）</label>
         <select id="tlExam"><option value="初">初考（委一）</option><option value="普">普考（委三）</option><option value="高" selected>高考三級（薦六）</option></select></div>
     </div>
     <div class="row">
@@ -514,6 +548,10 @@
       <div><label for="ltSelf">勞退自提（%）</label><input type="number" id="ltSelf" value="0" step="1" min="0" max="6"></div>
     </div>
     <p class="note">預設值：大學畢業初任 36,000 元（勞動部 114 年）；每年加薪 2.65%（主計總處經常性薪資 110～114 年平均）；獎金 3 個月（主計總處全年總薪資中位數 ÷ 經常性薪資中位數 ≈ 15.1 個月推算）。每一段都依當時月薪套勞保投保級距與勞退提繳工資。</p>
+    <div class="sec">要並排比哪幾種（最多五欄）</div>
+    <div class="colpick" id="colPick"></div>
+    <input type="hidden" id="tlCols" value="普,labor">
+    <p class="note" style="margin-top:0">第一欄是上面選的考試，下面「準備考試 vs 直接工作」也用它。勞工的工作只放起薪：各行業、各職業的平均薪資含資深員工，不是起薪，不能當成從第一年算起；外商查無公開資料。勞工欄的加薪、獎金和勞退自提都用上面「同時期的一般勞工薪資」的設定。</p>
     <div id="tlOut" style="margin-top:6px"></div>
     <div class="warnbox">警察、消防與各特考有自己的俸表與加給，這張卡只算初考、普考、高考三級一般行政（專業加給表（二）、非主管），國營事業長期資料未公開，無法試算。年金都是估計，實際以公保、勞保主管機關核定為準。</div>
   </div>
@@ -1842,6 +1880,48 @@ function renderSoe(o){
 }
 
 /* ===== 幾歲考上、效益評估、臨界年齡 ===== */
+/* ===== 並排比較的欄位：第 1 欄＝上面選的考試；其他最多 4 欄存在 tlCols（逗號分隔） ===== */
+var COL_CIV={'初':1,'普':1,'高':1};
+function colJobs(){ return JOBS[0].items; }
+function minWageNow(){ return (state.year==='116'||state.year==='117')?D.minWage.m116:D.minWage.m115; }
+function laborName(lm){
+  if(lm.mode==='stages') return {name:'一般勞工（分段月薪）', sub:'照上面填的階段'};
+  var w=Number(lm.w0)||0, hit=colJobs().filter(function(j){return j.m===w;});
+  var nm = hit.length===1 ? hit[0].n : (w===D.minWage.m115||w===D.minWage.m116 ? '領最低工資的全職工作' : '一般勞工');
+  return {name:nm, sub:'起薪 '+nf(w)+'，每年加 '+lm.growth+'%'};
+}
+function colList(){ var v=($('tlCols').value||'').split(',').filter(function(x){return x;}); return v; }
+function careerCols(exam, lm){
+  var out=[{kind:'civ', k:exam, name:EXAM[exam].name, sub:GRADE_NAME[EXAM[exam].grade]+'本俸一級起'}], seen={};
+  seen['c:'+exam]=1;
+  colList().forEach(function(k){ if(out.length>=5) return;
+    if(COL_CIV[k]){ if(seen['c:'+k]) return; seen['c:'+k]=1; out.push({kind:'civ', k:k, name:EXAM[k].name, sub:GRADE_NAME[EXAM[k].grade]+'本俸一級起'}); return; }
+    if(seen[k]) return; seen[k]=1;
+    if(k==='labor'){ var n=laborName(lm); out.push({kind:'lab', k:'labor', name:n.name, sub:n.sub}); return; }
+    if(k==='min'){ var w=minWageNow(); out.push({kind:'lab', k:'min', w0:w, name:'領最低工資的全職工作', sub:'起薪 '+nf(w)+'，每年加 '+lm.growth+'%'}); return; }
+    var j=jobById(k); if(j && j.kind==='fresh') out.push({kind:'lab', k:k, w0:j.m, name:j.n, sub:'起薪 '+nf(j.m)+'，每年加 '+lm.growth+'%'});
+  });
+  return out;
+}
+function drawColPick(exam, lm){
+  var box=$('colPick'); if(!box) return;
+  var cols=careerCols(exam, lm), civN=0, labN=0;
+  var s=cols.map(function(c,i){ var sh=c.kind==='civ'?(++civN):(++labN);
+    return '<span class="ctag '+c.kind+' s'+sh+'"><span class="no">'+(i+1)+'</span>'+c.name+(i===0?' <small>（上面選的考試）</small>':'<button type="button" data-del="'+c.k+'" aria-label="拿掉 '+c.name+'">✕</button>')+'</span>'; }).join('');
+  if(cols.length<5){
+    var has={}; cols.forEach(function(c){ has[c.kind==='civ'?'c:'+c.k:c.k]=1; });
+    var opt=function(v,n){ return has[COL_CIV[v]?'c:'+v:v]?'':'<option value="'+v+'">'+n+'</option>'; };
+    s+='<select data-add aria-label="加一欄來比較"><option value="">＋ 加一欄</option>'
+      +'<optgroup label="公務員">'+opt('高','高考三級')+opt('普','普考')+opt('初','初考')+'</optgroup>'
+      +'<optgroup label="一般勞工">'+opt('labor','上面設定的勞工（'+laborName(lm).name+'）')+opt('min','領最低工資的全職工作')+'</optgroup>'
+      +'<optgroup label="剛畢業的第一份工作（勞動部 114 年起薪）">'+colJobs().map(function(j){ return opt(j.id, j.n+' '+nf(j.m)); }).join('')+'</optgroup></select>';
+  } else s+='<small class="note" style="margin:0">最多 5 欄，拿掉一欄才能再加。</small>';
+  box.innerHTML=s;
+}
+(function(){ document.addEventListener('click',function(e){ var b=e.target.closest('#colPick [data-del]'); if(!b) return;
+    var k=b.getAttribute('data-del'), v=colList().filter(function(x){return x!==k;}); $('tlCols').value=v.join(','); render(); });
+  document.addEventListener('change',function(e){ var s=e.target.closest('#colPick [data-add]'); if(!s||!s.value) return;
+    var v=colList().filter(function(x){return x!==s.value;}); v.push(s.value); $('tlCols').value=v.join(','); render(); }); })();
 function careerInput(o){
   return {exam:$('tlExam').value, retireAge:num('tlRetire',65), ret:num('tlRet',2), raise:num('tlRaise',1), promoEvery:Number($('tlPromo').value)||0,
     cap:$('tlCap').value==='auto'?undefined:$('tlCap').value, chiefAt:Number($('tlChief').value)||0,
@@ -1852,31 +1932,54 @@ function renderCareer(o){
   if(!(age>=18 && age<R)){ $('tlOut').innerHTML='<div class="warnbox">考上年齡要在 18 歲到退休年齡之間。</div>'; return; }
   var A=civilCareer(ext(ci,{startAge:age, merit:'A'})), ABq=civilCareer(ext(ci,{startAge:age, merit:'AB'})), Bq=civilCareer(ext(ci,{startAge:age, merit:'B'})), Lc=laborCareer(lm, age, R, ci.ret);
   var steps=ladder(ex.grade).length-1;
-  var h='<div class="sec">'+age+' 歲考上'+ex.name+'（'+GRADE_NAME[ex.grade]+'本俸一級起）</div>';
-  h+=kv('到'+GRADE_NAME[ex.grade]+'年功俸最高級', (ci.promoEvery&&ci.promoEvery>0) ? '中途會升職等，見下表' : (A.topAge!==null ? A.topAge+' 歲' : '退休前到不了'), '', '要晉 '+steps+' 級，假設每年考績晉一級；初任當年任職未滿一年不能晉級時，會再晚一年。');
-  h+=kv('工作到 '+R+' 歲', (R-age)+' 年');
-  h+=kv('累計實領（每年都甲等）', fmt(A.cum),'','每年 = 實領 × 12 ＋ 年終 ＋ 考績獎金，獎金未扣所得稅');
-  h+=kv('累計實領（一年甲等、一年乙等輪流）', fmt(ABq.cum));
-  h+=kv('累計實領（每年都乙等）', fmt(Bq.cum));
-  h+=kv('退休時個人專戶（估計）', fmt(A.acc),'','每月本俸 × 2 × 15%（自付 35%＋政府 65%）存入，年報酬率 '+ci.ret+'%（估計）');
-  if(A.gb) h+=kv('公保養老年金（估計，每月）', fmt(A.gb.lo)+'～'+fmt(A.gb.hi),'','最後 10 年平均本俸 '+fmt(A.gb.avg)+' × '+A.gb.yrs+' 年 × 0.75%～1.3%；實際給付率依公保法，年資最多採計 35 年，另有上限');
-  else h+=kv('公保養老年金','保險年資未滿 15 年，不能請領年金');
-  h+='<div class="sec">同樣 '+age+' 歲開始當一般勞工</div>';
-  h+=kv('累計實領', fmt(Lc.cum),'','每年 = 實領 × 12 ＋ 獎金 '+lm.bonus+' 個月（未扣稅與補充保費）');
-  h+=kv('退休時勞退個人帳戶（估計）', fmt(Lc.acc),'','雇主 6%'+(lm.selfPct?'＋自提 '+lm.selfPct+'%':'')+'，年報酬率 '+ci.ret+'%（估計）');
-  if(Lc.liPension) h+=kv('勞保老年年金（估計，每月）', fmt(Lc.liPension.v),'',Lc.liPension.F+'（以最高 5 年的投保薪資近似最高 60 個月；投保薪資上限 45,800 元，'+D.liPension.age+' 歲起請領）');
-  else h+=kv('勞保老年年金','保險年資未滿 15 年，只能一次請領');
-  h+='<div class="sec">差多少</div>';
-  h+=kv('公務員（甲等）累計實領＋退休帳戶', fmt(A.total),'total');
-  h+=kv('勞工累計實領＋退休帳戶', fmt(Lc.total),'total');
-  h+=kv('相差', fmt(A.total-Lc.total),'total');
+  var cols=careerCols(ci.exam, lm), civN=0, labN=0, base=null;
+  var res=cols.map(function(c){
+    var r={c:c};
+    if(c.kind==='civ'){ r.s=(++civN);
+      if(c.k===ci.exam){ r.A=A; r.AB=ABq; r.B=Bq; }
+      else { r.A=civilCareer(ext(ci,{exam:c.k, startAge:age, merit:'A'})); r.AB=civilCareer(ext(ci,{exam:c.k, startAge:age, merit:'AB'})); r.B=civilCareer(ext(ci,{exam:c.k, startAge:age, merit:'B'})); }
+      r.total=r.A.total; }
+    else { r.s=(++labN); r.L = c.k==='labor' ? Lc : laborCareer(ext(lm,{mode:'simple', w0:c.w0}), age, R, ci.ret); r.total=r.L.total; }
+    return r; });
+  base=res[0].total;
+  var promo=ci.promoEvery&&ci.promoEvery>0;
+  var h='<div class="sec">'+age+' 歲開始上班，做到 '+R+' 歲（'+(R-age)+' 年）</div>';
+  var row=function(label,fn,cls){ return '<tr'+(cls?' class="'+cls+'"':'')+'><td class="rh">'+label+'</td>'+res.map(function(r){ var v=fn(r), x=(typeof v==='object'&&v)?v:{v:v};
+    return '<td class="c '+r.c.kind+' s'+r.s+(x.na?' na':'')+(x.cls?' '+x.cls:'')+'">'+x.v+'</td>'; }).join('')+'</tr>'; };
+  var t='<table class="cmpt"><thead><tr><th class="rh">比較項目</th>'+res.map(function(r,i){ var c=r.c;
+    return '<th class="'+c.kind+' s'+r.s+'" scope="col"><span class="k">'+(i+1)+' '+(c.kind==='civ'?'公務員':'勞工')+'</span><br>'+c.name+'<small>'+c.sub+'</small></th>'; }).join('')+'</tr></thead><tbody>';
+  t+=row('第一年月薪（還沒扣）', function(r){ return r.A ? fmt(r.A.rows[0].gross) : fmt(r.L.rows[0].wage); });
+  t+=row('第一年每月實領', function(r){ return r.A ? fmt(r.A.rows[0].net) : fmt(r.L.rows[0].net); });
+  t+=row('到起敘職等年功俸最高級', function(r){ if(!r.A) return {v:'—', na:1};
+    return promo ? {v:'中途會升職等', na:1} : (r.A.topAge!==null ? r.A.topAge+' 歲' : {v:'退休前到不了', na:1}); });
+  t+=row('累計實領：公務員每年甲等；勞工照上面設定', function(r){ return r.A ? fmt(r.A.cum) : fmt(r.L.cum); });
+  t+=row('累計實領：一年甲等、一年乙等輪流', function(r){ return r.A ? fmt(r.AB.cum) : {v:'—', na:1}; });
+  t+=row('累計實領：每年乙等', function(r){ return r.A ? fmt(r.B.cum) : {v:'—', na:1}; });
+  t+=row('退休時帳戶（估計）', function(r){ return r.A ? fmt(r.A.acc)+'<small>個人專戶</small>' : fmt(r.L.acc)+'<small>勞退個人帳戶</small>'; });
+  t+=row('每月年金（估計）', function(r){
+    if(r.A) return r.A.gb ? fmt(r.A.gb.lo)+'～'+fmt(r.A.gb.hi)+'<small>公保養老年金</small>' : {v:'未滿 15 年<small>不能領公保年金</small>', na:1};
+    return r.L.liPension ? fmt(r.L.liPension.v)+'<small>勞保老年年金</small>' : {v:'未滿 15 年<small>勞保只能一次領</small>', na:1}; });
+  t+=row('合計：累計實領＋退休帳戶（公務員用每年甲等）', function(r){ return fmt(r.total); }, 'tot');
+  if(res.length>1) t+=row('跟第 1 欄比', function(r,i){ if(r===res[0]) return {v:'基準', na:1}; var d=r.total-base;
+    return {v:(d>0?'多 ':d<0?'少 ':'')+fmt(Math.abs(d)), cls:d>0?'up':d<0?'dn':''}; }, 'dif');
+  t+='</tbody></table>';
+  h+='<div class="cmpw">'+t+'</div>'+(res.length>2?'<p class="cmphint sw">手機上表格可以左右滑，左邊的項目固定不動。</p>':'');
+  // 說明
+  var f0=res.filter(function(r){return r.A;})[0], l0=res.filter(function(r){return r.L;})[0];
+  h+='<div class="f" style="margin-top:8px">公務員：每年 = 實領 × 12 ＋ 年終 ＋ 考績獎金，獎金未扣所得稅；'+GRADE_NAME[ex.grade]+'要晉 '+steps+' 級才到年功俸最高級，假設每年考績晉一級，初任當年任職未滿一年不能晉級時，會再晚一年。個人專戶：每月本俸 × 2 × 15%（自付 35%＋政府 65%）存入，年報酬率 '+ci.ret+'%（估計）。'
+    +(f0&&f0.A.gb?'公保年金（第 '+(res.indexOf(f0)+1)+' 欄）：最後 10 年平均本俸 '+fmt(f0.A.gb.avg)+' × '+f0.A.gb.yrs+' 年 × 0.75%～1.3%；實際給付率依公保法，年資最多採計 35 年，另有上限。':'')+'</div>';
+  if(l0) h+='<div class="f">勞工：每年 = 實領 × 12 ＋ 獎金 '+lm.bonus+' 個月（未扣稅與補充保費）；勞退雇主 6%'+(lm.selfPct?'＋自提 '+lm.selfPct+'%':'')+'，年報酬率 '+ci.ret+'%（估計）。'
+    +(l0.L.liPension?'勞保年金（第 '+(res.indexOf(l0)+1)+' 欄）：'+l0.L.liPension.F+'（以最高 5 年的投保薪資近似最高 60 個月；投保薪資上限 45,800 元，'+D.liPension.age+' 歲起請領）。':'')
+    +(lm.mode==='stages'&&res.some(function(r){return r.L&&r.c.k!=='labor';})?'其他勞工欄是單一起薪，每年加薪 '+lm.growth+'%。':'')+'</div>';
   h+='<p class="note">國營事業：薪點表與長期晉薪資料沒有公開，長期資料未公開，無法試算。</p>';
-  // 每 5 年一列
+  // 每 5 年一列（第 1 欄 vs 上面設定的勞工）
   var t='<table><thead><tr><th>年齡</th><th class="n">公務員職等俸級</th><th class="n">公務員月實領</th><th class="n">勞工月薪</th><th class="n">累計差（甲）</th></tr></thead><tbody>';
   A.rows.forEach(function(r,i){ if(i%5!==0 && i!==A.rows.length-1) return; var l=Lc.rows[i];
     t+=tr([r.age+' 歲', r.grade+r.step+(r.chief?'<br><small>主管</small>':''), fmt(r.net), fmt(l.wage), fmt(r.cum+r.acc-(l.cum+l.acc))]); });
   t+='</tbody></table><div class="f">累計差 = 公務員（累計實領＋個人專戶）− 勞工（累計實領＋勞退帳戶），都是名目金額。</div>';
+  h+='<div class="sec">每 5 年看一次：'+ex.name+' vs 上面設定的勞工</div>';
   $('tlOut').innerHTML=h+'<div class="tw">'+t+'</div>';
+  drawColPick(ci.exam, lm);
 
   // 效益評估
   var pOff=D.passRate[ci.exam];
@@ -2646,7 +2749,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
 <script>
 /* 配色選單：跟白紙系列一樣在右上角，選了記在這台裝置（localStorage 的 salarySkin）；沒選過就用藍綠，若在白紙系列選過夜讀館、牛皮紙、墨白、抹茶就沿用 */
 (function(){
-  var OWN=[["teal", "藍綠", "預設：藍綠＋琥珀", ["#eef3f2", "#0d7470", "#0f3d40", "#e8a317"]], ["navy", "深海藍", "深藍＋橘", ["#eef2f7", "#1f4e8c", "#13294b", "#f08c2e"]], ["wine", "酒紅", "酒紅＋金", ["#f6f0f0", "#8c2440", "#4a1426", "#c99a2e"]], ["forest", "墨綠", "墨綠＋米金", ["#f2f1ea", "#2f6b4f", "#1f3a2e", "#d6a04c"]], ["violet", "紫羅蘭", "紫＋粉", ["#f3f1f8", "#5b3fa0", "#2e1f57", "#e0609a"]], ["charcoal", "炭灰", "炭灰＋橘紅", ["#f1f1f0", "#c4410f", "#26282c", "#f2a20c"]]], BZ=[["morning", "晨光自習室", "明亮的新式圖書館", ["#F3F6F9", "#2F6FA8", "#D8BE98", "#E0592A"]], ["night", "夜讀館", "深色木頭與暖黃檯燈", ["#14110D", "#8FC09D", "#6B4A2E", "#F2A640"]], ["kraft", "牛皮紙書房", "牛皮紙、鋼筆墨與舊書香", ["#E8DAC0", "#3F5E52", "#B8925F", "#A8432F"]], ["ink", "墨白極簡", "黑白分明，只留一抹朱紅", ["#F6F6F3", "#1A1A1A", "#D8D8D4", "#C8102E"]], ["matcha", "抹茶和室", "和紙米白、抹茶綠與朱紅印", ["#F2F0E4", "#5E7D3E", "#C9B48A", "#C0533A"]]], ALL=OWN.concat(BZ), K='salarySkin', r=document.documentElement, btn=document.getElementById('skBtn'), pop=document.getElementById('skPop');
+  var OWN=[["teal", "藍綠", "預設：藍綠＋琥珀", ["#eef3f2", "#0d7470", "#0f3d40", "#e8a317"]], ["navy", "深海藍", "深藍＋橘", ["#eef2f7", "#1f4e8c", "#13294b", "#f08c2e"]], ["wine", "酒紅", "酒紅＋金", ["#f6f0f0", "#8c2440", "#4a1426", "#c99a2e"]], ["forest", "墨綠", "墨綠＋米金", ["#f2f1ea", "#2f6b4f", "#1f3a2e", "#d6a04c"]], ["violet", "紫羅蘭", "紫＋粉", ["#f3f1f8", "#5b3fa0", "#2e1f57", "#e0609a"]], ["charcoal", "炭灰", "炭灰＋橘紅", ["#f1f1f0", "#c4410f", "#26282c", "#f2a20c"]], ["yb", "黃黑", "黑底＋亮黃，對比最清楚", ["#0a0a0a", "#ffd60a", "#000000", "#f5f3e8"]]], BZ=[["morning", "晨光自習室", "明亮的新式圖書館", ["#F3F6F9", "#2F6FA8", "#D8BE98", "#E0592A"]], ["night", "夜讀館", "深色木頭與暖黃檯燈", ["#14110D", "#8FC09D", "#6B4A2E", "#F2A640"]], ["kraft", "牛皮紙書房", "牛皮紙、鋼筆墨與舊書香", ["#E8DAC0", "#3F5E52", "#B8925F", "#A8432F"]], ["ink", "墨白極簡", "黑白分明，只留一抹朱紅", ["#F6F6F3", "#1A1A1A", "#D8D8D4", "#C8102E"]], ["matcha", "抹茶和室", "和紙米白、抹茶綠與朱紅印", ["#F2F0E4", "#5E7D3E", "#C9B48A", "#C0533A"]]], ALL=OWN.concat(BZ), K='salarySkin', r=document.documentElement, btn=document.getElementById('skBtn'), pop=document.getElementById('skPop');
   function cur(){ return r.dataset.skin||'teal'; }
   function mark(){ [].forEach.call(pop.querySelectorAll('.skin'),function(b){ b.setAttribute('aria-checked',String(b.getAttribute('data-k')===cur())); }); }
   function set(k){ if(k==='teal') delete r.dataset.skin; else r.dataset.skin=k; try{ localStorage.setItem(K,k); }catch(e){} mark(); }
