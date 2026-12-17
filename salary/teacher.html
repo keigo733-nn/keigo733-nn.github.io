@@ -13,7 +13,7 @@
 <script>window.goatcounter={path:"薪資試算・公立中小學教師"}</script>
 <script data-goatcounter="https://keigo733.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <meta name="description" content="公立國中小、高中教師每月實領試算：薪級、學術研究加給、導師費、兼行政主管加給、地域加給、公保健保退撫、年終與考核獎金，並和代理教師、公務員高考三級比較。">
-<script>(function(){try{var L=['teal','navy','wine','forest','violet','charcoal','yb','morning','night','kraft','ink','matcha'],m=location.search.match(/[?&]skin=([a-z]+)/),k=m?m[1]:localStorage.getItem('salarySkin');if(!k){var b=localStorage.getItem('skin');if(['night','kraft','ink','matcha'].indexOf(b)>=0)k=b;}if(k&&k!=='teal'&&L.indexOf(k)>=0)document.documentElement.dataset.skin=k;}catch(e){}})();</script>
+<script>(function(){try{var L=['teal','navy','wine','forest','violet','charcoal','yb','morning','night','kraft','ink','matcha'],m=location.search.match(/[?&]skin=([a-z]+)/),k=m?m[1]:localStorage.getItem('salarySkin');if(!k){var b=localStorage.getItem('skin');if(['night','kraft','ink','matcha'].indexOf(b)>=0)k=b;}if(!k)k='yb';if(k!=='teal'&&L.indexOf(k)>=0)document.documentElement.dataset.skin=k;}catch(e){}})();</script>
 <style>
   :root{
     --bg:#eef3f2; --card:#fff; --text:#16262b; --muted:#56696e; --line:#d7e2e0;
@@ -1527,9 +1527,9 @@ window.FLOWCFG={"auto": "", "subs": [["aCond", "改成你的情況（年資、�
 </nav>
 <div class="skpop" id="skPop" hidden role="dialog" aria-label="配色"></div>
 <script>
-/* 配色選單：跟白紙系列一樣在右上角，選了記在這台裝置（localStorage 的 salarySkin）；沒選過就用藍綠，若在白紙系列選過夜讀館、牛皮紙、墨白、抹茶就沿用 */
+/* 配色選單：跟白紙系列一樣在右上角，選了記在這台裝置（localStorage 的 salarySkin）；沒選過就用黃黑，若在白紙系列選過夜讀館、牛皮紙、墨白、抹茶就沿用 */
 (function(){
-  var OWN=[["teal", "藍綠", "預設：藍綠＋琥珀", ["#eef3f2", "#0d7470", "#0f3d40", "#e8a317"]], ["navy", "深海藍", "深藍＋橘", ["#eef2f7", "#1f4e8c", "#13294b", "#f08c2e"]], ["wine", "酒紅", "酒紅＋金", ["#f6f0f0", "#8c2440", "#4a1426", "#c99a2e"]], ["forest", "墨綠", "墨綠＋米金", ["#f2f1ea", "#2f6b4f", "#1f3a2e", "#d6a04c"]], ["violet", "紫羅蘭", "紫＋粉", ["#f3f1f8", "#5b3fa0", "#2e1f57", "#e0609a"]], ["charcoal", "炭灰", "炭灰＋橘紅", ["#f1f1f0", "#c4410f", "#26282c", "#f2a20c"]], ["yb", "黃黑", "黑底＋亮黃，對比最清楚", ["#0a0a0a", "#ffd60a", "#000000", "#f5f3e8"]]], BZ=[["morning", "晨光自習室", "明亮的新式圖書館", ["#F3F6F9", "#2F6FA8", "#D8BE98", "#E0592A"]], ["night", "夜讀館", "深色木頭與暖黃檯燈", ["#14110D", "#8FC09D", "#6B4A2E", "#F2A640"]], ["kraft", "牛皮紙書房", "牛皮紙、鋼筆墨與舊書香", ["#E8DAC0", "#3F5E52", "#B8925F", "#A8432F"]], ["ink", "墨白極簡", "黑白分明，只留一抹朱紅", ["#F6F6F3", "#1A1A1A", "#D8D8D4", "#C8102E"]], ["matcha", "抹茶和室", "和紙米白、抹茶綠與朱紅印", ["#F2F0E4", "#5E7D3E", "#C9B48A", "#C0533A"]]], ALL=OWN.concat(BZ), K='salarySkin', r=document.documentElement, btn=document.getElementById('skBtn'), pop=document.getElementById('skPop');
+  var OWN=[["yb", "黃黑", "預設：黑底＋亮黃，對比最清楚", ["#0a0a0a", "#ffd60a", "#000000", "#f5f3e8"]], ["teal", "藍綠", "藍綠＋琥珀", ["#eef3f2", "#0d7470", "#0f3d40", "#e8a317"]], ["navy", "深海藍", "深藍＋橘", ["#eef2f7", "#1f4e8c", "#13294b", "#f08c2e"]], ["wine", "酒紅", "酒紅＋金", ["#f6f0f0", "#8c2440", "#4a1426", "#c99a2e"]], ["forest", "墨綠", "墨綠＋米金", ["#f2f1ea", "#2f6b4f", "#1f3a2e", "#d6a04c"]], ["violet", "紫羅蘭", "紫＋粉", ["#f3f1f8", "#5b3fa0", "#2e1f57", "#e0609a"]], ["charcoal", "炭灰", "炭灰＋橘紅", ["#f1f1f0", "#c4410f", "#26282c", "#f2a20c"]]], BZ=[["morning", "晨光自習室", "明亮的新式圖書館", ["#F3F6F9", "#2F6FA8", "#D8BE98", "#E0592A"]], ["night", "夜讀館", "深色木頭與暖黃檯燈", ["#14110D", "#8FC09D", "#6B4A2E", "#F2A640"]], ["kraft", "牛皮紙書房", "牛皮紙、鋼筆墨與舊書香", ["#E8DAC0", "#3F5E52", "#B8925F", "#A8432F"]], ["ink", "墨白極簡", "黑白分明，只留一抹朱紅", ["#F6F6F3", "#1A1A1A", "#D8D8D4", "#C8102E"]], ["matcha", "抹茶和室", "和紙米白、抹茶綠與朱紅印", ["#F2F0E4", "#5E7D3E", "#C9B48A", "#C0533A"]]], ALL=OWN.concat(BZ), K='salarySkin', r=document.documentElement, btn=document.getElementById('skBtn'), pop=document.getElementById('skPop');
   function cur(){ return r.dataset.skin||'teal'; }
   function mark(){ [].forEach.call(pop.querySelectorAll('.skin'),function(b){ b.setAttribute('aria-checked',String(b.getAttribute('data-k')===cur())); }); }
   function set(k){ if(k==='teal') delete r.dataset.skin; else r.dataset.skin=k; try{ localStorage.setItem(K,k); }catch(e){} mark(); }
@@ -1546,7 +1546,7 @@ window.FLOWCFG={"auto": "", "subs": [["aCond", "改成你的情況（年資、�
   document.addEventListener('click',function(){ if(!pop.hidden) open(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!pop.hidden){ open(false); btn.focus(); } },true);
   addEventListener('scroll',function(){ if(!pop.hidden) open(false); },{passive:true});
-  addEventListener('storage',function(e){ if(e.key===K){ var k=e.newValue; if(!k||k==='teal') delete r.dataset.skin; else if(ALL.some(function(x){return x[0]===k;})) r.dataset.skin=k; mark(); } });
+  addEventListener('storage',function(e){ if(e.key===K){ var k=e.newValue; if(!k) r.dataset.skin='yb'; else if(k==='teal') delete r.dataset.skin; else if(ALL.some(function(x){return x[0]===k;})) r.dataset.skin=k; mark(); } });
   mark();
 })();
 </script>

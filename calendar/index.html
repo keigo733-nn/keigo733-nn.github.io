@@ -65,6 +65,9 @@ footer li{margin:4px 0}
 :root[data-skin="xmas"]{--paper:#F7F3EC;--card:#FFFDF9;--ink:#1F2A22;--sub:#5E6A60;--line:#E5DCCB;--blue:#1F6B45;--blue-soft:#E0EEE4;--blue-hover:#185637;--seal:#C62D3A;--seal-soft:#F9E0E1}
 :root[data-skin="cny"]{--paper:#FBF2E6;--card:#FFFBF5;--field:#FFFFFF;--ink:#2A1C17;--sub:#73605A;--line:#EED8C3;--blue:#B3262D;--blue-soft:#F9E2DD;--blue-hover:#8F1E24;--seal:#9A6A0C;--seal-soft:#F8EBCB}
 :root[data-skin="night"]{--ok:#8FC09D}
+/* 黃黑：這頁沒選過配色時的預設 */
+:root[data-skin="yb"]{color-scheme:dark;--paper:#0a0a0a;--card:#161616;--ink:#f5f3e8;--sub:#bdb8a3;--line:#36342b;--blue:#ffd60a;--blue-soft:#2f2a0b;--blue-hover:#ffe14d;--on-accent:#111;--seal:#ff9f43;--seal-soft:#3a2508;--ok:#7fe0a6;--bg-img:none}
+:root[data-skin="yb"] .nx{box-shadow:0 6px 20px rgb(0 0 0/.5)}
 :root[data-skin="night"] .nx{box-shadow:0 6px 20px rgb(0 0 0/.4)}
 :root[data-skin="xmas"] body::before,:root[data-skin="cny"] body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:50;pointer-events:none}
 :root[data-skin="xmas"] body::before{background:repeating-linear-gradient(90deg,#C62D3A 0 16px,#FFFDF9 16px 22px,#1F6B45 22px 38px,#FFFDF9 38px 44px,#C9A24A 44px 52px,#FFFDF9 52px 58px)}
@@ -154,7 +157,7 @@ window.BZ_HOLI = window.BZ_HOLI || (function () {
   function note() { var h = info(); return h ? h.icon + ' ' + h.name + '期間（' + h.from + '–' + h.to + '）會自動換成「' + h.theme + '」；想用別的直接選，過了期間就回到你原本的風格。' : ''; }
   return { info: info, active: active, picked: picked, note: note, cny: cny, key: SK };
 })();
-try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="auto"){var h=new Date().getHours();k=h>=6&&h<18?"morning":"night"}if(["night","kraft","ink","matcha","xmas","cny"].indexOf(k)>=0)document.documentElement.dataset.skin=k}catch(e){}
+try{var k=localStorage.getItem("skin");if(!k)k="yb";if(k==="auto"){var h=new Date().getHours();k=h>=6&&h<18?"morning":"night"}if(["yb","night","kraft","ink","matcha","xmas","cny"].indexOf(k)>=0)document.documentElement.dataset.skin=k}catch(e){}
 try{var bg=localStorage.getItem("bz-big");if(bg==="dark"||bg==="light")document.documentElement.setAttribute("data-big",bg)}catch(e){}</script>
 </head>
 <body>
@@ -273,7 +276,8 @@ fetch('exam-calendar-116.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then
 /* 配色選單（配色＋大字畫面）：跟首頁、六法、技檢、打字共用 localStorage 的 skin、bz-big，同一個網域一起換 */
 (function () {
   var SKINS = [
-    { id: 'morning', name: '晨光自習室', desc: '明亮的新式圖書館（預設）', sw: ['#F3F6F9', '#2F6FA8', '#D8BE98', '#E0592A'] },
+    { id: 'yb', name: '黃黑', desc: '黑底亮黃，對比最清楚（預設）', sw: ['#0a0a0a', '#ffd60a', '#1b1b1b', '#ff9f43'] },
+    { id: 'morning', name: '晨光自習室', desc: '明亮的新式圖書館', sw: ['#F3F6F9', '#2F6FA8', '#D8BE98', '#E0592A'] },
     { id: 'auto', name: '自動切換', desc: '白天晨光、晚上夜讀', sw: ['#F3F6F9', '#2F6FA8', '#14110D', '#F2A640'] },
     { id: 'night', name: '夜讀館', desc: '深色木頭與暖黃檯燈', sw: ['#14110D', '#8FC09D', '#6B4A2E', '#F2A640'] },
     { id: 'kraft', name: '牛皮紙書房', desc: '牛皮紙、鋼筆墨與舊書香', sw: ['#E8DAC0', '#3F5E52', '#B8925F', '#A8432F'] },
@@ -283,22 +287,21 @@ fetch('exam-calendar-116.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then
     { id: 'cny', name: '新春書齋', desc: '紅紙春聯、金色點綴的新年喜氣', sw: ['#FBF2E6', '#B3262D', '#D4A72C', '#2A1C17'] }
   ];
   var K = 'skin', P = 'skin-before-xmas', BK = 'bz-big', r = document.documentElement, btn = document.getElementById('calSkin'), pop = document.getElementById('skPop');
-  function get() { try { var k = localStorage.getItem(K); return SKINS.some(function (x) { return x.id === k; }) ? k : 'morning'; } catch (e) { return 'morning'; } }
+  function get() { try { var k = localStorage.getItem(K); return SKINS.some(function (x) { return x.id === k; }) ? k : 'yb'; } catch (e) { return 'yb'; } }
   function big() { try { var v = localStorage.getItem(BK); return v === 'dark' || v === 'light' ? v : ''; } catch (e) { return ''; } }
   function apply() {
-    var hh = BZ_HOLI.active(), s = hh ? hh.skin : get(), h = new Date().getHours(), k = s === 'auto' ? (h >= 6 && h < 18 ? 'morning' : 'night') : s, v = big();
+    var s = get(), h = new Date().getHours(), k = s === 'auto' ? (h >= 6 && h < 18 ? 'morning' : 'night') : s, v = big();
     if (k === 'morning') delete r.dataset.skin; else r.dataset.skin = k;
     if (v) r.setAttribute('data-big', v); else r.removeAttribute('data-big');
-    var hn = pop.querySelector('.sk-holi'); if (hn) { hn.textContent = BZ_HOLI.note(); hn.hidden = !hn.textContent; }
+    var hn = pop.querySelector('.sk-holi'); if (hn) { hn.textContent = ''; hn.hidden = !hn.textContent; }
     pop.querySelectorAll('.skin').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-k') === s)); });
     pop.querySelectorAll('.bzbig-opts button').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-big-v') === v)); });
   }
   function set(k) {
     try {
       var cur = localStorage.getItem(K);
-      if (!BZ_HOLI.picked(k)) { apply(); return; }   // 節日期間點節日風格：照節日走，不改掉原本的風格
       if (k === 'xmas' && cur && cur !== 'xmas') localStorage.setItem(P, cur); else localStorage.removeItem(P);
-      if (k === 'morning') localStorage.removeItem(K); else localStorage.setItem(K, k);
+      if (k === 'yb') localStorage.removeItem(K); else localStorage.setItem(K, k);
     } catch (e) {}
     apply();
   }
