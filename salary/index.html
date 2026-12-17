@@ -136,7 +136,7 @@
     <div class="bigbtns" id="heroBtns">
       <button type="button" class="bb" data-h="薦6">高考三級<small>地特三等</small></button>
       <button type="button" class="bb" data-h="委3">普考<small>地特四等</small></button>
-      <button type="button" class="bb" data-h="委1">初考<small>地特五等</small></button>
+      <button type="button" class="bb" data-h="委1">初考<small>原地特五等已併入</small></button>
       <button type="button" class="bb" id="moreBtn" aria-expanded="false">其他考試 ▾<small>警察、司法、海巡…</small></button>
     </div>
     <div id="morePanel" class="hidden">
@@ -148,8 +148,10 @@
       <div class="chips"><button type="button" class="chip" data-hp="j4">四等 書記官</button><button type="button" class="chip" data-hp="j3">三等 書記官</button><button type="button" class="chip" data-hp="j4x">四等 執達員、執行員</button><button type="button" class="chip" data-hp="jBail">四等 法警</button><button type="button" class="chip" data-hp="jJail">四等 監所管理員</button><button type="button" class="chip" data-hp="jProb">三等 觀護人</button><button type="button" class="chip" data-hp="jFam">三等 家事調查官</button><button type="button" class="chip" data-hp="jPros">三等 檢察事務官</button></div>
       <div class="grp">海巡、關務、調查局</div>
       <div class="chips"><button type="button" class="chip" data-hp="cg3">海巡三等</button><button type="button" class="chip" data-hp="cg4">海巡四等</button><button type="button" class="chip" data-hp="cus3">關務三等</button><button type="button" class="chip" data-hp="cus4">關務四等</button><button type="button" class="chip" data-hp="inv3">調查局三等</button></div>
-      <div class="grp">地方特考 其他類科</div>
-      <div class="chips"><button type="button" class="chip" data-hp="lt6_3">財稅（稅務局）三等</button><button type="button" class="chip" data-hp="lt6_4">財稅（稅務局）四等</button><button type="button" class="chip" data-hp="lt6_5">財稅（稅務局）五等</button><button type="button" class="chip" data-hp="lt3_3">一般行政 分發稅務局 三等</button><button type="button" class="chip" data-hp="lt3_4">一般行政 分發稅務局 四等</button><button type="button" class="chip" data-hp="lt3_5">一般行政 分發稅務局 五等</button><button type="button" class="chip" data-hp="lt7_3">地政、戶政 三等</button><button type="button" class="chip" data-hp="lt7_4">地政、戶政 四等</button><button type="button" class="chip" data-hp="lt7_5">地政、戶政 五等</button><button type="button" class="chip" data-hp="le_3">土木（工程機關）三等</button><button type="button" class="chip" data-hp="le_4">土木（工程機關）四等</button><button type="button" class="chip" data-hp="le_5">土木（工程機關）五等</button></div>
+      <div class="grp">地方特考 其他類科（只有三等、四等）</div>
+      <div class="chips"><button type="button" class="chip" data-hp="lt6_3">財稅（稅務局）三等</button><button type="button" class="chip" data-hp="lt6_4">財稅（稅務局）四等</button><button type="button" class="chip" data-hp="lt3_3">一般行政 分發稅務局 三等</button><button type="button" class="chip" data-hp="lt3_4">一般行政 分發稅務局 四等</button><button type="button" class="chip" data-hp="lt7_3">地政、戶政 三等</button><button type="button" class="chip" data-hp="lt7_4">地政、戶政 四等</button><button type="button" class="chip" data-hp="le_3">土木（工程機關）三等</button><button type="button" class="chip" data-hp="le_4">土木（工程機關）四等</button></div>
+      <div class="grp">初考 其他類科（地特五等 113 年起停辦，併入初考）</div>
+      <div class="chips"><button type="button" class="chip" data-hp="lt7_5">戶政（戶政事務所）</button></div>
       <div class="grp">國安、外交</div>
       <div class="chips"><button type="button" class="chip" data-hp="nsb3">國安特考三等</button><button type="button" class="chip" data-hp="nsb4">國安特考四等</button><button type="button" class="chip" data-hp="nsb5">國安特考五等</button><button type="button" class="chip" data-hp="dip3">外交特考三等</button><button type="button" class="chip" data-hp="dip4">外交特考四等</button></div>
       <div class="grp">原住民族、身心障礙</div>
@@ -675,16 +677,13 @@
       <button class="chip" data-preset="jPros">司法三等 檢察事務官</button>
       <button class="chip" data-preset="lt6_3">地特三等 財稅行政（稅務局）</button>
       <button class="chip" data-preset="lt6_4">地特四等 財稅行政（稅務局）</button>
-      <button class="chip" data-preset="lt6_5">地特五等 財稅行政（稅務局）</button>
       <button class="chip" data-preset="lt3_3">地特三等 一般行政（分發稅務局）</button>
       <button class="chip" data-preset="lt3_4">地特四等 一般行政（分發稅務局）</button>
-      <button class="chip" data-preset="lt3_5">地特五等 一般行政（分發稅務局）</button>
       <button class="chip" data-preset="lt7_3">地特三等 地政、戶政</button>
       <button class="chip" data-preset="lt7_4">地特四等 地政、戶政</button>
-      <button class="chip" data-preset="lt7_5">地特五等 地政、戶政</button>
+      <button class="chip" data-preset="lt7_5">初考 戶政（戶政事務所）</button>
       <button class="chip" data-preset="le_3">地特三等 土木工程（工程機關）</button>
       <button class="chip" data-preset="le_4">地特四等 土木工程（工程機關）</button>
-      <button class="chip" data-preset="le_5">地特五等 土木工程（工程機關）</button>
       <button class="chip" data-preset="nsb3">國家安全情報特考三等</button>
       <button class="chip" data-preset="nsb4">國家安全情報特考四等</button>
       <button class="chip" data-preset="nsb5">國家安全情報特考五等</button>
@@ -1241,7 +1240,7 @@ var PRESETS = {
   lt7_4:{grade:'委3', point:280, pro:'t7', proCustom:'', duty:'0', extra:'0',
       note:'地方特考四等地政或戶政：依公務人員任用法第 13 條，特考四等及格取得委任第三職等任用資格，起敘委任第三職等本俸一級 21,220 元。在地政、戶政機關辦理本業，專業加給適用表（七）（115.7.1 起）。分發到其他機關可能改用表（二）。'},
   lt7_5:{grade:'委1', point:160, pro:'t7', proCustom:'', duty:'0', extra:'0',
-      note:'地方特考五等地政或戶政：依公務人員任用法第 13 條，特考五等及格取得委任第一職等任用資格，起敘委任第一職等本俸一級 13,380 元。在地政、戶政機關辦理本業，專業加給適用表（七）（115.7.1 起）。分發到其他機關可能改用表（二）。'},
+      note:'初等考試戶政類科（地方特考五等 113 年起停辦，初考同年新增一般民政、戶政等類科接手）：依公務人員任用法第 13 條，初等考試及格取得委任第一職等任用資格，起敘委任第一職等本俸一級 13,380 元。在戶政事務所辦理戶政本業，專業加給適用表（七）（115.7.1 起）。分發到其他機關可能改用表（二）。一般民政類科用一般行政的表（二），直接按上面的「初考」就是。'},
   le_3:{grade:'薦6', point:385, pro:'t7', proCustom:'', duty:'0', extra:'eng',
       note:'地方特考三等土木工程等工程類科，分發到工程機關從事工程業務：依公務人員任用法第 13 條，特考三等及格取得薦任第六職等任用資格，起敘薦任第六職等本俸一級 29,270 元。專業加給適用表（七），另依表（七）附則增支 3,000 元。不是在工程機關、或不是辦工程業務，就沒有這 3,000 元，請到「進階設定」改。'},
   le_4:{grade:'委3', point:280, pro:'t7', proCustom:'', duty:'0', extra:'eng',
