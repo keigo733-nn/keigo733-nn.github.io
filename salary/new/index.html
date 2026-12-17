@@ -49,6 +49,8 @@
   .kv .v{font-variant-numeric:tabular-nums;white-space:nowrap}
   .minus .v{color:var(--bad)}
   tr.over td:last-child{color:var(--bad)}
+  table.need th,table.need td{white-space:nowrap;padding-left:6px;padding-right:6px}
+  table.need th{white-space:normal;font-size:.8rem}
   .total{font-weight:700}
   .tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}
   .tag.est{background:#fff2dc;color:#8a5200}
@@ -1765,10 +1767,10 @@ function renderCareer(o){
     if(ex===ci.exam) cur=cv;
     hh+='<div class="sec">'+NM[ex]+'</div>'+needSvg(cv, e.prepAge)+'<p class="plain">'+needLine(cv, NM[ex])+'</p>';
   });
-  var t='<table><thead><tr><th>開始準備</th><th class="n">準備前月薪</th><th class="n">準備一年少賺</th><th class="n">考上後最多做幾年</th><th class="n">每次至少要考上的機率</th></tr></thead><tbody>';
+  var t='<table class="need"><thead><tr><th>幾歲開始準備</th><th class="n">當時月薪</th><th class="n">一年少賺</th><th class="n">最多做幾年</th><th class="n">每次要考上的機率</th></tr></thead><tbody>';
   cur.rows.forEach(function(r){ if(r.age>50) return;
     t+=tr([r.age+' 歲', fmt(r.wage), fmt(r.lost), r.years+' 年', r.p===null?'每次都考上也追不上':pc1(r.p)+'<br><small>'+M2+' 次內 '+pc1(r.any)+'</small>'], (r.p===null||r.p>cur.ref)?'over':''); });
-  t+='</tbody></table><div class="f">'+NM[ci.exam]+'（上面「幾歲考上」選的考試）。準備前月薪＝'+num('evWork',22)+' 歲開始工作的人，到這個年齡今年的月薪（起薪照主計總處各年齡薪資中位數的比例換算）。準備一年少賺＝直接工作那一年的實領＋獎金，減掉準備期間的收入。考上後最多做幾年＝第一次就考上，做到 '+R+' 歲。紅字是比 115 年錄取率 '+pc1(cur.ref)+' 還高的年齡。</div>';
+  t+='</tbody></table><div class="f">'+NM[ci.exam]+'（上面「幾歲考上」選的考試）。當時月薪＝'+num('evWork',22)+' 歲開始工作的人，到這個年齡今年的月薪（起薪照主計總處各年齡薪資中位數的比例換算）。一年少賺＝直接工作那一年的實領＋獎金，減掉準備期間的收入。最多做幾年＝第一次就考上，做到 '+R+' 歲。紅字是比 115 年錄取率 '+pc1(cur.ref)+' 還高的年齡。</div>';
   var raiseTxt = same ? '公務員調薪和勞工加薪都用每年 '+lm.growth+'%' : '公務員每年調薪 '+ci.raise+'%，勞工每年加薪 '+(lm.mode==='simple'?lm.growth+'%':'照你填的階段');
   $('critOut').innerHTML=hh+'<div class="tw" style="margin-top:8px">'+t+'</div>'
     +'<p class="note"><b>這張圖用的假設</b>（都可以在上面改）：'+num('evWork',22)+' 歲開始工作；勞工'+(lm.mode==='simple'?'起薪 '+nf(lm.w0)+' 元（預設是勞動部 114 年大學畢業初任 36,000 元），':'照你填的階段月薪，')+'獎金 '+lm.bonus+' 個月；'+raiseTxt
