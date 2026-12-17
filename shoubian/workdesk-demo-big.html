@@ -900,7 +900,7 @@ html[data-pal="cny"] body::before { content: ""; position: fixed; top: 0; left: 
 :root[data-big] .nav-btn.on,:root[data-big] .seg button.on,:root[data-big] .dcard.on{background:var(--tint-2)!important;color:var(--ink)!important;box-shadow:0 0 0 2px var(--primary)!important}
 :root[data-big] .btn.primary,:root[data-big] .btn.primary:hover{background:var(--primary)!important;color:var(--on-primary)!important}
 :root[data-big] .chip,:root[data-big] .btn,:root[data-big] input,:root[data-big] select,:root[data-big] textarea{border-width:2px}
-:root[data-big="dark"] .chip.warn{color:#FF7A7A}
+:root[data-big="dark"] .chip.warn{color:#FF7A7A;border-color:#FF7A7A}
 :root[data-big="dark"] .todo .ck:checked::after{border-color:var(--on-primary)}
 :root[data-big] .gw-paper{background:#FFF!important;color:#000!important}
 }
@@ -3509,7 +3509,7 @@ const Sticky = (() => {
         sk.parentNode.insertBefore(mkBtn(sk), sk.nextSibling);
       });
       document.querySelectorAll('.skpop').forEach(function (p) {
-        if (!p.querySelector('.skins') || p.querySelector('.bzbig-row')) return;
+        if (!p.querySelector('.skins,.wd-skins') || p.querySelector('.bzbig-row')) return;
         p.appendChild(row());
       });
       apply();
