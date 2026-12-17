@@ -865,6 +865,27 @@ html[data-pal="cny"] body::before { content: ""; position: fixed; top: 0; left: 
   .hx-progrow { flex-wrap: wrap; }
   .hx-progrow .bar { min-width: 120px; }
 }
+.ob-f { margin-top: 12px; }
+.ob-dt { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-top: 1px solid var(--line); }
+.ob-dt:first-of-type { border-top: none; }
+.ob-dt > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ob-dt .muted { font-size: .8rem; line-height: 1.6; }
+.ob-dt.past { opacity: .55; }
+.ob-dd { flex: none; text-align: right; font-family: var(--serif); font-size: 1.02rem; white-space: nowrap; display: flex; flex-direction: column; }
+.ob-dd small { font-family: var(--sans); font-size: .74rem; color: var(--ink-3); }
+.ob-gl { padding: 8px 0; }
+.ob-gh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.ob-gh b { font-family: var(--serif); font-size: 1.25rem; white-space: nowrap; }
+.ob-gh b small { font-family: var(--sans); font-size: .8rem; color: var(--ink-3); font-weight: 500; margin-left: 2px; }
+.ob-gh b.ob-ok { color: var(--primary); }
+.ob-gl .bar { height: 8px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
+.ob-gl .bar i { display: block; height: 100%; border-radius: 99px; background: var(--primary); transition: width .25s; }
+.ob-sub { margin: 6px 0 0; font-size: .78rem; color: var(--ink-3); line-height: 1.6; }
+.ob-due { margin: 10px 0 0; font-size: .88rem; }
+.ob-pro { margin: 8px 0 0; padding: 10px 12px; background: var(--sunken); border-radius: 10px; }
+.ob-yr { width: auto; padding: 4px 8px; }
+.ob-duef { margin-top: 10px; max-width: 220px; }
+.hx-amt small { font-family: var(--sans); font-size: .74rem; color: var(--ink-3); }
 </style>
 </head>
 <body>
@@ -925,12 +946,13 @@ const IC = {
     more: '<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',
     dice: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/>',
     moon: '<path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/>',
+    grad: '<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8v4.2c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4.2"/><path d="M21.5 9.5v5"/>',
     scale: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/><path d="M19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>'
 };
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 /* ---------- 資料庫（IndexedDB，打不開就退回 localStorage） ---------- */
-const WD_VERSION = '1.3.9・2026-12-15';
+const WD_VERSION = '1.4.0・2026-12-17';
 const REPORT_TO = 'keigo733@gmail.com';             // 回報信寄到哪裡
 const DB = (() => {
     const NAME = 'workdesk_demo', STORE = 'kv', PREFIX = 'workdesk_demo:';   // 示範版用自己的資料庫，不會動到正式版的資料
@@ -979,14 +1001,14 @@ const DB = (() => {
 })();
 
 /* ---------- 狀態 ---------- */
-const KEYS = ['todos', 'lists', 'events', 'notes', 'leaves', 'settings', 'vault', 'meta', 'sticky', 'laws', 'hx'];
+const KEYS = ['todos', 'lists', 'events', 'notes', 'leaves', 'settings', 'vault', 'meta', 'sticky', 'laws', 'hx', 'onboard'];
 const DEFAULT_SETTINGS = {
     appName: '白紙手邊', subtitle: '', theme: 'auto', palette: 'dawn', skin: '', handFont: true, layout: 'b', stripDays: 7,
     homeW: 920, homeWA: 1160, navLabels: false, hiddenViews: [], hoursPerDay: 8, annualLeaveDays: 14, empType: '', hireDate: '', priorYears: 0, compMonths: 12, leaveYearStart: '01-01', weekStart: 0
 };
 const S = {
     todos: [], lists: [], events: [], notes: [], leaves: [], sticky: [], laws: [],
-    settings: { ...DEFAULT_SETTINGS }, vault: null, meta: { lastBackup: 0 }, hx: {}
+    settings: { ...DEFAULT_SETTINGS }, vault: null, meta: { lastBackup: 0 }, hx: {}, onboard: {}
 };
 const saveTimers = {};
 function save(key) {
@@ -1003,6 +1025,13 @@ DEMO.hx = { types: ['inv', 'pad', 'rcp'], ck: { c1: 1, c2: 1 }, own: '先代墊�
     { id: 'hxd2', date: '2026-11-18', item: '活動茶點', amt: 1250, shop: '麵包店', doc: 'rcp', title: false, st: 'todo', note: '收據抬頭要請店家補' },
     { id: 'hxd3', date: '2026-11-06', item: '清潔用品', amt: 732, shop: '量販店', doc: 'inv', title: true, st: 'sent', note: '併入 11 月核銷' },
     { id: 'hxd4', date: '2026-10-22', item: '快遞運費', amt: 180, shop: '物流', doc: 'rcp', title: true, st: 'back', note: '' }] };
+DEMO.onboard = { kind: 'exam', day: '2026-09-07', mon: 4, ck: { a1: 1, a2: 1, a3: 1, a4: 1, a5: 1, a6: 1, a8: 1, b1: 1, b2: 1, b3: 1, b4: 1, b5: 1, b6: 1, c1: 1, c2: 1, c3: 1, c4: 1, c5: 1, c6: 1 }, own: '體檢報告\n差勤系統代理人設定', extra: '資通安全 3\n性別平等 2', due: '12-31', recs: [
+    { id: 'obd1', date: '2026-11-20', title: '生成式 AI 公務應用入門', hrs: 3, cat: 'ai', from: 'e', reg: false, note: '' },
+    { id: 'obd2', date: '2026-11-12', title: '性別主流化概論', hrs: 2, cat: 'gen', from: 'e', reg: true, note: '' },
+    { id: 'obd3', date: '2026-10-28', title: '資通安全通識', hrs: 3, cat: 'sec', from: 'e', reg: true, note: '機關指定' },
+    { id: 'obd4', date: '2026-10-15', title: '公務倫理與廉政', hrs: 2, cat: 'eth', from: 's', reg: true, note: '' },
+    { id: 'obd5', date: '2026-10-02', title: '行政中立概說', hrs: 1, cat: 'neu', from: 'e', reg: true, note: '' },
+    { id: 'obd6', date: '2026-09-23', title: '公文寫作實務', hrs: 3, cat: 'biz', from: 's', reg: true, note: '基礎訓練前先上' }] };
 function demoData() {
     const weeks = Math.floor(diffDays(DEMO_DAY, today()) / 7), off = weeks * 7, ms = off * 86400000;
     const TS = new Set(['created', 'doneAt', 'updated', 'added', 'deleted', 'lastBackup']);
@@ -1017,6 +1046,7 @@ async function loadAll() {
         if (v !== undefined && v !== null) { S[k] = v; any = true; }
     }
     if (!any) await loadDemo();
+    else if (!S.onboard || !Object.keys(S.onboard).length) S.onboard = demoData().onboard;   // 以前逛過示範版的人也看得到新人報到的示範資料
     S.settings = { ...DEFAULT_SETTINGS, ...(S.settings || {}) };
     if (!Array.isArray(S.lists) || !S.lists.length) {
         S.lists = [
@@ -1204,6 +1234,7 @@ const VIEWS = [
     { id: 'laws', name: '法規', icon: 'scale' },
     { id: 'gw', name: '公文', icon: 'book' },
     { id: 'hx', name: '核銷', icon: 'receipt' },
+    { id: 'onboard', name: '新人報到', icon: 'grad' },
     { id: 'vault', name: '密碼庫', icon: 'lock' },
     { id: 'leave', name: '休假', icon: 'leave' },
     { id: 'reports', name: '報表', icon: 'chart' },
@@ -1243,7 +1274,7 @@ function renderTop() {
         <button class="chip sk-btn" id="skBtn" title="換配色" aria-haspopup="true" aria-expanded="${!!window.__skOpen}">🎨<span>配色</span></button>`;
 }
 /** 選單可以隱藏的項目（今天、設定一定在）：不考國考、用不到法規的人可以收起來 */
-const OPTIONAL_VIEWS = [['todo', '待辦'], ['calendar', '行事曆'], ['notes', '筆記'], ['laws', '法規', '常用法規、筆記裡的「§ 法條」按鈕'], ['gw', '公文', '公文範本、用語速查'], ['hx', '核銷', '送件前檢核表、墊付紀錄'], ['vault', '密碼庫'], ['leave', '休假', '首頁的休假小卡也會一起收起來'], ['reports', '報表']];
+const OPTIONAL_VIEWS = [['todo', '待辦'], ['calendar', '行事曆'], ['notes', '筆記'], ['laws', '法規', '常用法規、筆記裡的「§ 法條」按鈕'], ['gw', '公文', '公文範本、用語速查'], ['hx', '核銷', '送件前檢核表、墊付紀錄'], ['onboard', '新人報到', '報到清單、訓練日子、終身學習時數'], ['vault', '密碼庫'], ['leave', '休假', '首頁的休假小卡也會一起收起來'], ['reports', '報表']];
 const isOn = id => !(S.settings.hiddenViews || []).includes(id);
 function applyNavHidden() {
     VIEWS.forEach(v => document.querySelectorAll(`.side [data-v="${v.id}"], .tabbar [data-v="${v.id}"]`).forEach(b => { b.hidden = !isOn(v.id); }));
@@ -1373,6 +1404,7 @@ function sanitizeState() {
         if (Array.isArray(n.tags)) n.tags = n.tags.map(String);
     });
     hxSanitize();
+    obSanitize();
 }
 function globalSearch(q) {
     const pop = $('#gpop'); q = q.trim().toLowerCase();
@@ -2962,6 +2994,203 @@ function hxSanitize() {
     d.pads = d.pads.filter(o => o && typeof o === 'object').map(o => ({ id: safeId(o.id) || uid('hx'), date: /^\d{4}-\d{2}-\d{2}$/.test(o.date || '') ? o.date : today(), item: String(o.item || '').slice(0, 120), amt: Math.max(0, Math.round(+o.amt || 0)), shop: String(o.shop || '').slice(0, 80), doc: HX_DOC[o.doc] ? o.doc : 'other', title: o.title !== false, st: HX_ST[o.st] ? o.st : 'todo', note: String(o.note || '').slice(0, 200) }));
 }
 
+/* ---------- 新人報到＋終身學習時數 ---------- */
+const OB_KINDS = [['exam', '考試錄取', '高普考、初等、特考分配來的'], ['move', '他機關調來', '已經是公務人員，換機關'], ['hire', '約聘僱', '聘用、約僱人員']];
+const OB_ITEMS = [
+    ['報到當天帶去', [
+        ['a1', '分配報到通知、派令或聘僱契約', 'emh'], ['a2', '身分證正本', 'emh'], ['a3', '最高學歷證件正本和影本', 'emh'],
+        ['a4', '大頭照（做識別證，張數看人事室通知）', 'emh'], ['a5', '薪資轉帳帳戶的存摺封面影本', 'emh'], ['a6', '自然人憑證（簽公文、查薪資、上課都會用到）', 'emh'],
+        ['a7', '以前工作的服務或離職證明（要算年資才需要）', 'emh'], ['a8', '考試錄取通知或及格證明', 'e']]],
+    ['報到時要填', [
+        ['b1', '公務人員服務誓言（可以用 MyData 線上簽）', 'em'], ['b2', '履歷表、人事資料', 'emh'], ['b3', '具結書（國籍、未在大陸地區設籍等）', 'emh'],
+        ['b4', '兼職情形調查表、防範專業證照違法兼職告知書', 'emh'], ['b5', '健保轉入、眷屬加保', 'emh'], ['b6', '公保或勞保加保（看身分）', 'emh'],
+        ['b7', '曾任年資證明（提敘、休假、退撫年資會用到）', 'emh'], ['b8', '112 年 7 月 1 日以後初任、沒有可併計年資的：曾任年資檢核表和個人專戶資料', 'em']]],
+    ['第一週內', [
+        ['c1', '差勤卡或線上差勤帳號', 'emh'], ['c2', '公文系統、電子郵件等帳號申請，簽資安宣導或保密切結', 'emh'], ['c3', 'eCPA 人事服務網帳號', 'emh'],
+        ['c4', '登入 e等公務園+ 和終身學習入口網（人事室報到時會協助）', 'emh'], ['c5', '問清楚實務訓練輔導員是誰，拿到實務訓練計畫表', 'e'],
+        ['c6', '留意基礎訓練的調訓通知（文官學院依報到先後編班）', 'e'], ['c7', '有同職系工作經驗、想縮短實務訓練的，報到後 1 個月內提申請', 'e'],
+        ['c8', '3 年內受過同等級基礎訓練的，提醒人事室辦免除基礎訓練（報到後 7 日內）', 'e'], ['c9', '工作交接清單、業務檔案放哪裡', 'mh']]],
+    ['可以慢慢辦', [
+        ['d1', '國民旅遊卡（休假補助要用）', 'em'], ['d2', '員工福利（合作社、互助金等，看機關有沒有）', 'emh'], ['d3', '英檢、證照影本給人事室登錄', 'emh']]]
+];
+const OB_CATS = [['ai', '人工智慧', 'ai'], ['env', '環境教育', 'law'], ['gen', '性別平等', 'law'], ['eth', '廉政與服務倫理', 'law'], ['hr', '人權教育', 'law'], ['tj', '轉型正義', 'law'], ['neu', '行政中立', 'law'], ['mul', '多元族群文化', 'law'], ['civ', '公民參與', 'law'], ['dem', '其他民主治理價值', 'law'], ['sec', '資通安全', 'self'], ['biz', '業務相關（自選）', 'self'], ['oth', '其他', 'self']];
+const OB_CAT = Object.fromEntries(OB_CATS.map(c => [c[0], c]));
+const OB_FROM = { e: 'e等公務園+', s: '實體課程', o: '其他平台' };
+const OB_GOAL = { total: 20, ai: 3, law: 7 };
+const OB_RULE_YEARS = { 2026: '行政院 114 年 12 月 19 日院授人培字第11430295841號', 2027: '行政院 115 年 12 月 1 日院授人培字第1153030853號' };
+const OB_SRC = [
+    ['人事總處：公務人員終身學習（115 年度規定）', 'https://www.dgpa.gov.tw/information?pid=12839'],
+    ['行政院及所屬機關學校推動公務人員終身學習實施要點', 'https://law.dgpa.gov.tw/LawContent.aspx?id=GL000049'],
+    ['保訓會：115 年高普考錄取人員訓練計畫', 'https://law.exam.gov.tw/LawContent.aspx?id=GL000669'],
+    ['公務人員考試錄取人員訓練辦法', 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=R0030016']
+];
+let obTab = '', obYear = 0;
+function obData() {
+    const d = S.onboard && typeof S.onboard === 'object' ? S.onboard : (S.onboard = {});
+    if (!OB_KINDS.some(k => k[0] === d.kind)) d.kind = 'exam';
+    if (typeof d.day !== 'string') d.day = S.settings.hireDate || '';
+    if (![2, 4, 5].includes(+d.mon)) d.mon = 4;
+    if (!d.ck || typeof d.ck !== 'object') d.ck = {};
+    if (typeof d.own !== 'string') d.own = '';
+    if (!Array.isArray(d.recs)) d.recs = [];
+    if (typeof d.extra !== 'string') d.extra = '';
+    if (!/^\d{2}-\d{2}$/.test(d.due || '')) d.due = '12-31';
+    return d;
+}
+function obGroups() {
+    const d = obData(), k = d.kind[0];
+    const g = OB_ITEMS.map(([t, items]) => [t, items.filter(it => it[2].includes(k))]);
+    const own = obData().own.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 40).map(t => [hxHash(t), t]);
+    if (own.length) g.push(['我們機關的規定', own]);
+    return g;
+}
+// 訓練期滿日：從報到日起算 n 個月，期滿是 n 個月後同一天的前一天；那個月沒有這一天就算月底（保訓會的計算範例：10/31 報到、4 個月 → 次年 2/28）
+function obEnd(day, n) {
+    const [y, m, dd] = day.split('-').map(Number);
+    const t = new Date(y, m - 1 + n, 1), last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
+    if (dd === 1) return ds(new Date(t.getFullYear(), t.getMonth(), 0));
+    return ds(new Date(t.getFullYear(), t.getMonth(), Math.min(dd - 1, last)));
+}
+function obDates(d) {
+    if (d.kind !== 'exam' || !/^\d{4}-\d{2}-\d{2}$/.test(d.day)) return [];
+    const one = obEnd(d.day, 1), L = [];
+    L.push(['nb', '免除基礎訓練：機關送件期限', addDays(d.day, 7), '3 年內受過同等級以上基礎訓練的，由機關在報到後 7 日內送保訓會，不用自己申請']);
+    if (d.mon !== 2) L.push(['sh', '縮短實務訓練：申請期限', one, '有同職系工作經驗才符合；報到後 1 個月內向機關提出，過了就不受理']);
+    if (d.mon !== 2) L.push(['in', '實習階段大約結束', one, '報到後第 1 個月是實習階段，去受基礎訓練的日子不算，所以會往後延；之後是試辦階段']);
+    L.push(['end', '訓練期滿', obEnd(d.day, d.mon), '從報到日起算 ' + d.mon + ' 個月。請假、停止訓練會延後，以機關和保訓會的訓練資料為準']);
+    return L;
+}
+function obYearRecs(y) { return obData().recs.filter(r => r.date.slice(0, 4) === String(y)); }
+function obExtras() {
+    return obData().extra.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 12).map(line => {
+        const m = line.match(/^(.*?)[\s　:：]*([\d.]+)\s*(小時|hr|h)?$/i);
+        return m && m[1].trim() ? [m[1].trim(), +m[2]] : null;
+    }).filter(x => x && x[1] > 0);
+}
+function obSum(L, f) { return Math.round(L.filter(f).reduce((s, r) => s + (+r.hrs || 0), 0) * 10) / 10; }
+function obRow(name, got, need, sub) {
+    const pct = need ? Math.min(100, got / need * 100) : 0, ok = got >= need;
+    return `<div class="ob-gl"><div class="ob-gh"><span>${esc(name)}</span><b class="${ok ? 'ob-ok' : ''}">${got}<small>／${need} 小時${ok ? ' ✓' : ''}</small></b></div><div class="bar"><i style="width:${pct}%"></i></div>${sub ? `<p class="ob-sub">${sub}</p>` : ''}</div>`;
+}
+function obMinToHrs(min) { let h = Math.floor(min / 50); if (min >= 90 && h < 2) h = 2; return h; }
+RENDER.onboard = function (v) {
+    const d = obData(), td = today();
+    if (!obTab) obTab = d.day && diffDays(d.day, td) > 180 ? 'learn' : 'chk';
+    if (!obYear) obYear = +td.slice(0, 4);
+    const tabs = `<div class="seg hx-tabs">${[['chk', '報到清單'], ['learn', '終身學習時數']].map(([k, n]) => `<button data-obt="${k}" class="${obTab === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+    const src = `<p class="hint hx-srcline">出處：${OB_SRC.map(s => `<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join('、')}。清單是各機關常見的項目，實際要帶、要填的東西以人事室通知為準。</p>`;
+    let body = '';
+    if (obTab === 'chk') {
+        const groups = obGroups(), all = groups.flatMap(x => x[1]), done = all.filter(it => d.ck[it[0]]).length, dates = obDates(d);
+        body = `<div class="card"><div class="card-h"><span class="ic">${ic('grad')}</span><h3>我是怎麼來的？</h3></div>
+            <div class="hx-chips">${OB_KINDS.map(k => `<button type="button" class="hx-chip${d.kind === k[0] ? ' on' : ''}" data-obk="${k[0]}" title="${esc(k[2])}">${d.kind === k[0] ? ic('check') : ''}${k[1]}</button>`).join('')}</div>
+            <div class="grid2 ob-f"><label class="field">報到日<input class="inp" type="date" id="obDay" value="${esc(d.day)}"></label>
+            ${d.kind === 'exam' ? `<label class="field">訓練期間<select class="inp" id="obMon"><option value="4"${d.mon === 4 ? ' selected' : ''}>4 個月（高普考、初等等）</option><option value="5"${d.mon === 5 ? ' selected' : ''}>5 個月（廉政類科）</option><option value="2"${d.mon === 2 ? ' selected' : ''}>2 個月（核准縮短實務訓練）</option></select></label>` : ''}</div>
+            ${d.kind === 'exam' ? '<p class="hint" style="margin:6px 0 0">訓練期間看你的分配通知或訓練計畫，地方特考等其他考試可能不一樣。</p>' : ''}</div>
+            ${dates.length ? `<div class="card"><div class="card-h"><span class="ic">${ic('cal')}</span><h3>訓練的重要日子</h3><span class="sp"></span><button class="btn sm" id="obCal">${ic('plus')}加到行事曆</button></div>
+                ${dates.map(([, n, dt, why]) => `<div class="ob-dt${dt < td ? ' past' : ''}"><div><b>${esc(n)}</b><span class="muted">${esc(why)}</span></div><span class="ob-dd">${esc(dt)}<small>${dt < td ? '已過' : dt === td ? '今天' : '還有 ' + diffDays(td, dt) + ' 天'}</small></span></div>`).join('')}
+                <p class="hint" style="margin:8px 0 0">期滿日照保訓會的算法：從報到日起算，例如 115 年 12 月 24 日報到、4 個月，期滿是 116 年 4 月 23 日。基礎訓練的日期看文官學院的調訓通知。</p></div>` : ''}
+            <div class="card hx-prog"><div class="hx-progrow"><b>${done}<small>／${all.length} 項</small></b><div class="bar"><i style="width:${all.length ? done / all.length * 100 : 0}%"></i></div>
+                <button class="btn sm" id="obReset">清掉打勾</button></div>
+                ${done === all.length && all.length ? '<p class="hx-done">報到的事都辦完了。接下來可以看「終身學習時數」。</p>' : ''}</div>
+            ${groups.filter(g => g[1].length).map(([t, items]) => `<div class="card hx-grp"><h3>${t}</h3>${items.map(([id, txt]) => `<label class="hx-it${d.ck[id] ? ' on' : ''}"><input type="checkbox" data-obck="${id}" ${d.ck[id] ? 'checked' : ''}><span class="hx-tx">${esc(txt)}</span></label>`).join('')}</div>`).join('')}
+            <div class="card hx-own"><div class="card-h"><span class="ic">${ic('edit')}</span><h3>我們機關自己的規定</h3></div>
+                <p class="hint" style="margin:0 0 8px">一行一條，會變成上面「我們機關的規定」的打勾項目。人事室給的報到須知、傳知單上有，抄進來就好。</p>
+                <textarea class="inp" rows="4" id="obOwn" placeholder="例：體檢報告&#10;良民證&#10;差勤系統代理人設定">${esc(d.own)}</textarea></div>`;
+    } else {
+        const L = obYearRecs(obYear).sort((a, b) => a.date < b.date ? 1 : -1);
+        const tot = obSum(L, () => 1), ai = obSum(L, r => r.cat === 'ai'), law = obSum(L, r => (OB_CAT[r.cat] || [])[2] === 'law');
+        const years = [...new Set(d.recs.map(r => +r.date.slice(0, 4)).concat(+td.slice(0, 4), obYear))].sort((a, b) => b - a);
+        const due = obYear + '-' + d.due, left = diffDays(td, due);
+        const rule = OB_RULE_YEARS[obYear] ? `${obYear - 1911} 年依${OB_RULE_YEARS[obYear]}：每年至少 20 小時，其中人工智慧 3 小時、法定訓練及民主治理價值課程 7 小時。` : `${obYear - 1911} 年的規定還沒查到，先用 115、116 年的標準（20 小時，人工智慧 3、法定及民主治理 7）。`;
+        const lawBy = OB_CATS.filter(c => c[2] === 'law').map(c => [c[1], obSum(L, r => r.cat === c[0])]).filter(x => x[1]);
+        const ex = obExtras().map(([n, need]) => [n, need, obSum(L, r => r.title.includes(n) || (OB_CAT[r.cat] || ['', ''])[1].includes(n))]);
+        const unreg = L.filter(r => !r.reg).length;
+        let pro = '';
+        if (d.day && d.day.slice(0, 4) === String(obYear) && d.day > obYear + '-01-01') {
+            const mon = Math.round((diffDays(d.day, obYear + '-12-31') + 1) / 30.44 * 2) / 2;
+            pro = `<p class="hint ob-pro">你今年 ${+d.day.slice(5, 7)} 月報到，到年底在職約 ${mon} 個月。實施要點第 4 點講的是請長假、留職停薪等情形按在職月數比例計算；新進人員要不要比照，各機關做法可能不同，請問人事室。如果比照，約是 ${Math.ceil(20 * mon / 12 * 10) / 10} 小時。</p>`;
+        }
+        body = `<div class="card"><div class="card-h"><span class="ic">${ic('grad')}</span><h3>${obYear - 1911} 年（${obYear}）學習進度</h3><span class="sp"></span>
+                <select class="inp ob-yr" id="obYr">${years.map(y => `<option value="${y}"${y === obYear ? ' selected' : ''}>${y - 1911} 年</option>`).join('')}</select></div>
+            ${obRow('總時數', tot, OB_GOAL.total)}
+            ${obRow('人工智慧', ai, OB_GOAL.ai)}
+            ${obRow('法定訓練及民主治理價值', law, OB_GOAL.law, lawBy.length ? lawBy.map(x => esc(x[0]) + ' ' + x[1]).join('・') : '環境教育、性別平等、廉政與服務倫理、人權教育、轉型正義、行政中立、多元族群文化、公民參與等')}
+            ${ex.map(([n, need, got]) => obRow(n + '（機關規定）', got, need)).join('')}
+            <p class="ob-due ${left < 0 ? '' : left <= 30 && tot < OB_GOAL.total ? 'hx-warn' : 'muted'}">截止日 ${esc(due)}${left < 0 ? '（已過）' : left === 0 ? '（今天）' : '，還有 ' + left + ' 天'}${unreg ? `・有 ${unreg} 筆還沒確認入口網登錄了` : ''}</p>
+            <p class="hint" style="margin:4px 0 0">${rule}</p>${pro}</div>
+            <div class="card"><div class="card-h"><span class="ic">${ic('list')}</span><h3>上過的課</h3><span class="sp"></span><button class="btn primary sm" id="obAdd">${ic('plus')}記一筆</button></div>
+            ${L.length ? `<div class="hx-pads">${L.map(r => `<div class="hx-pad"><div class="hx-pd"><span class="hx-date">${esc(r.date)}・${esc(OB_FROM[r.from] || '')}</span><b>${esc(r.title || '（沒寫課名）')}</b><span class="muted">${esc((OB_CAT[r.cat] || OB_CAT.oth)[1])}${r.note ? '・' + esc(r.note) : ''}</span></div>
+                <div class="hx-pr"><b class="hx-amt">${+r.hrs}<small> 小時</small></b><button class="pill ${r.reg ? '' : 'acc'} hx-st" data-obreg="${r.id}" title="按一下切換">${r.reg ? '入口網有了' : '待確認登錄'}</button><button class="icon-btn" data-obed="${r.id}" aria-label="編輯">${ic('edit')}</button></div></div>`).join('')}</div>`
+            : `<div class="empty"><div class="ei">${ic('grad')}</div>這一年還沒有紀錄。上完課記一筆，就能看到還差幾小時。</div>`}
+            ${d.recs.length ? `<div class="row hx-acts"><button class="btn" id="obCsv">${ic('download')}匯出 CSV</button></div>` : ''}</div>
+            <div class="card hx-own"><div class="card-h"><span class="ic">${ic('edit')}</span><h3>我們機關另外規定的</h3></div>
+                <p class="hint" style="margin:0 0 8px">一行一條，寫「名稱 時數」。課名或類別有這幾個字的，就會算進去。很多機關另外規定資安、性平等時數，或把截止日提早。</p>
+                <textarea class="inp" rows="3" id="obExtra" placeholder="例：資通安全 3&#10;性別平等 2&#10;職場霸凌 1">${esc(d.extra)}</textarea>
+                <label class="field ob-duef">截止日（每年的月-日）<input class="inp" id="obDue" value="${esc(d.due)}" placeholder="12-31" maxlength="5"></label></div>
+            <div class="card"><div class="card-h"><span class="ic">${ic('clock')}</span><h3>時數怎麼算</h3></div>
+                <p class="hint" style="margin:0;line-height:1.9">依實施要點第 6 點：上課 50 分鐘算 1 小時，連續 90 分鐘算 2 小時；1 天算 6 小時；修 1 學分算 18 小時。數位課程要上線時數達課程時數一半以上，並通過課後評量，才會登錄。實際時數以終身學習入口網登錄的為準。</p></div>`;
+    }
+    v.innerHTML = `<div class="page hx ob">${tabs}${src}${body}</div>`;
+    $$('[data-obt]', v).forEach(b => b.onclick = () => { obTab = b.dataset.obt; render(); });
+    v.onclick = e => {
+        const k = e.target.closest('[data-obk]'); if (k) { d.kind = k.dataset.obk; save('onboard'); return render(); }
+        if (e.target.closest('#obReset')) { d.ck = {}; save('onboard'); toast('打勾都清掉了'); return render(); }
+        if (e.target.closest('#obCal')) {
+            const L = obDates(d); let n = 0;
+            L.forEach(([key, name, dt]) => {
+                const id = 'ob-' + key, ex = S.events.find(x => x.id === id);
+                if (ex) { ex.date = dt; ex.title = name; } else { S.events.push({ id, title: name, date: dt, allDay: true, start: '', end: '', place: '', note: '新人報到自動加的', color: EV_COLORS[0], repeat: 'none', until: '' }); n++; }
+            });
+            save('events'); return toast(n ? `加了 ${n} 個日子到行事曆` : '行事曆的日子更新好了');
+        }
+        if (e.target.closest('#obAdd')) return obRecDialog(null);
+        const ed = e.target.closest('[data-obed]'); if (ed) return obRecDialog(d.recs.find(r => r.id === ed.dataset.obed));
+        const rg = e.target.closest('[data-obreg]'); if (rg) { const r = d.recs.find(x => x.id === rg.dataset.obreg); if (r) { r.reg = !r.reg; save('onboard'); render(); } return; }
+        if (e.target.closest('#obCsv')) {
+            const q = x => '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"';
+            const rows = [['日期', '課名', '類別', '時數', '上課方式', '入口網已登錄', '備註']].concat(d.recs.slice().sort((a, b) => a.date < b.date ? -1 : 1).map(r => [r.date, r.title, (OB_CAT[r.cat] || OB_CAT.oth)[1], +r.hrs, OB_FROM[r.from] || '', r.reg ? '是' : '待確認', r.note]));
+            return download(`終身學習紀錄_${today()}.csv`, '\ufeff' + rows.map(r => r.map(q).join(',')).join('\n'), 'text/csv');
+        }
+    };
+    $$('[data-obck]', v).forEach(c => c.onchange = () => { if (c.checked) d.ck[c.dataset.obck] = 1; else delete d.ck[c.dataset.obck]; save('onboard'); render(); });
+    const day = $('#obDay', v); if (day) day.onchange = () => { d.day = day.value; save('onboard'); render(); };
+    const mon = $('#obMon', v); if (mon) mon.onchange = () => { d.mon = +mon.value; save('onboard'); render(); };
+    const own = $('#obOwn', v); if (own) { own.oninput = () => { d.own = own.value; save('onboard'); }; own.onchange = () => render(); }
+    const yr = $('#obYr', v); if (yr) yr.onchange = () => { obYear = +yr.value; render(); };
+    const xt = $('#obExtra', v); if (xt) { xt.oninput = () => { d.extra = xt.value; save('onboard'); }; xt.onchange = () => render(); }
+    const du = $('#obDue', v); if (du) du.onchange = () => { const m = du.value.trim().match(/^(\d{1,2})[-/](\d{1,2})$/); if (m && +m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= 31) { d.due = pad(+m[1]) + '-' + pad(+m[2]); save('onboard'); } else toast('請寫成 月-日，例如 09-30'); render(); };
+};
+function obRecDialog(r) {
+    const d = obData(), isNew = !r;
+    r = r || { id: uid('ob'), date: today(), title: '', hrs: '', cat: 'biz', from: 'e', reg: false, note: '' };
+    dialog({
+        title: isNew ? '記一筆學習時數' : '編輯學習紀錄', ok: '儲存', left: isNew ? '' : '刪除',
+        body: `<label class="field">課名<input id="obt" value="${esc(r.title)}" placeholder="例：生成式 AI 公務應用、性別主流化概論"></label>
+            <div class="grid2"><label class="field">上課日期<input type="date" id="obd" value="${esc(r.date)}"></label><label class="field">時數<input type="number" id="obh" min="0" max="200" step="0.5" inputmode="decimal" value="${esc(r.hrs)}"></label></div>
+            <div class="grid2"><label class="field">類別<select id="obc">${OB_CATS.map(c => `<option value="${c[0]}"${r.cat === c[0] ? ' selected' : ''}>${c[2] === 'law' ? '法定・' : ''}${c[1]}</option>`).join('')}</select></label>
+            <label class="field">上課方式<select id="obf">${Object.entries(OB_FROM).map(([k, n]) => `<option value="${k}"${r.from === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
+            <label class="field">只知道上了幾分鐘？<input type="number" id="obm" min="0" step="5" inputmode="numeric" placeholder="填分鐘，會幫你換成時數"></label>
+            <label class="hx-tl"><input type="checkbox" id="obr" ${r.reg ? 'checked' : ''}> 終身學習入口網已經看得到這筆</label>
+            <label class="field">備註<input id="obn" value="${esc(r.note || '')}" placeholder="例：機關指派、證書已存"></label>`,
+        onOpen: w => { $('#obm', w).oninput = e => { const m = +e.target.value; if (m > 0) $('#obh', w).value = obMinToHrs(m); }; },
+        onOk: w => {
+            const hrs = Math.round(parseFloat($('#obh', w).value) * 10) / 10;
+            if (!(hrs > 0)) { toast('請填時數'); return false; }
+            Object.assign(r, { title: $('#obt', w).value.trim().slice(0, 120), date: $('#obd', w).value || today(), hrs, cat: $('#obc', w).value, from: $('#obf', w).value, reg: $('#obr', w).checked, note: $('#obn', w).value.trim().slice(0, 200) });
+            if (isNew) d.recs.push(r);
+            obYear = +r.date.slice(0, 4); save('onboard'); render();
+        },
+        onLeft: () => confirmDlg('刪除紀錄', '確定要刪除這筆學習紀錄嗎？', () => { d.recs = d.recs.filter(x => x.id !== r.id); save('onboard'); render(); }, '刪除')
+    });
+}
+function obSanitize() {
+    const d = obData();
+    if (!/^(\d{4}-\d{2}-\d{2})?$/.test(d.day)) d.day = '';
+    Object.keys(d.ck).forEach(k => { if (!safeId(k)) delete d.ck[k]; });
+    d.own = String(d.own).slice(0, 4000); d.extra = String(d.extra).slice(0, 1000);
+    d.recs = d.recs.filter(o => o && typeof o === 'object').map(o => ({ id: safeId(o.id) || uid('ob'), date: /^\d{4}-\d{2}-\d{2}$/.test(o.date || '') ? o.date : today(), title: String(o.title || '').slice(0, 120), hrs: Math.max(0, Math.min(200, Math.round((+o.hrs || 0) * 10) / 10)), cat: OB_CAT[o.cat] ? o.cat : 'oth', from: OB_FROM[o.from] ? o.from : 'o', reg: !!o.reg, note: String(o.note || '').slice(0, 200) }));
+}
 RENDER.reports = function (v) {
     const y = String(repYear), M = Array.from({ length: 12 }, (_, i) => i + 1 + '月');
     const byM = (arr, f) => M.map((_, i) => arr.filter(x => { const d = f(x); return d && d.slice(0, 7) === y + '-' + pad(i + 1); }).length);
