@@ -316,6 +316,9 @@
   .colpick .addrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin-top:2px}
   .colpick .addrow .lbl{font-size:.8rem;color:var(--muted);width:100%}
   .colpick select.cadd{appearance:auto;-webkit-appearance:menulist;padding:4px 8px}
+  .colpick .grp{display:inline-block;font-size:.76rem;font-weight:700;color:var(--text);border:1.5px solid var(--cc);background:color-mix(in srgb,var(--cc) 14%,var(--card));border-radius:4px;padding:1px 7px;margin-right:2px}
+  .colpick .addrow .none{font-size:.8rem;color:var(--muted)}
+  .ctag select.c1ex{width:auto;font:inherit;font-size:.84rem;padding:1px 4px;border:1px solid var(--cc);border-radius:6px;background:var(--card);color:var(--text)}
   .civ{--cc:var(--civ);--cs:var(--civ-soft)} .lab{--cc:var(--lab);--cs:var(--lab-soft)}
   .civ.s2{--cc:color-mix(in srgb,var(--civ) 72%,var(--text))} .civ.s3{--cc:color-mix(in srgb,var(--civ) 55%,var(--card))}
   .lab.s2{--cc:color-mix(in srgb,var(--lab) 72%,var(--text))} .lab.s3{--cc:color-mix(in srgb,var(--lab) 55%,var(--card))} .lab.s4{--cc:color-mix(in srgb,var(--lab) 60%,var(--muted))} .lab.s5{--cc:color-mix(in srgb,var(--lab) 45%,var(--text))}
@@ -378,7 +381,7 @@
     <div class="rsum" id="rsum"></div>
     <div class="rcols" id="rcols"></div>
     <p class="rline" id="rline"></p>
-    <button type="button" class="multi" data-sub="aAge">想一次比更多？並排比 5 種：高考、普考、新鮮人、其他工作 ›</button>
+    <button type="button" class="multi" data-sub="aAge">想一次比更多？並排比 5 種：公職跟一般工作混著比 ›</button>
     <p class="rsrc" id="rmeNote"></p>
     <p class="rsrc" id="rsrc"></p>
     <div id="fsRWarn"></div>
@@ -520,11 +523,11 @@
   <div class="inner">
     <p class="plain hidden" id="jobNoteAge"></p>
     <h3 id="cmpTop">並排比一比（最多 5 種）</h3>
-    <p class="cmphow">點「＋」加一種，點「✕」拿掉。第 1 欄是下面選的考試。</p>
+    <p class="cmphow">每一欄都可以放公職或一般工作，混著比。點「＋」加一種，點「✕」拿掉。第 1 欄是比較的基準（公職，可以直接換考試）。</p>
     <div class="colpick" id="colPick"></div>
-    <input type="hidden" id="tlCols" value="普,labor,f_g,min">
+    <input type="hidden" id="tlCols" value="labor,f_g,f_hs,min">
     <div id="cmpOut"></div>
-    <p class="note">第 1 欄的考試在下面「考試」改，下面「準備考試 vs 直接工作」也用它。勞工的工作只放起薪：各行業、各職業的平均薪資含資深員工，不是起薪，不能當成從第一年算起；外商查無公開資料。勞工欄的加薪、獎金和勞退自提都用下面「同時期的一般勞工薪資」的設定。</p>
+    <p class="note">第 1 欄的考試在欄位上直接換，或在下面「考試」改，下面「準備考試 vs 直接工作」也用它。勞工的工作只放起薪：各行業、各職業的平均薪資含資深員工，不是起薪，不能當成從第一年算起；外商查無公開資料。勞工欄的加薪、獎金和勞退自提都用下面「同時期的一般勞工薪資」的設定。</p>
     <h3>考上之後一路算到退休（設定）</h3>
     <div class="row">
       <div><label for="tlAge">考上（開始上班）的年齡</label><input type="number" id="tlAge" value="25" min="18" max="64"></div>
@@ -1890,7 +1893,7 @@ function renderSoe(o){
 }
 
 /* ===== 幾歲考上、效益評估、臨界年齡 ===== */
-/* ===== 並排比較的欄位：第 1 欄＝上面選的考試；其他最多 4 欄存在 tlCols（逗號分隔） ===== */
+/* ===== 並排比較的欄位：第 1 欄＝上面選的考試（基準）；其他最多 4 欄存在 tlCols（逗號分隔），公職、一般工作可混放 ===== */
 var COL_CIV={'初':1,'普':1,'高':1};
 function colJobs(){ return JOBS[0].items; }
 function minWageNow(){ return (state.year==='116'||state.year==='117')?D.minWage.m116:D.minWage.m115; }
@@ -1918,16 +1921,21 @@ function drawColPick(exam, lm){
   var box=$('colPick'); if(!box) return;
   var cols=careerCols(exam, lm), civN=0, labN=0;
   var s=cols.map(function(c,i){ var sh=c.kind==='civ'?(++civN):(++labN);
-    return '<span class="ctag '+c.kind+' s'+sh+'"><span class="no">'+(i+1)+'</span>'+c.name+(i===0?' <small>（第 1 欄）</small>':'<button type="button" data-del="'+c.k+'" aria-label="拿掉 '+c.name+'">✕</button>')+'</span>'; }).join('');
+    var nm = i===0 ? '<select class="c1ex" aria-label="第 1 欄換考試">'+['高','普','初'].map(function(v){ return '<option value="'+v+'"'+(v===c.k?' selected':'')+'>'+EXAM[v].name+'</option>'; }).join('')+'</select> <small>（基準）</small>'
+                   : c.name+'<button type="button" data-del="'+c.k+'" aria-label="拿掉 '+c.name+'">✕</button>';
+    return '<span class="ctag '+c.kind+' s'+sh+'"><span class="no">'+(i+1)+'</span>'+nm+'</span>'; }).join('');
   if(cols.length<5){
     var has={}; cols.forEach(function(c){ has[c.kind==='civ'?'c:'+c.k:c.k]=1; });
     var lh=has['labor']?laborHitId(lm):'';
     var free=function(v){ return !has[COL_CIV[v]?'c:'+v:v] && v!==lh; };
     var btn=function(v,n){ return free(v)?'<button type="button" class="cadd" data-addv="'+v+'">＋ '+n+'</button>':''; };
-    var q=btn('高','高考三級')+btn('普','普考')+btn('初','初考')+btn('labor',laborName(lm).name+'（下面設定）')+btn('min','領最低工資的全職工作')+btn('f_g','研究所畢業新鮮人');
+    var qc=btn('高','高考三級')+btn('普','普考')+btn('初','初考');
+    var ql=btn('labor',laborName(lm).name+'（下面設定）')+btn('f_g','研究所畢業新鮮人')+btn('min','領最低工資的全職工作');
     var jobs=colJobs().filter(function(j){ return j.id!=='f_g' && free(j.id); });
-    s+='<div class="addrow"><span class="lbl">還可以加 '+(5-cols.length)+' 欄：</span>'+q
-      +(jobs.length?'<select class="cadd" data-add aria-label="加其他工作"><option value="">＋ 其他工作（剛畢業起薪）</option>'+jobs.map(function(j){ return '<option value="'+j.id+'">'+j.n+' '+nf(j.m)+'</option>'; }).join('')+'</select>':'')+'</div>';
+    s+='<div class="addrow"><span class="lbl">還可以加 '+(5-cols.length)+' 欄，公職和一般工作可以混著放：</span></div>'
+      +'<div class="addrow"><span class="grp civ">加公職</span>'+(qc||'<span class="none">三種考試都已經在表上</span>')+'</div>'
+      +'<div class="addrow"><span class="grp lab">加一般工作</span>'+ql
+      +(jobs.length?'<select class="cadd" data-add aria-label="加其他一般工作"><option value="">＋ 其他工作（剛畢業起薪）</option>'+jobs.map(function(j){ return '<option value="'+j.id+'">'+j.n+' '+nf(j.m)+'</option>'; }).join('')+'</select>':'')+'</div>';
   } else s+='<small class="note" style="margin:0">已經 5 欄，拿掉一欄（按 ✕）才能再加。</small>';
   box.innerHTML=s;
 }
@@ -1936,7 +1944,8 @@ function drawColPick(exam, lm){
   document.addEventListener('click',function(e){ var b=e.target.closest('#colPick [data-addv]'); if(!b) return; var k=b.getAttribute('data-addv');
     var v=colList().filter(function(x){return x!==k;}); v.push(k); $('tlCols').value=v.join(','); render(); });
   document.addEventListener('change',function(e){ var s=e.target.closest('#colPick [data-add]'); if(!s||!s.value) return;
-    var v=colList().filter(function(x){return x!==s.value;}); v.push(s.value); $('tlCols').value=v.join(','); render(); }); })();
+    var v=colList().filter(function(x){return x!==s.value;}); v.push(s.value); $('tlCols').value=v.join(','); render(); });
+  document.addEventListener('change',function(e){ var s=e.target.closest('#colPick select.c1ex'); if(!s) return; $('tlExam').value=s.value; render(); }); })();
 function careerInput(o){
   return {exam:$('tlExam').value, retireAge:num('tlRetire',65), ret:num('tlRet',2), raise:num('tlRaise',1), promoEvery:Number($('tlPromo').value)||0,
     cap:$('tlCap').value==='auto'?undefined:$('tlCap').value, chiefAt:Number($('tlChief').value)||0,
