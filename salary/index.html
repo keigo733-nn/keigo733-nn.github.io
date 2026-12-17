@@ -309,6 +309,13 @@
   .ctag button{border:0;background:none;color:var(--muted);font:inherit;font-size:.95rem;line-height:1;padding:2px 4px;border-radius:6px;cursor:pointer}
   .ctag button:hover{background:var(--line);color:var(--text)}
   .colpick select{width:auto;max-width:100%;font-size:.86rem;padding:6px 8px}
+  .multi{display:block;width:100%;margin:10px 0 4px;padding:11px 14px;border:1.5px dashed var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--text);font:inherit;font-weight:700;text-align:left;cursor:pointer;line-height:1.4}
+  .cmphow{margin:0 0 4px;font-size:.88rem;color:var(--muted)}
+  .colpick .cadd{border:1.5px dashed var(--accent);background:transparent;color:var(--text);border-radius:999px;padding:4px 11px;font:inherit;font-size:.84rem;line-height:1.35;cursor:pointer}
+  .colpick .cadd:hover{background:color-mix(in srgb,var(--accent) 14%,var(--card))}
+  .colpick .addrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin-top:2px}
+  .colpick .addrow .lbl{font-size:.8rem;color:var(--muted);width:100%}
+  .colpick select.cadd{appearance:auto;-webkit-appearance:menulist;padding:4px 8px}
   .civ{--cc:var(--civ);--cs:var(--civ-soft)} .lab{--cc:var(--lab);--cs:var(--lab-soft)}
   .civ.s2{--cc:color-mix(in srgb,var(--civ) 72%,var(--text))} .civ.s3{--cc:color-mix(in srgb,var(--civ) 55%,var(--card))}
   .lab.s2{--cc:color-mix(in srgb,var(--lab) 72%,var(--text))} .lab.s3{--cc:color-mix(in srgb,var(--lab) 55%,var(--card))} .lab.s4{--cc:color-mix(in srgb,var(--lab) 60%,var(--muted))} .lab.s5{--cc:color-mix(in srgb,var(--lab) 45%,var(--text))}
@@ -360,7 +367,7 @@
   </section>
   <section class="fstep" id="fs3">
     <h2 class="q">想跟什麼工作比？</h2>
-    <p class="note" style="margin:-4px 0 10px">可以不選。都是政府統計的數字，會寫出來源和年份。</p>
+    <p class="note" style="margin:-4px 0 10px">可以不選。都是政府統計的數字，會寫出來源和年份。這裡先挑一種，看結果時可以再並排比到 5 種。</p>
     <div class="jquick" id="jQuick"></div>
     <details class="morejob" id="moreJob"><summary>更多行業、職業、新鮮人起薪 ▾</summary>
     <label for="jobSel" class="vh">更多行業、職業、新鮮人起薪</label>
@@ -371,6 +378,7 @@
     <div class="rsum" id="rsum"></div>
     <div class="rcols" id="rcols"></div>
     <p class="rline" id="rline"></p>
+    <button type="button" class="multi" data-sub="aAge">想一次比更多？並排比 5 種：高考、普考、新鮮人、其他工作 ›</button>
     <p class="rsrc" id="rmeNote"></p>
     <p class="rsrc" id="rsrc"></p>
     <div id="fsRWarn"></div>
@@ -511,10 +519,16 @@
       <p class="plain">分三段看：考上之後一路領到退休、準備考試和直接工作哪個划算、幾歲以後開始準備就不划算。只算錢，不算興趣和穩定。</p>
   <div class="inner">
     <p class="plain hidden" id="jobNoteAge"></p>
-    <h3>考上之後一路算到退休</h3>
+    <h3 id="cmpTop">並排比一比（最多 5 種）</h3>
+    <p class="cmphow">點「＋」加一種，點「✕」拿掉。第 1 欄是下面選的考試。</p>
+    <div class="colpick" id="colPick"></div>
+    <input type="hidden" id="tlCols" value="普,labor,f_g,min">
+    <div id="cmpOut"></div>
+    <p class="note">第 1 欄的考試在下面「考試」改，下面「準備考試 vs 直接工作」也用它。勞工的工作只放起薪：各行業、各職業的平均薪資含資深員工，不是起薪，不能當成從第一年算起；外商查無公開資料。勞工欄的加薪、獎金和勞退自提都用下面「同時期的一般勞工薪資」的設定。</p>
+    <h3>考上之後一路算到退休（設定）</h3>
     <div class="row">
       <div><label for="tlAge">考上（開始上班）的年齡</label><input type="number" id="tlAge" value="25" min="18" max="64"></div>
-      <div><label for="tlExam">考試（比較表第一欄）</label>
+      <div><label for="tlExam">考試（並排比較第 1 欄）</label>
         <select id="tlExam"><option value="初">初考（委一）</option><option value="普">普考（委三）</option><option value="高" selected>高考三級（薦六）</option></select></div>
     </div>
     <div class="row">
@@ -548,10 +562,6 @@
       <div><label for="ltSelf">勞退自提（%）</label><input type="number" id="ltSelf" value="0" step="1" min="0" max="6"></div>
     </div>
     <p class="note">預設值：大學畢業初任 36,000 元（勞動部 114 年）；每年加薪 2.65%（主計總處經常性薪資 110～114 年平均）；獎金 3 個月（主計總處全年總薪資中位數 ÷ 經常性薪資中位數 ≈ 15.1 個月推算）。每一段都依當時月薪套勞保投保級距與勞退提繳工資。</p>
-    <div class="sec">要並排比哪幾種（最多五欄）</div>
-    <div class="colpick" id="colPick"></div>
-    <input type="hidden" id="tlCols" value="普,labor">
-    <p class="note" style="margin-top:0">第一欄是上面選的考試，下面「準備考試 vs 直接工作」也用它。勞工的工作只放起薪：各行業、各職業的平均薪資含資深員工，不是起薪，不能當成從第一年算起；外商查無公開資料。勞工欄的加薪、獎金和勞退自提都用上面「同時期的一般勞工薪資」的設定。</p>
     <div id="tlOut" style="margin-top:6px"></div>
     <div class="warnbox">警察、消防與各特考有自己的俸表與加給，這張卡只算初考、普考、高考三級一般行政（專業加給表（二）、非主管），國營事業長期資料未公開，無法試算。年金都是估計，實際以公保、勞保主管機關核定為準。</div>
   </div>
@@ -1903,23 +1913,28 @@ function careerCols(exam, lm){
   });
   return out;
 }
+function laborHitId(lm){ if(lm.mode==='stages') return ''; var w=Number(lm.w0)||0, hit=colJobs().filter(function(j){return j.m===w;}); return hit.length===1?hit[0].id:''; }
 function drawColPick(exam, lm){
   var box=$('colPick'); if(!box) return;
   var cols=careerCols(exam, lm), civN=0, labN=0;
   var s=cols.map(function(c,i){ var sh=c.kind==='civ'?(++civN):(++labN);
-    return '<span class="ctag '+c.kind+' s'+sh+'"><span class="no">'+(i+1)+'</span>'+c.name+(i===0?' <small>（上面選的考試）</small>':'<button type="button" data-del="'+c.k+'" aria-label="拿掉 '+c.name+'">✕</button>')+'</span>'; }).join('');
+    return '<span class="ctag '+c.kind+' s'+sh+'"><span class="no">'+(i+1)+'</span>'+c.name+(i===0?' <small>（第 1 欄）</small>':'<button type="button" data-del="'+c.k+'" aria-label="拿掉 '+c.name+'">✕</button>')+'</span>'; }).join('');
   if(cols.length<5){
     var has={}; cols.forEach(function(c){ has[c.kind==='civ'?'c:'+c.k:c.k]=1; });
-    var opt=function(v,n){ return has[COL_CIV[v]?'c:'+v:v]?'':'<option value="'+v+'">'+n+'</option>'; };
-    s+='<select data-add aria-label="加一欄來比較"><option value="">＋ 加一欄</option>'
-      +'<optgroup label="公務員">'+opt('高','高考三級')+opt('普','普考')+opt('初','初考')+'</optgroup>'
-      +'<optgroup label="一般勞工">'+opt('labor','上面設定的勞工（'+laborName(lm).name+'）')+opt('min','領最低工資的全職工作')+'</optgroup>'
-      +'<optgroup label="剛畢業的第一份工作（勞動部 114 年起薪）">'+colJobs().map(function(j){ return opt(j.id, j.n+' '+nf(j.m)); }).join('')+'</optgroup></select>';
-  } else s+='<small class="note" style="margin:0">最多 5 欄，拿掉一欄才能再加。</small>';
+    var lh=has['labor']?laborHitId(lm):'';
+    var free=function(v){ return !has[COL_CIV[v]?'c:'+v:v] && v!==lh; };
+    var btn=function(v,n){ return free(v)?'<button type="button" class="cadd" data-addv="'+v+'">＋ '+n+'</button>':''; };
+    var q=btn('高','高考三級')+btn('普','普考')+btn('初','初考')+btn('labor',laborName(lm).name+'（下面設定）')+btn('min','領最低工資的全職工作')+btn('f_g','研究所畢業新鮮人');
+    var jobs=colJobs().filter(function(j){ return j.id!=='f_g' && free(j.id); });
+    s+='<div class="addrow"><span class="lbl">還可以加 '+(5-cols.length)+' 欄：</span>'+q
+      +(jobs.length?'<select class="cadd" data-add aria-label="加其他工作"><option value="">＋ 其他工作（剛畢業起薪）</option>'+jobs.map(function(j){ return '<option value="'+j.id+'">'+j.n+' '+nf(j.m)+'</option>'; }).join('')+'</select>':'')+'</div>';
+  } else s+='<small class="note" style="margin:0">已經 5 欄，拿掉一欄（按 ✕）才能再加。</small>';
   box.innerHTML=s;
 }
 (function(){ document.addEventListener('click',function(e){ var b=e.target.closest('#colPick [data-del]'); if(!b) return;
     var k=b.getAttribute('data-del'), v=colList().filter(function(x){return x!==k;}); $('tlCols').value=v.join(','); render(); });
+  document.addEventListener('click',function(e){ var b=e.target.closest('#colPick [data-addv]'); if(!b) return; var k=b.getAttribute('data-addv');
+    var v=colList().filter(function(x){return x!==k;}); v.push(k); $('tlCols').value=v.join(','); render(); });
   document.addEventListener('change',function(e){ var s=e.target.closest('#colPick [data-add]'); if(!s||!s.value) return;
     var v=colList().filter(function(x){return x!==s.value;}); v.push(s.value); $('tlCols').value=v.join(','); render(); }); })();
 function careerInput(o){
@@ -1929,7 +1944,7 @@ function careerInput(o){
 }
 function renderCareer(o){
   var ci=careerInput(o), age=num('tlAge',25), R=ci.retireAge, lm=laborModel(), ex=EXAM[ci.exam];
-  if(!(age>=18 && age<R)){ $('tlOut').innerHTML='<div class="warnbox">考上年齡要在 18 歲到退休年齡之間。</div>'; return; }
+  if(!(age>=18 && age<R)){ $('cmpOut').innerHTML='<div class="warnbox">考上年齡要在 18 歲到退休年齡之間（下面「考上的年齡」可以改）。</div>'; $('tlOut').innerHTML=''; return; }
   var A=civilCareer(ext(ci,{startAge:age, merit:'A'})), ABq=civilCareer(ext(ci,{startAge:age, merit:'AB'})), Bq=civilCareer(ext(ci,{startAge:age, merit:'B'})), Lc=laborCareer(lm, age, R, ci.ret);
   var steps=ladder(ex.grade).length-1;
   var cols=careerCols(ci.exam, lm), civN=0, labN=0, base=null;
@@ -1943,7 +1958,7 @@ function renderCareer(o){
     return r; });
   base=res[0].total;
   var promo=ci.promoEvery&&ci.promoEvery>0;
-  var h='<div class="sec">'+age+' 歲開始上班，做到 '+R+' 歲（'+(R-age)+' 年）</div>';
+  var h='<div class="sec">'+age+' 歲開始上班，做到 '+R+' 歲（'+(R-age)+' 年，下面可以改）</div>';
   var row=function(label,fn,cls){ return '<tr'+(cls?' class="'+cls+'"':'')+'><td class="rh">'+label+'</td>'+res.map(function(r){ var v=fn(r), x=(typeof v==='object'&&v)?v:{v:v};
     return '<td class="c '+r.c.kind+' s'+r.s+(x.na?' na':'')+(x.cls?' '+x.cls:'')+'">'+x.v+'</td>'; }).join('')+'</tr>'; };
   var t='<table class="cmpt"><thead><tr><th class="rh">比較項目</th>'+res.map(function(r,i){ var c=r.c;
@@ -1952,7 +1967,7 @@ function renderCareer(o){
   t+=row('第一年每月實領', function(r){ return r.A ? fmt(r.A.rows[0].net) : fmt(r.L.rows[0].net); });
   t+=row('到起敘職等年功俸最高級', function(r){ if(!r.A) return {v:'—', na:1};
     return promo ? {v:'中途會升職等', na:1} : (r.A.topAge!==null ? r.A.topAge+' 歲' : {v:'退休前到不了', na:1}); });
-  t+=row('累計實領：公務員每年甲等；勞工照上面設定', function(r){ return r.A ? fmt(r.A.cum) : fmt(r.L.cum); });
+  t+=row('累計實領：公務員每年甲等；勞工照下面設定', function(r){ return r.A ? fmt(r.A.cum) : fmt(r.L.cum); });
   t+=row('累計實領：一年甲等、一年乙等輪流', function(r){ return r.A ? fmt(r.AB.cum) : {v:'—', na:1}; });
   t+=row('累計實領：每年乙等', function(r){ return r.A ? fmt(r.B.cum) : {v:'—', na:1}; });
   t+=row('退休時帳戶（估計）', function(r){ return r.A ? fmt(r.A.acc)+'<small>個人專戶</small>' : fmt(r.L.acc)+'<small>勞退個人帳戶</small>'; });
@@ -1972,6 +1987,7 @@ function renderCareer(o){
     +(l0.L.liPension?'勞保年金（第 '+(res.indexOf(l0)+1)+' 欄）：'+l0.L.liPension.F+'（以最高 5 年的投保薪資近似最高 60 個月；投保薪資上限 45,800 元，'+D.liPension.age+' 歲起請領）。':'')
     +(lm.mode==='stages'&&res.some(function(r){return r.L&&r.c.k!=='labor';})?'其他勞工欄是單一起薪，每年加薪 '+lm.growth+'%。':'')+'</div>';
   h+='<p class="note">國營事業：薪點表與長期晉薪資料沒有公開，長期資料未公開，無法試算。</p>';
+  $('cmpOut').innerHTML=h; h='';
   // 每 5 年一列（第 1 欄 vs 上面設定的勞工）
   var t='<table><thead><tr><th>年齡</th><th class="n">公務員職等俸級</th><th class="n">公務員月實領</th><th class="n">勞工月薪</th><th class="n">累計差（甲）</th></tr></thead><tbody>';
   A.rows.forEach(function(r,i){ if(i%5!==0 && i!==A.rows.length-1) return; var l=Lc.rows[i];
@@ -2563,7 +2579,7 @@ function jobFigures(job, year){
 }
 </script>
 <script id="flowjs">
-window.FLOWCFG={"auto": "[data-h]:not(#moreBtn),[data-hp]", "subs": [["aMonth", "扣了哪些錢"], ["aTrain", "受訓期間領多少"], ["aTen", "10 年後與升官"], ["aAge", "幾歲考上划不划算"], ["aTax", "要繳多少所得稅"], ["aSoe", "跟國營事業比"]], "more": [["aYear", "一年怎麼算（年終、考績甲乙等）"], ["aLabor", "跟一般上班族比（勞保、勞退怎麼扣）"], ["aSelf", "自提退休金要不要"], ["aOther", "薪水以外的差別"], ["aAdv", "改職等、俸級、加給"], ["aSave", "存設定、分享、列印"], ["aSrc", "資料來源"]]
+window.FLOWCFG={"auto": "[data-h]:not(#moreBtn),[data-hp]", "subs": [["aMonth", "扣了哪些錢"], ["aTrain", "受訓期間領多少"], ["aTen", "10 年後與升官"], ["aAge", "幾歲考上・並排比 5 種"], ["aTax", "要繳多少所得稅"], ["aSoe", "跟國營事業比"]], "more": [["aYear", "一年怎麼算（年終、考績甲乙等）"], ["aLabor", "跟一般上班族比（勞保、勞退怎麼扣）"], ["aSelf", "自提退休金要不要"], ["aOther", "薪水以外的差別"], ["aAdv", "改職等、俸級、加給"], ["aSave", "存設定、分享、列印"], ["aSrc", "資料來源"]]
 ,onJob:function(job,y){
   var $=function(id){ return document.getElementById(id); };
   if(!this._chips){ this._chips=1;
