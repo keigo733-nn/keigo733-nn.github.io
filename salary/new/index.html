@@ -211,7 +211,7 @@
   .stepdots span.done{background:var(--accent-soft);color:var(--accent)}
   .q{font-size:1.3rem;font-weight:800}
   .bb{border-width:1.5px;transition:border-color .12s,background .12s}
-  .bb:hover{border-color:var(--accent)}
+  @media (hover:hover){ .bb:hover{border-color:var(--accent)} }
   .bb.on{box-shadow:inset 0 0 0 1px var(--accent)}
   .nextbtn{background:var(--accent);border-color:var(--accent);border-radius:14px;padding:14px}
   .skiprow{text-align:center;margin-top:8px}
@@ -227,7 +227,11 @@
   .rc.me .rh{color:var(--accent)}
   .rc .rv{color:var(--good)}
   .rline{background:var(--hi-soft);border-left:4px solid var(--hi);border-radius:10px;padding:10px 12px;font-size:1.02rem}
-  .rline b{font-size:1.1em}
+  .rline b{font-size:1.1em;white-space:nowrap}
+  .fnav .backbtn{flex:0 0 32%}
+  .nextbtn small{display:block;font-weight:400;font-size:.8rem;opacity:.9;margin-top:2px}
+  .kv.total{border-top:1.5px solid var(--line);margin-top:2px}
+  .kv.total .v{font-size:1.08em}
   .yrs button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
   .lk{border-left:4px solid var(--accent);border-radius:12px}
   .lk.small{border-left-width:1px}
@@ -2503,7 +2507,7 @@ window.FLOWCFG={"auto": "[data-h]:not(#moreBtn),[data-hp]", "subs": [["aMonth", 
   var sel=$('jobSel'), q=$('jQuick');
   q.innerHTML=JOB_QUICK.map(function(id,i){ var j=jobById(id); return '<button type="button" class="bb'+(i===JOB_QUICK.length-1&&JOB_QUICK.length%2?' wide':'')+'" data-j="'+id+'">'+j.n.replace(/（.*）/,'')+'</button>'; }).join('');
   function markJ(){ var hit=false; [].forEach.call(q.children,function(b){ var on=b.dataset.j===sel.value; if(on) hit=true; b.classList.toggle('on',on); });
-    var g=$('fs3Go'); if(g){ var jj=jobById(sel.value); g.textContent=jj?'看結果（比：'+jj.n.replace(/（.*）/,'')+'）':'看結果'; }
+    var g=$('fs3Go'); if(g){ var jj=jobById(sel.value); g.innerHTML=jj?'看結果<small>比：'+jj.n.replace(/（.*）/,'')+'</small>':'看結果'; }
     if(sel.value && !hit && $('moreJob')) $('moreJob').open=true; }
   q.addEventListener('click',function(e){ var b=e.target.closest('.bb'); if(!b) return; sel.value=b.dataset.j; onJob(); setTimeout(function(){ next('q3'); },120); });
   sel.addEventListener('change',function(){ onJob(); if(sel.value && VIEW==='q3') setTimeout(function(){ next('q3'); },120); });
