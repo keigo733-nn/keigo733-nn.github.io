@@ -139,6 +139,16 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 .mm-cell.shou{background:#fff url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2720%27%20r%3D%2717%27%20fill%3D%27none%27%20stroke%3D%27%23c62828%27%20stroke-width%3D%272.6%27/%3E%3Ctext%20x%3D%2720%27%20y%3D%2727.5%27%20text-anchor%3D%27middle%27%20font-size%3D%2721%27%20font-weight%3D%27700%27%20fill%3D%27%23c62828%27%20font-family%3D%27PingFang%20TC%2CHeiti%20TC%2CNoto%20Sans%20TC%2Csans-serif%27%3E%E5%A3%BD%3C/text%3E%3C/svg%3E") no-repeat center 62% / min(70%,34px) auto !important;border:2px solid #c62828 !important;box-shadow:none !important;}
 .mm-cell.shou .mm-cell-code{color:#c62828 !important;opacity:1 !important;}
 .mm-legend i.s{background:#fff url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2720%27%20r%3D%2717%27%20fill%3D%27none%27%20stroke%3D%27%23c62828%27%20stroke-width%3D%272.6%27/%3E%3Ctext%20x%3D%2720%27%20y%3D%2727.5%27%20text-anchor%3D%27middle%27%20font-size%3D%2721%27%20font-weight%3D%27700%27%20fill%3D%27%23c62828%27%20font-family%3D%27PingFang%20TC%2CHeiti%20TC%2CNoto%20Sans%20TC%2Csans-serif%27%3E%E5%A3%BD%3C/text%3E%3C/svg%3E") no-repeat center / 9px 9px !important;border:1.5px solid #c62828 !important;}
+.mm-cell.occupied.joint{background:#f5e8c8 !important;border-color:transparent !important;box-shadow:inset 0 0 0 1px #b07d26,inset 0 2px 0 rgba(255,255,255,.6) !important;}.mm-cell.joint .mm-cell-code{color:#8a5a12 !important;border-bottom-color:#8a5a12 !important;}.mm-legend i.j{background:#f5e8c8 !important;border-color:#b07d26 !important;}#mmCanvas.mm-moving{will-change:transform;}#mmCanvas.mm-moving .mm-cell{box-shadow:none !important;}.mm-cell{contain:layout style;}
+.mm-cell .mm-cell-name.mm-v{writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;text-orientation:upright;-webkit-text-orientation:upright;white-space:nowrap;line-height:1;letter-spacing:.06em;margin:auto;max-width:none !important;overflow:visible;}
+.mm-cell .mm-cols{display:flex;flex-direction:row-reverse;justify-content:center;align-items:flex-start;margin:auto;}
+.mm-cell .mm-cols .mm-cell-name{margin:0 .75px;}
+.mm-cell .mm-cell-name.mm-h{white-space:nowrap;line-height:1.12;}
+.mm-cell .mm-cell-name.mm-h:first-of-type{margin-top:1px;}
+.mm-cell .mm-cell-name.mm-h.lat{white-space:normal;word-break:normal;overflow-wrap:normal;}
+.mm-cell.shou{background-image:none !important;}
+.mm-cell.shou:before{content:'';position:absolute;left:0;top:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2720%27%20r%3D%2717%27%20fill%3D%27none%27%20stroke%3D%27%23c62828%27%20stroke-width%3D%272.6%27/%3E%3Ctext%20x%3D%2720%27%20y%3D%2727.5%27%20text-anchor%3D%27middle%27%20font-size%3D%2721%27%20font-weight%3D%27700%27%20fill%3D%27%23c62828%27%20font-family%3D%27PingFang%20TC%2CHeiti%20TC%2CNoto%20Sans%20TC%2Csans-serif%27%3E%E5%A3%BD%3C/text%3E%3C/svg%3E") no-repeat center 62%;background-size:86% auto;opacity:.32;pointer-events:none;}
+.mm-cell.shou > *{position:relative;}
 </style>
 </head>
 <body>
@@ -146,7 +156,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
   <div class="mm-head">
     <div class="mm-row">
       <span class="mm-title">🗺️ 復活山莊位置圖</span>
-      <span class="mm-legend"><i class="e"></i>空位<i class="a"></i>壁穴<i class="b"></i>地上墓<i class="c"></i>小方墓<i class="f"></i>家族<i class="s"></i>壽墳</span>
+      <span class="mm-legend"><i class="e"></i>空位<i class="a"></i>壁穴<i class="b"></i>地上墓<i class="c"></i>小方墓<i class="f"></i>家族<i class="j"></i>合葬<i class="s"></i>壽墳</span>
     </div>
     <div class="mm-row mm-search-row">
       <input type="search" id="mmSearch" class="mm-search" placeholder="🔍 輸入完整姓名或墓位編號" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
@@ -347,7 +357,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="D5-14" style="left:3264.1000000000004px;top:1524.4px;width:39px;height:70px;"><div class="mm-cell-code">D5-14</div></div>
 <div class="mm-cell occupied tb" data-id="D5-12" style="left:3302px;top:1524.4px;width:39px;height:70px;"><div class="mm-cell-code">D5-12</div></div>
 <div class="mm-cell occupied tb" data-id="D5-10" style="left:3339.9px;top:1524.4px;width:39px;height:70px;"><div class="mm-cell-code">D5-10</div></div>
-<div class="mm-cell occupied tb" data-id="D5-08" style="left:3377.8px;top:1524.4px;width:39px;height:70px;"><div class="mm-cell-code">D5-08</div></div>
+<div class="mm-cell occupied tb joint" data-id="D5-08" style="left:3377.8px;top:1524.4px;width:39px;height:70px;"><div class="mm-cell-code">D5-08</div></div>
 <div class="mm-cell occupied tb" data-id="D5-06" style="left:3415.6000000000004px;top:1524.4px;width:39px;height:70px;"><div class="mm-cell-code">D5-06</div></div>
 <div class="mm-cell occupied tb" data-id="D5-04" style="left:3453.5px;top:1524.4px;width:39px;height:70px;"><div class="mm-cell-code">D5-04</div></div>
 <div class="mm-cell occupied tb" data-id="D5-02" style="left:3491.4px;top:1524.4px;width:39px;height:70px;"><div class="mm-cell-code">D5-02</div></div>
@@ -358,7 +368,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied ta" data-id="D412" style="left:3264.1000000000004px;top:1593.4px;width:39px;height:70px;"><div class="mm-cell-code">D412</div></div>
 <div class="mm-cell occupied ta" data-id="D410" style="left:3302px;top:1593.4px;width:39px;height:70px;"><div class="mm-cell-code">D410</div></div>
 <div class="mm-cell occupied ta" data-id="D408" style="left:3339.9px;top:1593.4px;width:39px;height:70px;"><div class="mm-cell-code">D408</div></div>
-<div class="mm-cell occupied ta" data-id="D406+D406-1" style="left:3377.8px;top:1593.4px;width:76.8px;height:70px;"><div class="mm-cell-code">D406+D406-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="D406+D406-1" style="left:3377.8px;top:1593.4px;width:76.8px;height:70px;"><div class="mm-cell-code">D406+D406-1</div></div>
 <div class="mm-cell occupied ta" data-id="D404" style="left:3453.5px;top:1593.4px;width:39px;height:70px;"><div class="mm-cell-code">D404</div></div>
 <div class="mm-cell occupied ta" data-id="D402" style="left:3491.4px;top:1593.4px;width:39px;height:70px;"><div class="mm-cell-code">D402</div></div>
 <div class="mm-cell empty tb" data-id="D4-18" style="left:3188.3px;top:1662.4px;width:39px;height:70px;"><div class="mm-cell-code">D4-18</div></div>
@@ -409,15 +419,15 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="D2-22" style="left:3415.6000000000004px;top:1938.4px;width:39px;height:70px;"><div class="mm-cell-code">D2-22</div></div>
 <div class="mm-cell empty tb" data-id="D2-20" style="left:3453.5px;top:1938.4px;width:39px;height:70px;"><div class="mm-cell-code">D2-20</div></div>
 <div class="mm-cell empty tb" data-id="D2-18" style="left:3491.4px;top:1938.4px;width:39px;height:70px;"><div class="mm-cell-code">D2-18</div></div>
-<div class="mm-cell occupied tb" data-id="D2-36" style="left:3074.7000000000003px;top:2007.4px;width:76.9px;height:70px;"><div class="mm-cell-code">D2-36</div></div>
+<div class="mm-cell occupied tb joint" data-id="D2-36" style="left:3074.7000000000003px;top:2007.4px;width:76.9px;height:70px;"><div class="mm-cell-code">D2-36</div></div>
 <div class="mm-cell empty tb" data-id="D2-34" style="left:3150.5px;top:2007.4px;width:39px;height:70px;"><div class="mm-cell-code">D2-34</div></div>
 <div class="mm-cell occupied tb" data-id="D2-16" style="left:3188.3px;top:2007.4px;width:39px;height:70px;"><div class="mm-cell-code">D2-16</div></div>
 <div class="mm-cell occupied tb multi" data-id="D2-14" style="left:3226.2000000000003px;top:2007.4px;width:39px;height:70px;"><div class="mm-cell-code">D2-14</div></div>
-<div class="mm-cell occupied tb" data-id="D2-12" style="left:3264.1000000000004px;top:2007.4px;width:76.9px;height:70px;"><div class="mm-cell-code">D2-12</div></div>
+<div class="mm-cell occupied tb joint" data-id="D2-12" style="left:3264.1000000000004px;top:2007.4px;width:76.9px;height:70px;"><div class="mm-cell-code">D2-12</div></div>
 <div class="mm-cell occupied tb" data-id="D2-10" style="left:3339.9px;top:2007.4px;width:39px;height:70px;"><div class="mm-cell-code">D2-10</div></div>
 <div class="mm-cell occupied tb" data-id="D2-08" style="left:3377.8px;top:2007.4px;width:39px;height:70px;"><div class="mm-cell-code">D2-08</div></div>
 <div class="mm-cell occupied tb" data-id="D2-06" style="left:3415.6000000000004px;top:2007.4px;width:39px;height:70px;"><div class="mm-cell-code">D2-06</div></div>
-<div class="mm-cell occupied tb" data-id="D2-02+04" style="left:3454.7000000000003px;top:2007.4px;width:75.7px;height:70px;"><div class="mm-cell-code">D2-02+04</div></div>
+<div class="mm-cell occupied tb joint" data-id="D2-02+04" style="left:3454.7000000000003px;top:2007.4px;width:75.7px;height:70px;"><div class="mm-cell-code">D2-02+04</div></div>
 <div class="mm-cell occupied ta" data-id="D110" style="left:3339.9px;top:2076.4px;width:39px;height:70px;"><div class="mm-cell-code">D110</div></div>
 <div class="mm-cell occupied ta" data-id="D108" style="left:3377.8px;top:2076.4px;width:39px;height:70px;"><div class="mm-cell-code">D108</div></div>
 <div class="mm-cell occupied ta" data-id="D106" style="left:3415.6000000000004px;top:2076.4px;width:39px;height:70px;"><div class="mm-cell-code">D106</div></div>
@@ -429,7 +439,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb multi" data-id="D1-36" style="left:3188.3px;top:2145.4px;width:39px;height:70px;"><div class="mm-cell-code">D1-36</div></div>
 <div class="mm-cell occupied tb multi" data-id="D1-34" style="left:3226.2000000000003px;top:2145.4px;width:39px;height:70px;"><div class="mm-cell-code">D1-34</div></div>
 <div class="mm-cell occupied tb" data-id="D1-32" style="left:3264.1000000000004px;top:2145.4px;width:39px;height:70px;"><div class="mm-cell-code">D1-32</div></div>
-<div class="mm-cell occupied tb" data-id="D1-14+16" style="left:3378.9px;top:2145.4px;width:75.8px;height:70px;"><div class="mm-cell-code">D1-14+16</div></div>
+<div class="mm-cell occupied tb joint" data-id="D1-14+16" style="left:3378.9px;top:2145.4px;width:75.8px;height:70px;"><div class="mm-cell-code">D1-14+16</div></div>
 <div class="mm-cell occupied tb" data-id="D1-12" style="left:3453.5px;top:2145.4px;width:39px;height:70px;"><div class="mm-cell-code">D1-12</div></div>
 <div class="mm-cell occupied tb" data-id="D1-10" style="left:3491.4px;top:2145.4px;width:39px;height:70px;"><div class="mm-cell-code">D1-10</div></div>
 <div class="mm-cell occupied tb" data-id="D1-28" style="left:3150.5px;top:2214.4px;width:39px;height:70px;"><div class="mm-cell-code">D1-28</div></div>
@@ -438,8 +448,8 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="D1-22" style="left:3264.1000000000004px;top:2214.4px;width:39px;height:70px;"><div class="mm-cell-code">D1-22</div></div>
 <div class="mm-cell occupied tb" data-id="D1-20" style="left:3302px;top:2214.4px;width:39px;height:70px;"><div class="mm-cell-code">D1-20</div></div>
 <div class="mm-cell occupied tb" data-id="D1-18" style="left:3339.9px;top:2214.4px;width:39px;height:70px;"><div class="mm-cell-code">D1-18</div></div>
-<div class="mm-cell occupied tb" data-id="D1-06+08" style="left:3378.9px;top:2214.4px;width:75.7px;height:70px;"><div class="mm-cell-code">D1-06+08</div></div>
-<div class="mm-cell occupied tb" data-id="D1-02+04" style="left:3454.7000000000003px;top:2214.4px;width:75.7px;height:70px;"><div class="mm-cell-code">D1-02+04</div></div>
+<div class="mm-cell occupied tb joint" data-id="D1-06+08" style="left:3378.9px;top:2214.4px;width:75.7px;height:70px;"><div class="mm-cell-code">D1-06+08</div></div>
+<div class="mm-cell occupied tb joint" data-id="D1-02+04" style="left:3454.7000000000003px;top:2214.4px;width:75.7px;height:70px;"><div class="mm-cell-code">D1-02+04</div></div>
 <div class="mm-cell occupied ta" data-id="D09" style="left:3188.3px;top:2283.4px;width:39px;height:70px;"><div class="mm-cell-code">D09</div></div>
 <div class="mm-cell occupied ta" data-id="D08" style="left:3226.2000000000003px;top:2283.4px;width:39px;height:70px;"><div class="mm-cell-code">D08</div></div>
 <div class="mm-cell occupied ta" data-id="D07" style="left:3264.1000000000004px;top:2283.4px;width:39px;height:70px;"><div class="mm-cell-code">D07</div></div>
@@ -496,13 +506,13 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="D7-47" style="left:4051.3px;top:1250.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D7-47</div></div>
 <div class="mm-cell occupied tb" data-id="D7-49" style="left:4096.8px;top:1250.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D7-49</div></div>
 <div class="mm-cell occupied tb multi" data-id="D7-51" style="left:4142.3px;top:1250.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D7-51</div></div>
-<div class="mm-cell occupied tb" data-id="D7-53+55" style="left:4187.8px;top:1250.4px;width:91px;height:70px;"><div class="mm-cell-code">D7-53+55</div></div>
+<div class="mm-cell occupied tb joint" data-id="D7-53+55" style="left:4187.8px;top:1250.4px;width:91px;height:70px;"><div class="mm-cell-code">D7-53+55</div></div>
 <div class="mm-cell occupied tb" data-id="D7-01" style="left:3641.8px;top:1319.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D7-01</div></div>
 <div class="mm-cell occupied tb multi" data-id="D7-03" style="left:3687.3px;top:1319.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D7-03</div></div>
 <div class="mm-cell empty tb" data-id="D7-05" style="left:3732.8px;top:1319.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D7-05</div></div>
 <div class="mm-cell empty tb" data-id="D7-07" style="left:3778.3px;top:1319.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D7-07</div></div>
 <div class="mm-cell empty tb" data-id="D7-09" style="left:3823.8px;top:1319.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D7-09</div></div>
-<div class="mm-cell occupied tb" data-id="D7-11" style="left:3869.3px;top:1319.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D7-11</div></div>
+<div class="mm-cell occupied tb joint" data-id="D7-11" style="left:3869.3px;top:1319.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D7-11</div></div>
 <div class="mm-cell occupied tb" data-id="D7-13" style="left:3914.8px;top:1319.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D7-13</div></div>
 <div class="mm-cell occupied tb" data-id="D7-15" style="left:3960.3px;top:1319.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D7-15</div></div>
 <div class="mm-cell occupied tb" data-id="D7-17" style="left:4005.8px;top:1319.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D7-17</div></div>
@@ -554,7 +564,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied ta" data-id="D525" style="left:4187.8px;top:1526.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D525</div></div>
 <div class="mm-cell occupied ta" data-id="D527" style="left:4233.3px;top:1526.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D527</div></div>
 <div class="mm-cell occupied ta" data-id="D529" style="left:4278.8px;top:1526.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D529</div></div>
-<div class="mm-cell occupied tb" data-id="D5-01+03" style="left:3641.8px;top:1595.4px;width:91px;height:70px;"><div class="mm-cell-code">D5-01+03</div></div>
+<div class="mm-cell occupied tb joint" data-id="D5-01+03" style="left:3641.8px;top:1595.4px;width:91px;height:70px;"><div class="mm-cell-code">D5-01+03</div></div>
 <div class="mm-cell occupied tb" data-id="D5-05" style="left:3732.8px;top:1595.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D5-05</div></div>
 <div class="mm-cell occupied tb" data-id="D5-07" style="left:3778.3px;top:1595.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D5-07</div></div>
 <div class="mm-cell occupied tb" data-id="D5-09" style="left:3823.8px;top:1595.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D5-09</div></div>
@@ -582,7 +592,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied ta" data-id="D425" style="left:4187.8px;top:1664.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D425</div></div>
 <div class="mm-cell occupied ta" data-id="D427" style="left:4233.3px;top:1664.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D427</div></div>
 <div class="mm-cell occupied ta" data-id="D429" style="left:4278.8px;top:1664.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D429</div></div>
-<div class="mm-cell occupied tb" data-id="D4-29+31" style="left:3641.8px;top:1733.4px;width:91px;height:70px;"><div class="mm-cell-code">D4-29+31</div></div>
+<div class="mm-cell occupied tb joint" data-id="D4-29+31" style="left:3641.8px;top:1733.4px;width:91px;height:70px;"><div class="mm-cell-code">D4-29+31</div></div>
 <div class="mm-cell occupied tb multi" data-id="D4-33" style="left:3732.8px;top:1733.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D4-33</div></div>
 <div class="mm-cell occupied tb" data-id="D4-35" style="left:3778.3px;top:1733.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D4-35</div></div>
 <div class="mm-cell occupied tb" data-id="D4-37" style="left:3823.8px;top:1733.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D4-37</div></div>
@@ -594,7 +604,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="D4-49" style="left:4096.8px;top:1733.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D4-49</div></div>
 <div class="mm-cell occupied tb" data-id="D4-51" style="left:4142.3px;top:1733.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D4-51</div></div>
 <div class="mm-cell occupied tb multi" data-id="D4-53+55" style="left:4187.8px;top:1733.4px;width:92.3px;height:70px;"><div class="mm-cell-code">D4-53+55</div></div>
-<div class="mm-cell occupied tb" data-id="D4-01+03" style="left:3641.8px;top:1802.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D4-01+03</div></div>
+<div class="mm-cell occupied tb joint" data-id="D4-01+03" style="left:3641.8px;top:1802.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D4-01+03</div></div>
 <div class="mm-cell empty tb" data-id="D4-03" style="left:3687.3px;top:1802.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D4-03</div></div>
 <div class="mm-cell occupied tb" data-id="D4-05" style="left:3732.8px;top:1802.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D4-05</div></div>
 <div class="mm-cell occupied tb multi" data-id="D4-07+09" style="left:3778.3px;top:1802.4px;width:92.3px;height:70px;"><div class="mm-cell-code">D4-07+09</div></div>
@@ -605,7 +615,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="D4-19" style="left:4051.3px;top:1802.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D4-19</div></div>
 <div class="mm-cell occupied tb" data-id="D4-21" style="left:4096.8px;top:1802.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D4-21</div></div>
 <div class="mm-cell occupied tb" data-id="D4-23" style="left:4142.3px;top:1802.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D4-23</div></div>
-<div class="mm-cell occupied tb" data-id="D4-25+27" style="left:4187.8px;top:1802.4px;width:91px;height:70px;"><div class="mm-cell-code">D4-25+27</div></div>
+<div class="mm-cell occupied tb joint" data-id="D4-25+27" style="left:4187.8px;top:1802.4px;width:91px;height:70px;"><div class="mm-cell-code">D4-25+27</div></div>
 <div class="mm-cell occupied ta" data-id="D301" style="left:3641.8px;top:1871.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D301</div></div>
 <div class="mm-cell occupied ta" data-id="D303" style="left:3687.3px;top:1871.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D303</div></div>
 <div class="mm-cell occupied ta" data-id="D305" style="left:3732.8px;top:1871.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D305</div></div>
@@ -628,10 +638,10 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="D3-39" style="left:3869.3px;top:1940.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D3-39</div></div>
 <div class="mm-cell occupied tb" data-id="D3-41" style="left:3914.8px;top:1940.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D3-41</div></div>
 <div class="mm-cell occupied tb multi" data-id="D3-43" style="left:3960.3px;top:1940.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D3-43</div></div>
-<div class="mm-cell occupied tb" data-id="D3-45+47" style="left:4007.1000000000004px;top:1940.4px;width:91px;height:70px;"><div class="mm-cell-code">D3-45+47</div></div>
+<div class="mm-cell occupied tb joint" data-id="D3-45+47" style="left:4007.1000000000004px;top:1940.4px;width:91px;height:70px;"><div class="mm-cell-code">D3-45+47</div></div>
 <div class="mm-cell occupied tb" data-id="D3-49" style="left:4096.8px;top:1940.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D3-49</div></div>
 <div class="mm-cell occupied tb" data-id="D3-51" style="left:4142.3px;top:1940.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D3-51</div></div>
-<div class="mm-cell occupied tb" data-id="D3-53+55" style="left:4189.1px;top:1940.4px;width:91px;height:70px;"><div class="mm-cell-code">D3-53+55</div></div>
+<div class="mm-cell occupied tb joint" data-id="D3-53+55" style="left:4189.1px;top:1940.4px;width:91px;height:70px;"><div class="mm-cell-code">D3-53+55</div></div>
 <div class="mm-cell empty tb" data-id="D3-01" style="left:3641.8px;top:2009.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D3-01</div></div>
 <div class="mm-cell occupied tb" data-id="D3-03" style="left:3687.3px;top:2009.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D3-03</div></div>
 <div class="mm-cell occupied tb" data-id="D3-05" style="left:3732.8px;top:2009.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D3-05</div></div>
@@ -685,7 +695,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="D2-19" style="left:4051.3px;top:2216.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D2-19</div></div>
 <div class="mm-cell occupied tb multi" data-id="D2-21" style="left:4096.8px;top:2216.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D2-21</div></div>
 <div class="mm-cell empty tb" data-id="D2-23" style="left:4142.3px;top:2216.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D2-23</div></div>
-<div class="mm-cell occupied tb" data-id="D2-25+27" style="left:4187.8px;top:2216.4px;width:92.3px;height:70px;"><div class="mm-cell-code">D2-25+27</div></div>
+<div class="mm-cell occupied tb joint" data-id="D2-25+27" style="left:4187.8px;top:2216.4px;width:92.3px;height:70px;"><div class="mm-cell-code">D2-25+27</div></div>
 <div class="mm-cell occupied ta" data-id="D101" style="left:3641.8px;top:2285.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D101</div></div>
 <div class="mm-cell occupied ta" data-id="D103" style="left:3687.3px;top:2285.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D103</div></div>
 <div class="mm-cell occupied ta" data-id="D105" style="left:3732.8px;top:2285.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D105</div></div>
@@ -696,7 +706,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied ta" data-id="D115" style="left:3960.3px;top:2285.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D115</div></div>
 <div class="mm-cell occupied ta" data-id="D117" style="left:4005.8px;top:2285.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D117</div></div>
 <div class="mm-cell occupied ta" data-id="D119" style="left:4051.3px;top:2285.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D119</div></div>
-<div class="mm-cell occupied ta" data-id="D121+D121-1" style="left:4096.8px;top:2285.4px;width:92.3px;height:70px;"><div class="mm-cell-code">D121+D121-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="D121+D121-1" style="left:4096.8px;top:2285.4px;width:92.3px;height:70px;"><div class="mm-cell-code">D121+D121-1</div></div>
 <div class="mm-cell occupied ta" data-id="D123" style="left:4187.8px;top:2285.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D123</div></div>
 <div class="mm-cell occupied ta" data-id="D125" style="left:4233.3px;top:2285.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D125</div></div>
 <div class="mm-cell occupied ta" data-id="D127" style="left:4278.8px;top:2285.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D127</div></div>
@@ -711,11 +721,11 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="D1-15" style="left:3960.3px;top:2354.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D1-15</div></div>
 <div class="mm-cell occupied tb" data-id="D1-17" style="left:4005.8px;top:2354.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D1-17</div></div>
 <div class="mm-cell occupied tb" data-id="D1-19" style="left:4051.3px;top:2354.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D1-19</div></div>
-<div class="mm-cell occupied tb" data-id="D1-21+23" style="left:4096.8px;top:2354.4px;width:91px;height:70px;"><div class="mm-cell-code">D1-21+23</div></div>
+<div class="mm-cell occupied tb joint" data-id="D1-21+23" style="left:4096.8px;top:2354.4px;width:91px;height:70px;"><div class="mm-cell-code">D1-21+23</div></div>
 <div class="mm-cell occupied tb" data-id="D1-25" style="left:4187.8px;top:2354.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D1-25</div></div>
 <div class="mm-cell occupied tb" data-id="D1-27" style="left:4233.3px;top:2354.4px;width:46.8px;height:70px;"><div class="mm-cell-code">D1-27</div></div>
 <div class="mm-cell occupied tb" data-id="C9-34" style="left:4727.5px;top:961.4px;width:36px;height:70px;"><div class="mm-cell-code">C9-34</div></div>
-<div class="mm-cell occupied tb" data-id="C9-30+32" style="left:4762.5px;top:961.4px;width:70px;height:70px;"><div class="mm-cell-code">C9-30+32</div></div>
+<div class="mm-cell occupied tb joint" data-id="C9-30+32" style="left:4762.5px;top:961.4px;width:70px;height:70px;"><div class="mm-cell-code">C9-30+32</div></div>
 <div class="mm-cell occupied tb" data-id="C9-28" style="left:4832.5px;top:961.4px;width:36px;height:70px;"><div class="mm-cell-code">C9-28</div></div>
 <div class="mm-cell occupied tb" data-id="C9-26" style="left:4867.5px;top:961.4px;width:36px;height:70px;"><div class="mm-cell-code">C9-26</div></div>
 <div class="mm-cell occupied tb" data-id="C9-24" style="left:4902.5px;top:961.4px;width:36px;height:70px;"><div class="mm-cell-code">C9-24</div></div>
@@ -723,7 +733,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="C9-20" style="left:4972.5px;top:961.4px;width:36px;height:70px;"><div class="mm-cell-code">C9-20</div></div>
 <div class="mm-cell occupied tb" data-id="C9-18" style="left:5007.5px;top:961.4px;width:36px;height:70px;"><div class="mm-cell-code">C9-18</div></div>
 <div class="mm-cell occupied tb" data-id="C9-16" style="left:4727.5px;top:1030.4px;width:36px;height:70px;"><div class="mm-cell-code">C9-16</div></div>
-<div class="mm-cell occupied tb" data-id="C9-12+14" style="left:4763.5px;top:1030.4px;width:70px;height:70px;"><div class="mm-cell-code">C9-12+14</div></div>
+<div class="mm-cell occupied tb joint" data-id="C9-12+14" style="left:4763.5px;top:1030.4px;width:70px;height:70px;"><div class="mm-cell-code">C9-12+14</div></div>
 <div class="mm-cell occupied tb" data-id="C9-10" style="left:4832.5px;top:1030.4px;width:36px;height:70px;"><div class="mm-cell-code">C9-10</div></div>
 <div class="mm-cell occupied tb multi" data-id="C9-08" style="left:4867.5px;top:1030.4px;width:36px;height:70px;"><div class="mm-cell-code">C9-08</div></div>
 <div class="mm-cell occupied tb" data-id="C9-06" style="left:4902.5px;top:1030.4px;width:36px;height:70px;"><div class="mm-cell-code">C9-06</div></div>
@@ -737,19 +747,19 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied ta" data-id="C804" style="left:4657.5px;top:1112.4px;width:36px;height:70px;"><div class="mm-cell-code">C804</div></div>
 <div class="mm-cell occupied ta" data-id="C802" style="left:4692.5px;top:1112.4px;width:36px;height:70px;"><div class="mm-cell-code">C802</div></div>
 <div class="mm-cell occupied tb" data-id="C8-44" style="left:4727.5px;top:1112.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-44</div></div>
-<div class="mm-cell occupied tb" data-id="C8-42" style="left:4762.5px;top:1112.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-42</div></div>
+<div class="mm-cell occupied tb joint" data-id="C8-42" style="left:4762.5px;top:1112.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-42</div></div>
 <div class="mm-cell occupied tb" data-id="C8-40" style="left:4797.5px;top:1112.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-40</div></div>
 <div class="mm-cell occupied tb" data-id="C8-38" style="left:4832.5px;top:1112.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-38</div></div>
 <div class="mm-cell occupied tb multi" data-id="C8-36" style="left:4867.5px;top:1112.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-36</div></div>
-<div class="mm-cell occupied tb" data-id="C8-32+34" style="left:4902.5px;top:1112.4px;width:70px;height:70px;"><div class="mm-cell-code">C8-32+34</div></div>
+<div class="mm-cell occupied tb joint" data-id="C8-32+34" style="left:4902.5px;top:1112.4px;width:70px;height:70px;"><div class="mm-cell-code">C8-32+34</div></div>
 <div class="mm-cell occupied tb" data-id="C8-56" style="left:4482.5px;top:1181.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-56</div></div>
 <div class="mm-cell occupied tb" data-id="C8-54" style="left:4517.5px;top:1181.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-54</div></div>
 <div class="mm-cell occupied tb multi" data-id="C8-52" style="left:4552.5px;top:1181.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-52</div></div>
 <div class="mm-cell occupied tb" data-id="C8-50" style="left:4587.5px;top:1181.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-50</div></div>
 <div class="mm-cell occupied tb" data-id="C8-48" style="left:4622.5px;top:1181.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-48</div></div>
 <div class="mm-cell occupied tb" data-id="C8-46" style="left:4657.5px;top:1181.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-46</div></div>
-<div class="mm-cell occupied tb" data-id="C8-16+18" style="left:4727.5px;top:1181.4px;width:70px;height:70px;"><div class="mm-cell-code">C8-16+18</div></div>
-<div class="mm-cell occupied tb" data-id="C8-12+14" style="left:4797.5px;top:1181.4px;width:70px;height:70px;"><div class="mm-cell-code">C8-12+14</div></div>
+<div class="mm-cell occupied tb joint" data-id="C8-16+18" style="left:4727.5px;top:1181.4px;width:70px;height:70px;"><div class="mm-cell-code">C8-16+18</div></div>
+<div class="mm-cell occupied tb joint" data-id="C8-12+14" style="left:4797.5px;top:1181.4px;width:70px;height:70px;"><div class="mm-cell-code">C8-12+14</div></div>
 <div class="mm-cell occupied tb" data-id="C8-10" style="left:4867.5px;top:1181.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-10</div></div>
 <div class="mm-cell empty tb" data-id="C8-08" style="left:4902.5px;top:1181.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-08</div></div>
 <div class="mm-cell occupied tb" data-id="C8-06" style="left:4937.5px;top:1181.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-06</div></div>
@@ -759,7 +769,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="C8-28" style="left:4517.5px;top:1250.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-28</div></div>
 <div class="mm-cell occupied tb" data-id="C8-26" style="left:4552.5px;top:1250.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-26</div></div>
 <div class="mm-cell occupied tb" data-id="C8-24" style="left:4587.5px;top:1250.4px;width:36px;height:70px;"><div class="mm-cell-code">C8-24</div></div>
-<div class="mm-cell occupied tb" data-id="C8-20+22" style="left:4623.5px;top:1250.4px;width:70px;height:70px;"><div class="mm-cell-code">C8-20+22</div></div>
+<div class="mm-cell occupied tb joint" data-id="C8-20+22" style="left:4623.5px;top:1250.4px;width:70px;height:70px;"><div class="mm-cell-code">C8-20+22</div></div>
 <div class="mm-cell occupied ta" data-id="C742" style="left:4727.5px;top:1250.4px;width:36px;height:70px;"><div class="mm-cell-code">C742</div></div>
 <div class="mm-cell occupied ta" data-id="C738" style="left:4762.5px;top:1250.4px;width:36px;height:70px;"><div class="mm-cell-code">C738</div></div>
 <div class="mm-cell occupied ta" data-id="C734" style="left:4797.5px;top:1250.4px;width:36px;height:70px;"><div class="mm-cell-code">C734</div></div>
@@ -787,7 +797,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="C7-20" style="left:4552.5px;top:1388.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-20</div></div>
 <div class="mm-cell occupied tb" data-id="C7-18" style="left:4587.5px;top:1388.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-18</div></div>
 <div class="mm-cell occupied tb" data-id="C7-16" style="left:4622.5px;top:1388.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-16</div></div>
-<div class="mm-cell occupied tb" data-id="C7-38+40" style="left:4728.5px;top:1388.4px;width:70px;height:70px;"><div class="mm-cell-code">C7-38+40</div></div>
+<div class="mm-cell occupied tb joint" data-id="C7-38+40" style="left:4728.5px;top:1388.4px;width:70px;height:70px;"><div class="mm-cell-code">C7-38+40</div></div>
 <div class="mm-cell occupied tb" data-id="C7-36" style="left:4832.5px;top:1388.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-36</div></div>
 <div class="mm-cell occupied tb" data-id="C7-34" style="left:4867.5px;top:1388.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-34</div></div>
 <div class="mm-cell occupied tb" data-id="C7-32" style="left:4902.5px;top:1388.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-32</div></div>
@@ -801,12 +811,12 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell empty ta" data-id="C646" style="left:4622.5px;top:1457.4px;width:36px;height:70px;"><div class="mm-cell-code">C646</div></div>
 <div class="mm-cell occupied ta" data-id="C644" style="left:4657.5px;top:1457.4px;width:36px;height:70px;"><div class="mm-cell-code">C644</div></div>
 <div class="mm-cell occupied tb" data-id="C7-14" style="left:4727.5px;top:1457.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-14</div></div>
-<div class="mm-cell occupied tb" data-id="C7-10+12" style="left:4763.5px;top:1457.4px;width:70px;height:70px;"><div class="mm-cell-code">C7-10+12</div></div>
+<div class="mm-cell occupied tb joint" data-id="C7-10+12" style="left:4763.5px;top:1457.4px;width:70px;height:70px;"><div class="mm-cell-code">C7-10+12</div></div>
 <div class="mm-cell occupied tb" data-id="C7-08" style="left:4832.5px;top:1457.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-08</div></div>
 <div class="mm-cell occupied tb" data-id="C7-06" style="left:4867.5px;top:1457.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-06</div></div>
 <div class="mm-cell occupied tb" data-id="C7-04" style="left:4902.5px;top:1457.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-04</div></div>
 <div class="mm-cell occupied tb multi" data-id="C7-02" style="left:4937.5px;top:1457.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-02</div></div>
-<div class="mm-cell occupied tb" data-id="C6-18+20" style="left:4482.5px;top:1526.4px;width:71px;height:70px;"><div class="mm-cell-code">C6-18+20</div></div>
+<div class="mm-cell occupied tb joint" data-id="C6-18+20" style="left:4482.5px;top:1526.4px;width:71px;height:70px;"><div class="mm-cell-code">C6-18+20</div></div>
 <div class="mm-cell occupied tb" data-id="C6-16" style="left:4552.5px;top:1526.4px;width:36px;height:70px;"><div class="mm-cell-code">C6-16</div></div>
 <div class="mm-cell occupied tb" data-id="C6-14" style="left:4587.5px;top:1526.4px;width:36px;height:70px;"><div class="mm-cell-code">C6-14</div></div>
 <div class="mm-cell occupied tc" data-id="C6-14-1" style="left:4657.5px;top:1526.4px;width:36px;height:70px;"><div class="mm-cell-code">C6-14-1</div></div>
@@ -853,7 +863,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="C5-16" style="left:4587.5px;top:1733.4px;width:36px;height:70px;"><div class="mm-cell-code">C5-16</div></div>
 <div class="mm-cell occupied tb" data-id="C5-14" style="left:4622.5px;top:1733.4px;width:36px;height:70px;"><div class="mm-cell-code">C5-14</div></div>
 <div class="mm-cell occupied tb" data-id="C5-12" style="left:4657.5px;top:1733.4px;width:36px;height:70px;"><div class="mm-cell-code">C5-12</div></div>
-<div class="mm-cell occupied tb" data-id="C5-08+10" style="left:4693.5px;top:1733.4px;width:70px;height:70px;"><div class="mm-cell-code">C5-08+10</div></div>
+<div class="mm-cell occupied tb joint" data-id="C5-08+10" style="left:4693.5px;top:1733.4px;width:70px;height:70px;"><div class="mm-cell-code">C5-08+10</div></div>
 <div class="mm-cell occupied tb" data-id="C5-06" style="left:4762.5px;top:1733.4px;width:36px;height:70px;"><div class="mm-cell-code">C5-06</div></div>
 <div class="mm-cell occupied tb" data-id="C5-04" style="left:4797.5px;top:1733.4px;width:36px;height:70px;"><div class="mm-cell-code">C5-04</div></div>
 <div class="mm-cell occupied tb" data-id="C5-02" style="left:4832.5px;top:1733.4px;width:36px;height:70px;"><div class="mm-cell-code">C5-02</div></div>
@@ -917,7 +927,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="C2-16" style="left:4482.5px;top:2216.4px;width:36px;height:70px;"><div class="mm-cell-code">C2-16</div></div>
 <div class="mm-cell occupied tb multi" data-id="C2-12+14" style="left:4517.5px;top:2216.4px;width:71px;height:70px;"><div class="mm-cell-code">C2-12+14</div></div>
 <div class="mm-cell occupied tb" data-id="C2-10" style="left:4587.5px;top:2216.4px;width:36px;height:70px;"><div class="mm-cell-code">C2-10</div></div>
-<div class="mm-cell occupied tb" data-id="C2-06+08" style="left:4623.5px;top:2216.4px;width:70px;height:70px;"><div class="mm-cell-code">C2-06+08</div></div>
+<div class="mm-cell occupied tb joint" data-id="C2-06+08" style="left:4623.5px;top:2216.4px;width:70px;height:70px;"><div class="mm-cell-code">C2-06+08</div></div>
 <div class="mm-cell occupied tb" data-id="C2-04" style="left:4692.5px;top:2216.4px;width:36px;height:70px;"><div class="mm-cell-code">C2-04</div></div>
 <div class="mm-cell occupied tb" data-id="C2-02" style="left:4727.5px;top:2216.4px;width:36px;height:70px;"><div class="mm-cell-code">C2-02</div></div>
 <div class="mm-cell empty tc" data-id="C2-20" style="left:4762.5px;top:2216.4px;width:36px;height:35px;"><div class="mm-cell-code">C2-20</div></div>
@@ -963,7 +973,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="C7-23" style="left:5397.5px;top:1237.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-23</div></div>
 <div class="mm-cell occupied tb" data-id="C7-25" style="left:5432.5px;top:1237.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-25</div></div>
 <div class="mm-cell occupied tb" data-id="C7-27" style="left:5467.5px;top:1237.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-27</div></div>
-<div class="mm-cell occupied tb" data-id="C7-01+03" style="left:5257.5px;top:1306.4px;width:71px;height:70px;"><div class="mm-cell-code">C7-01+03</div></div>
+<div class="mm-cell occupied tb joint" data-id="C7-01+03" style="left:5257.5px;top:1306.4px;width:71px;height:70px;"><div class="mm-cell-code">C7-01+03</div></div>
 <div class="mm-cell occupied tb" data-id="C7-05" style="left:5327.5px;top:1306.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-05</div></div>
 <div class="mm-cell occupied tb" data-id="C7-07" style="left:5362.5px;top:1306.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-07</div></div>
 <div class="mm-cell occupied tb" data-id="C7-09" style="left:5397.5px;top:1306.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-09</div></div>
@@ -971,9 +981,9 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="C7-13" style="left:5467.5px;top:1306.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-13</div></div>
 <div class="mm-cell occupied ta" data-id="C601" style="left:5257.5px;top:1381.4px;width:36px;height:70px;"><div class="mm-cell-code">C601</div></div>
 <div class="mm-cell occupied ta" data-id="C603" style="left:5292.5px;top:1381.4px;width:36px;height:70px;"><div class="mm-cell-code">C603</div></div>
-<div class="mm-cell occupied ta" data-id="C605+C605-1" style="left:5327.5px;top:1381.4px;width:71px;height:70px;"><div class="mm-cell-code">C605+C605-1</div></div>
-<div class="mm-cell occupied ta" data-id="C607+C607-1" style="left:5397.5px;top:1381.4px;width:71px;height:70px;"><div class="mm-cell-code">C607+C607-1</div></div>
-<div class="mm-cell occupied ta" data-id="C609+C609-1" style="left:5467.5px;top:1381.4px;width:71px;height:70px;"><div class="mm-cell-code">C609+C609-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="C605+C605-1" style="left:5327.5px;top:1381.4px;width:71px;height:70px;"><div class="mm-cell-code">C605+C605-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="C607+C607-1" style="left:5397.5px;top:1381.4px;width:71px;height:70px;"><div class="mm-cell-code">C607+C607-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="C609+C609-1" style="left:5467.5px;top:1381.4px;width:71px;height:70px;"><div class="mm-cell-code">C609+C609-1</div></div>
 <div class="mm-cell occupied tb" data-id="C6-29" style="left:5257.5px;top:1455.4px;width:36px;height:70px;"><div class="mm-cell-code">C6-29</div></div>
 <div class="mm-cell occupied tb" data-id="C6-31" style="left:5292.5px;top:1455.4px;width:36px;height:70px;"><div class="mm-cell-code">C6-31</div></div>
 <div class="mm-cell occupied tb" data-id="C6-33" style="left:5327.5px;top:1455.4px;width:36px;height:70px;"><div class="mm-cell-code">C6-33</div></div>
@@ -1023,10 +1033,10 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="C4-19" style="left:6032.5px;top:1674.4px;width:36px;height:70px;"><div class="mm-cell-code">C4-19</div></div>
 <div class="mm-cell occupied tb" data-id="C4-21" style="left:6067.5px;top:1674.4px;width:36px;height:70px;"><div class="mm-cell-code">C4-21</div></div>
 <div class="mm-cell occupied tb" data-id="C4-23" style="left:6102.5px;top:1674.4px;width:36px;height:70px;"><div class="mm-cell-code">C4-23</div></div>
-<div class="mm-cell occupied ta" data-id="C301+03" style="left:5257.5px;top:2014.4px;width:71px;height:70px;"><div class="mm-cell-code">C301+03</div></div>
-<div class="mm-cell occupied ta" data-id="C305+07" style="left:5327.5px;top:2014.4px;width:71px;height:70px;"><div class="mm-cell-code">C305+07</div></div>
-<div class="mm-cell occupied ta" data-id="C309+11" style="left:5397.5px;top:2014.4px;width:71px;height:70px;"><div class="mm-cell-code">C309+11</div></div>
-<div class="mm-cell occupied ta" data-id="C313+15" style="left:5467.5px;top:2014.4px;width:71px;height:70px;"><div class="mm-cell-code">C313+15</div></div>
+<div class="mm-cell occupied ta joint" data-id="C301+03" style="left:5257.5px;top:2014.4px;width:71px;height:70px;"><div class="mm-cell-code">C301+03</div></div>
+<div class="mm-cell occupied ta joint" data-id="C305+07" style="left:5327.5px;top:2014.4px;width:71px;height:70px;"><div class="mm-cell-code">C305+07</div></div>
+<div class="mm-cell occupied ta joint" data-id="C309+11" style="left:5397.5px;top:2014.4px;width:71px;height:70px;"><div class="mm-cell-code">C309+11</div></div>
+<div class="mm-cell occupied ta joint" data-id="C313+15" style="left:5467.5px;top:2014.4px;width:71px;height:70px;"><div class="mm-cell-code">C313+15</div></div>
 <div class="mm-cell occupied ta" data-id="C317" style="left:5892.5px;top:1743.4px;width:36px;height:70px;"><div class="mm-cell-code">C317</div></div>
 <div class="mm-cell occupied ta" data-id="C319" style="left:5927.5px;top:1743.4px;width:36px;height:70px;"><div class="mm-cell-code">C319</div></div>
 <div class="mm-cell occupied ta" data-id="C321" style="left:5962.5px;top:1743.4px;width:36px;height:70px;"><div class="mm-cell-code">C321</div></div>
@@ -1097,11 +1107,11 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied ta" data-id="C117" style="left:5432.5px;top:2369.4px;width:36px;height:70px;"><div class="mm-cell-code">C117</div></div>
 <div class="mm-cell occupied ta" data-id="C119" style="left:5467.5px;top:2369.4px;width:36px;height:70px;"><div class="mm-cell-code">C119</div></div>
 <div class="mm-cell occupied tb multi" data-id="C1-01+03" style="left:5152.5px;top:2438.4px;width:71px;height:70px;"><div class="mm-cell-code">C1-01+03</div></div>
-<div class="mm-cell occupied tb" data-id="C1-05+07" style="left:5222.5px;top:2438.4px;width:70px;height:70px;"><div class="mm-cell-code">C1-05+07</div></div>
-<div class="mm-cell occupied tb" data-id="C1-09+11" style="left:5292.5px;top:2438.4px;width:70px;height:70px;"><div class="mm-cell-code">C1-09+11</div></div>
+<div class="mm-cell occupied tb joint" data-id="C1-05+07" style="left:5222.5px;top:2438.4px;width:70px;height:70px;"><div class="mm-cell-code">C1-05+07</div></div>
+<div class="mm-cell occupied tb joint" data-id="C1-09+11" style="left:5292.5px;top:2438.4px;width:70px;height:70px;"><div class="mm-cell-code">C1-09+11</div></div>
 <div class="mm-cell occupied tc" data-id="C1-13" style="left:5362.5px;top:2438.4px;width:36px;height:70px;"><div class="mm-cell-code">C1-13</div></div>
 <div class="mm-cell empty tb" data-id="C1-13-1" style="left:5397.5px;top:2438.4px;width:36px;height:70px;"><div class="mm-cell-code">C1-13-1</div></div>
-<div class="mm-cell occupied tb" data-id="C0-15" style="left:5927.5px;top:2183.1px;width:36px;height:70px;"><div class="mm-cell-code">C0-15</div></div>
+<div class="mm-cell occupied tb joint" data-id="C0-15" style="left:5927.5px;top:2183.1px;width:36px;height:70px;"><div class="mm-cell-code">C0-15</div></div>
 <div class="mm-cell occupied tb" data-id="C0-17" style="left:5963.3px;top:2183.3px;width:36px;height:35px;"><div class="mm-cell-code">C0-17</div></div>
 <div class="mm-cell occupied tb" data-id="C0-19" style="left:5997.5px;top:2182.9px;width:36px;height:35.3px;"><div class="mm-cell-code">C0-19</div></div>
 <div class="mm-cell occupied tb" data-id="C6-43" style="left:5892.5px;top:1040.4px;width:36px;height:70px;"><div class="mm-cell-code">C6-43</div></div>
@@ -1193,19 +1203,19 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell empty ta" data-id="B603" style="left:6494px;top:1240.8000000000002px;width:39.5px;height:70px;"><div class="mm-cell-code">B603</div></div>
 <div class="mm-cell occupied ta" data-id="B605" style="left:6532.4px;top:1240.8000000000002px;width:39.5px;height:70px;"><div class="mm-cell-code">B605</div></div>
 <div class="mm-cell empty ta" data-id="B607" style="left:6570.8px;top:1240.8000000000002px;width:39.5px;height:70px;"><div class="mm-cell-code">B607</div></div>
-<div class="mm-cell occupied tb" data-id="B6-02+03" style="left:6455.6px;top:1309.8000000000002px;width:39.5px;height:139px;"><div class="mm-cell-code">B6-02+03</div></div>
+<div class="mm-cell occupied tb joint" data-id="B6-02+03" style="left:6455.6px;top:1309.8000000000002px;width:39.5px;height:139px;"><div class="mm-cell-code">B6-02+03</div></div>
 <div class="mm-cell occupied tb multi" data-id="B6-06" style="left:6494px;top:1309.8000000000002px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-06</div></div>
 <div class="mm-cell occupied tb" data-id="B6-09" style="left:6532.4px;top:1309.8000000000002px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-09</div></div>
 <div class="mm-cell occupied tb" data-id="B6-11" style="left:6570.8px;top:1309.8000000000002px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-11</div></div>
 <div class="mm-cell empty tb" data-id="B6-05" style="left:6494px;top:1378.8000000000002px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-05</div></div>
 <div class="mm-cell occupied tb multi" data-id="B6-01" style="left:6455.6px;top:1447.8000000000002px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-01</div></div>
-<div class="mm-cell occupied tb" data-id="B6-04" style="left:6494px;top:1447.8000000000002px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-04</div></div>
+<div class="mm-cell occupied tb joint" data-id="B6-04" style="left:6494px;top:1447.8000000000002px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-04</div></div>
 <div class="mm-cell occupied tb" data-id="B6-07" style="left:6532.4px;top:1447.8000000000002px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-07</div></div>
 <div class="mm-cell occupied tb" data-id="B7-20" style="left:6880px;top:616.6999999999999px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-20</div></div>
 <div class="mm-cell occupied tb" data-id="B7-13" style="left:6840.5px;top:686.6999999999999px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-13</div></div>
 <div class="mm-cell occupied tb" data-id="B7-19" style="left:6880px;top:686.6999999999999px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-19</div></div>
 <div class="mm-cell occupied tb" data-id="B7-18-1" style="left:6880px;top:755.3000000000001px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-18-1</div></div>
-<div class="mm-cell occupied tb" data-id="B7-12+12-1" style="left:6840.5px;top:756.3000000000001px;width:39.5px;height:138.6px;"><div class="mm-cell-code">B7-12+12-1</div></div>
+<div class="mm-cell occupied tb joint" data-id="B7-12+12-1" style="left:6840.5px;top:756.3000000000001px;width:39.5px;height:138.6px;"><div class="mm-cell-code">B7-12+12-1</div></div>
 <div class="mm-cell occupied tb" data-id="B7-18" style="left:6880px;top:824.3000000000001px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-18</div></div>
 <div class="mm-cell occupied tb multi" data-id="B7-11" style="left:6840.5px;top:894.3000000000001px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-11</div></div>
 <div class="mm-cell occupied tb" data-id="B7-17" style="left:6880px;top:894.3000000000001px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-17</div></div>
@@ -1237,7 +1247,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell empty tb" data-id="B7-23" style="left:6994.8px;top:962.3000000000001px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-23</div></div>
 <div class="mm-cell occupied ta" data-id="B703" style="left:6956.400000000001px;top:1031.3000000000002px;width:39.5px;height:70px;"><div class="mm-cell-code">B703</div></div>
 <div class="mm-cell occupied ta" data-id="B701" style="left:6956.400000000001px;top:1100.3000000000002px;width:39.5px;height:70px;"><div class="mm-cell-code">B701</div></div>
-<div class="mm-cell occupied tb" data-id="B7-21+22" style="left:6994.8px;top:1032.3000000000002px;width:39.5px;height:138px;"><div class="mm-cell-code">B7-21+22</div></div>
+<div class="mm-cell occupied tb joint" data-id="B7-21+22" style="left:6994.8px;top:1032.3000000000002px;width:39.5px;height:138px;"><div class="mm-cell-code">B7-21+22</div></div>
 <div class="mm-cell occupied tb" data-id="B7-37" style="left:7033.7px;top:615.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-37</div></div>
 <div class="mm-cell occupied tb" data-id="B7-35" style="left:7033.1px;top:755.3000000000001px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-35</div></div>
 <div class="mm-cell occupied tb" data-id="B7-45" style="left:7072.1px;top:615.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-45</div></div>
@@ -1277,7 +1287,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="B7-57" style="left:7224.900000000001px;top:892.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-57</div></div>
 <div class="mm-cell occupied tb" data-id="B7-65" style="left:7263.3px;top:892.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-65</div></div>
 <div class="mm-cell occupied ta" data-id="B720" style="left:7148.2px;top:963.3000000000001px;width:39.5px;height:70px;"><div class="mm-cell-code">B720</div></div>
-<div class="mm-cell occupied tb" data-id="B7-47+48" style="left:7186.6px;top:961.4px;width:39.5px;height:138px;"><div class="mm-cell-code">B7-47+48</div></div>
+<div class="mm-cell occupied tb joint" data-id="B7-47+48" style="left:7186.6px;top:961.4px;width:39.5px;height:138px;"><div class="mm-cell-code">B7-47+48</div></div>
 <div class="mm-cell occupied tb" data-id="B7-56" style="left:7224.900000000001px;top:961.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-56</div></div>
 <div class="mm-cell occupied tb" data-id="B7-64" style="left:7263.3px;top:961.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-64</div></div>
 <div class="mm-cell occupied ta" data-id="B718" style="left:7148.2px;top:1031.3000000000002px;width:39.5px;height:70px;"><div class="mm-cell-code">B718</div></div>
@@ -1305,8 +1315,8 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell empty tb" data-id="B6-17" style="left:6955px;top:1311.1px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-17</div></div>
 <div class="mm-cell occupied ta" data-id="B620" style="left:6878.3px;top:1380.1px;width:39.5px;height:70px;"><div class="mm-cell-code">B620</div></div>
 <div class="mm-cell empty tb" data-id="B6-13" style="left:6916.7px;top:1380.1px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-13</div></div>
-<div class="mm-cell occupied tb" data-id="B6-16" style="left:6956.2px;top:1380.1px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-16</div></div>
-<div class="mm-cell occupied tb" data-id="B6-18+19" style="left:6994.3px;top:1312.1px;width:39.5px;height:138px;"><div class="mm-cell-code">B6-18+19</div></div>
+<div class="mm-cell occupied tb joint" data-id="B6-16" style="left:6956.2px;top:1380.1px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-16</div></div>
+<div class="mm-cell occupied tb joint" data-id="B6-18+19" style="left:6994.3px;top:1312.1px;width:39.5px;height:138px;"><div class="mm-cell-code">B6-18+19</div></div>
 <div class="mm-cell occupied tb multi" data-id="B6-12" style="left:6916.7px;top:1449.1px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-12</div></div>
 <div class="mm-cell occupied tb multi" data-id="B6-15" style="left:6955px;top:1449.1px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-15</div></div>
 <div class="mm-cell occupied ta" data-id="B634" style="left:7263.3px;top:1168.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B634</div></div>
@@ -1317,7 +1327,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied ta" data-id="B635" style="left:7301.7px;top:1237.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B635</div></div>
 <div class="mm-cell occupied ta" data-id="B637" style="left:7340px;top:1237.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B637</div></div>
 <div class="mm-cell occupied ta" data-id="B639" style="left:7378.400000000001px;top:1237.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B639</div></div>
-<div class="mm-cell occupied ta" data-id="B641+42" style="left:7416.8px;top:1237.4px;width:77.8px;height:70px;"><div class="mm-cell-code">B641+42</div></div>
+<div class="mm-cell occupied ta joint" data-id="B641+42" style="left:7416.8px;top:1237.4px;width:77.8px;height:70px;"><div class="mm-cell-code">B641+42</div></div>
 <div class="mm-cell occupied tb" data-id="B6-22" style="left:7263.3px;top:1306.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-22</div></div>
 <div class="mm-cell occupied tb" data-id="B6-25" style="left:7301.7px;top:1306.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-25</div></div>
 <div class="mm-cell empty tb" data-id="B6-28" style="left:7340px;top:1306.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B6-28</div></div>
@@ -1331,8 +1341,8 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="B5-01" style="left:6457.5px;top:1536.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B5-01</div></div>
 <div class="mm-cell empty tb" data-id="B5-02" style="left:6495.9px;top:1536.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B5-02</div></div>
 <div class="mm-cell occupied tb" data-id="B5-03" style="left:6534.3px;top:1536.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B5-03</div></div>
-<div class="mm-cell occupied tb" data-id="B5-04" style="left:6572.700000000001px;top:1536.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B5-04</div></div>
-<div class="mm-cell occupied tb" data-id="B5-05+06" style="left:6611px;top:1536.4px;width:80.1px;height:70px;"><div class="mm-cell-code">B5-05+06</div></div>
+<div class="mm-cell occupied tb joint" data-id="B5-04" style="left:6572.700000000001px;top:1536.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B5-04</div></div>
+<div class="mm-cell occupied tb joint" data-id="B5-05+06" style="left:6611px;top:1536.4px;width:80.1px;height:70px;"><div class="mm-cell-code">B5-05+06</div></div>
 <div class="mm-cell occupied tb" data-id="B5-07" style="left:6687.8px;top:1536.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B5-07</div></div>
 <div class="mm-cell occupied tb" data-id="B5-08" style="left:6726.1px;top:1536.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B5-08</div></div>
 <div class="mm-cell empty tb" data-id="B5-09" style="left:6764.5px;top:1536.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B5-09</div></div>
@@ -1352,12 +1362,12 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell empty ta" data-id="B402" style="left:7227.1px;top:1610.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B402</div></div>
 <div class="mm-cell occupied ta" data-id="B403" style="left:7265.5px;top:1610.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B403</div></div>
 <div class="mm-cell empty ta" data-id="B404" style="left:7303.8px;top:1610.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B404</div></div>
-<div class="mm-cell occupied tb" data-id="B4-01+02" style="left:6459.700000000001px;top:1679.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B4-01+02</div></div>
-<div class="mm-cell occupied tb" data-id="B4-03+04" style="left:6536.5px;top:1679.4px;width:77.8px;height:70px;"><div class="mm-cell-code">B4-03+04</div></div>
+<div class="mm-cell occupied tb joint" data-id="B4-01+02" style="left:6459.700000000001px;top:1679.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B4-01+02</div></div>
+<div class="mm-cell occupied tb joint" data-id="B4-03+04" style="left:6536.5px;top:1679.4px;width:77.8px;height:70px;"><div class="mm-cell-code">B4-03+04</div></div>
 <div class="mm-cell occupied tb" data-id="B4-05" style="left:6613.200000000001px;top:1679.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B4-05</div></div>
 <div class="mm-cell occupied tb" data-id="B4-06" style="left:6651.6px;top:1679.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B4-06</div></div>
-<div class="mm-cell occupied tb" data-id="B4-07+08" style="left:6690px;top:1679.4px;width:77.8px;height:70px;"><div class="mm-cell-code">B4-07+08</div></div>
-<div class="mm-cell occupied tb" data-id="B4-09+10" style="left:6766.7px;top:1679.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B4-09+10</div></div>
+<div class="mm-cell occupied tb joint" data-id="B4-07+08" style="left:6690px;top:1679.4px;width:77.8px;height:70px;"><div class="mm-cell-code">B4-07+08</div></div>
+<div class="mm-cell occupied tb joint" data-id="B4-09+10" style="left:6766.7px;top:1679.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B4-09+10</div></div>
 <div class="mm-cell occupied tb" data-id="B4-11" style="left:6843.400000000001px;top:1679.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B4-11</div></div>
 <div class="mm-cell occupied tb" data-id="B4-12" style="left:6881.8px;top:1679.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B4-12</div></div>
 <div class="mm-cell occupied tb" data-id="B4-13" style="left:7035.3px;top:1679.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B4-13</div></div>
@@ -1396,30 +1406,30 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied ta" data-id="B350" style="left:7419px;top:1756.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B350</div></div>
 <div class="mm-cell occupied ta" data-id="B351" style="left:7457.3px;top:1756.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B351</div></div>
 <div class="mm-cell occupied ta" data-id="B352" style="left:7495.7px;top:1756.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B352</div></div>
-<div class="mm-cell occupied ta" data-id="B353+B353-1" style="left:6459.700000000001px;top:1825.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B353+B353-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="B353+B353-1" style="left:6459.700000000001px;top:1825.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B353+B353-1</div></div>
 <div class="mm-cell empty ta" data-id="B354" style="left:6536.5px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B354</div></div>
 <div class="mm-cell occupied ta" data-id="B354-1" style="left:6574.8px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B354-1</div></div>
-<div class="mm-cell occupied ta" data-id="B355+B355-1" style="left:6613.200000000001px;top:1825.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B355+B355-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="B355+B355-1" style="left:6613.200000000001px;top:1825.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B355+B355-1</div></div>
 <div class="mm-cell empty ta" data-id="B356" style="left:6690px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B356</div></div>
 <div class="mm-cell empty ta" data-id="B356-1" style="left:6728.3px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B356-1</div></div>
 <div class="mm-cell occupied ta" data-id="B357" style="left:6766.7px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B357</div></div>
 <div class="mm-cell empty ta" data-id="B357-1" style="left:6805.1px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B357-1</div></div>
 <div class="mm-cell occupied ta" data-id="B358" style="left:6843.400000000001px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B358</div></div>
 <div class="mm-cell occupied ta" data-id="B358-1" style="left:6881.8px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B358-1</div></div>
-<div class="mm-cell occupied ta" data-id="B359+B359-1" style="left:6920.2px;top:1825.4px;width:77.8px;height:70px;"><div class="mm-cell-code">B359+B359-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="B359+B359-1" style="left:6920.2px;top:1825.4px;width:77.8px;height:70px;"><div class="mm-cell-code">B359+B359-1</div></div>
 <div class="mm-cell occupied ta" data-id="B360" style="left:6996.900000000001px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B360</div></div>
 <div class="mm-cell empty ta" data-id="B360-1" style="left:7035.3px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B360-1</div></div>
 <div class="mm-cell empty ta" data-id="B361" style="left:7073.6px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B361</div></div>
 <div class="mm-cell empty ta" data-id="B361-1" style="left:7112px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B361-1</div></div>
 <div class="mm-cell empty ta" data-id="B362" style="left:7150.400000000001px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B362</div></div>
 <div class="mm-cell occupied ta" data-id="B362-1" style="left:7188.7px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B362-1</div></div>
-<div class="mm-cell occupied ta" data-id="B363+B363-1" style="left:7227.1px;top:1825.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B363+B363-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="B363+B363-1" style="left:7227.1px;top:1825.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B363+B363-1</div></div>
 <div class="mm-cell occupied ta" data-id="B364" style="left:7303.8px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B364</div></div>
 <div class="mm-cell empty ta" data-id="B364-1" style="left:7342.2px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B364-1</div></div>
-<div class="mm-cell occupied ta" data-id="B365+B365-1" style="left:7380.6px;top:1825.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B365+B365-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="B365+B365-1" style="left:7380.6px;top:1825.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B365+B365-1</div></div>
 <div class="mm-cell occupied ta" data-id="B366" style="left:7457.3px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B366</div></div>
 <div class="mm-cell occupied ta" data-id="B366-1" style="left:7495.7px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B366-1</div></div>
-<div class="mm-cell occupied ta" data-id="B367+B367-1" style="left:7534.1px;top:1825.4px;width:77.8px;height:70px;"><div class="mm-cell-code">B367+B367-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="B367+B367-1" style="left:7534.1px;top:1825.4px;width:77.8px;height:70px;"><div class="mm-cell-code">B367+B367-1</div></div>
 <div class="mm-cell empty ta" data-id="B368" style="left:7610.8px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B368</div></div>
 <div class="mm-cell empty ta" data-id="B368-1" style="left:7649.2px;top:1825.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B368-1</div></div>
 <div class="mm-cell empty ta" data-id="B369" style="left:7534.1px;top:1756.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B369</div></div>
@@ -1460,8 +1470,8 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tc" data-id="B3-21" style="left:7495.7px;top:1975.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B3-21</div></div>
 <div class="mm-cell occupied tc" data-id="B3-22" style="left:7534.1px;top:1975.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B3-22</div></div>
 <div class="mm-cell empty tc" data-id="B3-23" style="left:7572.400000000001px;top:1975.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B3-23</div></div>
-<div class="mm-cell occupied tb" data-id="B3-24+25" style="left:6459.700000000001px;top:1975.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B3-24+25</div></div>
-<div class="mm-cell occupied tb" data-id="B3-26+27" style="left:6536.5px;top:1975.4px;width:76.7px;height:70px;"><div class="mm-cell-code">B3-26+27</div></div>
+<div class="mm-cell occupied tb joint" data-id="B3-24+25" style="left:6459.700000000001px;top:1975.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B3-24+25</div></div>
+<div class="mm-cell occupied tb joint" data-id="B3-26+27" style="left:6536.5px;top:1975.4px;width:76.7px;height:70px;"><div class="mm-cell-code">B3-26+27</div></div>
 <div class="mm-cell occupied tb multi" data-id="B3-28+29" style="left:6613.200000000001px;top:1975.4px;width:77.8px;height:70px;"><div class="mm-cell-code">B3-28+29</div></div>
 <div class="mm-cell occupied tb" data-id="B3-30" style="left:6690px;top:1975.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B3-30</div></div>
 <div class="mm-cell occupied tb" data-id="B3-31" style="left:6728.3px;top:1975.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B3-31</div></div>
@@ -1511,8 +1521,8 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied ta" data-id="B220" style="left:7227.1px;top:2119.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B220</div></div>
 <div class="mm-cell empty ta" data-id="B221" style="left:7265.5px;top:2119.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B221</div></div>
 <div class="mm-cell occupied ta" data-id="B222" style="left:7303.8px;top:2119.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B222</div></div>
-<div class="mm-cell occupied tb" data-id="B2-01" style="left:6459.700000000001px;top:2188.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B2-01</div></div>
-<div class="mm-cell occupied tb" data-id="B2-02+03" style="left:6498.1px;top:2188.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B2-02+03</div></div>
+<div class="mm-cell occupied tb joint" data-id="B2-01" style="left:6459.700000000001px;top:2188.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B2-01</div></div>
+<div class="mm-cell occupied tb joint" data-id="B2-02+03" style="left:6498.1px;top:2188.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B2-02+03</div></div>
 <div class="mm-cell occupied tb" data-id="B2-04" style="left:6574.8px;top:2188.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B2-04</div></div>
 <div class="mm-cell occupied tb" data-id="B2-05" style="left:6613.200000000001px;top:2188.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B2-05</div></div>
 <div class="mm-cell occupied tb" data-id="B2-06" style="left:6651.6px;top:2188.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B2-06</div></div>
@@ -1548,14 +1558,14 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell empty ta" data-id="B138-1" style="left:6958.5px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B138-1</div></div>
 <div class="mm-cell empty ta" data-id="B139" style="left:6996.900000000001px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B139</div></div>
 <div class="mm-cell occupied ta" data-id="B139-1" style="left:7035.3px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B139-1</div></div>
-<div class="mm-cell occupied ta" data-id="B140+B140-1" style="left:7073.6px;top:2326.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B140+B140-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="B140+B140-1" style="left:7073.6px;top:2326.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B140+B140-1</div></div>
 <div class="mm-cell empty ta" data-id="B141-1" style="left:7188.7px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B141-1</div></div>
 <div class="mm-cell occupied ta" data-id="B142" style="left:7227.1px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B142</div></div>
 <div class="mm-cell empty ta" data-id="B142-1" style="left:7265.5px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B142-1</div></div>
 <div class="mm-cell empty ta" data-id="B143" style="left:7303.8px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B143</div></div>
 <div class="mm-cell occupied ta" data-id="B143-1" style="left:7342.2px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B143-1</div></div>
-<div class="mm-cell occupied ta" data-id="B144+B144-1" style="left:7380.6px;top:2326.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B144+B144-1</div></div>
-<div class="mm-cell occupied ta" data-id="B145+B145-1" style="left:7457.3px;top:2326.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B145+B145-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="B144+B144-1" style="left:7380.6px;top:2326.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B144+B144-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="B145+B145-1" style="left:7457.3px;top:2326.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B145+B145-1</div></div>
 <div class="mm-cell occupied tb" data-id="B1-01" style="left:6459.700000000001px;top:2395.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B1-01</div></div>
 <div class="mm-cell occupied tb" data-id="B1-02" style="left:6498.1px;top:2395.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B1-02</div></div>
 <div class="mm-cell occupied tb multi" data-id="B1-03" style="left:6536.5px;top:2395.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B1-03</div></div>
@@ -1580,26 +1590,26 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="B1-22" style="left:7265.5px;top:2395.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B1-22</div></div>
 <div class="mm-cell occupied tb" data-id="B1-23" style="left:7303.8px;top:2395.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B1-23</div></div>
 <div class="mm-cell occupied tb" data-id="B1-24" style="left:7342.2px;top:2395.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B1-24</div></div>
-<div class="mm-cell occupied ta" data-id="A740+42" style="left:7906.2px;top:647.4px;width:46.3px;height:139px;"><div class="mm-cell-code">A740+42</div></div>
-<div class="mm-cell occupied ta" data-id="A736+38" style="left:7906.2px;top:786.4px;width:46.3px;height:139px;"><div class="mm-cell-code">A736+38</div></div>
+<div class="mm-cell occupied ta joint" data-id="A740+42" style="left:7906.2px;top:647.4px;width:46.3px;height:139px;"><div class="mm-cell-code">A740+42</div></div>
+<div class="mm-cell occupied ta joint" data-id="A736+38" style="left:7906.2px;top:786.4px;width:46.3px;height:139px;"><div class="mm-cell-code">A736+38</div></div>
 <div class="mm-cell occupied tb" data-id="A7-36" style="left:7951.2px;top:924.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-36</div></div>
-<div class="mm-cell occupied ta" data-id="A732+34" style="left:7906.2px;top:924.4px;width:46.3px;height:139px;"><div class="mm-cell-code">A732+34</div></div>
+<div class="mm-cell occupied ta joint" data-id="A732+34" style="left:7906.2px;top:924.4px;width:46.3px;height:139px;"><div class="mm-cell-code">A732+34</div></div>
 <div class="mm-cell occupied tb" data-id="A7-34" style="left:7951.2px;top:993.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-34</div></div>
 <div class="mm-cell occupied tb" data-id="A7-32" style="left:7951.2px;top:1062.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-32</div></div>
 <div class="mm-cell occupied tb multi" data-id="A7-20" style="left:8041.3px;top:1062.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-20</div></div>
 <div class="mm-cell occupied tc" data-id="A7-08" style="left:8131.3px;top:1131.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-08</div></div>
 <div class="mm-cell occupied tc" data-id="A7-06" style="left:8176.3px;top:1131.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-06</div></div>
-<div class="mm-cell occupied ta" data-id="A728+30" style="left:7906.2px;top:1062.4px;width:46.3px;height:139px;"><div class="mm-cell-code">A728+30</div></div>
+<div class="mm-cell occupied ta joint" data-id="A728+30" style="left:7906.2px;top:1062.4px;width:46.3px;height:139px;"><div class="mm-cell-code">A728+30</div></div>
 <div class="mm-cell occupied tb" data-id="A7-30" style="left:7951.2px;top:1131.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-30</div></div>
 <div class="mm-cell occupied ta" data-id="A718" style="left:7996.2px;top:1062.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A718</div></div>
 <div class="mm-cell occupied tb" data-id="A7-18" style="left:8041.3px;top:1131.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-18</div></div>
-<div class="mm-cell occupied tb" data-id="A7-23+25" style="left:8131.3px;top:1200.4px;width:91.3px;height:70px;"><div class="mm-cell-code">A7-23+25</div></div>
+<div class="mm-cell occupied tb joint" data-id="A7-23+25" style="left:8131.3px;top:1200.4px;width:91.3px;height:70px;"><div class="mm-cell-code">A7-23+25</div></div>
 <div class="mm-cell occupied tb" data-id="A7-28" style="left:7951.2px;top:1200.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-28</div></div>
 <div class="mm-cell occupied ta" data-id="A716" style="left:7996.2px;top:1131.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A716</div></div>
 <div class="mm-cell occupied tb" data-id="A7-16" style="left:8041.3px;top:1200.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-16</div></div>
 <div class="mm-cell empty ta" data-id="A706" style="left:8086.3px;top:1200.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A706</div></div>
 <div class="mm-cell occupied tb" data-id="A7-04" style="left:8131.3px;top:1269.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-04</div></div>
-<div class="mm-cell occupied ta" data-id="A724+26" style="left:7906.2px;top:1200.4px;width:46.3px;height:139px;"><div class="mm-cell-code">A724+26</div></div>
+<div class="mm-cell occupied ta joint" data-id="A724+26" style="left:7906.2px;top:1200.4px;width:46.3px;height:139px;"><div class="mm-cell-code">A724+26</div></div>
 <div class="mm-cell occupied tb" data-id="A7-26" style="left:7951.2px;top:1269.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-26</div></div>
 <div class="mm-cell occupied ta" data-id="A714" style="left:7996.2px;top:1200.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A714</div></div>
 <div class="mm-cell empty tb" data-id="A7-14" style="left:8041.3px;top:1269.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-14</div></div>
@@ -1609,12 +1619,12 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied ta" data-id="A712" style="left:7996.2px;top:1269.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A712</div></div>
 <div class="mm-cell occupied tb" data-id="A7-12" style="left:8041.3px;top:1338.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-12</div></div>
 <div class="mm-cell empty ta" data-id="A702" style="left:8086.3px;top:1338.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A702</div></div>
-<div class="mm-cell occupied ta" data-id="A720+22" style="left:7906.2px;top:1338.4px;width:46.3px;height:139px;"><div class="mm-cell-code">A720+22</div></div>
+<div class="mm-cell occupied ta joint" data-id="A720+22" style="left:7906.2px;top:1338.4px;width:46.3px;height:139px;"><div class="mm-cell-code">A720+22</div></div>
 <div class="mm-cell occupied ta" data-id="A710" style="left:7996.2px;top:1338.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A710</div></div>
 <div class="mm-cell occupied ta" data-id="A708" style="left:7996.2px;top:1407.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A708</div></div>
 <div class="mm-cell occupied tb multi" data-id="A7-10" style="left:8041.3px;top:1407.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A7-10</div></div>
-<div class="mm-cell occupied ta" data-id="A610+12" style="left:7994.900000000001px;top:1477.4px;width:91.4px;height:70px;"><div class="mm-cell-code">A610+12</div></div>
-<div class="mm-cell occupied ta" data-id="A606+08" style="left:8085px;top:1477.4px;width:91.3px;height:70px;"><div class="mm-cell-code">A606+08</div></div>
+<div class="mm-cell occupied ta joint" data-id="A610+12" style="left:7994.900000000001px;top:1477.4px;width:91.4px;height:70px;"><div class="mm-cell-code">A610+12</div></div>
+<div class="mm-cell occupied ta joint" data-id="A606+08" style="left:8085px;top:1477.4px;width:91.3px;height:70px;"><div class="mm-cell-code">A606+08</div></div>
 <div class="mm-cell occupied ta" data-id="A604" style="left:8175px;top:1477.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A604</div></div>
 <div class="mm-cell occupied ta" data-id="A602" style="left:8220.1px;top:1477.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A602</div></div>
 <div class="mm-cell empty ta" data-id="A614" style="left:7949.900000000001px;top:1477.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A614</div></div>
@@ -1626,7 +1636,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell empty tb" data-id="A6-04" style="left:8220px;top:1547.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A6-04</div></div>
 <div class="mm-cell occupied tb" data-id="A6-02" style="left:8265px;top:1547.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A6-02</div></div>
 <div class="mm-cell occupied ta" data-id="A616" style="left:7904.900000000001px;top:1477.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A616</div></div>
-<div class="mm-cell occupied ta" data-id="A618+20" style="left:7904.8px;top:1547.4px;width:91.3px;height:70px;"><div class="mm-cell-code">A618+20</div></div>
+<div class="mm-cell occupied ta joint" data-id="A618+20" style="left:7904.8px;top:1547.4px;width:91.3px;height:70px;"><div class="mm-cell-code">A618+20</div></div>
 <div class="mm-cell occupied ta" data-id="A518" style="left:7904.900000000001px;top:1617.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A518</div></div>
 <div class="mm-cell empty ta" data-id="A516" style="left:7949.900000000001px;top:1686.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A516</div></div>
 <div class="mm-cell empty ta" data-id="A514" style="left:7994.900000000001px;top:1686.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A514</div></div>
@@ -1650,7 +1660,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell empty ta" data-id="A412" style="left:7993.6px;top:1825.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A412</div></div>
 <div class="mm-cell occupied ta" data-id="A410" style="left:8038.7px;top:1825.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A410</div></div>
 <div class="mm-cell occupied ta" data-id="A408" style="left:8083.7px;top:1825.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A408</div></div>
-<div class="mm-cell occupied ta" data-id="A406+A406-1" style="left:8128.7px;top:1825.4px;width:91.3px;height:70px;"><div class="mm-cell-code">A406+A406-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="A406+A406-1" style="left:8128.7px;top:1825.4px;width:91.3px;height:70px;"><div class="mm-cell-code">A406+A406-1</div></div>
 <div class="mm-cell occupied ta" data-id="A404" style="left:8218.8px;top:1825.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A404</div></div>
 <div class="mm-cell occupied ta" data-id="A402" style="left:8263.8px;top:1825.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A402</div></div>
 <div class="mm-cell occupied tb" data-id="A4-28" style="left:7903.6px;top:1894.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A4-28</div></div>
@@ -1667,8 +1677,8 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell empty tb" data-id="A4-06" style="left:8398.900000000001px;top:1894.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A4-06</div></div>
 <div class="mm-cell occupied tb" data-id="A4-04" style="left:8443.900000000001px;top:1894.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A4-04</div></div>
 <div class="mm-cell occupied tb" data-id="A4-02" style="left:8488.900000000001px;top:1894.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A4-02</div></div>
-<div class="mm-cell occupied ta" data-id="A328+30" style="left:7903.6px;top:1963.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A328+30</div></div>
-<div class="mm-cell occupied ta" data-id="A324+26" style="left:7948.6px;top:1963.4px;width:91.3px;height:70px;"><div class="mm-cell-code">A324+26</div></div>
+<div class="mm-cell occupied ta joint" data-id="A328+30" style="left:7903.6px;top:1963.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A328+30</div></div>
+<div class="mm-cell occupied ta joint" data-id="A324+26" style="left:7948.6px;top:1963.4px;width:91.3px;height:70px;"><div class="mm-cell-code">A324+26</div></div>
 <div class="mm-cell occupied ta" data-id="A322" style="left:8038.7px;top:1963.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A322</div></div>
 <div class="mm-cell occupied ta" data-id="A320" style="left:8083.7px;top:1963.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A320</div></div>
 <div class="mm-cell occupied ta" data-id="A318" style="left:8128.7px;top:1963.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A318</div></div>
@@ -1683,12 +1693,12 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="A3-28" style="left:7903.6px;top:2032.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A3-28</div></div>
 <div class="mm-cell occupied tb multi" data-id="A3-26" style="left:7948.6px;top:2032.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A3-26</div></div>
 <div class="mm-cell occupied tb" data-id="A3-24" style="left:7993.6px;top:2032.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A3-24</div></div>
-<div class="mm-cell occupied tb" data-id="A3-22" style="left:8038.7px;top:2032.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A3-22</div></div>
+<div class="mm-cell occupied tb joint" data-id="A3-22" style="left:8038.7px;top:2032.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A3-22</div></div>
 <div class="mm-cell occupied tb" data-id="A3-20" style="left:8083.7px;top:2032.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A3-20</div></div>
 <div class="mm-cell occupied tb" data-id="A3-18" style="left:8128.7px;top:2032.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A3-18</div></div>
 <div class="mm-cell occupied tb" data-id="A3-16" style="left:8173.7px;top:2032.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A3-16</div></div>
 <div class="mm-cell occupied tb" data-id="A3-14" style="left:8218.8px;top:2032.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A3-14</div></div>
-<div class="mm-cell occupied tb" data-id="A3-12" style="left:8263.8px;top:2032.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A3-12</div></div>
+<div class="mm-cell occupied tb joint" data-id="A3-12" style="left:8263.8px;top:2032.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A3-12</div></div>
 <div class="mm-cell occupied tb multi" data-id="A3-10" style="left:8308.8px;top:2032.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A3-10</div></div>
 <div class="mm-cell occupied tb" data-id="A3-08" style="left:8353.8px;top:2032.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A3-08</div></div>
 <div class="mm-cell occupied tb multi" data-id="A3-06" style="left:8398.900000000001px;top:2032.4px;width:46.3px;height:70px;"><div class="mm-cell-code">A3-06</div></div>
@@ -1791,7 +1801,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied ta" data-id="A102" style="left:8489.5px;top:2240px;width:46.3px;height:70px;"><div class="mm-cell-code">A102</div></div>
 <div class="mm-cell occupied tb" data-id="A1-28" style="left:7949.2px;top:2309px;width:46.3px;height:70px;"><div class="mm-cell-code">A1-28</div></div>
 <div class="mm-cell empty tb" data-id="A1-26" style="left:7994.2px;top:2309px;width:46.3px;height:70px;"><div class="mm-cell-code">A1-26</div></div>
-<div class="mm-cell occupied tb" data-id="A1-22+24" style="left:8039.3px;top:2309px;width:92px;height:70px;"><div class="mm-cell-code">A1-22+24</div></div>
+<div class="mm-cell occupied tb joint" data-id="A1-22+24" style="left:8039.3px;top:2309px;width:92px;height:70px;"><div class="mm-cell-code">A1-22+24</div></div>
 <div class="mm-cell occupied tb" data-id="A1-20" style="left:8129.3px;top:2309px;width:46.3px;height:70px;"><div class="mm-cell-code">A1-20</div></div>
 <div class="mm-cell occupied tb shou" data-id="A1-18" style="left:8174.3px;top:2309px;width:46.3px;height:70px;"><div class="mm-cell-code">A1-18</div></div>
 <div class="mm-cell occupied tb" data-id="A1-16" style="left:8219.400000000001px;top:2309px;width:46.3px;height:70px;"><div class="mm-cell-code">A1-16</div></div>
@@ -1861,7 +1871,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied ta" data-id="B131" style="left:7610.8px;top:2257.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B131</div></div>
 <div class="mm-cell empty ta" data-id="B135" style="left:6690px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B135</div></div>
 <div class="mm-cell empty ta" data-id="B135-1" style="left:6728.3px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B135-1</div></div>
-<div class="mm-cell occupied ta" data-id="B136+B136-1" style="left:6766.7px;top:2326.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B136+B136-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="B136+B136-1" style="left:6766.7px;top:2326.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B136+B136-1</div></div>
 <div class="mm-cell occupied ta" data-id="B137" style="left:6843.400000000001px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B137</div></div>
 <div class="mm-cell empty ta" data-id="B137-1" style="left:6881.8px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B137-1</div></div>
 <div class="mm-cell occupied ta" data-id="B111" style="left:6843.400000000001px;top:2257.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B111</div></div>
@@ -1871,10 +1881,10 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied ta" data-id="B115" style="left:6996.900000000001px;top:2257.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B115</div></div>
 <div class="mm-cell occupied ta" data-id="B116" style="left:7035.3px;top:2257.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B116</div></div>
 <div class="mm-cell occupied ta" data-id="B117" style="left:7073.6px;top:2257.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B117</div></div>
-<div class="mm-cell occupied ta" data-id="B133+B133-1" style="left:6536.5px;top:2326.4px;width:77.8px;height:70px;"><div class="mm-cell-code">B133+B133-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="B133+B133-1" style="left:6536.5px;top:2326.4px;width:77.8px;height:70px;"><div class="mm-cell-code">B133+B133-1</div></div>
 <div class="mm-cell empty ta" data-id="B134" style="left:6613.200000000001px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B134</div></div>
 <div class="mm-cell occupied ta" data-id="B134-1" style="left:6651.6px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B134-1</div></div>
-<div class="mm-cell occupied ta" data-id="B132+B132-1" style="left:6459.700000000001px;top:2326.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B132+B132-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="B132+B132-1" style="left:6459.700000000001px;top:2326.4px;width:77.9px;height:70px;"><div class="mm-cell-code">B132+B132-1</div></div>
 <div class="mm-cell occupied tc" data-id="B3-01" style="left:6459.700000000001px;top:2050.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B3-01</div></div>
 <div class="mm-cell occupied tc" data-id="B3-02" style="left:6498.1px;top:2050.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B3-02</div></div>
 <div class="mm-cell empty tc" data-id="B3-03" style="left:6536.5px;top:2050.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B3-03</div></div>
@@ -1900,7 +1910,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied tb" data-id="B7-40" style="left:7071.5px;top:962.3000000000001px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-40</div></div>
 <div class="mm-cell occupied ta" data-id="C611" style="left:5537.5px;top:1381.4px;width:36px;height:70px;"><div class="mm-cell-code">C611</div></div>
 <div class="mm-cell empty ta" data-id="C611-1" style="left:5572.5px;top:1381.4px;width:36px;height:70px;"><div class="mm-cell-code">C611-1</div></div>
-<div class="mm-cell occupied ta" data-id="C613+C613-1" style="left:5607.5px;top:1381.4px;width:71px;height:70px;"><div class="mm-cell-code">C613+C613-1</div></div>
+<div class="mm-cell occupied ta joint" data-id="C613+C613-1" style="left:5607.5px;top:1381.4px;width:71px;height:70px;"><div class="mm-cell-code">C613+C613-1</div></div>
 <div class="mm-cell occupied ta" data-id="C615" style="left:5677.5px;top:1381.4px;width:36px;height:70px;"><div class="mm-cell-code">C615</div></div>
 <div class="mm-cell empty ta" data-id="C615-1" style="left:5712.5px;top:1381.4px;width:36px;height:70px;"><div class="mm-cell-code">C615-1</div></div>
 <div class="mm-cell occupied ta" data-id="C617" style="left:5747.5px;top:1381.4px;width:36px;height:70px;"><div class="mm-cell-code">C617</div></div>
@@ -2017,7 +2027,7 @@ html:not(.js) .mm-tools,html:not(.js) .mm-search-row{display:none;}
 <div class="mm-cell occupied ta" data-id="B141" style="left:7150.400000000001px;top:2326.4px;width:39.5px;height:70px;"><div class="mm-cell-code">B141</div></div>
 <div class="mm-cell occupied tb multi" data-id="C7-36-1" style="left:4797.5px;top:1388.4px;width:36px;height:70px;"><div class="mm-cell-code">C7-36-1</div></div>
 <div class="mm-cell occupied ta" data-id="E81" style="left:5306.9px;top:712.1999999999999px;width:33.6px;height:70px;"><div class="mm-cell-code">E81</div></div>
-<div class="mm-cell occupied tb" data-id="D1-30+30-1" style="left:3303.1000000000004px;top:2145.4px;width:75.8px;height:70px;"><div class="mm-cell-code">D1-30+30-1</div></div>
+<div class="mm-cell occupied tb joint" data-id="D1-30+30-1" style="left:3303.1000000000004px;top:2145.4px;width:75.8px;height:70px;"><div class="mm-cell-code">D1-30+30-1</div></div>
 <div class="mm-cell occupied tb" data-id="B7-32" style="left:7033.1px;top:962.3000000000001px;width:39.5px;height:70px;"><div class="mm-cell-code">B7-32</div></div>
 <div class="mm-cell empty tb" data-id="C0-19-1" style="left:5997.5px;top:2218.3px;width:36px;height:35.8px;"><div class="mm-cell-code">C0-19-1</div></div>
 <div class="mm-cell occupied tb" data-id="C0-17-1" style="left:5961.5px;top:2218.3px;width:36px;height:35px;"><div class="mm-cell-code">C0-17-1</div></div>
@@ -2340,6 +2350,57 @@ function mapRouteSvg(r, fx, fy, fw, fh) {
                 cellEl[fid].appendChild(fn);
             }
         }
+        // v247：名字排法跟電腦版一樣——單人、夫妻直寫放大；家族墓、太小或太方的格子、外文名字橫寫；能多大就多大
+        function mmLen(s) { var n = 0; for (var q = 0; q < s.length; q++) n += /[\x00-\x7f]/.test(s.charAt(q)) ? 0.56 : 1; return n; }
+        function mmIsLat(t) { return /[A-Za-z]{2,}/.test(t); }
+        function mmLayout() {
+            var codeHt = {};
+            for (var id0 in cellEl) if (cellEl.hasOwnProperty(id0)) { var ce = cellEl[id0].firstChild; codeHt[id0] = ce && String(ce.className).indexOf('mm-cell-code') > -1 ? ce.offsetHeight : 9; }
+            for (var id in cellEl) if (cellEl.hasOwnProperty(id)) {
+                var div = cellEl[id], c = cellData[id]; if (!c || c.isText) continue;
+                var names = [], ch = div.childNodes, q;
+                for (q = 0; q < ch.length; q++) if (ch[q].className && String(ch[q].className).indexOf('mm-full-name') > -1) names.push(ch[q]);
+                if (!names.length) continue;
+                var cls = ' ' + div.className + ' ', w = c.w || 36, h = c.h || 70, k = names.length;
+                var isTc = cls.indexOf(' tc ') > -1, fam = k >= 3 || cls.indexOf(' multi ') > -1, framed = isTc || cls.indexOf(' multi ') > -1;
+                var padS = framed ? 4.5 : 1.5;
+                var availW = (w - padS * 2 - 2) * (cls.indexOf(' tb ') > -1 ? 0.94 : 1), availH = h - (codeHt[id] || 9) - (framed ? 9 : 5);
+                if (availW <= 4 || availH <= 4) continue;
+                var txt = [], lat = false;
+                for (q = 0; q < k; q++) { var t0 = String(names[q].textContent || '').replace(/^\s+|\s+$/g, ''); txt.push(t0); if (mmIsLat(t0)) lat = true; }
+                var fits = function (f) {
+                    var hh = 0;
+                    for (var i = 0; i < k; i++) {
+                        var t = txt[i];
+                        if (mmIsLat(t)) {
+                            var ws = t.split(/\s+/), mw = 0, lines = 1, cur = 0, maxCh = Math.max(2, Math.floor(availW / (f * 0.6)));
+                            for (var j = 0; j < ws.length; j++) { mw = Math.max(mw, ws[j].length); if (cur && cur + 1 + ws[j].length > maxCh) { lines++; cur = ws[j].length; } else cur += (cur ? 1 : 0) + ws[j].length; }
+                            if (mw * f * 0.66 > availW) return false;
+                            hh += lines * f * 1.12;
+                        } else { if (mmLen(t) * f > availW) return false; hh += f * 1.12; }
+                    }
+                    return hh <= availH;
+                };
+                var lo = 2.6, hi = 26;
+                for (var it = 0; it < 14; it++) { var mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+                var fh = lo, hMin = 99, own = [];
+                for (q = 0; q < k; q++) { var o = mmIsLat(txt[q]) ? fh : Math.min(fh * 1.25, availW / Math.max(1, mmLen(txt[q])), availH / (k * 1.12)); own.push(o); if (o < hMin) hMin = o; }
+                var fc = 0;
+                if (k <= 2 && !fam && !lat) {
+                    var ml = 2; for (q = 0; q < k; q++) ml = Math.max(ml, txt[q].length);
+                    fc = Math.min((availW - 1.5 * (k - 1)) / k * 0.86, availH / (ml * 1.07), 26);
+                    if (k === 1 && ml < 3) fc = Math.min(fc, availH / (3 * 1.07) * 1.25);
+                }
+                if (fc && fc >= hMin * (k === 2 ? 0.7 : 0.8)) {
+                    if (k === 1) { names[0].className += ' mm-v'; names[0].style.fontSize = fc.toFixed(2) + 'px'; continue; }
+                    var box = document.createElement('div'); box.className = 'mm-cols'; div.insertBefore(box, names[0]);
+                    for (q = 0; q < k; q++) { names[q].className += ' mm-v'; names[q].style.fontSize = fc.toFixed(2) + 'px'; box.appendChild(names[q]); }
+                    continue;
+                }
+                for (q = 0; q < k; q++) { names[q].className += ' mm-h'; names[q].style.fontSize = Math.max(2.6, own[q]).toFixed(2) + 'px'; names[q].style.maxWidth = availW.toFixed(1) + 'px'; }
+            }
+        }
+        if (MM_FULL) { try { mmLayout(); } catch (e) {} }
 
         function apply() {
             var t = 'translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')';
@@ -2554,6 +2615,10 @@ function mapRouteSvg(r, fx, fy, fw, fh) {
         var d0 = 0, z0 = 1, wx0 = 0, wy0 = 0, lastTouchTap = 0;
         function dist(a, b) { var dx = b.clientX - a.clientX, dy = b.clientY - a.clientY; return Math.sqrt(dx * dx + dy * dy); }
         function startPan(t) { mode = 'pan'; sx = t.clientX; sy = t.clientY; spx = panX; spy = panY; }
+        var rafOn = false, movingT = 0;
+        function applySoon() { if (rafOn) return; rafOn = true; (window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(function () { rafOn = false; apply(); }); }
+        function movingOn() { clearTimeout(movingT); if (String(canvas.className).indexOf('mm-moving') < 0) canvas.className += ' mm-moving'; }
+        function movingOff() { clearTimeout(movingT); movingT = setTimeout(function () { canvas.className = String(canvas.className).replace(/\s*mm-moving/g, ''); }, 180); }
         function startPinch(a, b) {
             mode = 'pinch'; moved = true;
             var rect = vp.getBoundingClientRect();
@@ -2570,16 +2635,16 @@ function mapRouteSvg(r, fx, fy, fw, fh) {
             if (mode === 'pan' && e.touches.length === 1) {
                 var dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
                 if (!moved && Math.abs(dx) < TAP_SLOP && Math.abs(dy) < TAP_SLOP) return;
-                moved = true;
+                moved = true; movingOn();
                 panX = spx + dx; panY = spy + dy;
-                apply();
+                applySoon();
             } else if (mode === 'pinch' && e.touches.length >= 2) {
                 var a = e.touches[0], b = e.touches[1];
                 var rect = vp.getBoundingClientRect();
                 var mx = (a.clientX + b.clientX) / 2 - rect.left, my = (a.clientY + b.clientY) / 2 - rect.top;
-                zoom = clampZ(z0 * (dist(a, b) / d0));
+                zoom = clampZ(z0 * (dist(a, b) / d0)); movingOn();
                 panX = mx - wx0 * zoom; panY = my - wy0 * zoom;
-                apply();
+                applySoon();
             }
         }, { passive: false });
         vp.addEventListener('touchend', function (e) {
@@ -2590,10 +2655,10 @@ function mapRouteSvg(r, fx, fy, fw, fh) {
                     var el = findCellEl(document.elementFromPoint(t.clientX, t.clientY));
                     if (el) { tapSelect(el.getAttribute('data-id')); lastTouchTap = Date.now(); }
                 }
-                mode = null;
+                mode = null; movingOff();
             }
         });
-        vp.addEventListener('touchcancel', function () { mode = null; });
+        vp.addEventListener('touchcancel', function () { mode = null; movingOff(); });
         // 擋掉 iPhone Safari 的整頁縮放手勢（地圖自己處理縮放）
         document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
 
