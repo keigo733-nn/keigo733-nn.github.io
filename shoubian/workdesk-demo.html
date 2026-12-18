@@ -423,6 +423,17 @@ body.resizing, body.resizing * { cursor: ew-resize !important; user-select: none
 .nbody .chk li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 14px; height: 14px; border: 1.6px solid var(--line-2); border-radius: 4px; cursor: pointer; }
 .nbody .chk li.ok { color: var(--ink-3); text-decoration: line-through; }
 .nbody .chk li.ok::before { background: var(--primary); border-color: var(--primary); }
+/* 筆記預覽（只看內容，不顯示編輯工具列） */
+.nview { margin-left: auto; align-self: center; display: inline-flex; padding: 2px; margin-bottom: 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--sunken); }
+.nview button { border: none; background: none; padding: 4px 12px; border-radius: 999px; font: inherit; font-size: .8rem; font-weight: 600; color: var(--ink-3); cursor: pointer; white-space: nowrap; }
+.nview button:hover { color: var(--primary); }
+.nview button.on { background: var(--surface); color: var(--primary); box-shadow: var(--sh-sm); }
+.neditor.reading .ntb, .neditor.reading #ntag, .neditor.reading [data-untag], .neditor.reading [data-pgadd], .neditor.reading .ptab .px,
+.neditor.reading [data-attach], .neditor.reading .files-h .hint, .neditor.reading .files > .hint, .neditor.reading .fcard [data-fa="del"] { display: none; }
+.neditor.reading .ntitle { cursor: default; }
+.neditor.reading .nbody { font-size: 1.05rem; line-height: 2; max-width: 46em; padding-top: 4px; cursor: auto; }
+.neditor.reading .nbody img { cursor: zoom-in; }
+.neditor.reading .nbody a:not(.lawlink) { text-decoration: underline; text-underline-offset: 3px; }
 .tagrow { display: flex; gap: 6px; flex-wrap: wrap; }
 
 .lvset { margin-bottom: 14px; }
@@ -990,7 +1001,7 @@ const IC = {
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 /* ---------- 資料庫（IndexedDB，打不開就退回 localStorage） ---------- */
-const WD_VERSION = '1.4.0・2026-12-17';
+const WD_VERSION = '1.4.1・2026-12-18';
 const REPORT_TO = 'keigo733@gmail.com';             // 回報信寄到哪裡
 const DB = (() => {
     const NAME = 'workdesk_demo', STORE = 'kv', PREFIX = 'workdesk_demo:';   // 示範版用自己的資料庫，不會動到正式版的資料
@@ -1899,9 +1910,12 @@ RENDER.calendar = function (v, arg) {
 
 /* ============ 筆記＋連結清單 ============ */
 let noteSel = null, noteQ = '', noteOpen = {}, lkEdit = null, lkQ = '', noteTrash = false;
+let notePreview = false; try { notePreview = localStorage.getItem(PREFIX + 'notePreview') === '1'; } catch (e) {}   // 筆記預覽：只看內容
+function setNotePreview(on) { notePreview = !!on; try { localStorage.setItem(PREFIX + 'notePreview', on ? '1' : '0'); } catch (e) {} }
 const liveNotes = () => S.notes.filter(n => !n.deleted);
 const noteTitle = n => n.title || (n.kind === 'links' ? '連結清單' : '未命名筆記');
 function newNote(kind, parent) {
+    notePreview = false;                                // 新筆記直接進編輯（不改記住的設定）
     const pid = uid('p');
     const n = { id: uid('n'), kind: kind || 'text', title: '', pages: [{ id: pid, name: '第 1 頁', html: '' }], activePage: pid, links: [], files: [], tags: [], parent: parent || '', pinned: false, created: Date.now(), updated: Date.now() };
     S.notes.push(n); save('notes'); noteSel = n.id; if (parent) noteOpen[parent] = true; return n;
@@ -1942,7 +1956,7 @@ RENDER.notes = function (v, arg) {
             <button class="icon-btn" data-new="text" title="新增筆記">${ic('plus')}</button><button class="icon-btn" data-new="links" title="新增連結清單">${ic('link')}</button></div>
         ${tree}
         <div style="border-top:1px solid var(--line);margin-top:10px;padding-top:6px"><button class="linkbtn" data-trash>${noteTrash ? '← 回到筆記' : ic('del').replace('class="i"', 'class="i" style="display:inline;width:13px;height:13px;vertical-align:-2px"') + ' 回收桶'}</button></div></aside>
-        <section class="card neditor">${n ? editorHtml(n) : `<div class="empty" style="margin-top:8vh"><div class="ei">${ic('note')}</div>${noteTrash ? '刪掉的筆記會先放在回收桶，可以還原。' : '左上角的 ＋ 新增筆記，或用連結圖示新增一份連結清單。'}</div>`}</section></div>`;
+        <section class="card neditor${n && n.kind !== 'links' && notePreview ? ' reading' : ''}">${n ? editorHtml(n) : `<div class="empty" style="margin-top:8vh"><div class="ei">${ic('note')}</div>${noteTrash ? '刪掉的筆記會先放在回收桶，可以還原。' : '左上角的 ＋ 新增筆記，或用連結圖示新增一份連結清單。'}</div>`}</section></div>`;
     wireNotes(v, n);
     const nq = $('#nq', v); nq.oninput = () => { noteQ = nq.value; RENDER.notes(v); const x = $('#nq'); x.focus(); x.setSelectionRange(x.value.length, x.value.length); };
 };
@@ -1954,15 +1968,16 @@ function editorHtml(n) {
         ${n.kind !== 'links' ? `<button class="icon-btn" data-sub title="在這則底下新增子筆記">${ic('plus')}</button>` : ''}
         <button class="icon-btn danger" data-delnote title="刪除（先放到回收桶）">${ic('del')}</button></div>
         <div class="tagrow" style="margin-bottom:12px">${(n.tags || []).map(t => `<span class="pill">#${esc(t)} <button class="linkbtn" data-untag="${esc(t)}" style="padding:0">×</button></span>`).join('')}<input class="inp" id="ntag" placeholder="＋ 標籤，按 Enter" style="width:130px;padding:2px 8px;font-size:.76rem;border-radius:99px"></div>`;
-    const title = `<input class="ntitle" id="ntitle" value="${esc(n.title)}" placeholder="${n.kind === 'links' ? '連結清單的名稱（例：常用網站）' : '標題'}">`;
+    const title = `<input class="ntitle" id="ntitle"${notePreview && n.kind !== 'links' ? ' readonly' : ''} value="${esc(n.title)}" placeholder="${n.kind === 'links' ? '連結清單的名稱（例：常用網站）' : '標題'}">`;
     if (n.kind === 'links') return title + meta + linksHtml(n) + filesHtml(n);
     const pages = notePages(n), pg = pages.find(p => p.id === n.activePage);
-    const tabs = `<div class="ptabs">${pages.map(p => `<button class="ptab${p.id === pg.id ? ' on' : ''}" data-pg="${p.id}" title="點兩下改名稱">${esc(p.name)}${pages.length > 1 && p.id === pg.id ? `<span class="px" data-pgdel="${p.id}" title="刪除這一頁">×</span>` : ''}</button>`).join('')}<button class="ptab add" data-pgadd title="新增一頁">${ic('plus')}</button></div>`;
+    const tabs = `<div class="ptabs">${pages.map(p => `<button class="ptab${p.id === pg.id ? ' on' : ''}" data-pg="${p.id}" title="點兩下改名稱">${esc(p.name)}${pages.length > 1 && p.id === pg.id ? `<span class="px" data-pgdel="${p.id}" title="刪除這一頁">×</span>` : ''}</button>`).join('')}<button class="ptab add" data-pgadd title="新增一頁">${ic('plus')}</button>`
+        + `<span class="nview" role="group" aria-label="編輯或預覽"><button type="button" data-nview="edit" class="${notePreview ? '' : 'on'}" aria-pressed="${!notePreview}" title="編輯內容">✏️ 編輯</button><button type="button" data-nview="read" class="${notePreview ? 'on' : ''}" aria-pressed="${notePreview}" title="只看內容，不顯示工具列">👁 預覽</button></span></div>`;
     return title + meta + tabs + `<div class="ntb">
         <button data-cmd="formatBlock" data-arg="h2">標題</button><button data-cmd="formatBlock" data-arg="h3">小標</button><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button>
         <button data-cmd="insertUnorderedList">• 清單</button><button data-cmd="insertOrderedList">1. 清單</button><button data-chk>☐ 勾選</button><button data-cmd="formatBlock" data-arg="blockquote">引言</button>
         <button data-cmd="insertHorizontalRule">分隔線</button><button data-link>連結</button>${isOn('laws') ? '<button data-lawlink title="插入條文連結">§ 法條</button>' : ''}<button data-img title="插入圖片（也可以直接貼上截圖）">🖼 圖片</button><button data-attach>📎 附件</button><button data-cmd="removeFormat">清除格式</button></div>
-        <div class="nbody" id="nbody" contenteditable="true" data-ph="開始寫…（截圖可以直接貼上，圖片、檔案可以拖進來）">${cleanHtml(pg.html)}</div>` + filesHtml(n);
+        <div class="nbody" id="nbody" contenteditable="${notePreview ? 'false' : 'true'}" data-ph="${notePreview ? '這一頁還沒有內容，按右上的「編輯」開始寫。' : '開始寫…（截圖可以直接貼上，圖片、檔案可以拖進來）'}">${cleanHtml(pg.html)}</div>` + (notePreview && !(n.files || []).some(f => !f.inline) ? '' : filesHtml(n));
 }
 const fmtSize = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
 const fileIcon = f => /^image\//.test(f.type) ? '🖼' : /pdf/.test(f.type) || /\.pdf$/i.test(f.name) ? '📄' : /sheet|excel|csv/.test(f.type) || /\.(xlsx?|csv)$/i.test(f.name) ? '📊' : /word|document/.test(f.type) || /\.docx?$/i.test(f.name) ? '📝' : /presentation|powerpoint/.test(f.type) || /\.pptx?$/i.test(f.name) ? '📽' : /zip|compressed/.test(f.type) ? '🗜' : '📎';
@@ -2044,6 +2059,8 @@ function wireNotes(v, n) {
         const rs = e.target.closest('[data-restore]'); if (rs) { const x = S.notes.find(y => y.id === rs.dataset.restore); delete x.deleted; if (x.parent && !liveNotes().some(y => y.id === x.parent)) x.parent = ''; save('notes'); toast('已還原'); return rr(); }
         if (e.target.closest('[data-emptytrash]')) return confirmDlg('清空回收桶', '回收桶裡的筆記會永久刪除，不能復原。', async () => { for (const x of S.notes.filter(y => y.deleted)) await purgeFiles(x); S.notes = S.notes.filter(x => !x.deleted); save('notes'); rr(); }, '清空');
         if (!n) return;
+        const nvw = e.target.closest('[data-nview]'); if (nvw) { setNotePreview(nvw.dataset.nview === 'read'); return rr(); }
+        if (notePreview) { const im = e.target.closest('.nbody img[data-fid]'); if (im) { const f = (n.files || []).find(x => x.id === im.dataset.fid) || { id: im.dataset.fid, name: '圖片.png', type: 'image/png' }; fileUrl(f.id).then(u => { if (u && canOpen(f)) window.open(u, '_blank', 'noopener'); }); return; } }
         if (e.target.closest('[data-pin]')) { n.pinned = !n.pinned; touch(); return rr(); }
         if (e.target.closest('[data-sub]')) { newNote('text', n.id); rr(); $('#ntitle').focus(); return; }
         if (e.target.closest('[data-delnote]')) {
@@ -2059,7 +2076,7 @@ function wireNotes(v, n) {
         const a = e.target.closest('.nbody a'); if (a && (e.metaKey || e.ctrlKey)) { window.open(a.href, '_blank', 'noopener'); return; }   // noopener：外部網站不能反過來改這個分頁
         const pgd = e.target.closest('[data-pgdel]'); if (pgd) { const pages = notePages(n), p = pages.find(x => x.id === pgd.dataset.pgdel); return confirmDlg('刪除這一頁', `「${p.name}」的內容會一起刪掉，不能復原。`, () => { n.pages = pages.filter(x => x.id !== p.id); n.activePage = n.pages[0].id; touch(); rr(); }, '刪除'); }
         const pgb = e.target.closest('[data-pg]'); if (pgb) { if (n.activePage === pgb.dataset.pg) return; n.activePage = pgb.dataset.pg; save('notes'); return rr(); }
-        if (e.target.closest('[data-pgadd]')) { const pages = notePages(n), p = { id: uid('p'), name: '第 ' + (pages.length + 1) + ' 頁', html: '' }; pages.push(p); n.activePage = p.id; touch(); rr(); $('#nbody').focus(); return; }
+        if (e.target.closest('[data-pgadd]')) { notePreview = false; const pages = notePages(n), p = { id: uid('p'), name: '第 ' + (pages.length + 1) + ' 頁', html: '' }; pages.push(p); n.activePage = p.id; touch(); rr(); $('#nbody').focus(); return; }
         if (e.target.closest('[data-attach]')) return $('#fpick').click();
         if (e.target.closest('[data-img]')) { const sl = getSelection(); v._imgRange = sl.rangeCount && $('#nbody')?.contains(sl.anchorNode) ? sl.getRangeAt(0).cloneRange() : null; return $('#ipick').click(); }
         const fa = e.target.closest('[data-fa]'); if (fa) {
@@ -2096,13 +2113,13 @@ function wireNotes(v, n) {
             insertImgs(b, x); saveBody(); paintImgs(); ip.value = ''; }); };
     function paintImgs() { $$('#nbody img[data-fid]').forEach(img => { if (!img.src) fileUrl(img.dataset.fid).then(u => { if (u) img.src = u; else img.alt = '（圖片不見了）'; }); }); }
     paintImgs(); if (n.kind !== 'links') pruneInline(n);
-    imgTool(v, body, saveBody);
+    if (!notePreview) imgTool(v, body, saveBody);
     const drop = $('.neditor', v);
     if (drop) {
         drop.ondragover = e => { if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) { e.preventDefault(); drop.classList.add('dragging'); } };
         drop.ondragleave = e => { if (!drop.contains(e.relatedTarget)) drop.classList.remove('dragging'); };
         drop.ondrop = e => { const dfs = Array.from(e.dataTransfer.files || []);
-            if (dfs.length && e.target.closest('#nbody') && dfs.every(f => /^image\//.test(f.type))) {     // 圖片拖進內文：直接放在文字裡
+            if (dfs.length && !notePreview && e.target.closest('#nbody') && dfs.every(f => /^image\//.test(f.type))) {     // 圖片拖進內文：直接放在文字裡
                 e.preventDefault(); drop.classList.remove('dragging');
                 const b = $('#nbody'), r = document.caretRangeFromPoint?.(e.clientX, e.clientY); if (r) { const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); }
                 addInlineImages(n, dfs).then(x => { insertImgs(b, x); saveBody(); paintImgs(); }); return; }
