@@ -817,7 +817,7 @@
       <div><label for="evP">你覺得自己每次考上的把握（%）</label><input type="number" id="evP" value="30" step="1" min="0" max="100"></div>
       <div><label for="evMerit">考上後考績</label><select id="evMerit"><option value="A">每年甲等</option><option value="AB">一年甲等、一年乙等輪流</option><option value="B">每年乙等</option></select></div>
     </div>
-    <label class="check" style="display:none"><input type="checkbox" id="evOfficial"> 上榜機率用考選部 115 年錄取率</label>
+    <label class="check" style="display:none"><input type="checkbox" id="evOfficial"></label>
     <label for="evMode">準備期間怎麼過</label>
     <select id="evMode"><option value="full">全職準備（沒有收入）</option><option value="pt">邊打工邊準備（例如手搖飲兼職）</option><option value="custom">自己填每月收入</option></select>
     <div id="evPtBox" class="hidden">
@@ -835,7 +835,7 @@
       <div><label for="evWork">幾歲開始工作（大學畢業）</label><input type="number" id="evWork" value="22" min="15" max="60"></div>
       <div></div>
     </div>
-    <p class="note">把握是你自己估的（預設 30% 只是起點）：錄取率把報名了沒認真準備的人也算進去，參考價值不高，這裡不用。開始準備前已經在工作的人，「直接工作」的月薪照年齡算：起薪 × 主計總處 114 年各年齡薪資中位數的比例（例如 30 歲約是 22 歲的 1.27 倍）；之後每年照勞工加薪幅度成長。都沒考上的話回去工作，月薪從準備前的水準接著算，準備那幾年沒有加薪。</p>
+    <p class="note">把握是你自己估的（預設 30% 只是起點），你對自己的準備狀況最清楚。開始準備前已經在工作的人，「直接工作」的月薪照年齡算：起薪 × 主計總處 114 年各年齡薪資中位數的比例（例如 30 歲約是 22 歲的 1.27 倍）；之後每年照勞工加薪幅度成長。都沒考上的話回去工作，月薪從準備前的水準接著算，準備那幾年沒有加薪。</p>
     <div id="evOut" style="margin-top:6px"></div>
   </div>
   <div class="inner">
@@ -1319,9 +1319,6 @@ var DATA = {
      src:'勞動部勞工保險局 老年年金給付', url:'https://www.bli.gov.tw/0101502.html', when:'修法時', v:{a:0.00775, add:3000, b:0.0155, age:65}},
     {k:'gbPension', label:'公保養老年金：個人專戶制（112.7.1 以後初任）每 1 年加保年資給「10 年平均保俸」1.3%，年資上限 40 年（112.6.30 以前有公保年資者 35 年），65 歲起月領；適用退撫基金（確定給付制）的人，公保是一次養老給付', eff:'112.7.1', src:'公教人員保險法第 16 條',
      url:'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=S0070001', when:'修法時', v:{rate:0.013, capF:40, capA:35, payYears:20, min:0.0075, max:0.013}},
-    {k:'passRate', label:'115 年錄取率（錄取 ÷ 到考，全部類科）：初考 8.71%、普考 20.78%、高考三級 21.79%', eff:'115 年',
-     src:'考選部 115 年各考試榜示統計', url:'https://wwwc.moex.gov.tw/main/content/wfrmContentLink.aspx?menu_id=268', when:'每年放榜後',
-     v:{'初':0.0871,'普':0.2078,'高':0.2179}},
     {k:'ageProf', label:'114 年各年齡全年總薪資中位數（本國籍全時員工）：未滿 25 歲 45.8 萬、25～29 歲 55.3 萬、30～39 歲 62.5 萬、40～49 歲 66.0 萬、50～64 歲 61.6 萬。「幾歲以後不划算」用它當勞工照年齡成長的比例（45 歲以後不再成長）', eff:'114 年',
      src:'行政院主計總處 115.11.30「114 年工業及服務業受僱員工全年總薪資中位數及分布統計結果」表 5', url:'https://www.stat.gov.tw/News_Content.aspx?n=2716&s=236912', when:'每年 11 月底',
      v:[[23,45.8],[27,55.3],[34.5,62.5],[44.5,66.0]]},
@@ -1774,7 +1771,7 @@ function needP(e){
   if(f(0)>=0) p=0; else if(f(1)>=0){ var lo=0, hi=1; for(var i=0;i<50;i++){ var mid=(lo+hi)/2; if(f(mid)>=0) hi=mid; else lo=mid; } p=hi; }
   return {age:e.prepAge, p:p, any:p===null?null:1-Math.pow(1-p,M), wage:r.wage, lost:r.lost, years:Math.max(0,e.retireAge-e.prepAge-1), tries:M};
 }
-/* 每個開始準備的年齡都算一次打平機率；cross＝要的機率第一次超過 ref（例如錄取率）的年齡 */
+/* 每個開始準備的年齡都算一次打平機率；cross＝要的機率第一次超過 ref（你估的把握）的年齡 */
 function needCurve(e, from, to, ref){
   var rows=[], cross=null;
   for(var a=from;a<=to;a++){ var x=needP(ext(e,{prepAge:a})); rows.push(x);
@@ -2411,7 +2408,7 @@ function renderCareer(o){
   drawColPick(ci, lm);
 
   // 效益評估
-  var pOff=D.passRate[ci.exam];
+  var pOff=0.3;
   if($('evOfficial').checked) $('evP').value=(pOff*100).toFixed(2);
   var e=ext(ci,{prepAge:num('evAge',22), tries:num('evTries',3), p:num('evP',pOff*100)/100, prepIncome:num('evIncome',0), prepCost:num('evCost',0),
     merit:$('evMerit').value, labor:lm, workFrom:num('evWork',22), train:$('ageTrain').checked});
@@ -2450,7 +2447,7 @@ function renderCareer(o){
     +'<li><b>紅色虛線＝你自己估的把握</b>：上面「你覺得自己每次考上的把握」填的數字。</li>'
     +'<li><b>黃線在虛線下面＝划算</b>；兩條線交叉的年齡＝從這裡開始不划算；黃線斷掉＝就算每次都考上，也追不回準備期間少賺的錢。</li>'
     +'<li><b>黃點</b>：你在上面填的「開始準備的年齡」。</li></ul>'
-    +'<span style="font-size:.86rem;color:var(--muted)">注意：這裡不參考錄取率（它把報名了沒認真準備的人也算進去）；要多有把握，你自己最清楚。這張圖只算錢，不算穩定、假、退休保障。</span></div>'+hh;
+    +'<span style="font-size:.86rem;color:var(--muted)">注意：把握是你自己估的，你對自己的準備狀況最清楚。這張圖只算錢，不算穩定、假、退休保障。</span></div>'+hh;
   var t='<table class="need"><thead><tr><th>幾歲開始準備</th><th class="n">當時月薪</th><th class="n">一年少賺</th><th class="n">最多做幾年</th><th class="n">每次要考上的機率</th></tr></thead><tbody>';
   cur.rows.forEach(function(r){ if(r.age>50) return;
     t+=tr([r.age+' 歲', fmt(r.wage), fmt(r.lost), r.years+' 年', r.p===null?'每次都考上也追不上':pc1(r.p)+'<br><small>'+M2+' 次內 '+pc1(r.any)+'</small>'], (r.p===null||r.p>cur.ref)?'over':''); });
@@ -3319,7 +3316,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     {k:'soe_ttl', n:'臺灣菸酒 從業職員（多數類組）', m:42000, unoff:1, src:'補習班整理（公職王引 114 年甄試簡章），非官方；部分類組起敘較高（約 46,000～59,000）。'}];
   var INF=0.016;  /* 主計總處 107～114 年消費者物價指數年增率平均約 1.6% */
   var today=function(x,years){ return x/Math.pow(1+INF,Math.max(0,years)); };
-  /* 你預計準備幾年考上：準備期間沒收入，考上後一路做到退休，跟「現在直接去上班」比到退休的累計實領＋退休帳戶（不參考錄取率） */
+  /* 你預計準備幾年考上：準備期間沒收入，考上後一路做到退休，跟「現在直接去上班」比到退休的累計實領＋退休帳戶 */
   var yk=function(){ return Q.year==='116'?'116':'115'; };
   var fmtN=function(x){ return Math.round(x).toLocaleString('zh-TW'); };
   var pct=function(x){ return (x*100).toFixed(1)+'%'; };
@@ -3570,8 +3567,8 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
       +' 民間、國營：年收＝月薪 × 12 ＋ 年終 '+lm.bonus+' 個月（可在「幾歲考上划算」頁裡改）；統計裡已有全年總薪資的職業，直接用統計數字。'
       +' 民間第 10 年＝起薪每年加 '+lm.growth+'%（全體平均成長率；理工科、大型上市公司通常更快）。全體員工平均那幾列已含資深的人，不往後推。'+' <b>退休金</b>：用你填的年齡（'+S+' 歲），假設現在就開始做這份工作、一路做到 '+qR()+' 歲退休（上面可改）；帳戶＝退休時一次可領的總額；公務員＝個人專戶改月領＋公保養老年金，勞工＝勞退改月領＋勞保老年年金，帳戶都用同一個報酬率攤到 85 歲；表上換算成今天的錢（物價每年 1.6%），點開看未換算的金額。估算。'
 +' 國營：起薪用官方公告，之後的晉薪沒有公開，10 年後、退休、準備年限都用一般勞工的成長率估算（標「估」）；國營員工一樣是勞保＋勞退。'
-+' <b>你預計 N 年</b>：準備 N 年（沒收入）再考上，到退休的累計，比現在直接去上班多或少多少；要準備幾年你自己判斷，不參考錄取率。 <b>退休金 ≈ 今天的</b>：物價每年漲 1.6%（主計總處 107～114 年平均）往回換算。'
-      +' <b>現在開始準備，幾年內考上還划算</b>：'+S+' 歲開始全職準備（沒有收入），第 N 年考上後一路做到退休，累計實領＋退休帳戶，跟同一年直接去上班（月薪 '+fmtN(R.base)+'，'+(R.mine?'你填的':'大學新鮮人平均')+'，每年加 '+lm.growth+'%）比。假設準備到那一年一定考上；不參考錄取率。';
++' <b>你預計 N 年</b>：準備 N 年（沒收入）再考上，到退休的累計，比現在直接去上班多或少多少；要準備幾年你自己判斷。 <b>退休金 ≈ 今天的</b>：物價每年漲 1.6%（主計總處 107～114 年平均）往回換算。'
+      +' <b>現在開始準備，幾年內考上還划算</b>：'+S+' 歲開始全職準備（沒有收入），第 N 年考上後一路做到退休，累計實領＋退休帳戶，跟同一年直接去上班（月薪 '+fmtN(R.base)+'，'+(R.mine?'你填的':'大學新鮮人平均')+'，每年加 '+lm.growth+'%）比。假設準備到那一年一定考上。';
   }
 
   function beText(p){ return p.be===null?'到 85 歲都追不回來':p.be<p.R?p.be+' 歲':p.be===p.R?p.R+' 歲退休時（含退休帳戶）':p.be+' 歲（靠退休後的年金）'; }
@@ -3591,7 +3588,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
       +L('回去上班，到 85 歲累計',wan(p.fail))
       +L(p.fail>=p.LB?'跟直接上班一樣':'比直接上班少',p.fail>=p.LB?'—':wan(p.LB-p.fail),'m')
       +F(Q.pm==='work'?'帶職考試：沒考上也一直有在上班，只損失準備花費。':'沒考上就回去上班，月薪從你原本的水準重新起算：準備那幾年本來該有的加薪拿不回來，這是最壞的情況。')
-      +F('累計＝每年實領（含年終、獎金）＋退休時的帳戶（個人專戶或勞退）＋ 65～85 歲的公保／勞保年金，全部換算成今天的錢：未來每一年的錢都用物價每年漲 1.6%（主計總處 107～114 年平均）往回換算再加總，這樣 40 年後的 1 萬元不會被當成今天的 1 萬元。公職考績假設每 4 年有 1 年乙等（甲等比例上限 75%），升職等照你選的路線，考上後先受訓（多數 4 個月，津貼比正式任用低）。公職每年調薪 '+CI(baseOpts()).raise+'%（'+(Q.same!==false?'跟民間一樣，兩邊用同一個假設才公平':'你選的')+'）。民間'+(labMode()==='age'?'加薪照主計總處各年齡薪資中位數（45 歲後大致持平）再加每年 '+laborModel().growth+'%':'每年加 '+laborModel().growth+'%')+(unempM()?'，每 10 年失業 '+unempM()+' 個月':'')+'。全職準備另扣自付健保 826＋國民年金 1,329（每月 2,155）。直接上班的月薪用你填的，沒填就用大學新鮮人平均。不參考錄取率。')+'</div>';
+      +F('累計＝每年實領（含年終、獎金）＋退休時的帳戶（個人專戶或勞退）＋ 65～85 歲的公保／勞保年金，全部換算成今天的錢：未來每一年的錢都用物價每年漲 1.6%（主計總處 107～114 年平均）往回換算再加總，這樣 40 年後的 1 萬元不會被當成今天的 1 萬元。公職考績假設每 4 年有 1 年乙等（甲等比例上限 75%），升職等照你選的路線，考上後先受訓（多數 4 個月，津貼比正式任用低）。公職每年調薪 '+CI(baseOpts()).raise+'%（'+(Q.same!==false?'跟民間一樣，兩邊用同一個假設才公平':'你選的')+'）。民間'+(labMode()==='age'?'加薪照主計總處各年齡薪資中位數（45 歲後大致持平）再加每年 '+laborModel().growth+'%':'每年加 '+laborModel().growth+'%')+(unempM()?'，每 10 年失業 '+unempM()+' 個月':'')+'。全職準備另扣自付健保 826＋國民年金 1,329（每月 2,155）。直接上班的月薪用你填的，沒填就用大學新鮮人平均。')+'</div>';
   }
   function okL(ok,txt){ return '<div class="ql"><span>'+txt+'</span><b style="color:var('+(ok?'--good':'--bad')+')">'+(ok?'✓ 符合':'✗ 不符合')+'</b></div>'; }
   function rulesBlock(t){
@@ -3757,7 +3754,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     box.innerHTML='<div style="background:var(--row);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0 12px">'
       +'<b>從你的情況看</b>（跟首頁大表同步，到首頁改）<div class="f" style="margin:4px 0 6px">你現在 <b>'+S+' 歲</b>，'+(mine>0?'月薪 <b>'+fmtN(mine)+'</b>、年終 <b>'+LM(mine,true).bonus+' 個月</b>':'沒填月薪，先用大學新鮮人平均 '+fmtN(base)+'、年終 '+LM(base,false).bonus+' 個月')+'，打算做到 <b>'+qR()+' 歲</b>。</div>'
       +'<div class="tw"><table><thead><tr><th>如果去考</th>'+NS.map(function(n){return '<th class="n">準備 '+n+' 年考上</th>';}).join('')+'<th class="n">最多可以準備</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
-      +'<div class="f">每一格＝準備那麼多年（'+pmText()+'）再考上，做到退休的累計實領＋退休帳戶＋65～85 歲年金，跟「繼續做你現在的工作」比多或少多少（換算成今天的錢）。不參考錄取率：要準備幾年，你自己判斷。想比其他特考，在首頁大表勾選後再進來。</div></div>';
+      +'<div class="f">每一格＝準備那麼多年（'+pmText()+'）再考上，做到退休的累計實領＋退休帳戶＋65～85 歲年金，跟「繼續做你現在的工作」比多或少多少（換算成今天的錢）。要準備幾年，你自己判斷。想比其他特考，在首頁大表勾選後再進來。</div></div>';
   }
   /* 「幾歲考上划算」頁：下面並排比的「一般工作」欄，選用首頁填的月薪或原本的新鮮人平均 */
   function labChoice(){
@@ -3834,7 +3831,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
      o:function(){ var A=[['full','全職準備','準備期間沒收入'],['part','兼職','邊打工邊讀，先用月薪 2 萬算'],['work','帶職考試','原工作照做']];
        return (W()==='switch'||W()==='civ')?[A[2],A[0],A[1]]:(W()==='new'||W()==='back')?A.slice(0,2):A; }},
     {k:'plan', q:function(){ return W()==='vet'?'你覺得還要再準備幾年？':'你估計要準備幾年才考上？'; },
-     h:function(){ return W()==='vet'?'只算接下來的年數。這裡不用錄取率，你自己判斷。':'這裡不用錄取率，你自己判斷。'; }, own:'自己填', unit:'年',
+     h:function(){ return W()==='vet'?'只算接下來的年數，你自己判斷。':'你對自己的準備狀況最清楚，自己判斷。'; }, own:'自己填', unit:'年',
      o:[['1','1 年',''],['2','2 年',''],['3','3 年',''],['5','5 年',''],['8','8 年','']]},
     {k:'route', q:'考上以後，你覺得升官會？', h:'升職等前幾年照考績（兩年甲等或一甲兩乙）就會升；再往上要佔到專員、科長的缺。不確定就選「一般」。',
      o:[['mid','一般','高考：第 3 年薦七、第 8 年薦八、第 12 年薦九'],['slow','卡關','地方機關、不想調動：高考停在薦七'],['fast','順利','中央部會、願意調動：高考第 9 年薦九']]},
@@ -3869,7 +3866,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     STEPS.forEach(function(s,i){
       if(s.k==='aim') STEPS[i]={k:'aim', q:'你在考慮哪一種？', h:'表格裡全部都看得到，這裡先幫你挑出來當結論。',
         o:[['nu','公職護理師','高考護理師，醫事人員俸表'],['sw','公職社工師','高考社會工作師'],['n_ntuh','醫院護理師','臺大院聘，當民間工作比'],['s_ngo','民間機構社工','衛福部補助起薪']]};
-      if(s.k==='plan'){ s.q=function(){ return W()==='vet'?'你覺得還要再準備幾年？':'你估計要準備幾年才考上公職？'; }; s.h='公職護理師、公職社工師都要先有證照，再考高考。這裡不用錄取率，你自己判斷。'; }
+      if(s.k==='plan'){ s.q=function(){ return W()==='vet'?'你覺得還要再準備幾年？':'你估計要準備幾年才考上公職？'; }; s.h='公職護理師、公職社工師都要先有證照，再考高考。要準備幾年，你自己判斷。'; }
     });
   }
   function wzSteps(){ return STEPS.filter(function(s){ return !(s.skipIf&&s.skipIf()); }); }
@@ -3985,7 +3982,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
 <nav id="bzSalaryNav" style="max-width:1040px;margin:28px auto 40px;padding:16px 18px 0;border-top:1px solid rgba(127,127,127,.35);font-size:.95rem;line-height:1.9">
 <div style="font-weight:700">其他薪資試算</div>
 <div><b>公務人員</b>・<a href="https://keigo733-nn.github.io/salary/nurse-social-worker.html">護理師、社工師</a>・<a href="https://keigo733-nn.github.io/salary/teacher.html">公立中小學教師</a>・<a href="https://keigo733-nn.github.io/salary/military.html">志願役軍人</a></div>
-<div style="margin-top:8px"><a href="https://keigo733-nn.github.io/salary/categories.html">國考類科選擇器</a>：比較高普初考各類科的錄取率、考科和起薪</div>
+<div style="margin-top:8px"><a href="https://keigo733-nn.github.io/salary/categories.html">國考類科選擇器</a>：比較高普初考各類科的錄取人數、需用名額、考科和起薪</div>
 <div style="margin-top:8px"><a href="https://keigo733-nn.github.io/">← 白紙系列首頁</a>（白紙六法、白紙技檢、白紙手邊等免費工具）</div>
 <div style="font-size:.85rem;opacity:.75;margin-top:4px">by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a></div>
 </nav>
