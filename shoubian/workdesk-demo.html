@@ -393,6 +393,10 @@ body.resizing, body.resizing * { cursor: ew-resize !important; user-select: none
 .ntree { padding: 10px; position: sticky; top: 14px; max-height: calc(100vh - 100px); overflow: auto; }
 .ntree-tools { display: flex; gap: 4px; margin-bottom: 8px; }
 .ntree-tools .inp { flex: 1; padding: 6px 10px; font-size: .82rem; }
+.nnew { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.nnew .btn { justify-content: center; }
+.nnew-big { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.nnew-big .btn { padding: 10px 18px; font-size: .92rem; }
 .ni { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 10px; cursor: pointer; font-size: .88rem; color: var(--ink-2); }
 .ni:hover { background: var(--tint); }
 .ni.on { background: var(--tint-2); color: var(--primary); font-weight: 600; }
@@ -1001,7 +1005,7 @@ const IC = {
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 /* ---------- 資料庫（IndexedDB，打不開就退回 localStorage） ---------- */
-const WD_VERSION = '1.4.1・2026-12-18';
+const WD_VERSION = '1.4.2・2026-12-19';
 const REPORT_TO = 'keigo733@gmail.com';             // 回報信寄到哪裡
 const DB = (() => {
     const NAME = 'workdesk_demo', STORE = 'kv', PREFIX = 'workdesk_demo:';   // 示範版用自己的資料庫，不會動到正式版的資料
@@ -1952,11 +1956,11 @@ RENDER.notes = function (v, arg) {
     else tree = kids('').map(n => item(n, 0)).join('') || '<div class="hint" style="padding:8px">還沒有筆記。</div>';
     const n = noteTrash ? null : S.notes.find(x => x.id === noteSel);
     v.innerHTML = `<div class="notes"><aside class="card ntree">
-        <div class="ntree-tools"><input class="inp" id="nq" placeholder="找筆記…" value="${esc(noteQ)}" autocomplete="off">
-            <button class="icon-btn" data-new="text" title="新增筆記">${ic('plus')}</button><button class="icon-btn" data-new="links" title="新增連結清單">${ic('link')}</button></div>
+        <div class="ntree-tools"><input class="inp" id="nq" placeholder="找筆記…" value="${esc(noteQ)}" autocomplete="off"></div>
+        <div class="nnew"><button class="btn sm primary" data-new="text">${ic('plus')}新增筆記</button><button class="btn sm" data-new="links">${ic('link')}新增連結</button></div>
         ${tree}
         <div style="border-top:1px solid var(--line);margin-top:10px;padding-top:6px"><button class="linkbtn" data-trash>${noteTrash ? '← 回到筆記' : ic('del').replace('class="i"', 'class="i" style="display:inline;width:13px;height:13px;vertical-align:-2px"') + ' 回收桶'}</button></div></aside>
-        <section class="card neditor${n && n.kind !== 'links' && notePreview ? ' reading' : ''}">${n ? editorHtml(n) : `<div class="empty" style="margin-top:8vh"><div class="ei">${ic('note')}</div>${noteTrash ? '刪掉的筆記會先放在回收桶，可以還原。' : '左上角的 ＋ 新增筆記，或用連結圖示新增一份連結清單。'}</div>`}</section></div>`;
+        <section class="card neditor${n && n.kind !== 'links' && notePreview ? ' reading' : ''}">${n ? editorHtml(n) : `<div class="empty" style="margin-top:8vh"><div class="ei">${ic('note')}</div>${noteTrash ? '刪掉的筆記會先放在回收桶，可以還原。' : `<b style="display:block;margin-bottom:12px">點左邊的筆記打開，或新增一則</b><div class="nnew-big"><button class="btn primary" data-new="text">${ic('plus')}新增筆記</button><button class="btn" data-new="links">${ic('link')}新增連結清單</button></div><div class="hint" style="margin-top:10px">連結清單：把常用的網站、系統網址收在一起，點一下就打開。</div>`}</div>`}</section></div>`;
     wireNotes(v, n);
     const nq = $('#nq', v); nq.oninput = () => { noteQ = nq.value; RENDER.notes(v); const x = $('#nq'); x.focus(); x.setSelectionRange(x.value.length, x.value.length); };
 };
