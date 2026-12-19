@@ -103,6 +103,33 @@ footer{font-size:.85rem;color:var(--muted);margin-top:24px;text-align:center}
   .sk-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:4px 11px;font:inherit;font-size:.8rem;line-height:1.5;cursor:pointer}
   .sk-btn:hover,.sk-btn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
   @media print{ .sk-btn,.skpop{display:none} }
+
+#cwiz{border:1.5px solid var(--accent)}
+#cwiz h2{margin:0 0 4px;font-size:1.08rem}
+#cwiz .wh{margin:0 0 10px;font-size:.84rem;color:var(--muted)}
+#cwiz .wstep{font-size:.76rem;color:var(--muted)}
+#cwiz .wopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#cwiz .wopts button{font:inherit;font-size:.92rem;text-align:left;padding:10px 12px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+#cwiz .wopts button small{display:block;color:var(--muted);font-size:.74rem}
+#cwiz .wopts button:hover{border-color:var(--accent)}
+#cwiz .wnav{display:flex;justify-content:space-between;margin-top:10px}
+#cwiz .wnav button,.cbtn{font:inherit;font-size:.86rem;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+#cwiz .wnav .skip{border:0;background:none;color:var(--muted);text-decoration:underline}
+#cwiz ol.rec{margin:6px 0 8px;padding-left:1.3em}
+#cwiz ol.rec li{margin:4px 0}
+#cwiz .chips2{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+#cwiz .chips2 span{font-size:.78rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+#cshotFoot,#cshotBar{display:none}
+body.cshot .wrap > .card:not(#cwiz):not(#cmpCard), body.cshot footer, body.cshot .cat-top, body.cshot .pick, body.cshot #cwiz .sb, body.cshot details{display:none!important}
+body.cshot #cshotFoot{display:block;margin-top:10px;padding:10px 12px;border-top:2px solid var(--accent);font-size:.85rem}
+body.cshot #cshotFoot div{font-size:.76rem;color:var(--muted);margin-top:4px}
+body.cshot #cshotBar{display:flex;gap:8px;position:fixed;right:12px;bottom:12px;z-index:99}
+#cshotBar button{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+#cshotBar #cDl{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+#cImgBox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+#cImgBox[hidden]{display:none}
+#cImgBox .ib{background:var(--card);border-radius:12px;padding:12px;max-width:min(96vw,900px);max-height:92vh;overflow:auto;text-align:center}
+#cImgBox img{max-width:100%;display:block;margin:8px auto}
 </style>
 </head>
 <body>
@@ -110,6 +137,8 @@ footer{font-size:.85rem;color:var(--muted);margin-top:24px;text-align:center}
 <div class="cat-top"><button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色">🎨<span>配色</span></button></div>
 <h1>國考類科選擇器</h1>
 <p class="sub">比較 115 年高考三級、普考、初考各類科的錄取率、需用名額、考科和起薪。按「＋比較」最多選 3 個類科並排看。</p>
+
+<div class="card" id="cwiz"></div>
 
 <div class="card">
   <div class="chips" id="lv">
@@ -168,6 +197,10 @@ footer{font-size:.85rem;color:var(--muted);margin-top:24px;text-align:center}
   <p class="note">還沒放進來：地方特考與其他特考的各類科錄取資料、各類科實際分發機關的分布，所以起薪只能依常見情形列出。</p>
 </div>
 
+<div id="cshotFoot" data-html2canvas-ignore="false"><b>Yellow🚶思考路徑</b>　國考類科選擇器　keigo733-nn.github.io/salary/categories.html<div id="cshotLine"></div><div>錄取率每年變動很大，只是參考；起薪＝115 年本俸＋專業加給。</div></div>
+<div id="cshotBar" data-html2canvas-ignore="true"><button type="button" id="cDl">⬇ 下載圖片</button><button type="button" id="cExit">✕ 離開</button></div>
+<div id="cImgBox" hidden data-html2canvas-ignore="true"><div class="ib"><p>手機請<b>長按圖片</b>選「儲存影像」；電腦已自動下載。</p><img id="cImg" alt="類科比較圖片"><button type="button" class="cbtn" id="cImgClose">關閉</button></div></div>
+
 <footer>
   <div><a href="./index.html">公務人員薪資試算</a>・<a href="https://keigo733-nn.github.io/">← 白紙系列首頁</a></div>
   <div style="margin-top:4px">by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a></div>
@@ -202,7 +235,15 @@ function special(lv,n){for(var i=0;i<SP.length;i++){var s=SP[i];if(s.ks.indexOf(
 ['高','普','初'].forEach(function(lv){D[lv].forEach(function(x,i){x.id=lv+i;x.lv=lv;x.pay=PAY[lv]+T2[lv];x.sp=special(lv,x.n);
   var w=0,c=0;(x.subj||[]).forEach(function(s){c++;if(lv==='初'||s.charAt(0)==='※')w+=1;else if(s.charAt(0)==='◎')w+=.5;});x.mc=c?w/c:0;});});
 var LVN={'高':'高考三級','普':'普考','初':'初考'};
-var st={lv:'高',q:'',sort:'rate',min:30,pick:[]};
+var st={lv:'高',q:'',sort:'rate',min:30,pick:[],grp:''};
+/* 科系群組（依類科名稱） */
+var GRP={law:{n:'法政、一般行政',re:/行政|民政|戶政|人事|司法|法制|廉政|法律|智慧財產|公平|僑務|客家|原住民|新聞|檔案|圖書|地政/},
+  biz:{n:'商管、財會、統計',re:/財稅|金融|會計|審計|統計|經建/},
+  it:{n:'資訊、電機、電子',re:/資訊|資通|電子|電信|電力/},
+  eng:{n:'土木、機械、化工等工程',re:/工程|測量|都市計畫|交通技術|職業安全|景觀|地質|採礦|建築/},
+  agr:{n:'農林漁牧、生物',re:/農業技術|園藝|植物|昆蟲|林業|漁業|養殖|動物|自然保育|獸醫/},
+  med:{n:'醫藥、食品、社工',re:/衛生技術|食品|藥|護理|營養|社會工作|生藥/},
+  sci:{n:'理科、航海航空、其他技術',re:/天文|氣象|地震|輻射|航海|輪機|航空|汽車|技藝|工業設計|化學/}};
 function f(n){return n==null?'':Number(n).toLocaleString('zh-TW');}
 function pct(n){return n==null?'—':n.toFixed(2)+'%';}
 function nm(x){return x.n+(x.opt?'<small>'+x.opt+'</small>':'');}
@@ -216,17 +257,19 @@ function subjHtml(x){
 function flags(x){var t='';if(x.oral)t+='<span class="tag">有口試</span>';if(x.field)t+='<span class="tag">有實地測驗</span>';if(x.lv==='高'&&x.n.indexOf('公職')===0)t+='<span class="tag">需專技證照</span>';return t;}
 function payHtml(x){var h='起薪 <b>'+f(x.pay)+'</b> 元（一般）';if(x.sp)h+='，<b>'+f(x.sp.v)+'</b> 元（'+x.sp.c+'）';return h;}
 function render(){
-  var L=D[st.lv].filter(function(x){return x.sit>=st.min&&(!st.q||(x.n+x.opt+(x.subj||[]).join('')).indexOf(st.q)>=0);});
+  var L=D[st.lv].filter(function(x){return x.sit>=st.min&&(!st.q||(x.n+x.opt+(x.subj||[]).join('')).indexOf(st.q)>=0)&&(!st.grp||GRP[st.grp].re.test(x.n));});
   var k=st.sort;L.sort(function(a,b){
     if(k==='bar')return a.bar-b.bar; if(k==='rate')return (b.rate==null?-1:b.rate)-(a.rate==null?-1:a.rate);
     return (b[k]||0)-(a[k]||0);});
   var mx=Math.max.apply(null,L.map(function(x){return x.rate||0}).concat([1]));
-  document.getElementById('sum').textContent=LVN[st.lv]+'：顯示 '+L.length+' 個類科（全部 '+D[st.lv].length+' 個）';
+  document.getElementById('sum').innerHTML=LVN[st.lv]+'：顯示 '+L.length+' 個類科（全部 '+D[st.lv].length+' 個）'+(st.grp?'，只看「'+GRP[st.grp].n+'」 <button type="button" class="cbtn" id="grpClear">看全部科系</button>':'');
+  window.__lastL=L;
   var h='';L.forEach(function(x){var on=st.pick.indexOf(x.id)>=0;
     h+='<div class="item'+(on?' picked':'')+'"><div class="ihead"><div class="iname">'+nm(x)+flags(x)+'</div><button class="pick" data-id="'+x.id+'">'+(on?'✓ 已選':'＋比較')+'</button></div>'+
     '<div class="stats"><div class="st rate"><b>'+pct(x.rate)+'</b><span>錄取率</span></div><div class="st"><b>'+f(x.adm)+'</b><span>錄取</span></div><div class="st"><b>'+f(x.need)+'</b><span>需用'+(x.lv==='初'?'(原公告)':'')+'</span></div><div class="st"><b>'+f(x.sit)+'</b><span>到考</span></div></div>'+
     '<div class="bar"><i style="width:'+((x.rate||0)/mx*100)+'%"></i></div>'+
     '<div class="meta">錄取標準 <b>'+x.bar.toFixed(2)+'</b> 分・'+(x.subj?x.subj.length:'—')+' 科，選擇題約占 <b>'+Math.round(x.mc*100)+'%</b><br>'+payHtml(x)+'</div>'+
+    '<div class="meta" style="margin-top:4px"><a href="./">考上後到退休領多少（今天的錢）→ 公務人員薪資試算</a></div>'+
     '<details><summary>看考科</summary>'+subjHtml(x)+'</details></div>';});
   document.getElementById('list').innerHTML=h||'<div class="empty">沒有符合的類科，試試別的字或放寬到考人數。</div>';
   renderCmp();
@@ -253,6 +296,59 @@ document.addEventListener('click',function(e){var b=e.target.closest('.pick');if
   if(i<0&&st.pick.length>=2)document.getElementById('cmpCard').scrollIntoView({behavior:'smooth',block:'start'});});
 document.getElementById('src').innerHTML=SRC.map(function(s){return '<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a></li>'}).join('')+'<li>以上資料 115 年 12 月 17 日查核。</li>';
 render();
+
+/* ===== 開頭先問幾題：學歷、科系、在意什麼 → 篩出來 ===== */
+(function(){
+  var $=function(i){return document.getElementById(i)}, box=$('cwiz'), A={}, i=0;
+  var STEPS=[
+    {k:'edu', q:'你的學歷是？', h:'學歷決定你能考哪一等：大學以上可以考高考三級（也能考普考、初考），高中職可以考普考，初考不限學歷。',
+     o:[['高','大學以上','高考三級起薪最高'],['普','高中職、專科','普考'],['初','其他','初考，不限學歷']]},
+    {k:'grp', q:'你的科系或專長比較接近？', h:'只是先幫你篩，下面隨時可以改回全部。',
+     o:[['law','法政、一般行政',''],['biz','商管、財會、統計',''],['it','資訊、電機、電子',''],['eng','土木、機械、化工等工程',''],['agr','農林漁牧、生物',''],['med','醫藥、食品、社工',''],['sci','理科、航海航空、其他',''],['','不限，都看看','']]},
+    {k:'sort', q:'你最在意哪一點？', h:'錄取率每年起伏很大，只是參考；名額多代表每年都有缺。',
+     o:[['adm','錄取人數多','每年都比較有機會'],['pay','起薪高','含特定機關的加給'],['mc','選擇題比重高','比較好準備'],['rate','錄取率高','只是參考']]}
+  ];
+  function draw(){
+    if(i>=STEPS.length){ done(); return; }
+    var s=STEPS[i];
+    box.innerHTML='<div class="wstep">先回答 3 題，幫你挑類科（第 '+(i+1)+'／3 題）</div><h2>'+s.q+'</h2><p class="wh">'+s.h+'</p><div class="wopts">'
+      +s.o.map(function(o){return '<button type="button" data-v="'+o[0]+'">'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</button>';}).join('')+'</div>'
+      +'<div class="wnav"><button type="button" id="cBack"'+(i?'':' style="visibility:hidden"')+'>‹ 上一題</button><button type="button" class="skip" id="cSkip">跳過，直接看全部</button></div>';
+  }
+  function apply(){
+    if(A.edu){ st.lv=A.edu; [].forEach.call($('lv').children,function(c){c.classList.toggle('on',c.dataset.lv===A.edu)}); }
+    st.grp=A.grp||''; if(A.sort){ st.sort=A.sort; $('sort').value=A.sort; }
+  }
+  function done(){
+    apply(); render(); try{ localStorage.setItem('catWiz',JSON.stringify(A)); }catch(e){}
+    var L=(window.__lastL||[]).slice(0,3), SN={adm:'錄取人數',pay:'起薪',mc:'選擇題比重',rate:'錄取率'};
+    var chips=[LVN[st.lv], st.grp?GRP[st.grp].n:'不限科系', '照'+(SN[st.sort]||'錄取率')+'排'];
+    box.innerHTML='<h2>先看這幾個</h2><div class="chips2">'+chips.map(function(c){return '<span>'+c+'</span>';}).join('')+'</div>'
+      +(L.length?'<ol class="rec">'+L.map(function(x){ return '<li><b>'+x.n+(x.opt?'（'+x.opt+'）':'')+'</b>：錄取 '+f(x.adm)+' 人、錄取率 '+pct(x.rate)+'、起薪 '+f(x.sp?Math.max(x.pay,x.sp.v):x.pay)+' 元、選擇題約 '+Math.round(x.mc*100)+'%</li>'; }).join('')+'</ol>':'<p class="wh">這個組合目前沒有到考 30 人以上的類科，下面可以放寬條件。</p>')
+      +'<p class="wh">考上後每月實領、10 年後、退休金（換算成今天的錢），到 <a href="./">公務人員薪資試算</a> 看。</p>'
+      +'<div class="sb" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="cbtn" id="cRedo">重新回答</button><button type="button" class="cbtn" id="cShot">📸 截圖模式</button></div>';
+  }
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('[data-v]'); if(b){ A[STEPS[i].k]=b.dataset.v; i++; draw(); return; }
+    if(e.target.id==='cBack'){ i=Math.max(0,i-1); draw(); return; }
+    if(e.target.id==='cSkip'){ A={}; i=STEPS.length; st.grp=''; render(); box.innerHTML='<div class="sb"><button type="button" class="cbtn" id="cRedo">回答 3 題幫你挑類科</button> <button type="button" class="cbtn" id="cShot">📸 截圖模式</button></div>'; return; }
+    if(e.target.id==='cRedo'){ A={}; i=0; draw(); return; }
+    if(e.target.id==='cShot'){ document.body.classList.add('cshot'); $('cshotLine').textContent='條件：'+LVN[st.lv]+'、'+(st.grp?GRP[st.grp].n:'不限科系')+'｜115 年資料'; window.scrollTo(0,0); }
+  });
+  document.addEventListener('click',function(e){ if(e.target.id==='grpClear'){ st.grp=''; A.grp=''; render(); } });
+  $('cExit').onclick=function(){ document.body.classList.remove('cshot'); };
+  function loadH2C(cb){ if(window.html2canvas) return cb(); var sc=document.createElement('script'); sc.src=window.H2C_SRC||'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    sc.onload=cb; sc.onerror=function(){ alert('圖片工具載入失敗，請直接用截圖。'); }; document.head.appendChild(sc); }
+  $('cDl').onclick=function(){ var btn=this; btn.disabled=true; btn.textContent='製作中…';
+    loadH2C(function(){ var bg=getComputedStyle(document.body).backgroundColor||'#fff';
+      html2canvas(document.querySelector('.wrap'),{backgroundColor:bg, scale:2, useCORS:true}).then(function(cv){
+        var url=cv.toDataURL('image/png'); if(!/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){ var a=document.createElement('a'); a.href=url; a.download='國考類科比較.png'; document.body.appendChild(a); a.click(); a.remove(); }
+        $('cImg').src=url; $('cImgBox').hidden=false; btn.disabled=false; btn.textContent='⬇ 下載圖片';
+      }).catch(function(){ alert('製作圖片失敗，請直接用截圖。'); btn.disabled=false; btn.textContent='⬇ 下載圖片'; }); }); };
+  $('cImgClose').onclick=function(){ $('cImgBox').hidden=true; };
+  var saved=null; try{ saved=JSON.parse(localStorage.getItem('catWiz')||'null'); }catch(e){}
+  if(saved && saved.edu){ A=saved; i=STEPS.length; done(); } else draw();
+})();
 </script>
 <div class="skpop" id="skPop" hidden role="dialog" aria-label="配色"></div>
 <script>
