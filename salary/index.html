@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>公務人員薪資試算｜高普初考、警察、司法特考起薪與年薪，比大學新鮮人、幾歲考上划算</title>
+<title>公務人員薪資試算｜高普初考、警察、司法特考起薪與年薪，比大學新鮮人、準備幾年還划算</title>
 <meta name="description" content="公務人員每月實領試算：初考、普考、高考三級與警察、消防、司法、調查局、關務特考的起薪、加給、公保健保退撫、年終考績、116 年調薪估算，並和大學新鮮人、手搖飲店員、勞工、國營事業比較，算算幾歲考上划算。">
 <link rel="canonical" href="https://keigo733-nn.github.io/salary/">
-<meta property="og:title" content="公務人員薪資試算｜高普初考、警察、司法特考起薪與年薪，比大學新鮮人、幾歲考上划算">
+<meta property="og:title" content="公務人員薪資試算｜高普初考、警察、司法特考起薪與年薪，比大學新鮮人、準備幾年還划算">
 <meta property="og:description" content="公務人員每月實領試算：初考、普考、高考三級與警察、消防、司法、調查局、關務特考的起薪、加給、公保健保退撫、年終考績、116 年調薪估算，並和大學新鮮人、手搖飲店員、勞工、國營事業比較，算算幾歲考上划算。">
 <meta property="og:url" content="https://keigo733-nn.github.io/salary/">
 <meta property="og:type" content="website">
@@ -754,9 +754,9 @@
     </div>
   </details>
   <details class="acc" name="acc" id="aAge">
-    <summary>幾歲考上划算嗎？</summary>
+    <summary>依你的情況：準備幾年還划算？</summary>
     <div class="body">
-      <p class="plain">分三段看：考上之後一路領到退休、準備考試和直接工作哪個划算、幾歲以後開始準備就不划算。只算錢，不算興趣和穩定。</p>
+      <p class="plain">分三段看：考上之後一路領到退休、準備考試和直接工作哪個划算、以你的條件多晚開始準備還划算。沒有通用的年齡分界：同樣年紀，月薪、準備方式、升官速度不同，答案就不同。只算錢，不算興趣和穩定。</p>
 <div id="ageMine"></div>
   <div class="inner">
     <p class="plain hidden" id="jobNoteAge"></p>
@@ -808,7 +808,7 @@
   </div>
   <div class="inner">
     <h3>準備考試 vs 直接工作</h3>
-    <p class="note" style="margin-top:0">用上面「幾歲考上」的考試、退休年齡、報酬率、調薪和勞工薪資設定。每個數字都可以改。</p>
+    <p class="note" style="margin-top:0">用上面「準備幾年還划算」的考試、退休年齡、報酬率、調薪和勞工薪資設定。每個數字都可以改。</p>
     <div class="row">
       <div><label for="evAge">開始準備的年齡</label><input type="number" id="evAge" value="22" min="18" max="63"></div>
       <div><label for="evTries">最多考幾次（每年一次）</label><input type="number" id="evTries" value="3" min="1" max="10"></div>
@@ -839,7 +839,7 @@
     <div id="evOut" style="margin-top:6px"></div>
   </div>
   <div class="inner">
-    <h3>幾歲以後開始準備就不划算</h3>
+    <h3>以你的條件：多晚開始準備還划算</h3>
     <p class="note" style="margin-top:0">每個年齡都問同一件事：從這歲開始準備，<b>每考一次至少要有多少機率考上</b>，期望上才不會比繼續工作少？曲線越過虛線（你自己估的把握）的年齡，就是只算錢時開始不划算的年齡。</p>
     <div class="row"><div><label for="ageGrow">升遷和年資加薪</label>
       <select id="ageGrow"><option value="both" selected>兩邊都算：公務員每 3 年升一個職等（到同官等最高），勞工照各年齡薪資中位數成長</option><option value="none">兩邊都不算：公務員只晉級不升職等，勞工只跟著整體薪資成長</option></select></div></div>
@@ -1319,7 +1319,7 @@ var DATA = {
      src:'勞動部勞工保險局 老年年金給付', url:'https://www.bli.gov.tw/0101502.html', when:'修法時', v:{a:0.00775, add:3000, b:0.0155, age:65}},
     {k:'gbPension', label:'公保養老年金：個人專戶制（112.7.1 以後初任）每 1 年加保年資給「10 年平均保俸」1.3%，年資上限 40 年（112.6.30 以前有公保年資者 35 年），65 歲起月領；適用退撫基金（確定給付制）的人，公保是一次養老給付', eff:'112.7.1', src:'公教人員保險法第 16 條',
      url:'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=S0070001', when:'修法時', v:{rate:0.013, capF:40, capA:35, payYears:20, min:0.0075, max:0.013}},
-    {k:'ageProf', label:'114 年各年齡全年總薪資中位數（本國籍全時員工）：未滿 25 歲 45.8 萬、25～29 歲 55.3 萬、30～39 歲 62.5 萬、40～49 歲 66.0 萬、50～64 歲 61.6 萬。「幾歲以後不划算」用它當勞工照年齡成長的比例（45 歲以後不再成長）', eff:'114 年',
+    {k:'ageProf', label:'114 年各年齡全年總薪資中位數（本國籍全時員工）：未滿 25 歲 45.8 萬、25～29 歲 55.3 萬、30～39 歲 62.5 萬、40～49 歲 66.0 萬、50～64 歲 61.6 萬。「準備幾年還划算」用它當勞工照年齡成長的比例（45 歲以後不再成長）', eff:'114 年',
      src:'行政院主計總處 115.11.30「114 年工業及服務業受僱員工全年總薪資中位數及分布統計結果」表 5', url:'https://www.stat.gov.tw/News_Content.aspx?n=2716&s=236912', when:'每年 11 月底',
      v:[[23,45.8],[27,55.3],[34.5,62.5],[44.5,66.0]]},
     {k:'minWage', label:'最低工資：115 年每月 29,500 元、每小時 196 元；116 年 1 月 1 日起每月 30,900 元、每小時 205 元', eff:'116.1.1',
@@ -2121,7 +2121,7 @@ function render(){
   $('laborDetail').innerHTML=d;
   var diff=c.net-Lb.net, d2=c.totalComp-Lb.totalComp;
   $('cmpNote').innerHTML='<p class="note">'+($('laborSync').checked?'同樣月薪，':'勞工月薪 '+fmt(Lb.wage)+' 元時，')+'公務員每月實領'+(diff>=0?'多':'少')+' '+fmt(Math.abs(diff))+' 元；把退休提撥也算進去的每月總報酬，公務員'+(d2>=0?'多':'少')+' '+fmt(Math.abs(d2))+' 元。'
-    +'主要差別：公保只用本俸計費；退撫提撥是本俸 × 2 × 15%，比勞退 6% 高，但公務員自己要付其中 35%；勞保投保薪資最高只到 45,800 元。勞保老年年金在下面「幾歲考上」一起估。</p>';
+    +'主要差別：公保只用本俸計費；退撫提撥是本俸 × 2 × 15%，比勞退 6% 高，但公務員自己要付其中 35%；勞保投保薪資最高只到 45,800 元。勞保老年年金在下面「準備幾年還划算」一起估。</p>';
 
   // 勞工長期薪資
   $('ltSimpleBox').classList.toggle('hidden', $('ltStages').checked);
@@ -2451,7 +2451,7 @@ function renderCareer(o){
   var t='<table class="need"><thead><tr><th>幾歲開始準備</th><th class="n">當時月薪</th><th class="n">一年少賺</th><th class="n">最多做幾年</th><th class="n">每次要考上的機率</th></tr></thead><tbody>';
   cur.rows.forEach(function(r){ if(r.age>50) return;
     t+=tr([r.age+' 歲', fmt(r.wage), fmt(r.lost), r.years+' 年', r.p===null?'每次都考上也追不上':pc1(r.p)+'<br><small>'+M2+' 次內 '+pc1(r.any)+'</small>'], (r.p===null||r.p>cur.ref)?'over':''); });
-  t+='</tbody></table><div class="f">'+NM[ci.exam]+'（上面「幾歲考上」選的考試）。當時月薪＝'+num('evWork',22)+' 歲開始工作的人，到這個年齡今年的月薪（起薪照主計總處各年齡薪資中位數的比例換算）。一年少賺＝直接工作那一年的實領＋獎金，減掉準備期間的收入。最多做幾年＝第一次就考上，做到 '+R+' 歲。紅字是比你估的把握 '+pc1(cur.ref)+' 還高的年齡。</div>';
+  t+='</tbody></table><div class="f">'+NM[ci.exam]+'（上面「準備幾年還划算」選的考試）。當時月薪＝'+num('evWork',22)+' 歲開始工作的人，到這個年齡今年的月薪（起薪照主計總處各年齡薪資中位數的比例換算）。一年少賺＝直接工作那一年的實領＋獎金，減掉準備期間的收入。最多做幾年＝第一次就考上，做到 '+R+' 歲。紅字是比你估的把握 '+pc1(cur.ref)+' 還高的年齡。</div>';
   var raiseTxt = same ? '公務員調薪和勞工加薪都用每年 '+lm.growth+'%' : '公務員每年調薪 '+ci.raise+'%，勞工每年加薪 '+(lm.mode==='simple'?lm.growth+'%':'照你填的階段');
   $('critOut').innerHTML=hh+'<div class="tw" style="margin-top:8px">'+t+'</div>'
     +'<p class="note"><b>這張圖用的假設</b>（都可以在上面改）：'+num('evWork',22)+' 歲開始工作；勞工'+(lm.mode==='simple'?'起薪 '+nf(lm.w0)+' 元（預設是勞動部 114 年大學畢業初任 36,000 元），':'照你填的階段月薪，')+'獎金 '+lm.bonus+' 個月；'+raiseTxt
@@ -2651,8 +2651,8 @@ function renderTrain(o,c){
   var ex = {'g:薦6':'高','g:委3':'普','g:委1':'初'}[k];
   if(ex){
     var tc=trainCost(ex, ext(o,{deps:0}), 40, num('tlRet',2));
-    h+='<div class="sec">對「10 年後」和「幾歲考上」的影響</div>';
-    h+='<p class="plain">「10 年後與升官」的表從正式任用那個月開始算，受訓在它前面，所以表裡的數字不變。<br>「幾歲考上」預設也是考上當年就領 12 個月正式薪水。把受訓 '+tc.months+' 個月換進去，考上那年'+(tc.cash>=0?'現金少 '+fmt(tc.cash):'現金反而多 '+fmt(-tc.cash))+' 元（含年終依月數比例的差額），退休帳戶少存 '+fmt(tc.contrib)+' 元。和一輩子幾百萬的差距比，影響很小；想看實際差多少，可以在「幾歲考上划不划算」勾選「把受訓期間算進去」。</p>';
+    h+='<div class="sec">對「10 年後」和「準備幾年還划算」的影響</div>';
+    h+='<p class="plain">「10 年後與升官」的表從正式任用那個月開始算，受訓在它前面，所以表裡的數字不變。<br>「準備幾年還划算」預設也是考上當年就領 12 個月正式薪水。把受訓 '+tc.months+' 個月換進去，考上那年'+(tc.cash>=0?'現金少 '+fmt(tc.cash):'現金反而多 '+fmt(-tc.cash))+' 元（含年終依月數比例的差額），退休帳戶少存 '+fmt(tc.contrib)+' 元。和一輩子幾百萬的差距比，影響很小；想看實際差多少，可以在「準備幾年還划算」勾選「把受訓期間算進去」。</p>';
   }
   h+='<p class="note">來源：公務人員考試錄取人員訓練辦法第 26、27 條；'+T.src+'；銓敘部 102.7.23 部退三字第1023743222號令（受訓期間不繳退撫）；保訓會 108.9.6 公訓字第1080009752號函（專業加給比照所適用的表）。實際金額以分配機關人事單位為準。</p>';
   box.innerHTML=h;
@@ -3007,7 +3007,7 @@ function jobFigures(job, year){
 }
 </script>
 <script id="flowjs">
-window.FLOWCFG={"auto": "[data-h]:not(#moreBtn),[data-hp]", "subs": [["aTrain", "受訓期間領多少"], ["aAge", "幾歲考上划算・並排比 5 種"], ["aTen", "10 年後與升官"], ["aTax", "要繳多少所得稅"], ["aSelf", "自提退休金要不要"], ["aOther", "薪水以外的差別"]], "more": [["aMonth", "每月明細與一年怎麼算（甲等、乙等）"], ["aSoe", "國營事業：年終怎麼算、為什麼沒有十年後"], ["aAdv", "改職等、俸級、加給（主管、偏遠、眷屬）"], ["aSave", "存設定、分享、列印"], ["aSrc", "資料來源"]]
+window.FLOWCFG={"auto": "[data-h]:not(#moreBtn),[data-hp]", "subs": [["aTrain", "受訓期間領多少"], ["aAge", "準備幾年還划算・並排比 5 種"], ["aTen", "10 年後與升官"], ["aTax", "要繳多少所得稅"], ["aSelf", "自提退休金要不要"], ["aOther", "薪水以外的差別"]], "more": [["aMonth", "每月明細與一年怎麼算（甲等、乙等）"], ["aSoe", "國營事業：年終怎麼算、為什麼沒有十年後"], ["aAdv", "改職等、俸級、加給（主管、偏遠、眷屬）"], ["aSave", "存設定、分享、列印"], ["aSrc", "資料來源"]]
 ,onJob:function(job,y){
   var $=function(id){ return document.getElementById(id); };
   if(!this._chips){ this._chips=1;
@@ -3564,7 +3564,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     $('qtCmp').textContent='並排比勾選的（'+n+'／5）：逐年累計、幾歲考上划算 ›';
     var lm=laborModel(), S=Number($('qtAge').value)||22;
     $('qtNote').innerHTML='公職：'+(Q.year==='now'?'115 年現行':'116 年估算（加 4%，預算還在立法院審查）')+'、非主管、考績每 4 年 1 次乙等（甲等上限 75%）、個人專戶制（112.7.1 以後初任），不含地域加給、加班費；第 1 年年收＝月薪 × 12 ＋ 年終 1.5 個月 ＋ 考績獎金；第 10 年照每年考績晉一級、升職等照「'+routeName()+'」路線（考上後的升官速度可在上面改）'+careerInput(baseOpts()).raise+'%。'
-      +' 民間、國營：年收＝月薪 × 12 ＋ 年終 '+lm.bonus+' 個月（可在「幾歲考上划算」頁裡改）；統計裡已有全年總薪資的職業，直接用統計數字。'
+      +' 民間、國營：年收＝月薪 × 12 ＋ 年終 '+lm.bonus+' 個月（可在「準備幾年還划算」頁裡改）；統計裡已有全年總薪資的職業，直接用統計數字。'
       +' 民間第 10 年＝起薪每年加 '+lm.growth+'%（全體平均成長率；理工科、大型上市公司通常更快）。全體員工平均那幾列已含資深的人，不往後推。'+' <b>退休金</b>：用你填的年齡（'+S+' 歲），假設現在就開始做這份工作、一路做到 '+qR()+' 歲退休（上面可改）；帳戶＝退休時一次可領的總額；公務員＝個人專戶改月領＋公保養老年金，勞工＝勞退改月領＋勞保老年年金，帳戶都用同一個報酬率攤到 85 歲；表上換算成今天的錢（物價每年 1.6%），點開看未換算的金額。估算。'
 +' 國營：起薪用官方公告，之後的晉薪沒有公開，10 年後、退休、準備年限都用一般勞工的成長率估算（標「估」）；國營員工一樣是勞保＋勞退。'
 +' <b>你預計 N 年</b>：準備 N 年（沒收入）再考上，到退休的累計，比現在直接去上班多或少多少；要準備幾年你自己判斷。 <b>退休金 ≈ 今天的</b>：物價每年漲 1.6%（主計總處 107～114 年平均）往回換算。'
@@ -3734,7 +3734,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   }
   /* 首頁下方：深入頁入口（沿用原本的分頁） */
   function curName(){ try{ $('qtCur').textContent=window.BZFLOW?BZFLOW.label():'高考三級'; }catch(e){} }
-  var SUBS=[['aTrain','受訓期間領多少','考上後先受訓，這段領津貼'],['aAge','幾歲考上划算・並排比 5 種','逐年累計、幾歲開始準備就不划算'],['aTen','10 年後與升官','幾年到頂、升職等的速度'],
+  var SUBS=[['aTrain','受訓期間領多少','考上後先受訓，這段領津貼'],['aAge','準備幾年還划算・並排比 5 種','逐年累計、照你的年齡和月薪算到退休'],['aTen','10 年後與升官','幾年到頂、升職等的速度'],
             ['aTax','要繳多少所得稅','可設定扶養親屬'],['aSelf','自提退休金要不要','公務員、勞工都能多存'],['aOther','薪水以外的差別','穩定、假、福利、工作內容']];
   var SUBS2=[['aMonth','每月明細與一年怎麼算（甲等、乙等）'],['aSoe','國營事業：年終怎麼算、為什麼沒有十年後'],['aAdv','改職等、俸級、加給（主管、偏遠、眷屬）'],['aSave','存設定、分享、列印'],['aSrc','資料來源與調薪紀錄']];
   $('qtLinks').innerHTML=SUBS.filter(function(x){return $(x[0]);}).map(function(x){ return '<button type="button" data-qsub="'+x[0]+'">'+x[1]+'<small>'+x[2]+'</small></button>'; }).join('');
@@ -3930,6 +3930,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
             var rows=['full','part','work'].map(function(m){ var q=planCalc(pick, base, N, m); if(!q) return '';
               return '<tr'+(m===Q.pm?' class="on"':'')+'><td>'+({full:'全職準備',part:'兼職（月薪 '+fmtN(partPay())+'）',work:'帶職考試'}[m])+'</td><td>'+wan(q.gave)+'</td><td>'+beText(q)+'</td><td style="color:var('+(q.diff>=0?'--good':'--bad')+')">'+(q.diff>=0?'多 ':'少 ')+wan(Math.abs(q.diff))+'</td></tr>'; }).join('');
             return '<table class="smt"><thead><tr><th>準備方式</th><th>放棄的錢</th><th>幾歲回本</th><th>到 85 歲（今天的錢）</th></tr></thead><tbody>'+rows+'</tbody></table>'; })()
+        +'<br><small>沒有通用的年齡分界：同樣年紀，月薪、準備方式、升官速度不同，答案就不同。</small>'
         +(WZ.a.who==='vet'?'<br><small>已經準備的 '+(WZ.a.done||'')+' 年拿不回來，不算進去；上面只看「從今天起再準備」值不值得。超過「最多」那個年數還沒考上，就該認真想停損。</small>':'')
         +(WZ.a.who==='civ'?'<br><small>你現在的工作是用一般工作（勞保）的算法概略比較，公務員之間轉考的年資、俸級銜接沒有算進去。</small>':'')+'</p>'; }
     $('qtSum').innerHTML='<b>你的條件</b><div class="sc">'+chips.map(function(c){return '<span>'+c+'</span>';}).join('')+'</div>'+h
