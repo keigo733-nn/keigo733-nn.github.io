@@ -300,8 +300,11 @@
   </section>
   <script>
   (function(){ var f=document.getElementById('qtFrame');
+    function sendQt(){ try{ f.contentWindow.postMessage({qtData:{nurse:{hosp:(window.WAGE_DEF||{}).hospNurse, priv:(window.WAGE_DEF||{}).privNurse, ngo:(window.NGO||{}).sw, feeH:(window.FEE_DEF||{}).hospNurse, feeP:(window.FEE_DEF||{}).privNurse, mohw:window.MOHW_NIGHT?[MOHW_NIGHT.s,MOHW_NIGHT.l]:null}}}, location.origin); }catch(err){} }
+    addEventListener('load', function(){ setTimeout(sendQt, 300); });
     addEventListener('message',function(e){ if(e.origin!==location.origin || !e.data) return;
       if(e.data.qtH){ f.style.height=e.data.qtH+'px'; }
+      if(e.data.qtReady){ sendQt(); }
       if(e.data.qtTop){ var y=f.getBoundingClientRect().top+window.scrollY-8; window.scrollTo({top:y, behavior:'smooth'}); } });
   })();
   </script>

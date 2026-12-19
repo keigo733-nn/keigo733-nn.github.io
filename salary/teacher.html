@@ -302,8 +302,11 @@
   </section>
   <script>
   (function(){ var f=document.getElementById('qtFrame');
+    function sendQt(){ try{ f.contentWindow.postMessage({qtData:{tpay:window.TPAY||null, tutor:window.TUTOR||null}}, location.origin); }catch(err){} }
+    addEventListener('load', function(){ setTimeout(sendQt, 300); });
     addEventListener('message',function(e){ if(e.origin!==location.origin || !e.data) return;
       if(e.data.qtH){ f.style.height=e.data.qtH+'px'; }
+      if(e.data.qtReady){ sendQt(); }
       if(e.data.qtTop){ var y=f.getBoundingClientRect().top+window.scrollY-8; window.scrollTo({top:y, behavior:'smooth'}); } });
   })();
   </script>

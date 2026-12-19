@@ -503,6 +503,9 @@
   body.qembed #qt .qhome{display:none!important}
   body.qembed.qshot #qtShotBar{position:static!important;justify-content:flex-end;margin:0 0 8px}
   body.qembed #qtImgBox{position:absolute;align-items:flex-start;min-height:100%}
+  #qt .vt-teacher, #qt .vt-nurse{display:none}
+  html.qv-teacher #qt .vt-teacher, html.qv-nurse #qt .vt-nurse{display:flex}
+  #qt .qfb{font-size:.78rem;color:var(--muted);margin:6px 0 0}
   #qtShotFoot,#qtShotBar{display:none}
   body.qshot #qtShotBar{display:flex;gap:8px;position:fixed;right:12px;bottom:12px;z-index:99}
   body.qshot #qtShotBar button{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
@@ -551,6 +554,9 @@
       <div class="qin"><span>民間加薪</span><div class="qseg" id="qtLab"><button type="button" data-l="age" class="on">照年齡（建議）</button><button type="button" data-l="flat">每年固定</button></div></div>
       <label class="qin">公職每年調薪<select id="qtRaise"><option value="same">跟民間一樣</option><option value="1">1%（過去 25 年平均）</option></select></label>
       <label class="qin">民間失業<select id="qtUnemp"><option value="0">不算</option><option value="3">每 10 年 3 個月</option><option value="6">每 10 年 6 個月</option><option value="12">每 10 年 1 年</option></select></label>
+      <div class="qin"><span>所得稅</span><div class="qseg" id="qtTax"><button type="button" data-x="on" class="on">扣（單身）</button><button type="button" data-x="off">不扣</button></div></div>
+      <div class="qin vt-teacher"><span>導師費</span><div class="qseg" id="qtTutor"><button type="button" data-t="on" class="on">算</button><button type="button" data-t="off">不算</button></div></div>
+      <div class="qin vt-nurse"><span>護理師夜班費</span><div class="qseg" id="qtNight"><button type="button" data-n="on" class="on">算（輪三班）</button><button type="button" data-n="off">不算</button></div></div>
       <label class="qin">分發外地多付房租／月<input type="number" id="qtRent" inputmode="numeric" step="1000" min="0" placeholder="例如 8000"></label>
       <label class="qin">外地幾年<input type="number" id="qtRentY" class="s" inputmode="numeric" min="1" max="20" placeholder="3"></label>
     </div></div>
@@ -574,6 +580,7 @@
     <button type="button" class="pri" id="qtCmp" disabled>並排比勾選的（0／5）：逐年累計、幾歲考上划算 ›</button>
   </div>
   <p class="qnote" id="qtNote"></p>
+  <p class="qfb">數字有誤、或你是現職的公務員、老師、軍人、護理師，覺得哪裡跟實際不一樣？<a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">到 Yellow🚶思考路徑 頻道留言告訴我</a>。</p>
   <div id="qtShotFoot"><b>Yellow🚶思考路徑</b>　公職薪資一張表比完　keigo733-nn.github.io/salary<div id="qtShotLine"></div><div>累計＝每年實領＋退休帳戶＋65～85 歲年金，換算成今天的錢；公職考績每 4 年 1 次乙等。算法與資料來源見網站。</div></div>
   <div id="qtShotBar" data-html2canvas-ignore="true"><button type="button" id="qtShotDl">⬇ 下載圖片</button><button type="button" id="qtShotExit">✕ 離開</button></div>
   <div id="qtImgBox" hidden data-html2canvas-ignore="true"><div class="ib"><p>手機請<b>長按圖片</b>選「儲存影像」；電腦已自動下載。</p><img id="qtImg" alt="薪資比較表圖片"><button type="button" id="qtImgClose">關閉</button></div></div>
@@ -815,7 +822,7 @@
     </div>
     <div class="row">
       <div><label for="evP">你覺得自己每次考上的把握（%）</label><input type="number" id="evP" value="30" step="1" min="0" max="100"></div>
-      <div><label for="evMerit">考上後考績</label><select id="evMerit"><option value="A">每年甲等</option><option value="AB">一年甲等、一年乙等輪流</option><option value="B">每年乙等</option></select></div>
+      <div><label for="evMerit">考上後考績</label><select id="evMerit"><option value="A3B1" selected>每 4 年 1 次乙等（甲等上限 75%，建議）</option><option value="A">每年甲等</option><option value="AB">一年甲等、一年乙等輪流</option><option value="B">每年乙等</option></select></div>
     </div>
     <label class="check" style="display:none"><input type="checkbox" id="evOfficial"></label>
     <label for="evMode">準備期間怎麼過</label>
@@ -1665,18 +1672,19 @@ function civilCareer(c){
   var r0=yearRate(o), rows=[], acc=0, cum=0, topAge=null, bases=[], cumGross=0;
   var ps={grade:grade, yig:0, crossed:false}, pr={every:fixL?0:Number(c.promoEvery)||0, cap:c.cap||ex.cap, cross5:c.exam==='初'?D.promo.cross5Edu:D.promo.cross5, cross9:D.promo.cross9};
   var cf=Number(c.chiefAt)||0, chiefOn=function(t){ return cf>0 && t+1>=cf; };
-  var trY=(sp&&sp.train)?sp.train.y:0, trN=0;
-  var pcAt=function(i,LL){ return (sp&&sp.proSlope)?{proCustom:String(Math.round(Number(sp.proCustom)*(1+sp.proSlope*i/(LL.length-1))))}:{}; };
+  var trY=(sp&&sp.train)?sp.train.y:0, trN=0, nxt=(sp&&sp.next)?sp.next:null, curL=fixL, curPro=sp?sp.proCustom:null;
+  var pcAt=function(i,LL){ return (sp&&sp.proSlope)?{proCustom:String(Math.round(Number(sp.proCustom)*(1+sp.proSlope*i/(LL.length-1))))}:(nxt?{proCustom:String(curPro)}:{}); };
   for(var age=c.startAge, t=0; age<c.retireAge; age++, t++){
     if(t<trY){ var tg=sp.train.m, tn=sp.train.net||Math.round(tg*0.95); cum+=tn*12; cumGross+=tg*12; trN++;
       rows.push({age:age, grade:grade, step:'（司法官學院受訓）', point:0, gross:tg, net:tn, annual:tn*12, annualGross:tg*12, cum:cum, acc:acc, train:1}); continue; }
-    var L=fixL?sp.L:ladder(grade), top=(idx===L.length-1);
+    if(nxt && t>=nxt.y && curL!==nxt.L){ var cp=curL[idx], kk=0; while(kk<nxt.L.length-1 && nxt.L[kk]<cp) kk++; curL=nxt.L; idx=kk; curPro=nxt.proCustom; }
+    var L=fixL?curL:ladder(grade), top=(idx===L.length-1);
     if(top && topAge===null && grade===g0) topAge=age;
     var rr=(1+r0)*Math.pow(g,t)-1;
     var cc=calc(ext(o,ext({grade:grade, point:L[idx], rOverride:rr, topStep:top, chief:chiefOn(t)},pcAt(idx,L))));
     // 次年俸級（考績晉一級；可能升職等，規則見 promoStep）
     var nx;
-    if(fixL) nx={grade:grade, idx:Math.min(idx+1,L.length-1)};
+    if(fixL) nx={grade:grade, idx:Math.min(idx+1,L.length-1)};   // 固定俸表：L 是這一年用的（可能已升到下一級）
     else if(c.route){ var RT=(ROUTES[g0]||{})[c.route]||[], tg=grade; RT.forEach(function(x){ if(t+1>=x[1] && GRADES.indexOf(x[0])>GRADES.indexOf(tg)) tg=x[0]; });
       var n1=Math.min(idx+1,L.length-1);
       if(tg!==grade){ var NL=ladder(tg), cur=L[n1], k=0; while(k<NL.length-1 && NL[k]<cur) k++; nx={grade:tg, idx:k}; } else nx={grade:grade, idx:n1}; }
@@ -1721,6 +1729,18 @@ function teachCareer(edu, c){
 
 /* ===== 效益評估：準備考試 vs 直接工作（期望值） =====
    e = {exam, prepAge, retireAge, tries(M), p, prepIncome(月), prepCost(年), ret, raise, promoEvery, merit, o, labor(m)} */
+/* ===== 全站共用：換算成今天的錢（物價每年 1.6%，主計總處 107～114 年平均）、所得稅（單身、無扶養，115 年級距） ===== */
+var PV_INF=0.016, PV_PAYY=20;
+function pvf(i){ return Math.pow(1+PV_INF, i); }
+function taxYear(annual, i){ if(window.QT_TAX===false || !(annual>0)) return 0; var real=annual/pvf(i); try{ var tc=taxCalc({sal1:real}); return Math.max(0, (tc.pick&&tc.pick.tax)||0)*pvf(i); }catch(e){ return 0; } }
+/* 一條路逐年（第 i 年＝S+i 歲）的實領 → 扣稅後換成今天的錢；acc 退休時帳戶、mon 65 歲起每月年金（領到 85 歲） */
+function pvPath(path, S, R, acc, mon, notax){
+  var pv=0, cum=[];
+  for(var i=0;i<path.length;i++){ var v=path[i]||0; if(!notax) v-=taxYear(v,i); pv+=v/pvf(i); cum.push(pv); }
+  pv+=(acc||0)/pvf(R-S); var end=pv;
+  for(var k=0;k<PV_PAYY;k++) pv+=(mon||0)*12/pvf(Math.max(65,R)-S+k);
+  return {pv:pv, cum:cum, end:end};
+}
 function evaluate(e){
   var p=Math.min(Math.max(Number(e.p)||0,0),1), M=Math.max(1,Math.min(10,Math.round(Number(e.tries)||1)));
   var R=e.retireAge, S=e.prepAge;
@@ -1736,30 +1756,32 @@ function evaluate(e){
   for(var k=1;k<=M+1;k++){
     var pass = k<=M, prob = pass ? q*p : q;  // 第 k 次考上；k=M+1 代表都沒上
     var years = pass ? k : M;
-    var startAge = S+years, total = prepNet*years, path=[];
+    var startAge = S+years, total = 0, path=[], acc=0, mon=0;
     for(var a=S;a<Math.min(startAge,R);a++) path.push(prepNet);
     if(startAge<R){
       var car = pass ? civilCareer({exam:e.exam, spec:e.spec, startAge:startAge, retireAge:R, ret:e.ret, raise:e.raise, promoEvery:e.promoEvery, route:e.route, merit:e.merit, o:e.o, cap:e.cap, chiefAt:e.chiefAt})
                      : laborCareer(LM, startAge, R, e.ret);
       car.rows.forEach(function(x){ path.push(x.annual); });
-      total += car.cum + car.acc;
-      if(pass && e.train){ var tc=trainCost(e.exam, e.o, R-startAge, e.ret); total -= tc.total; path[years] -= tc.cash; }
+      acc=car.acc; mon=pass?(car.gb?car.gb.v:0):(car.liPension?car.liPension.v:0);
+      if(pass && e.train){ var tc=trainCost(e.exam, e.o, R-startAge, e.ret); path[years] -= tc.cash; acc -= (tc.total-tc.cash); }
     }
-    branches.push({k:k, pass:pass, prob:prob, startAge:startAge, total:total, path:path});
+    var pp=pvPath(path, S, R, acc, mon); total=pp.pv;
+    branches.push({k:k, pass:pass, prob:prob, startAge:startAge, total:total, path:path, cum:pp.cum});
     ev += prob*total;
     if(pass) q*=(1-p);
   }
   // 逐年累計（期望值）與直接工作比，找回本年齡
-  var n=R-S, cumE=0, cumB=0, even=null, prev=null;
+  var Bp=pvPath(B.rows.map(function(x){return x.annual;}), S, R, B.acc, B.liPension?B.liPension.v:0);
+  var n=R-S, even=null, prev=null;
   for(var i=0;i<n;i++){
-    var ye=0; branches.forEach(function(b){ ye+=b.prob*(b.path[i]||0); });
-    cumE+=ye; cumB+=(B.rows[i]?B.rows[i].annual:0);
+    var cumE=0; branches.forEach(function(b){ cumE+=b.prob*(b.cum[Math.min(i,b.cum.length-1)]||0); });
+    var cumB=Bp.cum[i]||0;
     var d=cumE-cumB;
     if(prev!==null && prev<0 && d>=0 && even===null) even=S+i;
     prev=d;
   }
   var passAny = 1-Math.pow(1-p,M);
-  return {ev:rnd(ev), direct:B.total, diff:rnd(ev-B.total), passAny:passAny, branches:branches, breakEvenAge:even,
+  return {ev:rnd(ev), direct:rnd(Bp.pv), diff:rnd(ev-Bp.pv), passAny:passAny, branches:branches, breakEvenAge:even,
     directCum:B.cum, directAcc:B.acc, prepNet:prepNet, wage:laborWageAt(LM,1+off), lost:(B.rows[0]?B.rows[0].annual:0)-prepNet};
 }
 /* 打平要的上榜機率：每次上榜機率至少多少，準備考試的期望累計才不比直接工作少。
@@ -2334,12 +2356,12 @@ function renderCareer(o){
     if(c.kind==='civ') r.s=(++civN); else r.s=(++labN);
     if(c.type==='exam'){
       if(c.ex===ci.exam){ r.A=A; r.AB=ABq; r.B=Bq; }
-      else { r.A=civilCareer(ext(ci,{exam:c.ex, startAge:age, merit:'A'})); r.AB=civilCareer(ext(ci,{exam:c.ex, startAge:age, merit:'AB'})); r.B=civilCareer(ext(ci,{exam:c.ex, startAge:age, merit:'B'})); }
+      else { r.Q=civilCareer(ext(ci,{exam:c.ex, startAge:age, merit:'A3B1'})); r.A=civilCareer(ext(ci,{exam:c.ex, startAge:age, merit:'A'})); r.AB=civilCareer(ext(ci,{exam:c.ex, startAge:age, merit:'AB'})); r.B=civilCareer(ext(ci,{exam:c.ex, startAge:age, merit:'B'})); }
       r.total=r.A.total; }
     else if(c.type==='spec'){
       if(c.spec.missing) r.na='專業加給官方未公開，算不出來';
       else { var cs=ext(ci,{exam:c.spec.exam, spec:c.spec, startAge:age});
-        r.A=civilCareer(ext(cs,{merit:'A'})); r.AB=civilCareer(ext(cs,{merit:'AB'})); r.B=civilCareer(ext(cs,{merit:'B'})); r.total=r.A.total; } }
+        r.Q=civilCareer(ext(cs,{merit:'A3B1'})); r.A=civilCareer(ext(cs,{merit:'A'})); r.AB=civilCareer(ext(cs,{merit:'AB'})); r.B=civilCareer(ext(cs,{merit:'B'})); r.total=r.A.total; } }
     else if(c.type==='teach'){ var ct=ext(ci,{startAge:age});
       r.A=teachCareer(c.edu, ext(ct,{merit:'A'})); r.AB=teachCareer(c.edu, ext(ct,{merit:'AB'})); r.B=teachCareer(c.edu, ext(ct,{merit:'B'})); r.total=r.A.total; }
     else if(c.type==='mil'){ r.M=calcMil(c.rank, r0, ci.o.year); }
@@ -2372,7 +2394,11 @@ function renderCareer(o){
   t+=row('退休帳戶改成月領（估，領到 85 歲）', function(r){ return r.A ? fmt(r.A.accMonthly)+'<small>個人專戶</small>' : r.M ? {v:'—', na:1} : fmt(annuityMonthly(r.L.acc, ci.ret))+'<small>勞退</small>'; });
   t+=row('65 歲以後每月合計（估）', function(r){ if(r.M) return {v:'—', na:1};
     return r.A ? fmt((r.A.gb?r.A.gb.v:0)+r.A.accMonthly) : fmt((r.L.liPension?r.L.liPension.v:0)+annuityMonthly(r.L.acc, ci.ret)); }, 'tot');
-  t+=row('合計：累計實領＋退休帳戶（公務員用每年甲等）', function(r){ return r.total!==undefined ? fmt(r.total) : {v:'—', na:1}; }, 'tot');
+  t+=row('合計：累計實領＋退休帳戶（公務員用每年甲等，未換算）', function(r){ return r.total!==undefined ? fmt(r.total) : {v:'—', na:1}; });
+  t+=row('到 85 歲：稅後實領＋退休帳戶＋年金（公務員每 4 年 1 次乙等，<b>換算成今天的錢</b>）', function(r){
+    if(r.M || r.total===undefined) return {v:'—', na:1};
+    var src = r.A ? (r.Q||r.A) : r.L, mon = r.A ? ((src.gb&&src.gb.v)||((src.gb&&src.gb.hi)?rnd(src.gb.avg*Math.min(src.years,40)*0.013):0)) : (r.L.liPension?r.L.liPension.v:0);
+    return fmt(pvPath(src.rows.map(function(x){return x.annual;}), age, R, src.acc, mon).pv); }, 'tot');
   if(res.length>1 && base!==null) t+=row(bi===0?'跟第 1 欄比':'跟第 '+(bi+1)+' 欄比', function(r){ if(r===res[bi]) return {v:'基準', na:1}; if(r.total===undefined) return {v:'—', na:1}; var d=r.total-base;
     return {v:(d>0?'多 ':d<0?'少 ':'')+fmt(Math.abs(d)), cls:d>0?'up':d<0?'dn':''}; }, 'dif');
   t+='</tbody></table>';
@@ -2402,7 +2428,7 @@ function renderCareer(o){
   var t='<table><thead><tr><th>年齡</th><th class="n">公務員職等俸級</th><th class="n">公務員月實領</th><th class="n">勞工月薪</th><th class="n">累計差（甲）</th></tr></thead><tbody>';
   A.rows.forEach(function(r,i){ if(i%5!==0 && i!==A.rows.length-1) return; var l=Lc.rows[i];
     t+=tr([r.age+' 歲', r.grade+r.step+(r.chief?'<br><small>主管</small>':''), fmt(r.net), fmt(l.wage), fmt(r.cum+r.acc-(l.cum+l.acc))]); });
-  t+='</tbody></table><div class="f">累計差 = 公務員（累計實領＋個人專戶）− 勞工（累計實領＋勞退帳戶），都是名目金額。</div>';
+  t+='</tbody></table><div class="f">累計差 = 公務員（累計實領＋個人專戶）− 勞工（累計實領＋勞退帳戶），都是名目金額（未換算成今天的錢、未扣稅）；換算後的比較看上面表格最後一列。</div>';
   h+='<div class="sec">每 5 年看一次：'+ex.name+' vs 上面設定的勞工</div>';
   $('tlOut').innerHTML=h+'<div class="tw">'+t+'</div>';
   drawColPick(ci, lm);
@@ -2418,15 +2444,15 @@ function renderCareer(o){
   var modeName={full:'全職準備，沒有收入', pt:'邊打工邊準備，每月 '+nf(e.prepIncome)+' 元（時薪 '+nf(num('evHourly',0))+' × 每週 '+nf(num('evHours',0))+' 小時）', custom:'每月收入 '+nf(e.prepIncome)+' 元'}[$('evMode').value];
   v+=kv('準備期間', modeName);
   v+=kv('考 '+M+' 次內上榜的機率', (ev.passAny*100).toFixed(1)+'%','','1 − (1 − '+(e.p*100).toFixed(2)+'%)<sup>'+M+'</sup>');
-  v+=kv('準備考試：期望累計（實領＋退休帳戶）', fmt(ev.ev),'total');
-  v+=kv('直接工作：累計（實領＋勞退帳戶）', fmt(ev.direct),'total');
+  v+=kv('準備考試：期望累計（稅後實領＋退休帳戶＋年金，今天的錢）', fmt(ev.ev),'total');
+  v+=kv('直接工作：累計（稅後實領＋勞退＋勞保年金，今天的錢）', fmt(ev.direct),'total');
   v+=kv('期望差額', fmt(ev.diff),'total');
   v+=kv('期望累計實領（不含退休帳戶）追上直接工作的年齡', ev.breakEvenAge!==null ? ev.breakEvenAge+' 歲' : (ev.diff>=0?'一開始就沒落後':'退休前追不上'));
   var bt='<table><thead><tr><th>情況</th><th class="n">機率</th><th class="n">開始工作</th><th class="n">累計</th></tr></thead><tbody>';
   ev.branches.forEach(function(b){ bt+=tr([b.pass?'第 '+b.k+' 次考上':M+' 次都沒上，改去工作', (b.prob*100).toFixed(1)+'%', b.startAge+' 歲', fmt(b.total)]); });
   bt+='</tbody></table>';
   v+='<div class="tw" style="margin-top:8px">'+bt+'</div>';
-  v+='<p class="note">期望值 = 每種情況的累計 × 機率再加總。準備期間每年淨收入 = 月收入 × 12 − 一年補習與其他花費。都是名目金額，沒有扣所得稅，沒有算退休後領的年金。</p>';
+  v+='<p class="note">期望值 = 每種情況的累計 × 機率再加總。準備期間每年淨收入 = 月收入 × 12 − 一年補習與其他花費。已扣所得稅（單身、無扶養），含 65～85 歲的公保／勞保年金，全部換算成今天的錢（物價每年 1.6%）。</p>';
   $('evOut').innerHTML=v;
 
   // 幾歲以後不划算：每個開始準備的年齡，算「每次至少要多少上榜機率」才打平
@@ -2456,9 +2482,9 @@ function renderCareer(o){
   $('critOut').innerHTML=hh+'<div class="tw" style="margin-top:8px">'+t+'</div>'
     +'<p class="note"><b>這張圖用的假設</b>（都可以在上面改）：'+num('evWork',22)+' 歲開始工作；勞工'+(lm.mode==='simple'?'起薪 '+nf(lm.w0)+' 元（預設是勞動部 114 年大學畢業初任 36,000 元），':'照你填的階段月薪，')+'獎金 '+lm.bonus+' 個月；'+raiseTxt
     +'（勞工 2.65% 是主計總處經常性薪資 110～114 年平均）'+(grow&&lm.mode==='simple'?'，再照主計總處 114 年各年齡薪資中位數的比例隨年齡成長（未滿 25 歲 45.8 萬到 40～49 歲 66.0 萬，45 歲以後不再成長）':'')
-    +'；公務員從本俸一級起敘、每年晉一級、考績'+({A:'每年甲等',AB:'一甲一乙輪流',B:'每年乙等'}[e.merit])+(ea.route?'、升職等照「'+ROUTE_NAME[ea.route]+'」路線':'')+(ea.promoEvery?'、每 '+ea.promoEvery+' 年升一個職等（'+(ci.cap?'最高到'+GRADE_NAME[ci.cap]:'升到同官等最高：初考、普考到委任第五職等，高考到薦任第九職等')+'）':'、不升職等')
+    +'；公務員從本俸一級起敘、每年晉一級、考績'+({A:'每年甲等',AB:'一甲一乙輪流',B:'每年乙等',A3B1:'每 4 年 1 次乙等'}[e.merit])+(ea.route?'、升職等照「'+ROUTE_NAME[ea.route]+'」路線':'')+(ea.promoEvery?'、每 '+ea.promoEvery+' 年升一個職等（'+(ci.cap?'最高到'+GRADE_NAME[ci.cap]:'升到同官等最高：初考、普考到委任第五職等，高考到薦任第九職等')+'）':'、不升職等')
     +'；準備期間'+{full:'全職、沒有收入',pt:'邊打工，每月 '+nf(e.prepIncome)+' 元',custom:'每月收入 '+nf(e.prepIncome)+' 元'}[$('evMode').value]+(e.prepCost?'、一年花 '+nf(e.prepCost)+' 元':'')+'；最多考 '+M2+' 次（每年一次）；工作到 '+R+' 歲。'
-    +'比的是到退休的累計實領＋退休帳戶（名目金額），沒有扣所得稅，也沒有算公保、勞保年金。'
+    +'比的是累計實領（已扣所得稅，單身、無扶養）＋退休帳戶＋65～85 歲的公保／勞保年金，全部換算成今天的錢（物價每年 1.6%），跟首頁一張表同一套算法。'
     +'<br>影響最大的是兩件事：一是要不要算升遷和年資加薪（上面可以切換），二是兩邊加薪的幅度，公務員調薪低於勞工加薪越多，不划算的年齡就越早。對照曲線，看你那一歲要多少把握，再問自己有沒有。</p>';
 }
 
@@ -3294,12 +3320,16 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   }
   /* ===== 版本：?v=teacher｜nurse（同一套算法，換列和問題）；&embed=1 只顯示這張卡，給各頁嵌入 ===== */
   var QSP=new URLSearchParams(location.search), QV=QSP.get('v')||'main', EMBED=QSP.get('embed')==='1';
-  var NURSE_LABS=[{k:'n_ntuh',n:'醫院護理師（臺大院聘）',m:50900,src:'臺大醫院護理部 115 年 1 月公布：院聘護理師每月約 50,900 元（不含夜班費）。'},
-    {k:'n_priv',n:'私立醫院護理師',m:42000,src:'外部調查的中位數（護理師頁同一份資料），不含夜班費。'},
+  /* 夜班費：輪三班估每月小夜 6、大夜 6 班；臺大院聘 600／840，私立醫院 0／700（護理師頁 FEE_DEF）；另衛福部三班護理獎勵小夜 400、大夜 600 */
+  var NIGHT={n:[6,6], ntuh:[600,840], priv:[0,700], mohw:[400,600]};
+  function nightOf(k){ if(Q.night===false) return 0; var f=k==='n_ntuh'?NIGHT.ntuh:k==='n_priv'?NIGHT.priv:null; if(!f) return 0;
+    return NIGHT.n[0]*(f[0]+NIGHT.mohw[0])+NIGHT.n[1]*(f[1]+NIGHT.mohw[1]); }
+  var NURSE_LABS=[{k:'n_ntuh',n:'醫院護理師（臺大院聘）',m:50900,src:'臺大醫院護理部 115 年 1 月公布：院聘護理師每月約 50,900 元，另有夜班費。'},
+    {k:'n_priv',n:'私立醫院護理師',m:42000,src:'外部調查的中位數（護理師頁同一份資料），另有夜班費。'},
     {k:'s_ngo',n:'民間機構社工',m:38898,src:'衛福部補助民間單位社會工作人員薪資，114 年起起薪 38,898 元。'}];
   var VIEWS={
     main:{title:'一張表比完：考上公職，到底領多少？'},
-    teacher:{title:'一張表比完：當老師，到底領多少？', main:['t:b','t:m','t:d','高','普'], more:[], soe:false, short:'教師'},
+    teacher:{title:'一張表比完：當老師，到底領多少？', main:['t:b','t:m','t:d','高','普'], more:[], soe:false, short:'教師', subT:1},
     military:{title:'一張表比完：當志願役軍人，到底領多少？', main:['m:o','m:n','m:s','高','普'], more:[], soe:false, short:'志願役軍人'},
     nurse:{title:'一張表比完：護理師、社工師，到底領多少？', main:['nu','sw','高','普'], more:[], soe:false, extra:NURSE_LABS, short:'護理師、社工師'}
   };
@@ -3329,7 +3359,9 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   function civSpec(key){
     if(/^m:[sno]$/.test(key)){ var tk=key.slice(2); return {exam:'高', mil:tk, spec:null, name:MIL_NAME[tk], sub:tk==='s'?'志願役加給 15,000，上兵後轉士官':tk==='n'?'志願役加給 15,000':'志願役加給 15,000，需軍校或專業軍官班', grade:null}; }
     if(/^t:[bmd]$/.test(key)){ var e=key.slice(2); return {exam:'高', teach:e, spec:null, name:'公立中小學教師（'+TEDU[e].name+'）', sub:'薪級 '+TEDU[e].start+' 起，正式教師、不兼導師', grade:null}; }
-    if(key==='nu') return {exam:'高', spec:{grade:'薦6', i0:0, pro:'custom', proCustom:String(P242_3), duty:0, extra:0, exam:'高', L:MED3.b.concat(MED3.m), med:1}, name:'公職護理師', sub:'師（三）級本俸一級，醫事人員俸表', grade:'薦6'};
+    if(key==='nu'){ var rtN=(/^r:/.test($('tlPromo').value)?$('tlPromo').value.slice(2):'mid'), yN={slow:0,mid:8,fast:6}[rtN];
+      return {exam:'高', spec:{grade:'薦6', i0:0, pro:'custom', proCustom:String(P242_3), duty:0, extra:0, exam:'高', L:MED3.b.concat(MED3.m), med:1,
+        next:yN?{y:yN, L:MED2L, proCustom:'35350'}:null}, name:'公職護理師', sub:'師（三）級本俸一級'+(yN?'，第 '+yN+' 年升師（二）級':''), grade:'薦6'}; }
     if(key==='sw') return {exam:'高', spec:{grade:'薦6', i0:0, pro:'t2', proCustom:'', duty:0, extra:0, exam:'高'}, name:'公職社工師', sub:'高考三級，薦任第六職等本俸一級', grade:'薦6'};
     if(key==='jud') return {exam:'高', jud:true, spec:judSpec(Q.cust.jud), name:'司法官（法官、檢察官）', sub:'受訓 2 年後，候補第 24 級（385 點）', grade:'簡14', estPro:!Q.cust.jud};
     if(key==='初'||key==='普'||key==='高') return {exam:key, spec:null, name:EXAM[key].name, sub:GRADE_NAME[EXAM[key].grade]+'本俸一級', grade:EXAM[key].grade};
@@ -3340,6 +3372,8 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     var cv=Q.cust[k]; if(P.pro==='custom'){ var dv=cv||EST_PRO[k]; s.proCustom=dv?String(dv):''; s.missing=!(dv>0); s.est=!cv&&!!EST_PRO[k]; }
     return {exam:s.exam, spec:s, preset:k, name:hpName(k), sub:GRADE_NAME[s.grade]+stepName(s.grade,s.i0).replace(/(\d+)/,function(m){return CN[m-1];}), grade:s.grade, missing:s.missing};
   }
+  var TUTOR_FEE=4000;
+  var MED2L=[445,460,475,490,505,520,535,550,590,610,630,650,670,690,710];   /* 師（二）級（護理師頁 MED）；專業加給表（二十四）之二 師二 35,350 */   /* 導師費每月 4,000（教師頁同一份資料） */
   function teachMon(c){ var gp=rnd(rnd(c.base*0.1633)*0.35), pf=rnd(c.pensionTotal*0.35); return {gp:gp, pf:pf, nhi:c.gross-gp-pf-c.net}; }
   function civRow(key){
     var cs=civSpec(key); if(!cs) return null;
@@ -3347,8 +3381,9 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
       return {key:key, kind:'civ', name:cs.name, sub:cs.sub, cs:cs, c:m0, oo:{}, month:m0.gross, net:m0.net, y1:r0m.annualGross, y10:mc.rows[9]?mc.rows[9].annualGross:null, r10:mc.rows[9]}; }
     if(cs.teach){ var o0=baseOpts(), ci0=CI(o0), L0=tLadder(cs.teach), c0=calcTeach(L0[0], yearRate(o0), o0.year);
       var tc=teachCareer(cs.teach, ext(ci0,{startAge:30, retireAge:41, o:o0}));
-      return {key:key, kind:'civ', name:cs.name, sub:cs.sub, cs:cs, c:c0, oo:{}, month:c0.gross, net:c0.net,
-        y1:c0.gross*12+c0.yearEnd+(tc.rows[1]?tc.rows[1].gross:c0.gross), y10:tc.rows[9]?tc.rows[9].gross*14.5:null, r10:tc.rows[9]}; }
+      var tf=Q.tutor!==false?TUTOR_FEE:0;
+      return {key:key, kind:'civ', name:cs.name, sub:cs.sub+(tf?'，含導師費':''), cs:cs, c:c0, oo:{}, month:c0.gross+tf, net:c0.net+tf, tutor:tf,
+        y1:c0.gross*12+c0.yearEnd+(tc.rows[1]?tc.rows[1].gross:c0.gross)+tf*12, y10:tc.rows[9]?tc.rows[9].gross*14.5+tf*12:null, r10:tc.rows[9]}; }
     var o=baseOpts(), sp=cs.spec, L=sp?(sp.L||ladder(sp.grade)):ladder(cs.grade);
     var oo=sp?ext(o,{grade:sp.grade, point:L[sp.i0], pro:sp.pro, proCustom:sp.proCustom, proExtra:sp.extra, duty:sp.duty})
              :ext(o,{grade:cs.grade, point:L[0], pro:'t2', proCustom:'', proExtra:0, duty:0});
@@ -3395,13 +3430,15 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     return m; }
   function soeLM(w, a0){ var m=ext(laborModel(),{mode:'simple', w0:w, offset:0}); if(labMode()==='age'){ m.prof=D.ageProf; m.age0=a0; m.profBase=a0; } return m; }
   function qR(){ var v=Math.round(Number($('qtRet').value)); return (v>=50 && v<=65)?v:65; }
+  /* 軍人版：退伍年齡由階級與服役年限決定；qR 是退伍後二度就業做到的年齡 */
   function CI(o){ var c=ext(careerInput(o),{retireAge:qR()}); if(Q.same!==false) c.raise=laborModel().growth; return c; }
   /* ===== 兩條路逐年比：A 直接上班；B 準備 N 年再考上。含退休帳戶、65～85 歲的公保／勞保年金 ===== */
   var PAYY=function(){ return (D.gbPension&&D.gbPension.payYears)||20; };
   function pathOf(S,R,parts,costPerYr,N){
-    var ann={}, acc=0, mon=0;
-    for(var a=S;a<R;a++) ann[a]=0;
-    parts.forEach(function(p){ if(!p) return; (p.rows||[]).forEach(function(rw){ if(ann[rw.age]!==undefined) ann[rw.age]+=rw.annual; }); acc+=p.acc||0; mon+=p.mon||0; });
+    var ann={}, txb={}, acc=0, mon=0;
+    for(var a=S;a<R;a++){ ann[a]=0; txb[a]=0; }
+    parts.forEach(function(p){ if(!p) return; (p.rows||[]).forEach(function(rw){ if(ann[rw.age]!==undefined){ ann[rw.age]+=rw.annual; if(!rw.pen && rw.annual>0) txb[rw.age]+=rw.annual; } }); acc+=p.acc||0; mon+=p.mon||0; });
+    for(a=S;a<R;a++) ann[a]-=taxYear(txb[a], a-S);
     for(var k=0;k<N;k++) if(ann[S+k]!==undefined) ann[S+k]-=costPerYr;
     var cum={}, c=0, pv=0, f=function(a){ return Math.pow(1+INF,a-S); };
     for(a=S;a<R;a++){ c+=ann[a]; pv+=ann[a]/f(a); cum[a]=pv; }
@@ -3430,12 +3467,13 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   function jobPart(r,a0,R,ci,o){
     if(r.cs && r.cs.mil){ var mc=memo('MC|'+r.key+'|'+a0+'|'+R+'|'+ci.raise+'|'+Q.year+'|'+$('tlPromo').value,function(){ return milCareer(r.cs.mil,a0,R,ci,o); });
       var rows=mc.rows.slice(), mon=0, acc=mc.lump;
-      if(mc.pen){ for(var a=mc.exit;a<R;a++) rows.push({age:a, annual:mc.pen*12}); mon=mc.pen; }
+      if(mc.pen){ for(var a=mc.exit;a<R;a++) rows.push({age:a, annual:mc.pen*12, pen:1}); mon=mc.pen; }
       if(mc.exit<R){ var mine=Number($('qtMine').value)||0, lp=labPart(LM(mine>0?mine:D.fresh.u, hasMine(), mc.exit), mc.exit, R, ci); if(lp){ rows=rows.concat(lp.rows); acc+=lp.acc; mon+=lp.mon; } }
       return {rows:rows, acc:acc, mon:mon, can:!!mc.pen, mc:mc}; }
     if(r.cs && r.cs.teach){ var tc=memo('TC|'+r.key+'|'+a0+'|'+R+'|'+ci.ret+'|'+ci.raise+'|'+Q.year,function(){ return teachCareer(r.cs.teach, ext(ci,{startAge:a0, retireAge:R, o:o})); });
-      var ty=tc.years, gbv=(ty>=15&&tc.gb)?rnd(tc.gb.avg*Math.min(ty,40)*0.013):0;
-      return {rows:tc.rows, acc:tc.acc, mon:gbv, can:(ty>=5&&R>=60)||ty>=25}; }
+      var ty=tc.years, gbv=(ty>=15&&tc.gb)?rnd(tc.gb.avg*Math.min(ty,40)*0.013):0, tr=tc.rows;
+      if(Q.tutor!==false){ var g2=1+(Number(ci.raise)||0)/100; tr=tc.rows.map(function(rw,i){ return ext(rw,{annual:rw.annual+TUTOR_FEE*12*Math.pow(g2,i)}); }); }
+      return {rows:tr, acc:tc.acc, mon:gbv, can:(ty>=5&&R>=60)||ty>=25}; }
     if(r.kind==='soe') return labPart(soeLM(r.w,a0),a0,R,ci);
     var car=memo('C|'+r.key+'|'+a0+'|'+R+'|'+ci.ret+'|'+ci.raise+'|'+Q.year+'|'+$('tlPromo').value+'|'+(Q.cust[r.cs.preset||'jud']||''),function(){ return civilCareer(ext(ci,{exam:r.cs.exam, spec:r.cs.spec, startAge:a0, merit:'A3B1', o:o})); });
     var y=car.years, can=(y>=5 && R>=60) || y>=25, rows=car.rows, tr=trainOf(r);
@@ -3510,7 +3548,11 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     if(Q.filter==='all'||Q.filter==='civ') civKeys.forEach(function(k){ var r=civRow(k); if(r) out.push(r); });
     if(Q.filter!=='civ'){ var me=labRow('mine'); if(me) out.push(me); }
     if((Q.filter==='all'||Q.filter==='soe') && VW.soe!==false) SOE.forEach(function(s){ out.push(soeRow(s)); });
-    if((Q.filter==='all'||Q.filter==='lab') && VW.extra) VW.extra.forEach(function(x){ var r=labCalc({key:x.k, kind:'lab', name:x.n, sub:'起薪', w:x.m, fresh:true, src:x.src, prof:1}, laborModel()); r.pro=1; out.push(r); });
+    if((Q.filter==='all'||Q.filter==='lab') && VW.subT){ var oS=baseOpts(), cS=calcTeach(tLadder('b')[0], yearRate(oS), oS.year), wS=cS.gross;
+      var rS=labCalc({key:'t_sub', kind:'lab', name:'代理教師（學士，一年一聘）', sub:'本薪＋學術研究加給比照正式教師；勞保、健保、勞退 6%', w:wS, fresh:false, a:wS*13.5,
+        src:'中小學代理教師待遇支給基準：本薪與學術研究加給比照專任教師（具合格教師證）；年終依服務月數比例。一年一聘，薪點各縣市規定不同，這裡用學士 190 起敘、聘期 12 個月。'}, ext(laborModel(),{bonus:1.5})); out.push(rS); }
+    if((Q.filter==='all'||Q.filter==='lab') && VW.extra) VW.extra.forEach(function(x){ var nt=nightOf(x.k), lmX=laborModel(), wE=x.m+nt*12/(12+lmX.bonus);
+      var r=labCalc({key:x.k, kind:'lab', name:x.n, sub:nt?'起薪 '+fmtN(x.m)+'＋夜班費約 '+fmtN(nt)+'／月（輪三班，估）':'起薪', w:Math.round(wE), fresh:true, src:x.src+(nt?' 夜班費照每月小夜 6、大夜 6 班估（含衛福部三班護理獎勵）。':''), prof:1}, lmX); r.pro=1; out.push(r); });
     if(Q.filter==='all'||Q.filter==='lab') LABS.forEach(function(k){ var r=labRow(k); if(r) out.push(r); });
     if(Q.filter==='lab'||(Q.filter==='all'&&Q.more)) TOPCO.forEach(function(x){ out.push(coRow(x)); });
     var mine=Number($('qtMine').value)||0, base=mine>0?mine:D.fresh.u;
@@ -3524,7 +3566,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   }
 
   var TAG={civ:['公職','t-civ'], soe:['國營','t-soe'], lab:['民間','t-lab'], me:['你','t-me']};
-  function canCmp(r){ if(EMBED) return false; return (r.kind==='civ' && !r.missing) || r.kind==='me' || (r.kind==='lab' && !r.none); }
+  function canCmp(r){ return (r.kind==='civ' && !r.missing) || r.kind==='me' || (r.kind==='lab' && !r.none); }
   function cmpKey(r){ return r.kind==='me'?'labor':r.key; }
 
   function render(){
@@ -3643,9 +3685,9 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
       return h;
     }
     if(r.kind==='civ' && r.cs.teach){ var c=r.c, tm=teachMon(c);
-      h+='<div><h4>每月應發</h4>'+L('本俸（'+r.cs.sub+'）',fmtN(c.base))+L('學術研究費',fmtN(c.acad))+L('應發',fmtN(c.gross),'t')+F('不含導師費（多數老師會當導師，每月另有導師費）、不含兼行政職務加給。')+'</div>'
-        +'<div><h4>每月扣掉的錢</h4>'+L('公保（自付 35%）','−'+fmtN(tm.gp),'m')+L('健保（本人）','−'+fmtN(tm.nhi),'m')+L('退撫儲金自付（個人專戶）','−'+fmtN(tm.pf),'m')+L('每月實領',fmtN(c.net),'t')+'</div>'
-        +'<div><h4>一年</h4>'+L('月薪 × 12',fmtN(c.gross*12))+L('年終 1.5 個月',fmtN(c.yearEnd))+L('考核獎金（約 1 個月）',fmtN(r.y1-c.gross*12-c.yearEnd))+L('第 1 年年收（扣前）',fmtN(r.y1),'t')
+      h+='<div><h4>每月應發</h4>'+L('本俸（薪級 '+TEDU[r.cs.teach].start+'）',fmtN(c.base))+L('學術研究費',fmtN(c.acad))+(r.tutor?L('導師費',fmtN(r.tutor)):'')+L('應發',fmtN(c.gross+(r.tutor||0)),'t')+F((r.tutor?'導師費每月 4,000（不扣保險、不算年終），多數老師會當導師；不當導師可在「③ 其他假設」關掉。':'沒算導師費。')+'不含兼行政職務加給。')+'</div>'
+        +'<div><h4>每月扣掉的錢</h4>'+L('公保（自付 35%）','−'+fmtN(tm.gp),'m')+L('健保（本人）','−'+fmtN(tm.nhi),'m')+L('退撫儲金自付（個人專戶）','−'+fmtN(tm.pf),'m')+L('每月實領',fmtN(c.net+(r.tutor||0)),'t')+'</div>'
+        +'<div><h4>一年</h4>'+L('月薪 × 12',fmtN((c.gross+(r.tutor||0))*12))+L('年終 1.5 個月',fmtN(c.yearEnd))+L('考核獎金（約 1 個月）',fmtN(r.y1-(c.gross+(r.tutor||0))*12-c.yearEnd))+L('第 1 年年收（扣前）',fmtN(r.y1),'t')
           +(r.y10?L('10 年後（第 10 年）年收',fmtN(r.y10))+F('第 10 年：薪級 '+r.r10.point+'，月薪 '+fmtN(r.r10.gross)+'。教師照年資每年晉一級，沒有升官的問題。'):'')+'</div>';
       if(r.ret) h+=retBlock(r.ret);
       if(r.plan) h+=planBlock(r.plan);
@@ -3702,7 +3744,12 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   seg('qtYear','y',function(v){ Q.year=v; });
   seg('qtRoute','r',function(v){ $('tlPromo').value='r:'+v; });
   seg('qtLab','l',function(v){ Q.lab=v; });
-  $('qtRaise').addEventListener('change',function(){ Q.same=this.value==='same'; render(); });
+  seg('qtTax','x',function(v){ Q.tax=v==='on'; window.QT_TAX=Q.tax; });
+  if($('qtTutor')) seg('qtTutor','t',function(v){ Q.tutor=v==='on'; });
+  if($('qtNight')) seg('qtNight','n',function(v){ Q.night=v==='on'; });
+  function syncRaise(){ var tr=$('tlRaise'); if(tr) tr.value=(Q.same!==false)?laborModel().growth:1; }
+  $('qtRaise').addEventListener('change',function(){ Q.same=this.value==='same'; syncRaise(); render(); });
+  syncRaise();
   $('qtUnemp').addEventListener('change',function(){ Q.unemp=Number(this.value)||0; render(); });
   (function(){ var v=$('tlPromo').value; [].forEach.call($('qtRoute').querySelectorAll('button'),function(b){ b.classList.toggle('on','r:'+b.dataset.r===v); }); })();
   seg('qtPm','p',function(v){ Q.pm=v; $('qtPartWrap').hidden=v!=='part'; });
@@ -3793,7 +3840,9 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   })();
   window.addEventListener('popstate',curName);
   curName();
-  $('qtCmp').onclick=function(){ curName(); syncAge();
+  $('qtCmp').onclick=function(){
+    if(EMBED){ var ks=Object.keys(Q.checked); if(!ks.length) return; window.open('./?cmp='+encodeURIComponent(ks.join(','))+'&age='+(Number($('qtAge').value)||22)+'&mine='+(Number($('qtMine').value)||0),'_blank','noopener'); return; }
+    curName(); syncAge();
     var R=rowsAll(), keys=[];
     R.rows.forEach(function(r){ if(Q.checked[r.key] && canCmp(r)) keys.push(cmpKey(r)); });
     if(!keys.length) return;
@@ -3858,6 +3907,8 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
         o:[['m:o','軍官','需軍校或專業軍官班（大學畢業）'],['m:n','士官','下士起，最多到士官長'],['m:s','志願士兵','二兵起，上兵後可轉士官']]};
       if(s.k==='plan'){ s.q='你打算多久後入伍？'; s.h='從軍不用像國考準備好幾年，但軍校、專業軍官班要先考進去。'; s.o=[['0','現在',''],['1','1 年後',''],['2','2 年後','']]; }
       if(s.k==='pm'||s.k==='cost') s.skipIf=function(){ return true; };
+      if(s.k==='ret'){ s.q='退伍以後，你打算工作到幾歲？'; s.h='軍人什麼時候退伍看階級和服役年限，不是 65 歲：少尉、中尉最多服役 10 年、上尉 15 年、少校 20 年、中校 24 年（從任官算），上士以下 50 歲、士官長 58 歲。退伍後去做一般工作，做到這個年齡。';
+        s.o=[['65','65 歲',''],['60','60 歲',''],['55','55 歲','']]; }
       if(s.k==='route'){ s.q='入伍後，你覺得晉升會？'; s.h='晉升要停年屆滿、考績合格、還要有上階的缺。軍官卡在上尉，最多服役 15 年，就領不到 20 年才有的退休俸。';
         s.o=[['mid','一般','軍官升到中校、士官升到二等士官長'],['slow','卡關','軍官停在上尉、士官停在上士'],['fast','順利','軍官升到上校、士官升到一等士官長']]; }
     });
@@ -3911,7 +3962,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     if(!WZ.fin) return;
     var S=Number($('qtAge').value)||22, m=Number($('qtMine').value)||0, N=Number($('qtPlan').value)||0;
     var WHO={new:'剛畢業／念書中',full:'全職考試',vet:'已經考了 '+(WZ.a.done||'好幾')+' 年',switch:'想轉職',back:'重新開始',civ:QV==='teacher'?'代理老師':'已經是公務員'};
-    var chips=[].concat(WHO[WZ.a.who]?[WHO[WZ.a.who]]:[]).concat([S+' 歲', m>0?'月薪 '+fmtN(m)+'、年終 '+LM(m,true).bonus+' 個月':'還沒工作（用新鮮人平均 '+fmtN(D.fresh.u)+'）', '預計 '+N+' 年考上', pmText(), pCost()?'一年花 '+fmtN(pCost()):'幾乎不花', '升官：'+routeName(), qR()+' 歲退休'])
+    var chips=[].concat(WHO[WZ.a.who]?[WHO[WZ.a.who]]:[]).concat([S+' 歲', m>0?'月薪 '+fmtN(m)+'、年終 '+LM(m,true).bonus+' 個月':'還沒工作（用新鮮人平均 '+fmtN(D.fresh.u)+'）', '預計 '+N+' 年考上', pmText(), pCost()?'一年花 '+fmtN(pCost()):'幾乎不花', '升官：'+routeName(), QV==='military'?'退伍後工作到 '+qR()+' 歲':qR()+' 歲退休'])
       .concat(labMode()==='flat'?['民間每年固定加薪']:[]).concat(Q.same===false?['公職調薪 1%']:[]).concat(unempM()?['民間每 10 年失業 '+unempM()+' 個月']:[]).concat(rentM()?['分發外地房租 '+fmtN(rentM())+'×'+rentY()+' 年']:[]);
     var A=WZ.a.aim, key=QV!=='main'?A:(A==='jud'?'jud':A==='soe'?null:'高'), pick=null;
     if(key) R.rows.forEach(function(r){ if(r.key===key) pick=r; });
@@ -3968,11 +4019,23 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   (function(){ var saved=null; try{ saved=JSON.parse(localStorage.getItem(WZKEY)||'null'); }catch(e){}
     if(saved && typeof saved==='object' && Object.keys(saved).length){ WZ.a=saved; wzApply(); WZ.fin=1; $('qtWiz').hidden=true; $('qtSum').hidden=false; }
     else wzDraw(); })();
+  (function(){ var cm=QSP.get('cmp'); if(!cm || EMBED) return;
+    setTimeout(function(){ if(QSP.get('age')) $('qtAge').value=QSP.get('age'); if(Number(QSP.get('mine'))>0) $('qtMine').value=QSP.get('mine');
+      Q.checked={}; cm.split(',').slice(0,5).forEach(function(k){ Q.checked[k]=1; }); WZ.fin=1; $('qtWiz').hidden=true; render(); $('qtCmp').click(); }, 400); })();
   (function(){
     var h2=document.querySelector('#qt h2'); if(h2 && VW.title) h2.textContent=VW.title;
+    document.documentElement.classList.add('qv-'+QV);
     if(VW.soe===false){ var sb=document.querySelector('#qtFilter [data-f="soe"]'); if(sb) sb.style.display='none'; }
     if(QV==='military'){ var th=document.querySelector('#qt th[data-sort="prep"]'); if(th) th.innerHTML='幾年內入伍<small>還划算（今天的錢）</small>'; }
-    if(EMBED){ document.body.classList.add('qembed'); var cb=$('qtCmp'); if(cb) cb.style.display='none';
+    if(EMBED){ addEventListener('message',function(e){ if(e.origin!==location.origin || !e.data || !e.data.qtData) return; var dd=e.data.qtData;
+        if(dd.milRanks && dd.milRanks.length){ MIL_R=dd.milRanks; }
+        if(dd.nurse){ NURSE_LABS.forEach(function(x){ if(x.k==='n_ntuh' && dd.nurse.hosp) x.m=dd.nurse.hosp; if(x.k==='n_priv' && dd.nurse.priv) x.m=dd.nurse.priv; if(x.k==='s_ngo' && dd.nurse.ngo) x.m=dd.nurse.ngo; });
+          if(dd.nurse.feeH) NIGHT.ntuh=dd.nurse.feeH; if(dd.nurse.feeP) NIGHT.priv=dd.nurse.feeP; if(dd.nurse.mohw) NIGHT.mohw=dd.nurse.mohw; }
+        if(dd.tpay){ for(var kk in dd.tpay) TPAY[kk]=dd.tpay[kk]; }
+        if(dd.tutor) TUTOR_FEE=dd.tutor;
+        render(); });
+      try{ parent.postMessage({qtReady:1}, location.origin); }catch(e){}
+      document.body.classList.add('qembed');
       var send=function(){ try{ parent.postMessage({qtH:Math.ceil($('qt').getBoundingClientRect().height)+4}, location.origin); }catch(e){} };
       if(window.ResizeObserver) new ResizeObserver(send).observe($('qt')); setInterval(send,1500); send(); }
   })();
