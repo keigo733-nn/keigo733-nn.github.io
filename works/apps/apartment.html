@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公寓大廈管理系統（試作版）</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#fff; --ink:#1f2933; --muted:#6b7785; --line:#dde3ea;
+  --pri:#2f6fed; --pri-soft:#e8f0fe; --ok:#1e8e5a; --ok-soft:#e3f5ec;
+  --warn:#c77700; --warn-soft:#fff4e0; --bad:#c62828; --bad-soft:#fdecec;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+header{background:#1f3a5f;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:600}
+header .sub{opacity:.75;font-size:13px}
+header .clock{margin-left:auto;font-size:13px;opacity:.85}
+nav{background:#fff;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;position:sticky;top:0;z-index:5}
+nav button{border:0;background:none;padding:12px 16px;font-size:15px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:var(--pri);border-bottom-color:var(--pri);font-weight:600}
+nav .badge{background:var(--bad);color:#fff;border-radius:10px;padding:0 6px;font-size:12px;margin-left:4px}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:15px;margin:14px 0 8px}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.stat .n{font-size:28px;font-weight:700}
+.stat .l{color:var(--muted);font-size:13px}
+.stat.warn .n{color:var(--warn)} .stat.bad .n{color:var(--bad)} .stat.ok .n{color:var(--ok)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.row>label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:3px}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+input[type=number]{width:90px}
+textarea{width:100%;min-height:60px}
+button.b{font:inherit;padding:7px 14px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer}
+button.b:hover{background:#f0f3f6}
+button.p{background:var(--pri);color:#fff;border-color:var(--pri)}
+button.p:hover{background:#255ed0}
+button.g{background:var(--ok);color:#fff;border-color:var(--ok)}
+button.d{color:var(--bad);border-color:#f0c4c4}
+button.s{padding:4px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600;background:#fafbfc}
+tr:hover td{background:#fafcff}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:var(--pri-soft);color:var(--pri)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.warn{background:var(--warn-soft);color:var(--warn)} .tag.bad{background:var(--bad-soft);color:var(--bad)} .tag.gray{background:#eef1f4;color:var(--muted)}
+.muted{color:var(--muted);font-size:13px}
+.right{text-align:right}
+.scroll{overflow-x:auto}
+.unitmap{display:flex;flex-direction:column;gap:3px}
+.unitmap .fl{display:flex;gap:3px;align-items:center}
+.unitmap .fl b{width:38px;font-size:12px;color:var(--muted);text-align:right;padding-right:4px}
+.unitmap .u{flex:1;min-width:54px;max-width:110px;border:1px solid var(--line);border-radius:5px;padding:4px;font-size:12px;cursor:pointer;background:#fff;text-align:center;line-height:1.25}
+.unitmap .u.empty{background:#f6f7f9;color:#a3adb8}
+.unitmap .u.owe{border-color:#f0b4b4;background:var(--bad-soft)}
+.unitmap .u small{display:block;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px}
+.modal-bg{position:fixed;inset:0;background:rgba(15,25,40,.45);display:flex;align-items:flex-start;justify-content:center;padding:30px 10px;z-index:20;overflow:auto}
+.modal{background:#fff;border-radius:12px;padding:18px;width:100%;max-width:560px}
+.modal h2{margin:0 0 12px;font-size:17px}
+.modal .row>label{flex:1;min-width:140px}
+.modal .row>label input,.modal .row>label select{width:100%}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+canvas.sign{border:1px dashed #9aa7b5;border-radius:8px;background:#fcfcfd;touch-action:none;width:100%;height:160px}
+.signimg{height:40px;border:1px solid var(--line);border-radius:4px;background:#fff}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1f2933;color:#fff;padding:10px 18px;border-radius:20px;z-index:30;font-size:14px}
+.welcome{max-width:560px;margin:40px auto;text-align:center}
+.welcome .card{text-align:left}
+.bar{height:10px;background:#eef1f4;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.search{min-width:200px}
+@media print{header,nav,.noprint{display:none!important} body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hdName">公寓大廈管理系統</h1><span class="sub">試作版</span>
+  <span class="clock" id="clock"></span>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="modalRoot"></div>
+
+<script>
+/* ===== 資料 ===== */
+const KEY = 'aptmgr.v1';
+const TABS = [
+  ['home','總覽'],['units','住戶'],['visitors','人員進出'],['parcels','包裹'],['bills','帳務'],['booking','公設預約'],['repairs','報修'],['duty','值班日誌'],['notices','公告'],['settings','設定']
+];
+let D = null;          // 全部資料
+let tab = 'home';
+let ui = {unitBld:'', unitQ:'', visDate:today(), parcelQ:'', parcelShow:'pending', billMonth:thisMonth(), ledgerMonth:thisMonth(), bookDate:today(), repShow:'open', dutyDate:today(), lastStaff:''};
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function today(){ const d=new Date(); return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()); }
+function thisMonth(){ return today().slice(0,7); }
+function p2(n){ return String(n).padStart(2,'0'); }
+function fmt(ts){ if(!ts) return ''; const d=new Date(ts); return p2(d.getMonth()+1)+'/'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes()); }
+function dayOf(ts){ const d=new Date(ts); return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()); }
+function money(n){ return '$' + Math.round(n||0).toLocaleString('zh-TW'); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function $(id){ return document.getElementById(id); }
+function val(id){ const e=$(id); return e ? e.value.trim() : ''; }
+function num(id){ const v=parseFloat(val(id)); return isNaN(v)?0:v; }
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(D)); }catch(e){ alert('存檔失敗：瀏覽器空間可能滿了。請先到「設定」匯出備份，再清掉舊的包裹簽名紀錄。'); } }
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)); }catch(e){ return null; } }
+function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2200); }
+
+function blankData(){
+  return {
+    version:1,
+    settings:{
+      name:'我的社區',
+      buildings:[{code:'A',name:'A棟',floors:5,perFloor:4,floorCounts:{}}],
+      feeMode:'ping', feePerPing:60, fixedFee:2000, parkingFee:500, dueDay:15,
+      visitorTypes:['訪客','外送','快遞','廠商／維修','清潔','其他'],
+      carriers:['黑貓宅急便','新竹物流','中華郵政','嘉里大榮','蝦皮店到店','momo','其他'],
+      parcelKinds:['一般','冷藏','大型','掛號／信件'],
+      expenseCats:['清潔','保全','水電','電梯保養','修繕','雜支'],
+      facilities:[{name:'交誼廳',open:'08:00',close:'22:00',slot:60,cap:1},{name:'健身房',open:'06:00',close:'23:00',slot:60,cap:6},{name:'KTV 室',open:'10:00',close:'22:00',slot:120,cap:1}],
+      blacklist:[]
+    },
+    units:[], visitors:[], parcels:[], bills:[], ledger:[], bookings:[], repairs:[], duty:[], notices:[], expected:[]
+  };
+}
+
+/* 依設定產生戶別（已存在的戶會保留資料；合併、分戶的設定也會保留） */
+function floorCount(b,f){ return (b.floorCounts && b.floorCounts[f]!=null) ? b.floorCounts[f] : b.perFloor; }
+function buildingTotal(b){ let t=0; for(let f=1; f<=b.floors; f++) t+=floorCount(b,f); return t; }
+function buildUnits(){
+  const old = {}; D.units.forEach(u=>old[u.id]=u);
+  const list=[];
+  D.settings.buildings.forEach(b=>{
+    for(let f=1; f<=b.floors; f++){
+      const cnt = floorCount(b,f); const fl=[];
+      for(let n=1; n<=cnt; n++){
+        const id = b.code+'-'+f+'-'+n;
+        const o = old[id] || {id, ping:30, owner:'', phone:'', residents:'', parking:0, note:''};
+        o.code=b.code; o.floor=f; o.no=n; o.sub=0;
+        fl.push(o);
+      }
+      // 分出來的「之1、之2」戶：母戶還在就保留
+      D.units.filter(u=>u.code===b.code && u.floor===f && u.sub>0 && u.no<=cnt).forEach(u=>fl.push(u));
+      fl.sort((a,c)=>(a.no-c.no)||(a.sub-c.sub));
+      list.push(...fl);
+    }
+  });
+  const ids = new Set(list.map(u=>u.id));
+  list.forEach(u=>{
+    u.merged = u.merged||[];
+    // 被併入的戶不見了：把它的坪數、車位從合併戶扣掉
+    u.merged.filter(id=>!ids.has(id)).forEach(id=>{ const a=old[id]; if(a){ u.ping=Math.max(0,(u.ping||0)-(a.ping||0)); u.parking=Math.max(0,(u.parking||0)-(a.parking||0)); } });
+    u.merged = u.merged.filter(id=>ids.has(id));
+    if(u.absorbedInto && !ids.has(u.absorbedInto)) u.absorbedInto=null;
+  });
+  const removed = D.units.filter(u=>!ids.has(u.id) && (u.owner||u.residents));
+  D.units = list;
+  relabel();
+  return removed;
+}
+function shortNo(u){ return u.no+(u.sub?'之'+u.sub:''); }
+function relabel(){
+  const bn={}; D.settings.buildings.forEach(b=>bn[b.code]=b.name);
+  D.units.forEach(u=>{ u.label=(bn[u.code]||u.code)+' '+u.floor+'F-'+shortNo(u); });
+  D.units.forEach(u=>{ if(u.merged && u.merged.length){
+    u.label += '+' + u.merged.map(unit).filter(Boolean).sort((a,c)=>(a.floor-c.floor)||(a.no-c.no)||(a.sub-c.sub)).map(a=>a.id).map(id=>{ const a=unit(id); return !a?'':(a.floor===u.floor? shortNo(a) : a.floor+'F-'+shortNo(a)); }).join('+');
+  }});
+}
+function activeUnits(){ return D.units.filter(u=>!u.absorbedInto); }
+function normalize(){
+  D.settings = Object.assign(blankData().settings, D.settings);
+  ['visitors','parcels','bills','ledger','bookings','repairs','duty','notices','expected'].forEach(k=>{ if(!Array.isArray(D[k])) D[k]=[]; });
+  D.settings.buildings.forEach(b=>{ b.floorCounts=b.floorCounts||{}; });
+  D.units.forEach(u=>{ u.sub=u.sub||0; u.merged=u.merged||[]; u.absorbedInto=u.absorbedInto||null; });
+  relabel();
+}
+function repoint(fromId, toId){
+  const t=unit(toId);
+  ['visitors','parcels','bills'].forEach(k=>D[k].forEach(r=>{ if(r.unitId===fromId){ r.unitId=toId; r.unitLabel=t.label; } }));
+}
+/* 合併：把 ids 這幾戶併進 targetId */
+function mergeUnits(targetId, ids){
+  const t=unit(targetId);
+  ids.forEach(id=>{
+    const a=unit(id); if(!a || a.id===t.id || a.absorbedInto) return;
+    // a 自己若已合併過別戶，先把那些戶一起轉給 t（坪數已含在 a 裡）
+    a.merged.forEach(cid=>{ const c=unit(cid); c.absorbedInto=t.id; t.merged.push(cid); a.ping-=c.ping||0; a.parking-=c.parking||0; t.ping=(t.ping||0)+(c.ping||0); t.parking=(t.parking||0)+(c.parking||0); repoint(cid,t.id); });
+    a.merged=[];
+    a.absorbedInto=t.id; t.merged.push(a.id);
+    t.ping=Math.round(((t.ping||0)+(a.ping||0))*10)/10; t.parking=(t.parking||0)+(a.parking||0);
+    if(!t.owner){ t.owner=a.owner; t.phone=a.phone; t.residents=a.residents; }
+    else if(a.owner && a.owner!==t.owner){ t.note=(t.note?t.note+'\n':'')+'（合併前 '+a.label+'：'+a.owner+(a.phone?' '+a.phone:'')+'）'; }
+    repoint(a.id, t.id);
+  });
+  relabel(); repointLabels();
+}
+/* 拆回：合併戶恢復成原本各戶 */
+function unmergeUnit(id){
+  const t=unit(id);
+  t.merged.forEach(cid=>{ const c=unit(cid); if(!c) return; c.absorbedInto=null; t.ping=Math.round(Math.max(0,(t.ping||0)-(c.ping||0))*10)/10; t.parking=Math.max(0,(t.parking||0)-(c.parking||0)); });
+  t.merged=[]; relabel(); repointLabels();
+}
+/* 分戶：從一戶分出 n 戶（之1、之2…），坪數平均分 */
+function splitUnit(id, n){
+  const t=unit(id);
+  const sibs=D.units.filter(u=>u.code===t.code&&u.floor===t.floor&&u.no===t.no);
+  let k=Math.max(...sibs.map(u=>u.sub));
+  const each=Math.round((t.ping||0)/(n+1)*10)/10;
+  t.ping = Math.round(((t.ping||0)-each*n)*10)/10; // 從哪一戶分出，就從哪一戶扣坪數
+  for(let i=0;i<n;i++){ k++; D.units.push({id:t.code+'-'+t.floor+'-'+t.no+'-s'+k, code:t.code, floor:t.floor, no:t.no, sub:k, ping:each, owner:'', phone:'', residents:'', parking:0, note:'', merged:[], absorbedInto:null}); }
+  D.units.sort((a,c)=>{ const bo=D.settings.buildings.map(b=>b.code); return (bo.indexOf(a.code)-bo.indexOf(c.code))||(a.floor-c.floor)||(a.no-c.no)||(a.sub-c.sub); });
+  relabel();
+}
+/* 取消分戶：「之X」戶併回母戶並刪除 */
+function removeSub(id){
+  const a=unit(id); if(!a||!a.sub) return;
+  if(a.merged.length) unmergeUnit(a.id);
+  if(a.absorbedInto){ const h=unit(a.absorbedInto); h.merged=h.merged.filter(x=>x!==a.id); h.ping=Math.max(0,(h.ping||0)-(a.ping||0)); h.parking=Math.max(0,(h.parking||0)-(a.parking||0)); }
+  let p=unit(a.code+'-'+a.floor+'-'+a.no); if(p.absorbedInto) p=unit(p.absorbedInto);
+  p.ping=Math.round(((p.ping||0)+(a.ping||0))*10)/10; p.parking=(p.parking||0)+(a.parking||0);
+  if(!p.owner && a.owner){ p.owner=a.owner; p.phone=a.phone; p.residents=a.residents; }
+  repoint(a.id, p.id);
+  D.units=D.units.filter(u=>u.id!==a.id);
+  relabel(); repointLabels();
+}
+function repointLabels(){ ['visitors','parcels','bills'].forEach(k=>D[k].forEach(r=>{ const u=unit(r.unitId); if(u) r.unitLabel=u.label; })); }
+function unit(id){ return D.units.find(u=>u.id===id); }
+function unitLabel(id, fallback){ const u=unit(id); return u?u.label:(fallback||'（已刪除的戶）'); }
+function unitFee(u){
+  const s=D.settings;
+  const base = s.feeMode==='ping' ? Math.round((u.ping||0)*s.feePerPing) : s.fixedFee;
+  return base + (u.parking||0)*s.parkingFee;
+}
+function unitOptions(sel){
+  return '<option value="">— 選擇戶別 —</option>' + D.settings.buildings.map(b=>{
+    const us = activeUnits().filter(u=>u.code===b.code);
+    return '<optgroup label="'+esc(b.name)+'">'+us.map(u=>'<option value="'+u.id+'"'+(u.id===sel?' selected':'')+'>'+esc(u.label)+(u.owner?'　'+esc(u.owner):'')+'</option>').join('')+'</optgroup>';
+  }).join('');
+}
+
+/* ===== 範例資料（虛構） ===== */
+function sampleData(){
+  D = blankData();
+  const s = D.settings;
+  s.name = '晴光社區（範例）';
+  s.buildings = [{code:'A',name:'A棟',floors:8,perFloor:4,floorCounts:{}},{code:'B',name:'B棟',floors:6,perFloor:3,floorCounts:{1:2}}];
+  buildUnits();
+  mergeUnits('A-8-1',['A-8-2']); // 範例：頂樓兩戶打通
+  const sur='陳林黃張李王吳劉蔡楊許鄭謝郭洪曾邱廖賴周'.split('');
+  const giv=['志明','淑芬','家豪','美玲','建宏','雅婷','俊傑','怡君','冠宇','佩珊','承翰','欣怡','宗翰','惠如','柏宇','靜宜','信宏','雅雯','嘉慧','明哲'];
+  let k=0;
+  activeUnits().forEach((u,i)=>{
+    if(i%7===5) return; // 部分空戶
+    const name = sur[(i*7)%sur.length] + giv[(i*3+k++)%giv.length];
+    u.owner = name; u.phone = '09'+String(10000000+((i*7919)%89999999)).slice(0,8);
+    u.ping = u.merged.length? 70 : [28,32,35,41][i%4]; u.parking = i%3===0?1:0;
+    u.residents = name + (i%2? '、' + sur[(i*5)%sur.length] + giv[(i+5)%giv.length] : '');
+  });
+  const occ = activeUnits().filter(u=>u.owner);
+  const now = Date.now(), H=3600e3;
+  // 人員進出
+  const vt = s.visitorTypes;
+  [['王小姐','訪客',2],['Uber Eats 外送','外送',0.5],['大樓水電 李師傅','廠商／維修',5],['黑貓 司機','快遞',1],['張先生','訪客',26],['清潔公司 3 人','清潔',28],['電梯保養 2 人','廠商／維修',50]].forEach((v,i)=>{
+    const u = occ[(i*5)%occ.length];
+    const inAt = now - v[2]*H;
+    D.visitors.push({id:uid(), name:v[0], type:v[1], unitId:u.id, unitLabel:u.label, phone:'', reason:v[1]==='廠商／維修'?'公設維修':'', plate:i===2?'ABC-1234':'', inAt, outAt: (i<3)?null:inAt+1.2*H});
+  });
+  // 包裹
+  const cs = s.carriers;
+  for(let i=0;i<12;i++){
+    const u = occ[(i*11)%occ.length];
+    const inAt = now - (i*7+1)*H;
+    const picked = i>=6;
+    D.parcels.push({id:uid(), unitId:u.id, unitLabel:u.label, recipient:u.owner, carrier:cs[i%cs.length], kind:s.parcelKinds[i%5===0?1:(i%4===0?2:0)], shelf:'櫃'+(1+i%4), trackNo:'', note:'',
+      inAt, notifiedAt: i%3? inAt+600e3 : null, pickedAt: picked? inAt+5*H : null, pickedBy: picked? u.owner : '', sign:''});
+  }
+  // 帳務：上月、本月
+  const m0 = thisMonth(); const d=new Date(); d.setMonth(d.getMonth()-1);
+  const m1 = d.getFullYear()+'-'+p2(d.getMonth()+1);
+  [m1,m0].forEach((m,mi)=>{
+    activeUnits().forEach((u,i)=>{
+      const amt = unitFee(u); if(!u.owner) return;
+      const paid = mi===0 ? (i%9!==2) : (i%3!==1);
+      D.bills.push({id:uid(), unitId:u.id, unitLabel:u.label, month:m, amount:amt, paidAt: paid? now-(mi?2:20)*24*H : null, method: paid?(i%2?'轉帳':'現金'):'', note:''});
+    });
+  });
+  [[m1,'支出','清潔','清潔公司月費',18000],[m1,'支出','保全','保全月費',42000],[m1,'支出','水電','公共電費',9650],[m1,'收入','雜項收入','機車位租金',3000],
+   [m0,'支出','清潔','清潔公司月費',18000],[m0,'支出','保全','保全月費',42000],[m0,'支出','電梯保養','電梯月保養（2 部）',7000]].forEach(r=>{
+    D.ledger.push({id:uid(), date:r[0]+'-05', type:r[1], cat:r[2], item:r[3], amount:r[4], note:''});
+  });
+  const td=today();
+  [['交誼廳','14:00',0],['健身房','19:00',3],['健身房','19:00',8],['KTV 室','18:00',12]].forEach(b=>{ const u=occ[b[2]]; D.bookings.push({id:uid(), fac:b[0], date:td, start:b[1], unitId:u.id, unitLabel:u.label, name:u.owner, people:b[0]==='健身房'?2:1, note:''}); });
+  D.repairs.push({id:uid(), createdAt:now-30*H, place:'B棟電梯', unitId:'', unitLabel:'', reporter:'B棟住戶', level:'緊急', desc:'5 樓按鈕沒反應', status:'處理中', vendor:'電梯保養公司', cost:0, notes:'已通知廠商，明早到場', doneAt:null, ledgerId:''});
+  D.repairs.push({id:uid(), createdAt:now-4*H, place:'地下停車場', unitId:'', unitLabel:'', reporter:'巡邏', level:'一般', desc:'B1 車道兩盞燈不亮', status:'待處理', vendor:'', cost:0, notes:'', doneAt:null, ledgerId:''});
+  D.repairs.push({id:uid(), createdAt:now-200*H, place:'大門', unitId:'', unitLabel:'', reporter:'管理室', level:'一般', desc:'門弓器漏油', status:'已完成', vendor:'五金行', cost:1800, notes:'已更換', doneAt:now-150*H, ledgerId:''});
+  D.duty.push({id:uid(), at:now-3*H, staff:'值班 小李', type:'巡邏', text:'巡邏 B1 到頂樓，A棟頂樓門已上鎖，B1 車道燈不亮已報修'});
+  D.duty.push({id:uid(), at:now-1*H, staff:'值班 小李', type:'事件', text:'B棟 3F 住戶反映樓上噪音，已電話提醒'});
+  D.notices.push({id:uid(), date:td, title:'水塔清洗停水通知', body:'本社區將於本週六 09:00–15:00 清洗水塔，期間停水，請住戶提前儲水。', pinned:true});
+  D.notices.push({id:uid(), date:td, title:'垃圾車時間調整', body:'下週起回收車改為週二、週五 19:30。', pinned:false});
+  D.expected.push({id:uid(), date:td, name:'搬家公司（2 人）', unitId:occ[5].id, unitLabel:occ[5].label, type:'廠商／維修', note:'搬家，需鋪電梯保護墊', arrivedAt:null});
+  save();
+}
+
+/* ===== 畫面 ===== */
+function render(){
+  if(!D){ renderWelcome(); return; }
+  $('hdName').textContent = D.settings.name;
+  const inside = D.visitors.filter(v=>!v.outAt).length;
+  const pend = D.parcels.filter(p=>!p.pickedAt).length;
+  $('nav').innerHTML = TABS.map(([k,t])=>{
+    let b=''; if(k==='visitors'&&inside) b='<span class="badge" style="background:var(--warn)">'+inside+'</span>';
+    if(k==='parcels'&&pend) b='<span class="badge">'+pend+'</span>';
+    const rp=D.repairs.filter(r=>r.status!=='已完成').length; if(k==='repairs'&&rp) b='<span class="badge" style="background:var(--warn)">'+rp+'</span>';
+    return '<button class="'+(tab===k?'on':'')+'" onclick="go(\''+k+'\')">'+t+b+'</button>';
+  }).join('');
+  const f = {home:renderHome, units:renderUnits, visitors:renderVisitors, parcels:renderParcels, bills:renderBills, booking:renderBooking, repairs:renderRepairs, duty:renderDuty, notices:renderNotices, settings:renderSettings}[tab];
+  $('main').innerHTML = f();
+  if(tab==='settings'){ bldRowsDraw(); facRowsDraw(); }
+}
+function go(k){ tab=k; render(); window.scrollTo(0,0); }
+
+function renderWelcome(){
+  $('nav').innerHTML='';
+  $('main').innerHTML = `<div class="welcome">
+    <h2>歡迎使用公寓大廈管理系統</h2>
+    <p class="muted">資料只存在這台電腦的瀏覽器裡，不會上傳。記得定期到「設定」匯出備份。</p>
+    <div class="card">
+      <h2>要怎麼開始？</h2>
+      <p><button class="b p" onclick="startSample()">用範例社區先試玩</button>
+      <span class="muted">（兩棟、虛構住戶，隨時可在設定清空）</span></p>
+      <p><button class="b" onclick="startBlank()">從頭設定我的社區</button></p>
+    </div></div>`;
+}
+function startSample(){ sampleData(); tab='home'; render(); }
+function startBlank(){ D=blankData(); buildUnits(); save(); tab='settings'; render(); }
+
+/* --- 總覽 --- */
+function renderHome(){
+  const occ = activeUnits().filter(u=>u.owner).length;
+  const inside = D.visitors.filter(v=>!v.outAt);
+  const pend = D.parcels.filter(p=>!p.pickedAt);
+  const notNotified = pend.filter(p=>!p.notifiedAt).length;
+  const old3 = pend.filter(p=>Date.now()-p.inAt > 3*86400e3).length;
+  const mb = D.bills.filter(b=>b.month===thisMonth());
+  const paid = mb.filter(b=>b.paidAt);
+  const rate = mb.length? Math.round(paid.length/mb.length*100) : 0;
+  const owe = oweMap();
+  const oweUnits = Object.keys(owe).length;
+  const todayIn = D.visitors.filter(v=>dayOf(v.inAt)===today()).length;
+  const repOpen = D.repairs.filter(r=>r.status!=='已完成').length, repUrgent = D.repairs.filter(r=>r.status!=='已完成'&&r.level==='緊急').length;
+  const bkToday = D.bookings.filter(b=>b.date===today()).length;
+  const expToday = D.expected.filter(e=>e.date===today()&&!e.arrivedAt);
+  const pinned = D.notices.filter(n=>n.pinned);
+  return `
+  <div class="grid g4">
+    <div class="stat" onclick="go('units')"><div class="n">${occ}<span class="muted"> / ${activeUnits().length}</span></div><div class="l">已登記住戶 / 總戶數</div></div>
+    <div class="stat ${inside.length?'warn':''}" onclick="go('visitors')"><div class="n">${inside.length}</div><div class="l">目前在場訪客・廠商（今日進出 ${todayIn} 筆）</div></div>
+    <div class="stat ${pend.length?'bad':''}" onclick="go('parcels')"><div class="n">${pend.length}</div><div class="l">待領包裹（未通知 ${notNotified}、放超過 3 天 ${old3}）</div></div>
+    <div class="stat ${rate>=90?'ok':'warn'}" onclick="go('bills')"><div class="n">${mb.length?rate+'%':'—'}</div><div class="l">${thisMonth()} 管理費收繳率${mb.length?'':'（本月帳單還沒產生）'}</div></div>
+    <div class="stat ${oweUnits?'bad':''}" onclick="go('bills')"><div class="n">${oweUnits}</div><div class="l">有欠費的戶數</div></div>
+    <div class="stat ${repOpen?'warn':''}" onclick="go('repairs')"><div class="n">${repOpen}</div><div class="l">未完成報修${repUrgent?'（緊急 '+repUrgent+'）':''}</div></div>
+    <div class="stat" onclick="go('booking')"><div class="n">${bkToday}</div><div class="l">今天的公設預約</div></div>
+  </div>
+  ${expToday.length?'<div class="card" style="margin-top:14px"><h2>今天預約要來的訪客（'+expToday.length+'）</h2>'+expToday.map(e=>'<div>'+esc(e.name)+'　→ '+esc(e.unitId?unitLabel(e.unitId,e.unitLabel):'公設')+' <span class="muted">'+esc(e.type)+' '+esc(e.note)+'</span> <button class="b s" onclick="expectedArrive(\''+e.id+'\')">到了，登記進入</button></div>').join('')+'</div>':''}
+  ${pinned.length?'<div class="card" style="margin-top:14px"><h2>置頂公告</h2>'+pinned.map(n=>'<div><b>📌 '+esc(n.title)+'</b> <span class="muted">'+n.date+'</span></div>').join('')+'</div>':''}
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h2>目前在場（${inside.length}）</h2>
+      ${inside.length? '<table>'+inside.map(v=>`<tr><td><span class="tag">${esc(v.type)}</span> ${esc(v.name)}</td><td>${esc(unitLabel(v.unitId,v.unitLabel))}</td><td class="muted">${fmt(v.inAt)} 進</td><td><button class="b s" onclick="visOut('${v.id}')">離開</button></td></tr>`).join('')+'</table>' : '<p class="muted">沒有人在場。</p>'}
+    </div>
+    <div class="card"><h2>待領包裹（${pend.length}）</h2>
+      ${pend.length? '<table>'+pend.slice().sort((a,b)=>a.inAt-b.inAt).slice(0,8).map(p=>`<tr><td>${esc(unitLabel(p.unitId,p.unitLabel))}</td><td>${esc(p.recipient)}</td><td class="muted">${fmt(p.inAt)}</td><td>${p.notifiedAt?'<span class="tag ok">已通知</span>':'<span class="tag warn">未通知</span>'}</td></tr>`).join('')+'</table>'+(pend.length>8?'<p class="muted">…還有 '+(pend.length-8)+' 件，到「包裹」看全部</p>':'') : '<p class="muted">沒有待領包裹。</p>'}
+    </div>
+  </div>
+  <div class="card"><h2>戶別一覽</h2><p class="muted">紅色＝有欠費、灰色＝未登記住戶。點一戶可以看詳細資料。</p>${unitMap()}</div>`;
+}
+function unitMap(){
+  const owe = oweMap();
+  return '<div class="grid g2">'+D.settings.buildings.map(b=>{
+    let h='<div><h3>'+esc(b.name)+'</h3><div class="unitmap">';
+    for(let f=b.floors; f>=1; f--){
+      h+='<div class="fl"><b>'+f+'F</b>';
+      const fu = activeUnits().filter(u=>u.code===b.code&&u.floor===f);
+      if(!fu.length) h+='<span class="muted" style="font-size:12px">（這層沒有住戶）</span>';
+      fu.forEach(u=>{
+        const cls = !u.owner?'empty':(owe[u.id]?'owe':'');
+        const pc = D.parcels.filter(p=>p.unitId===u.id&&!p.pickedAt).length;
+        const w = 1+u.merged.length;
+        h+='<div class="u '+cls+'" style="flex-grow:'+w+';max-width:'+(110*w)+'px" onclick="unitInfo(\''+u.id+'\')">'+u.label.split(' ').slice(1).join(' ')+'<small>'+(u.owner?esc(u.owner):'—')+(pc?' 📦'+pc:'')+'</small></div>';
+      });
+      h+='</div>';
+    }
+    return h+'</div></div>';
+  }).join('')+'</div>';
+}
+function oweMap(){ const m={}; D.bills.forEach(b=>{ if(!b.paidAt){ m[b.unitId]=(m[b.unitId]||0)+b.amount; } }); return m; }
+
+/* --- 住戶 --- */
+function renderUnits(){
+  const q = ui.unitQ;
+  let us = activeUnits().filter(u=>!ui.unitBld || u.code===ui.unitBld);
+  if(q) us = us.filter(u=>(u.label+u.owner+u.phone+u.residents+u.note+(u.tenant||'')+(u.cars||'')).includes(q));
+  const owe=oweMap();
+  return `<div class="card"><h2>住戶名冊</h2>
+    <div class="row noprint" style="margin-bottom:10px">
+      <select onchange="ui.unitBld=this.value;render()"><option value="">全部棟別</option>${D.settings.buildings.map(b=>'<option value="'+b.code+'"'+(ui.unitBld===b.code?' selected':'')+'>'+esc(b.name)+'</option>').join('')}</select>
+      <input class="search" placeholder="搜尋戶別、姓名、電話、車號…" value="${esc(q)}" oninput="ui.unitQ=this.value;clearTimeout(window._qt);window._qt=setTimeout(()=>{render();const e=document.querySelector('.search');e.focus();e.setSelectionRange(e.value.length,e.value.length)},300)">
+      <span class="muted">共 ${us.length} 戶</span>
+      <button class="b s" onclick="window.print()">列印名冊</button>
+    </div>
+    <div class="scroll"><table><tr><th>戶別</th><th>坪數</th><th>車位</th><th>區權人／屋主</th><th>電話</th><th>住戶</th><th>車號</th><th>月管理費</th><th>欠費</th><th class="noprint"></th></tr>
+    ${us.map(u=>`<tr><td>${esc(u.label)}${u.merged.length?' <span class="tag">合併</span>':''}${u.sub?' <span class="tag">分戶</span>':''}</td><td>${u.ping||''}</td><td>${u.parking||''}</td><td>${u.owner?esc(u.owner):'<span class="tag gray">未登記</span>'}</td><td>${esc(u.phone)}</td><td>${esc(u.residents)}${u.tenant?'<br><span class="muted">承租：'+esc(u.tenant)+'</span>':''}</td><td>${esc(u.cars||'')}</td><td>${money(unitFee(u))}</td><td>${owe[u.id]?'<span class="tag bad">'+money(owe[u.id])+'</span>':''}</td><td class="noprint"><button class="b s" onclick="unitEdit('${u.id}')">編輯</button> <button class="b s" onclick="unitStruct('${u.id}')">合併／拆戶</button></td></tr>`).join('')}
+    </table></div></div>`;
+}
+function unitInfo(id){
+  const u=unit(id); if(!u) return;
+  const pend = D.parcels.filter(p=>p.unitId===id&&!p.pickedAt);
+  const owe = D.bills.filter(b=>b.unitId===id&&!b.paidAt);
+  const vis = D.visitors.filter(v=>v.unitId===id).sort((a,b)=>b.inAt-a.inAt).slice(0,5);
+  modal(`<h2>${esc(u.label)}</h2>
+    <p>屋主：<b>${esc(u.owner)||'未登記'}</b>　電話：${esc(u.phone)||'—'}<br>住戶：${esc(u.residents)||'—'}${u.tenant?'<br>承租人：'+esc(u.tenant):''}${u.emergency?'<br>緊急聯絡：'+esc(u.emergency):''}${u.cars?'<br>車號：'+esc(u.cars):''}<br>坪數 ${u.ping||0}　車位 ${u.parking||0}　月管理費 ${money(unitFee(u))}${u.note?'<br>備註：'+esc(u.note):''}</p>
+    <h3>待領包裹（${pend.length}）</h3>${pend.length?pend.map(p=>`<div>${fmt(p.inAt)} ${esc(p.carrier)} ${esc(p.kind)} ${esc(p.shelf)} <button class="b s" onclick="closeModal();pickup('${p.id}')">領取</button></div>`).join(''):'<p class="muted">無</p>'}
+    <h3>未繳管理費（${owe.length}）</h3>${owe.length?owe.map(b=>`<div>${b.month}　${money(b.amount)} <button class="b s g" onclick="closeModal();payBill('${b.id}')">收款</button></div>`).join(''):'<p class="muted">無</p>'}
+    <h3>最近訪客</h3>${vis.length?vis.map(v=>`<div class="muted">${fmt(v.inAt)} ${esc(v.type)} ${esc(v.name)}</div>`).join(''):'<p class="muted">無</p>'}
+    <div class="actions"><button class="b" onclick="closeModal()">關閉</button><button class="b" onclick="unitStruct('${u.id}')">合併／拆戶</button><button class="b p" onclick="closeModal();unitEdit('${u.id}')">編輯資料</button></div>`);
+}
+function unitEdit(id){
+  const u=unit(id);
+  modal(`<h2>編輯 ${esc(u.label)}</h2>
+    <div class="row"><label>區權人／屋主<input id="f_owner" value="${esc(u.owner)}"></label><label>聯絡電話<input id="f_phone" value="${esc(u.phone)}"></label></div>
+    <div class="row"><label>坪數<input id="f_ping" type="number" step="0.1" value="${u.ping||''}"></label><label>車位數<input id="f_parking" type="number" value="${u.parking||0}"></label></div>
+    <div class="row"><label>承租人（出租時）<input id="f_ten" value="${esc(u.tenant||'')}"></label><label>緊急聯絡人／電話<input id="f_emg" value="${esc(u.emergency||'')}"></label></div>
+    <div class="row"><label>車號（多台用頓號分開）<input id="f_car" value="${esc(u.cars||'')}"></label></div>
+    <label class="muted">住戶（多人用頓號分開）<textarea id="f_res">${esc(u.residents)}</textarea></label>
+    <label class="muted">備註（例：出租、寵物、行動不便）<textarea id="f_note">${esc(u.note)}</textarea></label>
+    <p class="muted">依目前設定，這戶每月管理費約 <b id="f_fee">${money(unitFee(u))}</b></p>
+    <div class="actions"><button class="b" onclick="closeModal()">取消</button><button class="b p" onclick="unitSave('${id}')">儲存</button></div>`);
+}
+function unitStruct(id){
+  const u=unit(id);
+  const same=activeUnits().filter(x=>x.code===u.code && x.id!==u.id).sort((a,c)=>(Math.abs(a.floor-u.floor)-Math.abs(c.floor-u.floor))||(a.floor-c.floor)||(a.no-c.no)||(a.sub-c.sub)).slice(0,40);
+  let h='<h2>'+esc(u.label)+' 合併／拆戶</h2>';
+  h+='<h3>合併（兩戶打通、樓中樓）</h3><p class="muted">勾選要併進「'+esc(u.label)+'」的戶。坪數、車位會加總，對方的包裹、帳單、進出紀錄會轉到這戶；對方屋主不同時，會記在備註。</p>';
+  h+='<div style="max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:7px;padding:6px">'+same.map(x=>'<label style="display:block;padding:2px 0"><input type="checkbox" class="mg" value="'+x.id+'"> '+esc(x.label)+'　<span class="muted">'+(x.owner?esc(x.owner):'未登記')+'・'+(x.ping||0)+' 坪</span></label>').join('')+'</div>';
+  h+='<div class="actions" style="justify-content:flex-start"><button class="b p" onclick="doMerge(\''+id+'\')">合併勾選的戶</button></div>';
+  if(u.merged.length) h+='<h3>拆回原本的戶</h3><p class="muted">目前併了 '+u.merged.length+' 戶。拆回後坪數、車位會還給原本各戶；合併期間的紀錄留在這戶。</p><div class="actions" style="justify-content:flex-start"><button class="b" onclick="doUnmerge(\''+id+'\')">拆回 '+(u.merged.length+1)+' 戶</button></div>';
+  h+='<h3>分戶（一戶隔成多戶）</h3><p class="muted">新的戶會叫「'+esc(u.label.split('+')[0])+'之1」這樣，坪數平均分，之後可以再改。</p><div class="row"><label>分出幾戶<input type="number" id="sp_n" value="1" min="1" max="9"></label><button class="b" onclick="doSplit(\''+id+'\')">分戶</button></div>';
+  if(u.sub) h+='<h3>取消分戶</h3><p class="muted">把這戶併回 '+esc(unit(u.code+'-'+u.floor+'-'+u.no).label)+'，紀錄也一起轉過去。</p><div class="actions" style="justify-content:flex-start"><button class="b d" onclick="doRemoveSub(\''+id+'\')">取消這個分戶</button></div>';
+  h+='<div class="actions"><button class="b" onclick="closeModal()">關閉</button></div>';
+  modal(h);
+}
+function doMerge(id){
+  const ids=[...document.querySelectorAll('.mg:checked')].map(x=>x.value);
+  if(!ids.length){ alert('請勾選要合併的戶'); return; }
+  const u=unit(id); const names=ids.map(x=>unit(x).label).join('、');
+  if(!confirm('把 '+names+' 併進 '+u.label+'？之後可以再拆回。')) return;
+  mergeUnits(id, ids); save(); closeModal(); render(); toast('已合併為 '+unit(id).label);
+}
+function doUnmerge(id){ if(!confirm('拆回原本的戶？')) return; unmergeUnit(id); save(); closeModal(); render(); toast('已拆回'); }
+function doSplit(id){
+  const n=Math.max(1,Math.min(9,parseInt(val('sp_n'))||1));
+  if(!confirm('從 '+unit(id).label+' 分出 '+n+' 戶？')) return;
+  splitUnit(id,n); save(); closeModal(); render(); toast('已分出 '+n+' 戶');
+}
+function doRemoveSub(id){ if(!confirm('取消這個分戶？這戶的資料會併回母戶。')) return; removeSub(id); save(); closeModal(); render(); toast('已取消分戶'); }
+function unitSave(id){
+  const u=unit(id);
+  u.owner=val('f_owner'); u.phone=val('f_phone'); u.ping=num('f_ping'); u.parking=num('f_parking'); u.residents=val('f_res'); u.note=val('f_note'); u.tenant=val('f_ten'); u.emergency=val('f_emg'); u.cars=val('f_car');
+  save(); closeModal(); render(); toast('已儲存 '+u.label);
+}
+
+/* --- 人員進出 --- */
+function renderVisitors(){
+  const s=D.settings;
+  const inside = D.visitors.filter(v=>!v.outAt).sort((a,b)=>a.inAt-b.inAt);
+  const day = D.visitors.filter(v=>dayOf(v.inAt)===ui.visDate).sort((a,b)=>b.inAt-a.inAt);
+  const byType = {}; day.forEach(v=>byType[v.type]=(byType[v.type]||0)+1);
+  const exp = D.expected.filter(e=>!e.arrivedAt && e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));
+  return `<div class="card"><h2>登記進入</h2>
+    <div class="row">
+      <label>類型<select id="v_type">${s.visitorTypes.map(t=>'<option>'+esc(t)+'</option>').join('')}</select></label>
+      <label>姓名／單位<input id="v_name" placeholder="例：王小姐、水電李師傅"></label>
+      <label>拜訪戶別<select id="v_unit">${unitOptions('')}</select></label>
+      <label>電話<input id="v_phone" style="width:130px"></label>
+      <label>車牌<input id="v_plate" style="width:110px"></label>
+      <label>事由<input id="v_reason" style="width:140px"></label>
+      <button class="b p" onclick="visIn()">登記進入</button>
+    </div>
+    <p class="muted">廠商、清潔或公設工作可以不選戶別。${D.settings.blacklist.length?'登記時會比對「拒絕來訪名單」。':''}</p></div>
+  <div class="card"><h2>預約訪客（住戶事先告知）</h2>
+    <div class="row">
+      <label>日期<input type="date" id="ex_d" value="${today()}"></label>
+      <label>訪客<input id="ex_n" style="width:130px"></label>
+      <label>拜訪戶別<select id="ex_u">${unitOptions('')}</select></label>
+      <label>類型<select id="ex_t">${s.visitorTypes.map(t=>'<option>'+esc(t)+'</option>').join('')}</select></label>
+      <label>備註<input id="ex_note" style="width:140px" placeholder="例：搬家、看房"></label>
+      <button class="b" onclick="expectedAdd()">加入預約</button></div>
+    ${exp.length?'<table style="margin-top:10px"><tr><th>日期</th><th>訪客</th><th>戶別</th><th>類型／備註</th><th></th></tr>'+exp.map(e=>`<tr><td>${e.date}</td><td>${esc(e.name)}</td><td>${e.unitId?esc(unitLabel(e.unitId,e.unitLabel)):'公設'}</td><td class="muted">${esc(e.type)} ${esc(e.note)}</td><td>${e.date===today()?`<button class="b s g" onclick="expectedArrive('${e.id}')">到了，登記進入</button> `:''}<button class="b s d" onclick="expectedDel('${e.id}')">刪除</button></td></tr>`).join('')+'</table>':'<p class="muted">沒有待到的預約訪客。</p>'}
+  </div>
+  <div class="card"><h2>目前在場（${inside.length}）</h2>
+    ${inside.length?'<div class="scroll"><table><tr><th>類型</th><th>姓名</th><th>戶別</th><th>進入時間</th><th>已待</th><th>車牌／事由</th><th></th></tr>'+inside.map(v=>`<tr><td><span class="tag">${esc(v.type)}</span></td><td>${esc(v.name)}</td><td>${v.unitId?esc(unitLabel(v.unitId,v.unitLabel)):'<span class="muted">公設</span>'}</td><td>${fmt(v.inAt)}</td><td>${stay(v.inAt)}</td><td class="muted">${esc(v.plate)} ${esc(v.reason)}</td><td><button class="b s" onclick="visOut('${v.id}')">登記離開</button></td></tr>`).join('')+'</table></div>':'<p class="muted">沒有人在場。</p>'}
+  </div>
+  <div class="card"><h2>進出紀錄</h2>
+    <div class="row" style="margin-bottom:10px"><input type="date" value="${ui.visDate}" onchange="ui.visDate=this.value;render()">
+      <span class="muted">當天 ${day.length} 筆　${Object.entries(byType).map(([k,n])=>esc(k)+' '+n).join('、')}</span>
+      <button class="b s" onclick="window.print()">列印</button></div>
+    ${day.length?'<div class="scroll"><table><tr><th>進入</th><th>離開</th><th>類型</th><th>姓名</th><th>戶別</th><th>電話</th><th>車牌</th><th>事由</th><th class="noprint"></th></tr>'+day.map(v=>`<tr><td>${fmt(v.inAt)}</td><td>${v.outAt?fmt(v.outAt):'<span class="tag warn">在場</span>'}</td><td>${esc(v.type)}</td><td>${esc(v.name)}</td><td>${v.unitId?esc(unitLabel(v.unitId,v.unitLabel)):'公設'}</td><td>${esc(v.phone)}</td><td>${esc(v.plate)}</td><td>${esc(v.reason)}</td><td class="noprint"><button class="b s d" onclick="visDel('${v.id}')">刪除</button></td></tr>`).join('')+'</table></div>':'<p class="muted">這天沒有紀錄。</p>'}
+  </div>`;
+}
+function stay(t){ const m=Math.round((Date.now()-t)/60000); return m<60? m+' 分' : Math.floor(m/60)+' 小時 '+(m%60)+' 分'; }
+function visIn(){
+  const name=val('v_name'); if(!name){ alert('請填姓名或單位'); return; }
+  const bl=blacklisted(name); if(bl && !confirm('注意：「'+bl+'」在拒絕來訪名單上。仍要登記進入嗎？')) return;
+  const uId=val('v_unit'); const u=unit(uId);
+  D.visitors.push({id:uid(), type:val('v_type'), name, unitId:uId, unitLabel:u?u.label:'', phone:val('v_phone'), plate:val('v_plate'), reason:val('v_reason'), inAt:Date.now(), outAt:null});
+  save(); render(); toast(name+' 已登記進入');
+}
+function visOut(id){ const v=D.visitors.find(x=>x.id===id); v.outAt=Date.now(); save(); render(); toast(v.name+' 已離開'); }
+function visDel(id){ if(!confirm('確定刪除這筆進出紀錄？')) return; D.visitors=D.visitors.filter(v=>v.id!==id); save(); render(); }
+
+/* --- 包裹 --- */
+function renderParcels(){
+  const s=D.settings; const q=ui.parcelQ;
+  let list = D.parcels.slice();
+  if(ui.parcelShow==='pending') list=list.filter(p=>!p.pickedAt);
+  if(ui.parcelShow==='done') list=list.filter(p=>p.pickedAt);
+  if(q) list=list.filter(p=>(unitLabel(p.unitId,p.unitLabel)+p.recipient+p.carrier+p.trackNo+p.shelf).includes(q));
+  list.sort((a,b)=>ui.parcelShow==='done'? b.pickedAt-a.pickedAt : a.inAt-b.inAt);
+  const pend = D.parcels.filter(p=>!p.pickedAt);
+  return `<div class="card"><h2>包裹收件登記</h2>
+    <div class="row">
+      <label>收件戶別<select id="p_unit" onchange="const u=unit(this.value);if(u)$('p_rec').value=u.owner">${unitOptions('')}</select></label>
+      <label>收件人<input id="p_rec" style="width:120px"></label>
+      <label>物流<select id="p_car">${s.carriers.map(t=>'<option>'+esc(t)+'</option>').join('')}</select></label>
+      <label>種類<select id="p_kind">${s.parcelKinds.map(t=>'<option>'+esc(t)+'</option>').join('')}</select></label>
+      <label>放置位置<input id="p_shelf" style="width:90px" placeholder="例：櫃2"></label>
+      <label>件數<input id="p_qty" type="number" value="1" min="1" style="width:60px"></label>
+      <label>單號（選填）<input id="p_track" style="width:140px"></label>
+      <button class="b p" onclick="parcelIn()">收件</button>
+    </div>
+    <p class="muted">冷藏包裹會在清單上標紅，提醒先通知。</p></div>
+  <div class="card"><h2>包裹清單</h2>
+    <div class="row noprint" style="margin-bottom:10px">
+      <select onchange="ui.parcelShow=this.value;render()">
+        <option value="pending"${ui.parcelShow==='pending'?' selected':''}>待領（${pend.length}）</option>
+        <option value="done"${ui.parcelShow==='done'?' selected':''}>已領取</option>
+        <option value="all"${ui.parcelShow==='all'?' selected':''}>全部</option></select>
+      <input class="search" placeholder="搜尋戶別、姓名、單號…" value="${esc(q)}" oninput="ui.parcelQ=this.value;clearTimeout(window._qt);window._qt=setTimeout(()=>{render();const e=document.querySelector('.search');e.focus();e.setSelectionRange(e.value.length,e.value.length)},300)">
+      <button class="b s" onclick="notifyText()">產生通知文字（貼到 LINE 群組）</button>
+    </div>
+    ${list.length?'<div class="scroll"><table><tr><th>收件時間</th><th>戶別</th><th>收件人</th><th>物流／種類</th><th>位置</th><th>狀態</th><th></th></tr>'+list.map(p=>{
+      const days = (Date.now()-p.inAt)/86400e3;
+      const st = p.pickedAt? `<span class="tag ok">已領 ${fmt(p.pickedAt)}</span><br><span class="muted">${esc(p.pickedBy)}</span>${p.sign?'<br><img class="signimg" src="'+p.sign+'">':''}`
+        : (p.notifiedAt? '<span class="tag">已通知</span>' : '<span class="tag warn">未通知</span>') + (days>3?' <span class="tag bad">放 '+Math.floor(days)+' 天</span>':'');
+      return `<tr><td>${fmt(p.inAt)}</td><td>${esc(unitLabel(p.unitId,p.unitLabel))}</td><td>${esc(p.recipient)}</td><td>${esc(p.carrier)}<br>${p.kind==='冷藏'?'<span class="tag bad">冷藏</span>':'<span class="muted">'+esc(p.kind)+'</span>'}${p.trackNo?'<br><span class="muted">'+esc(p.trackNo)+'</span>':''}</td><td>${esc(p.shelf)}</td><td>${st}</td>
+      <td>${p.pickedAt?`<button class="b s d" onclick="parcelUndo('${p.id}')">取消領取</button>`:`${p.notifiedAt?'':`<button class="b s" onclick="notify('${p.id}')">標記已通知</button> `}<button class="b s g" onclick="pickup('${p.id}')">領取簽收</button> <button class="b s d" onclick="parcelDel('${p.id}')">刪除</button>`}</td></tr>`;
+    }).join('')+'</table></div>':'<p class="muted">沒有符合的包裹。</p>'}
+  </div>`;
+}
+function parcelIn(){
+  const uId=val('p_unit'); if(!uId){ alert('請選收件戶別'); return; }
+  const u=unit(uId); const n=Math.max(1,num('p_qty')|0);
+  for(let i=0;i<n;i++) D.parcels.push({id:uid(), unitId:uId, unitLabel:u.label, recipient:val('p_rec')||u.owner, carrier:val('p_car'), kind:val('p_kind'), shelf:val('p_shelf'), trackNo:val('p_track'), note:'', inAt:Date.now(), notifiedAt:null, pickedAt:null, pickedBy:'', sign:''});
+  save(); render(); toast(u.label+' 收件 '+n+' 件');
+}
+function notify(id){ const p=D.parcels.find(x=>x.id===id); p.notifiedAt=Date.now(); save(); render(); }
+function parcelDel(id){ if(!confirm('確定刪除這件包裹紀錄？')) return; D.parcels=D.parcels.filter(p=>p.id!==id); save(); render(); }
+function parcelUndo(id){ if(!confirm('把這件改回「待領」？')) return; const p=D.parcels.find(x=>x.id===id); p.pickedAt=null; p.pickedBy=''; p.sign=''; save(); render(); }
+function notifyText(){
+  const pend = D.parcels.filter(p=>!p.pickedAt);
+  if(!pend.length){ toast('沒有待領包裹'); return; }
+  const g={}; pend.forEach(p=>{ const k=unitLabel(p.unitId,p.unitLabel); g[k]=(g[k]||0)+1; });
+  const txt = '【'+D.settings.name+' 包裹通知 '+today()+'】\n以下住戶有包裹待領，請到管理室領取：\n' + Object.entries(g).map(([k,n])=>'・'+k+'　'+n+' 件').join('\n') + '\n管理室 敬啟';
+  modal(`<h2>通知文字</h2><p class="muted">複製後貼到社區 LINE 群組。按「標記全部已通知」會把這些包裹都改成已通知。</p>
+    <textarea id="ntxt" style="min-height:200px">${esc(txt)}</textarea>
+    <div class="actions"><button class="b" onclick="closeModal()">關閉</button><button class="b" onclick="copyN()">複製</button><button class="b p" onclick="markAllN()">標記全部已通知</button></div>`);
+}
+function copyN(){ const t=$('ntxt'); t.select(); try{ navigator.clipboard.writeText(t.value).then(()=>toast('已複製'), ()=>{document.execCommand('copy');toast('已複製');}); }catch(e){ document.execCommand('copy'); toast('已複製'); } }
+function markAllN(){ const now=Date.now(); D.parcels.forEach(p=>{ if(!p.pickedAt&&!p.notifiedAt) p.notifiedAt=now; }); save(); closeModal(); render(); toast('已全部標記通知'); }
+
+function pickup(id){
+  const p=D.parcels.find(x=>x.id===id); if(!p) return;
+  const same = D.parcels.filter(x=>x.unitId===p.unitId&&!x.pickedAt);
+  modal(`<h2>領取簽收：${esc(unitLabel(p.unitId,p.unitLabel))}</h2>
+    <p>${esc(p.carrier)}・${esc(p.kind)}・${esc(p.shelf)}　收件 ${fmt(p.inAt)}</p>
+    ${same.length>1?`<label><input type="checkbox" id="k_all" checked> 同戶其他 ${same.length-1} 件一起領</label>`:''}
+    <div class="row" style="margin:10px 0"><label>領取人<input id="k_by" value="${esc(p.recipient)}"></label></div>
+    <div class="muted">請領取人在框內簽名</div>
+    <canvas class="sign" id="sig"></canvas>
+    <div class="actions"><button class="b" onclick="sigClear()">重簽</button><button class="b" onclick="closeModal()">取消</button><button class="b g" onclick="pickupSave('${id}')">確認領取</button></div>`);
+  setupSig();
+}
+let sigDirty=false;
+function setupSig(){
+  const c=$('sig'); const r=c.getBoundingClientRect();
+  c.width = Math.max(300, r.width||500); c.height = 160;
+  const ctx=c.getContext('2d'); ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.strokeStyle='#123';
+  let draw=false; sigDirty=false;
+  const pos=e=>{ const b=c.getBoundingClientRect(); return [(e.clientX-b.left)*c.width/b.width, (e.clientY-b.top)*c.height/b.height]; };
+  c.onpointerdown=e=>{ draw=true; c.setPointerCapture(e.pointerId); const [x,y]=pos(e); ctx.beginPath(); ctx.moveTo(x,y); };
+  c.onpointermove=e=>{ if(!draw) return; const [x,y]=pos(e); ctx.lineTo(x,y); ctx.stroke(); sigDirty=true; };
+  c.onpointerup=c.onpointercancel=()=>{ draw=false; };
+}
+function sigClear(){ const c=$('sig'); c.getContext('2d').clearRect(0,0,c.width,c.height); sigDirty=false; }
+function sigData(){
+  if(!sigDirty) return '';
+  const c=$('sig'); const t=document.createElement('canvas'); t.width=240; t.height=Math.round(240*c.height/c.width);
+  const x=t.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,t.width,t.height); x.drawImage(c,0,0,t.width,t.height);
+  return t.toDataURL('image/jpeg',0.6);
+}
+function pickupSave(id){
+  const p=D.parcels.find(x=>x.id===id);
+  const by=val('k_by'); if(!by){ alert('請填領取人'); return; }
+  const sign=sigData(); const now=Date.now();
+  const all = $('k_all') && $('k_all').checked;
+  const list = all? D.parcels.filter(x=>x.unitId===p.unitId&&!x.pickedAt) : [p];
+  list.forEach(x=>{ x.pickedAt=now; x.pickedBy=by; x.sign=sign; });
+  save(); closeModal(); render(); toast(by+' 已領取 '+list.length+' 件'+(sign?'':'（沒有簽名）'));
+}
+
+/* --- 帳務 --- */
+function renderBills(){
+  const s=D.settings, m=ui.billMonth;
+  const mb = D.bills.filter(b=>b.month===m).sort((a,b)=>a.unitId.localeCompare(b.unitId,undefined,{numeric:true}));
+  const due = mb.reduce((t,b)=>t+b.amount,0), got = mb.filter(b=>b.paidAt).reduce((t,b)=>t+b.amount,0);
+  const rate = due? Math.round(got/due*100):0;
+  const owe = oweMap();
+  const oweList = Object.entries(owe).map(([id,amt])=>({id,amt,months:D.bills.filter(b=>b.unitId===id&&!b.paidAt).map(b=>b.month).sort()})).sort((a,b)=>b.amt-a.amt);
+  const lm = ui.ledgerMonth;
+  const led = D.ledger.filter(r=>r.date.slice(0,7)===lm).sort((a,b)=>a.date.localeCompare(b.date));
+  const feeIn = D.bills.filter(b=>b.paidAt && dayOf(b.paidAt).slice(0,7)===lm).reduce((t,b)=>t+b.amount,0);
+  const otherIn = led.filter(r=>r.type==='收入').reduce((t,r)=>t+r.amount,0);
+  const out = led.filter(r=>r.type==='支出').reduce((t,r)=>t+r.amount,0);
+  return `<div class="card"><h2>管理費帳單</h2>
+    <div class="row" style="margin-bottom:10px">
+      <label>月份<input type="month" value="${m}" onchange="ui.billMonth=this.value;render()"></label>
+      <button class="b p" onclick="genBills()">${mb.length?'補產生缺少的帳單':'產生 '+m+' 帳單'}</button>
+      <span class="muted">計費：${s.feeMode==='ping'?'每坪 '+s.feePerPing+' 元':'每戶 '+s.fixedFee+' 元'}，車位每位 ${s.parkingFee} 元，每月 ${s.dueDay} 日前繳（可在設定改）</span>
+    </div>
+    ${mb.length?`<div class="grid g4" style="margin-bottom:10px">
+      <div><div class="muted">應收</div><b>${money(due)}</b>（${mb.length} 戶）</div>
+      <div><div class="muted">已收</div><b style="color:var(--ok)">${money(got)}</b>（${mb.filter(b=>b.paidAt).length} 戶）</div>
+      <div><div class="muted">未收</div><b style="color:var(--bad)">${money(due-got)}</b>（${mb.filter(b=>!b.paidAt).length} 戶）</div>
+      <div><div class="muted">收繳率 ${rate}%</div><div class="bar"><i style="width:${rate}%"></i></div></div></div>
+    <div class="scroll"><table><tr><th>戶別</th><th>屋主</th><th>金額</th><th>狀態</th><th>繳費日／方式</th><th></th></tr>
+    ${mb.map(b=>{ const u=unit(b.unitId); return `<tr><td>${esc(unitLabel(b.unitId,b.unitLabel))}</td><td>${u?esc(u.owner):''}</td><td>${money(b.amount)}</td><td>${b.paidAt?'<span class="tag ok">已繳</span>':'<span class="tag bad">未繳</span>'}</td><td class="muted">${b.paidAt?fmt(b.paidAt)+' '+esc(b.method):''}</td>
+      <td>${b.paidAt?`<button class="b s" onclick="receipt('${b.id}')">收據</button> <button class="b s d" onclick="unpay('${b.id}')">取消</button>`:`<button class="b s g" onclick="payBill('${b.id}')">收款</button>`}</td></tr>`; }).join('')}
+    </table></div>`:'<p class="muted">這個月還沒有帳單。按上面的按鈕，系統會依每戶坪數、車位自動算出金額（只會產生已登記屋主的戶）。</p>'}
+  </div>
+  <div class="card"><h2>欠費名單（${oweList.length} 戶，合計 ${money(oweList.reduce((t,o)=>t+o.amt,0))}）</h2>
+    ${oweList.length?'<p><button class="b" onclick="dunningPrint()">列印全部催繳通知單（每戶一張）</button></p><table><tr><th>戶別</th><th>屋主</th><th>欠繳月份</th><th>金額</th><th></th></tr>'+oweList.map(o=>{const u=unit(o.id);return `<tr><td>${esc(unitLabel(o.id))}</td><td>${u?esc(u.owner):''}</td><td>${o.months.join('、')}</td><td><b style="color:var(--bad)">${money(o.amt)}</b></td><td><button class="b s" onclick="dunningPrint('${o.id}')">催繳單</button></td></tr>`}).join('')+'</table>':'<p class="muted">沒有欠費，太好了。</p>'}
+  </div>
+  <div class="card"><h2>社區收支</h2>
+    <div class="row" style="margin-bottom:10px"><label>月份<input type="month" value="${lm}" onchange="ui.ledgerMonth=this.value;render()"></label></div>
+    <div class="grid g4" style="margin-bottom:10px">
+      <div><div class="muted">管理費實收（這個月收到的）</div><b>${money(feeIn)}</b></div>
+      <div><div class="muted">其他收入</div><b>${money(otherIn)}</b></div>
+      <div><div class="muted">支出</div><b style="color:var(--bad)">${money(out)}</b></div>
+      <div><div class="muted">本月結餘</div><b style="color:${feeIn+otherIn-out>=0?'var(--ok)':'var(--bad)'}">${money(feeIn+otherIn-out)}</b></div>
+    </div>
+    <div class="row noprint" style="margin-bottom:10px">
+      <label>日期<input type="date" id="l_date" value="${lm===thisMonth()?today():lm+'-01'}"></label>
+      <label>收／支<select id="l_type"><option>支出</option><option>收入</option></select></label>
+      <label>類別<input id="l_cat" list="catlist" style="width:110px"><datalist id="catlist">${s.expenseCats.map(c=>'<option value="'+esc(c)+'">').join('')}<option value="雜項收入"></datalist></label>
+      <label>項目<input id="l_item" placeholder="例：保全月費"></label>
+      <label>金額<input id="l_amt" type="number" style="width:110px"></label>
+      <button class="b p" onclick="ledgerAdd()">記一筆</button>
+    </div>
+    ${led.length?'<table><tr><th>日期</th><th>收／支</th><th>類別</th><th>項目</th><th class="right">金額</th><th></th></tr>'+led.map(r=>`<tr><td>${r.date}</td><td>${r.type==='收入'?'<span class="tag ok">收入</span>':'<span class="tag bad">支出</span>'}</td><td>${esc(r.cat)}</td><td>${esc(r.item)}</td><td class="right">${money(r.amount)}</td><td><button class="b s d" onclick="ledgerDel('${r.id}')">刪除</button></td></tr>`).join('')+'</table>':'<p class="muted">這個月沒有收支紀錄。</p>'}
+  </div>`;
+}
+function genBills(){
+  const m=ui.billMonth; let n=0, skip=0;
+  activeUnits().forEach(u=>{
+    if(!u.owner){ skip++; return; }
+    if(D.bills.find(b=>b.unitId===u.id&&b.month===m)) return;
+    D.bills.push({id:uid(), unitId:u.id, unitLabel:u.label, month:m, amount:unitFee(u), paidAt:null, method:'', note:''}); n++;
+  });
+  save(); render(); toast('產生 '+n+' 張帳單'+(skip?'，'+skip+' 戶未登記屋主已略過':''));
+}
+function payBill(id){
+  const b=D.bills.find(x=>x.id===id);
+  modal(`<h2>收款：${esc(unitLabel(b.unitId,b.unitLabel))} ${b.month}</h2>
+    <div class="row"><label>金額<input id="y_amt" type="number" value="${b.amount}"></label>
+    <label>方式<select id="y_m"><option>現金</option><option>轉帳</option><option>匯款</option><option>其他</option></select></label>
+    <label>收款日<input id="y_d" type="date" value="${today()}"></label></div>
+    <div class="actions"><button class="b" onclick="closeModal()">取消</button><button class="b g" onclick="paySave('${id}')">確認收款</button></div>`);
+}
+function paySave(id){
+  const b=D.bills.find(x=>x.id===id);
+  b.amount=num('y_amt'); b.method=val('y_m');
+  const d=val('y_d'); const now=new Date();
+  b.paidAt = d===today()? now.getTime() : new Date(d+'T12:00').getTime();
+  save(); closeModal(); render(); toast('已收款 '+money(b.amount));
+}
+function unpay(id){ if(!confirm('取消這筆收款，改回未繳？')) return; const b=D.bills.find(x=>x.id===id); b.paidAt=null; b.method=''; save(); render(); }
+function receipt(id){
+  const b=D.bills.find(x=>x.id===id); const u=unit(b.unitId);
+  const w=window.open('','_blank'); if(!w){ alert('瀏覽器擋住了新視窗，請允許彈出視窗'); return; }
+  w.document.write(`<html><head><meta charset="utf-8"><title>收據</title><style>body{font-family:sans-serif;padding:30px}div{border:2px solid #333;padding:20px;max-width:420px}h2{margin-top:0}td{padding:4px 10px}</style></head><body><div>
+  <h2>${esc(D.settings.name)}　管理費收據</h2><table>
+  <tr><td>戶別</td><td>${esc(unitLabel(b.unitId,b.unitLabel))}</td></tr><tr><td>繳款人</td><td>${u?esc(u.owner):''}</td></tr>
+  <tr><td>月份</td><td>${b.month}</td></tr><tr><td>金額</td><td><b>新台幣 ${Math.round(b.amount).toLocaleString('zh-TW')} 元整</b></td></tr>
+  <tr><td>收款日</td><td>${dayOf(b.paidAt)}（${esc(b.method)}）</td></tr><tr><td>經手人</td><td>＿＿＿＿＿＿</td></tr></table></div>
+  <script>window.print()<\/script></body></html>`);
+  w.document.close();
+}
+function ledgerAdd(){
+  const amt=num('l_amt'); if(!amt){ alert('請填金額'); return; }
+  D.ledger.push({id:uid(), date:val('l_date')||today(), type:val('l_type'), cat:val('l_cat')||'雜支', item:val('l_item'), amount:amt, note:''});
+  save(); render(); toast('已記一筆');
+}
+function ledgerDel(id){ if(!confirm('刪除這筆收支？')) return; D.ledger=D.ledger.filter(r=>r.id!==id); save(); render(); }
+
+/* --- 公設預約 --- */
+function tm(s){ const [h,m]=s.split(':').map(Number); return h*60+(m||0); }
+function hm(n){ return p2(Math.floor(n/60))+':'+p2(n%60); }
+function facSlots(f){ const r=[]; for(let t=tm(f.open); t+f.slot<=tm(f.close); t+=f.slot) r.push(hm(t)); return r; }
+function renderBooking(){
+  const fs=D.settings.facilities, d=ui.bookDate;
+  if(!fs.length) return '<div class="card"><p class="muted">還沒有設定公設，請到「設定」新增。</p></div>';
+  const day=D.bookings.filter(b=>b.date===d);
+  return `<div class="card"><h2>公設預約</h2>
+    <div class="row" style="margin-bottom:10px"><input type="date" value="${d}" onchange="ui.bookDate=this.value;render()">
+      <button class="b s" onclick="ui.bookDate=today();render()">今天</button>
+      <span class="muted">點空的時段就能登記；格子裡的數字是「已約／可容納」。</span></div>
+    <div class="grid g2">${fs.map((f,fi)=>`<div><h3>${esc(f.name)} <span class="muted">${f.open}–${f.close}，每段 ${f.slot} 分，每段 ${f.cap} ${f.cap>1?'人':'組'}</span></h3>
+      <table>${facSlots(f).map(s=>{ const bs=day.filter(b=>b.fac===f.name&&b.start===s); const used=bs.reduce((t,b)=>t+(f.cap>1?(b.people||1):1),0); const full=used>=f.cap;
+        return `<tr><td style="width:64px">${s}</td><td>${bs.map(b=>`<span class="tag">${esc(unitLabel(b.unitId,b.unitLabel))} ${esc(b.name)}${f.cap>1?' '+(b.people||1)+'人':''}</span> <button class="b s d" onclick="bookDel('${b.id}')">取消</button> `).join('')}</td>
+        <td class="right" style="width:110px"><span class="muted">${used}/${f.cap}</span> ${full?'<span class="tag bad">滿</span>':`<button class="b s" onclick="bookNew(${fi},'${s}')">登記</button>`}</td></tr>`; }).join('')}</table></div>`).join('')}</div></div>`;
+}
+function bookNew(fi,s){
+  const f=D.settings.facilities[fi];
+  modal(`<h2>預約 ${esc(f.name)}</h2><p>${ui.bookDate}　${s}–${hm(tm(s)+f.slot)}</p>
+    <div class="row"><label>戶別<select id="bk_u" onchange="const u=unit(this.value);if(u)$('bk_n').value=u.owner">${unitOptions('')}</select></label><label>預約人<input id="bk_n"></label>${f.cap>1?'<label>人數<input id="bk_p" type="number" value="1" min="1"></label>':''}</div>
+    <label class="muted">備註<input id="bk_note" style="width:100%"></label>
+    <div class="actions"><button class="b" onclick="closeModal()">取消</button><button class="b p" onclick="bookSave(${fi},'${s}')">確定預約</button></div>`);
+}
+function bookSave(fi,s){
+  const f=D.settings.facilities[fi]; const uId=val('bk_u'); if(!uId){ alert('請選戶別'); return; }
+  const ppl=f.cap>1? Math.max(1,num('bk_p')|0) : 1;
+  const used=D.bookings.filter(b=>b.date===ui.bookDate&&b.fac===f.name&&b.start===s).reduce((t,b)=>t+(f.cap>1?(b.people||1):1),0);
+  if(used+(f.cap>1?ppl:1)>f.cap){ alert('這個時段人數已滿'); return; }
+  const u=unit(uId);
+  D.bookings.push({id:uid(), fac:f.name, date:ui.bookDate, start:s, unitId:uId, unitLabel:u.label, name:val('bk_n')||u.owner, people:ppl, note:val('bk_note')});
+  save(); closeModal(); render(); toast('已預約 '+f.name+' '+s);
+}
+function bookDel(id){ if(!confirm('取消這筆預約？')) return; D.bookings=D.bookings.filter(b=>b.id!==id); save(); render(); }
+
+/* --- 報修 --- */
+const REPAIR_ST=['待處理','處理中','已完成'];
+function renderRepairs(){
+  const show=ui.repShow;
+  let list=D.repairs.slice().sort((a,b)=>b.createdAt-a.createdAt);
+  if(show==='open') list=list.filter(r=>r.status!=='已完成');
+  const openN=D.repairs.filter(r=>r.status!=='已完成').length;
+  return `<div class="card"><h2>新增報修</h2>
+    <div class="row">
+      <label>地點<input id="r_place" list="placelist" placeholder="例：B棟電梯"><datalist id="placelist">${['電梯','大廳','地下停車場','頂樓','中庭','樓梯間','垃圾間','對講機','大門','監視器','消防設備'].map(x=>'<option value="'+x+'">').join('')}</datalist></label>
+      <label>相關戶別（選填）<select id="r_unit">${unitOptions('')}</select></label>
+      <label>通報人<input id="r_rep" style="width:110px"></label>
+      <label>緊急程度<select id="r_lv"><option>一般</option><option>緊急</option></select></label>
+    </div>
+    <label class="muted">狀況說明<textarea id="r_desc" placeholder="例：B棟電梯按鈕 5 樓沒反應"></textarea></label>
+    <div class="row" style="margin-top:6px"><button class="b p" onclick="repAdd()">新增報修</button></div></div>
+  <div class="card"><h2>報修案件</h2>
+    <div class="row" style="margin-bottom:10px"><select onchange="ui.repShow=this.value;render()"><option value="open"${show==='open'?' selected':''}>未完成（${openN}）</option><option value="all"${show==='all'?' selected':''}>全部</option></select></div>
+    ${list.length?'<div class="scroll"><table><tr><th>通報</th><th>地點／戶別</th><th>狀況</th><th>狀態</th><th>廠商／費用</th><th></th></tr>'+list.map(r=>{
+      const days=Math.floor(((r.doneAt||Date.now())-r.createdAt)/86400e3);
+      const st=r.status==='已完成'?'<span class="tag ok">已完成</span>':(r.status==='處理中'?'<span class="tag">處理中</span>':'<span class="tag warn">待處理</span>');
+      return `<tr><td>${fmt(r.createdAt)}<br><span class="muted">${esc(r.reporter)}</span></td><td>${esc(r.place)}${r.unitId?'<br><span class="muted">'+esc(unitLabel(r.unitId,r.unitLabel))+'</span>':''}</td>
+      <td>${r.level==='緊急'?'<span class="tag bad">緊急</span> ':''}${esc(r.desc)}${r.notes?'<br><span class="muted">處理：'+esc(r.notes)+'</span>':''}</td>
+      <td>${st}<br><span class="muted">${r.status==='已完成'?'花了 '+days+' 天':'已 '+days+' 天'}</span></td><td>${esc(r.vendor)}${r.cost?'<br>'+money(r.cost):''}</td>
+      <td><button class="b s" onclick="repEdit('${r.id}')">更新</button></td></tr>`;}).join('')+'</table></div>':'<p class="muted">沒有報修案件。</p>'}
+  </div>`;
+}
+function repAdd(){
+  const desc=val('r_desc'), place=val('r_place'); if(!desc&&!place){ alert('請填地點或狀況'); return; }
+  const uId=val('r_unit'); const u=unit(uId);
+  D.repairs.push({id:uid(), createdAt:Date.now(), place, unitId:uId, unitLabel:u?u.label:'', reporter:val('r_rep'), level:val('r_lv'), desc, status:'待處理', vendor:'', cost:0, notes:'', doneAt:null, ledgerId:''});
+  save(); render(); toast('已新增報修');
+}
+function repEdit(id){
+  const r=D.repairs.find(x=>x.id===id);
+  modal(`<h2>更新報修：${esc(r.place)}</h2><p class="muted">${esc(r.desc)}</p>
+    <div class="row"><label>狀態<select id="re_st">${REPAIR_ST.map(s=>'<option'+(s===r.status?' selected':'')+'>'+s+'</option>').join('')}</select></label>
+    <label>維修廠商<input id="re_v" value="${esc(r.vendor)}"></label><label>費用（元）<input id="re_c" type="number" value="${r.cost||''}"></label></div>
+    <label class="muted">處理說明<textarea id="re_n">${esc(r.notes)}</textarea></label>
+    ${r.ledgerId?'<p class="muted">這筆費用已記入社區支出。</p>':'<label><input type="checkbox" id="re_l"> 完成時把費用記入社區支出（修繕）</label>'}
+    <div class="actions"><button class="b d" onclick="repDel('${id}')">刪除</button><button class="b" onclick="closeModal()">取消</button><button class="b p" onclick="repSave('${id}')">儲存</button></div>`);
+}
+function repSave(id){
+  const r=D.repairs.find(x=>x.id===id);
+  r.status=val('re_st'); r.vendor=val('re_v'); r.cost=num('re_c'); r.notes=val('re_n');
+  r.doneAt = r.status==='已完成' ? (r.doneAt||Date.now()) : null;
+  if(r.status==='已完成' && r.cost>0 && $('re_l') && $('re_l').checked && !r.ledgerId){
+    r.ledgerId=uid(); D.ledger.push({id:r.ledgerId, date:today(), type:'支出', cat:'修繕', item:(r.place+' '+(r.vendor||'')).trim(), amount:r.cost, note:'報修案件'});
+  }
+  save(); closeModal(); render(); toast('已更新');
+}
+function repDel(id){ if(!confirm('刪除這筆報修？')) return; D.repairs=D.repairs.filter(r=>r.id!==id); save(); closeModal(); render(); }
+
+/* --- 值班日誌 --- */
+const DUTY_TYPES=['交班','巡邏','事件','設備異常','住戶反映','其他'];
+function renderDuty(){
+  const d=ui.dutyDate; const list=D.duty.filter(x=>dayOf(x.at)===d).sort((a,b)=>b.at-a.at);
+  const staff=[...new Set(D.duty.map(x=>x.staff).filter(Boolean))];
+  return `<div class="card"><h2>寫值班日誌</h2>
+    <div class="row"><label>值班人員<input id="du_s" list="stafflist" value="${esc(ui.lastStaff||'')}" style="width:120px"><datalist id="stafflist">${staff.map(x=>'<option value="'+esc(x)+'">').join('')}</datalist></label>
+      <label>類別<select id="du_t">${DUTY_TYPES.map(t=>'<option>'+t+'</option>').join('')}</select></label>
+      <button class="b" onclick="dutySummary()">帶入交班摘要</button></div>
+    <label class="muted">內容<textarea id="du_x" style="min-height:90px" placeholder="例：22:00 巡邏 B1–頂樓，B棟頂樓門未鎖已上鎖"></textarea></label>
+    <div class="row" style="margin-top:6px"><button class="b p" onclick="dutyAdd()">記下來</button></div>
+    <p class="muted">「帶入交班摘要」會自動寫好目前在場人員、待領包裹、未完成報修和今天的公設預約，給下一班看。</p></div>
+  <div class="card"><h2>日誌</h2>
+    <div class="row noprint" style="margin-bottom:10px"><input type="date" value="${d}" onchange="ui.dutyDate=this.value;render()"><span class="muted">${list.length} 筆</span><button class="b s" onclick="window.print()">列印</button></div>
+    ${list.length?'<table><tr><th>時間</th><th>人員</th><th>類別</th><th>內容</th><th class="noprint"></th></tr>'+list.map(x=>`<tr><td>${fmt(x.at)}</td><td>${esc(x.staff)}</td><td><span class="tag${x.type==='事件'||x.type==='設備異常'?' warn':''}">${esc(x.type)}</span></td><td style="white-space:pre-wrap">${esc(x.text)}</td><td class="noprint"><button class="b s d" onclick="dutyDel('${x.id}')">刪除</button></td></tr>`).join('')+'</table>':'<p class="muted">這天沒有紀錄。</p>'}
+  </div>`;
+}
+function dutySummary(){
+  const inside=D.visitors.filter(v=>!v.outAt), pend=D.parcels.filter(p=>!p.pickedAt), rep=D.repairs.filter(r=>r.status!=='已完成'), bk=D.bookings.filter(b=>b.date===today());
+  const t='【交班摘要 '+fmt(Date.now())+'】\n'
+    +'在場人員 '+inside.length+' 位'+(inside.length?'：'+inside.map(v=>v.name+'（'+(v.unitId?unitLabel(v.unitId,v.unitLabel):'公設')+'）').join('、'):'')+'\n'
+    +'待領包裹 '+pend.length+' 件'+(pend.filter(p=>p.kind==='冷藏').length?'，其中冷藏 '+pend.filter(p=>p.kind==='冷藏').length+' 件':'')+'，未通知 '+pend.filter(p=>!p.notifiedAt).length+' 件\n'
+    +'未完成報修 '+rep.length+' 件'+(rep.length?'：'+rep.map(r=>r.place+(r.level==='緊急'?'（緊急）':'')).join('、'):'')+'\n'
+    +'今日公設預約 '+bk.length+' 筆'+(bk.length?'：'+bk.map(b=>b.start+' '+b.fac).join('、'):'')+'\n交接事項：';
+  $('du_x').value=t; $('du_t').value='交班';
+}
+function dutyAdd(){
+  const text=val('du_x'); if(!text){ alert('請寫內容'); return; }
+  ui.lastStaff=val('du_s');
+  D.duty.push({id:uid(), at:Date.now(), staff:ui.lastStaff, type:val('du_t'), text});
+  save(); render(); toast('已記錄');
+}
+function dutyDel(id){ if(!confirm('刪除這筆日誌？')) return; D.duty=D.duty.filter(x=>x.id!==id); save(); render(); }
+
+/* --- 公告 --- */
+function renderNotices(){
+  const list=D.notices.slice().sort((a,b)=>(b.pinned-a.pinned)||b.date.localeCompare(a.date));
+  return `<div class="card"><h2>新增公告</h2>
+    <div class="row"><label>日期<input type="date" id="n_d" value="${today()}"></label><label style="flex:1">標題<input id="n_t" style="width:100%" placeholder="例：12/20 水塔清洗停水公告"></label></div>
+    <label class="muted">內容<textarea id="n_b" style="min-height:110px"></textarea></label>
+    <div class="row" style="margin-top:6px"><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="n_p"> 置頂</label><button class="b p" onclick="noticeAdd()">發布</button></div></div>
+  <div class="card"><h2>公告（${list.length}）</h2>
+    ${list.length?list.map(n=>`<div style="border-bottom:1px solid var(--line);padding:8px 0"><b>${n.pinned?'📌 ':''}${esc(n.title)}</b> <span class="muted">${n.date}</span>
+      <div style="white-space:pre-wrap;margin:4px 0">${esc(n.body)}</div>
+      <button class="b s" onclick="noticePrint('${n.id}')">列印張貼</button> <button class="b s" onclick="noticeCopy('${n.id}')">複製到 LINE</button> <button class="b s" onclick="noticePin('${n.id}')">${n.pinned?'取消置頂':'置頂'}</button> <button class="b s d" onclick="noticeDel('${n.id}')">刪除</button></div>`).join(''):'<p class="muted">還沒有公告。</p>'}
+  </div>`;
+}
+function noticeAdd(){ const t=val('n_t'); if(!t){ alert('請填標題'); return; } D.notices.push({id:uid(), date:val('n_d')||today(), title:t, body:val('n_b'), pinned:$('n_p').checked}); save(); render(); toast('已發布'); }
+function noticePin(id){ const n=D.notices.find(x=>x.id===id); n.pinned=!n.pinned; save(); render(); }
+function noticeDel(id){ if(!confirm('刪除這則公告？')) return; D.notices=D.notices.filter(x=>x.id!==id); save(); render(); }
+function noticeText(n){ return '【'+D.settings.name+' 公告】'+n.title+'\n'+n.body+'\n'+n.date+'　管理委員會'; }
+function noticeCopy(id){ const n=D.notices.find(x=>x.id===id); modal('<h2>公告文字</h2><textarea id="ntxt" style="min-height:220px">'+esc(noticeText(n))+'</textarea><div class="actions"><button class="b" onclick="closeModal()">關閉</button><button class="b p" onclick="copyN()">複製</button></div>'); }
+function printPage(title, body){
+  const w=window.open('','_blank'); if(!w){ alert('瀏覽器擋住了新視窗，請允許彈出視窗'); return; }
+  w.document.write('<html><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font-family:"PingFang TC","Microsoft JhengHei",sans-serif;padding:30px;line-height:1.7}.pg{page-break-after:always;max-width:700px;margin:0 auto 40px}.pg:last-child{page-break-after:auto}h1{text-align:center;font-size:28px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px 10px;text-align:left}.sign{text-align:right;margin-top:40px}</style></head><body>'+body+'<script>window.print()<\/script></body></html>');
+  w.document.close();
+}
+function noticePrint(id){ const n=D.notices.find(x=>x.id===id);
+  printPage(n.title,'<div class="pg"><h1>'+esc(D.settings.name)+'　公告</h1><h2>'+esc(n.title)+'</h2><div style="white-space:pre-wrap;font-size:20px">'+esc(n.body)+'</div><div class="sign">'+esc(D.settings.name)+' 管理委員會<br>'+n.date+'</div></div>'); }
+
+/* --- 催繳通知單 --- */
+function dunningPrint(onlyId){
+  const owe=oweMap(); const ids=onlyId?[onlyId]:Object.keys(owe);
+  if(!ids.length){ toast('沒有欠費'); return; }
+  const s=D.settings; const d=new Date(); let dl=new Date(d.getFullYear(), d.getMonth(), s.dueDay); if(dl<=d) dl=new Date(d.getFullYear(), d.getMonth()+1, s.dueDay);
+  const dls=dl.getFullYear()+'-'+p2(dl.getMonth()+1)+'-'+p2(dl.getDate());
+  printPage('管理費催繳通知', ids.map(id=>{ const u=unit(id); const bs=D.bills.filter(b=>b.unitId===id&&!b.paidAt).sort((a,b)=>a.month.localeCompare(b.month));
+    return '<div class="pg"><h1>管理費繳費提醒</h1><p>'+esc(u?u.label:'')+'　'+esc(u&&u.owner?u.owner:'住戶')+' 您好：</p><p>經查貴戶尚有以下月份的管理費未繳，請於 <b>'+dls+'</b> 前至管理室繳納。若已繳費，請忽略本通知，謝謝您的配合。</p><table><tr><th>月份</th><th>金額</th></tr>'
+      +bs.map(b=>'<tr><td>'+b.month+'</td><td>新台幣 '+Math.round(b.amount).toLocaleString('zh-TW')+' 元</td></tr>').join('')+'<tr><th>合計</th><th>新台幣 '+Math.round(owe[id]).toLocaleString('zh-TW')+' 元</th></tr></table><div class="sign">'+esc(s.name)+' 管理委員會<br>'+today()+'</div></div>'; }).join(''));
+}
+
+/* --- 預約訪客 --- */
+function expectedAdd(){
+  const name=val('ex_n'); if(!name){ alert('請填訪客姓名'); return; }
+  const uId=val('ex_u'); const u=unit(uId);
+  D.expected.push({id:uid(), date:val('ex_d')||today(), name, unitId:uId, unitLabel:u?u.label:'', type:val('ex_t'), note:val('ex_note'), arrivedAt:null});
+  save(); render(); toast('已登記預約訪客');
+}
+function expectedArrive(id){
+  const e=D.expected.find(x=>x.id===id); e.arrivedAt=Date.now();
+  D.visitors.push({id:uid(), type:e.type, name:e.name, unitId:e.unitId, unitLabel:e.unitLabel, phone:'', plate:'', reason:e.note||'預約訪客', inAt:Date.now(), outAt:null});
+  save(); render(); toast(e.name+' 已登記進入');
+}
+function expectedDel(id){ D.expected=D.expected.filter(x=>x.id!==id); save(); render(); }
+function blacklisted(name){ return D.settings.blacklist.find(b=>b && name.includes(b)); }
+
+/* --- 設定 --- */
+let bldDraft=null;
+function renderSettings(){
+  const s=D.settings; facDraft=null;
+  bldDraft = JSON.parse(JSON.stringify(s.buildings));
+  return `<div class="card"><h2>社區基本資料</h2>
+    <div class="row"><label>社區名稱<input id="s_name" value="${esc(s.name)}" style="min-width:240px"></label><button class="b p" onclick="saveBasic()">儲存</button></div></div>
+  <div class="card"><h2>棟數與樓層</h2>
+    <p class="muted">設定每一棟有幾層、每層幾戶，按「套用」就會產生戶別（例如 A棟 3F-2）。某幾層戶數不一樣，按「各層不同…」。已填好的住戶資料會保留。<br>個別兩戶打通或一戶隔成兩戶，請到「住戶」頁按該戶的「合併／拆戶」。</p>
+    <div id="bldRows"></div>
+    <div class="row" style="margin-top:10px"><button class="b" onclick="bldAdd()">＋ 加一棟</button><button class="b p" onclick="bldApply()">套用</button><span class="muted" id="bldSum"></span></div></div>
+  <div class="card"><h2>管理費計算</h2>
+    <div class="row">
+      <label>計費方式<select id="s_mode"><option value="ping"${s.feeMode==='ping'?' selected':''}>依坪數</option><option value="fixed"${s.feeMode==='fixed'?' selected':''}>每戶固定</option></select></label>
+      <label>每坪（元）<input id="s_pp" type="number" value="${s.feePerPing}"></label>
+      <label>每戶固定（元）<input id="s_fx" type="number" value="${s.fixedFee}"></label>
+      <label>車位每位（元）<input id="s_pk" type="number" value="${s.parkingFee}"></label>
+      <label>每月繳費期限（日）<input id="s_due" type="number" value="${s.dueDay}"></label>
+      <button class="b p" onclick="saveFee()">儲存</button></div>
+    <p class="muted">改了金額之後，已產生的帳單不會變，新產生的帳單才會用新金額。</p></div>
+  <div class="card"><h2>公共設施</h2><p class="muted">設定可以預約的公設、開放時間、每段多久、每段可容納幾組（或幾人）。</p>
+    <div id="facRows"></div>
+    <div class="row" style="margin-top:10px"><button class="b" onclick="facAdd()">＋ 加一項公設</button><button class="b p" onclick="facSave()">儲存公設</button></div></div>
+  <div class="card"><h2>拒絕來訪名單</h2><p class="muted">一行一個姓名或關鍵字（例：推銷、某某公司）。登記進入時名字含這些字，會跳出提醒。</p>
+    <textarea id="s_bl" style="min-height:80px">${esc(s.blacklist.join('\n'))}</textarea>
+    <div class="row" style="margin-top:6px"><button class="b p" onclick="D.settings.blacklist=lines('s_bl');save();toast('已儲存')">儲存名單</button></div></div>
+  <div class="card"><h2>選單內容</h2><p class="muted">一行一個，可以自己增減。</p>
+    <div class="grid g4">
+      <label class="muted">人員類型<textarea id="s_vt" style="min-height:130px">${esc(s.visitorTypes.join('\n'))}</textarea></label>
+      <label class="muted">物流業者<textarea id="s_ca" style="min-height:130px">${esc(s.carriers.join('\n'))}</textarea></label>
+      <label class="muted">包裹種類<textarea id="s_pk2" style="min-height:130px">${esc(s.parcelKinds.join('\n'))}</textarea></label>
+      <label class="muted">支出類別<textarea id="s_ec" style="min-height:130px">${esc(s.expenseCats.join('\n'))}</textarea></label>
+    </div><div class="row" style="margin-top:8px"><button class="b p" onclick="saveLists()">儲存選單</button></div></div>
+  <div class="card"><h2>備份與還原</h2>
+    <p class="muted">資料存在這台電腦的瀏覽器。換電腦或清瀏覽器資料前，請先匯出備份。目前約用了 ${(JSON.stringify(D).length/1024).toFixed(0)} KB（瀏覽器上限約 5,000 KB，包裹簽名最占空間）。</p>
+    <div class="row"><button class="b p" onclick="exportJSON()">匯出備份檔</button>
+    <label class="b" style="display:inline-block;cursor:pointer;color:var(--ink);font-size:15px">匯入備份檔<input type="file" accept=".json,application/json" style="display:none" onchange="importJSON(this)"></label>
+    <button class="b" onclick="exportCSV()">住戶名冊匯出 Excel（CSV）</button>
+    <button class="b d" onclick="resetAll()">清空全部資料</button></div></div>`;
+}
+let facDraft=null;
+function facRowsDraw(){
+  const box=$('facRows'); if(!box) return;
+  if(!facDraft) facDraft=JSON.parse(JSON.stringify(D.settings.facilities));
+  box.innerHTML='<table><tr><th>名稱</th><th>開始</th><th>結束</th><th>每段（分鐘）</th><th>每段可容納</th><th></th></tr>'+facDraft.map((f,i)=>`<tr>
+    <td><input value="${esc(f.name)}" style="width:120px" onchange="facDraft[${i}].name=this.value.trim()"></td>
+    <td><input type="time" value="${f.open}" onchange="facDraft[${i}].open=this.value"></td>
+    <td><input type="time" value="${f.close}" onchange="facDraft[${i}].close=this.value"></td>
+    <td><input type="number" min="15" step="15" value="${f.slot}" onchange="facDraft[${i}].slot=Math.max(15,parseInt(this.value)||60)"></td>
+    <td><input type="number" min="1" value="${f.cap}" onchange="facDraft[${i}].cap=Math.max(1,parseInt(this.value)||1)"></td>
+    <td><button class="b s d" onclick="facDraft.splice(${i},1);facRowsDraw()">移除</button></td></tr>`).join('')+'</table>';
+}
+function facAdd(){ facDraft.push({name:'新公設',open:'09:00',close:'21:00',slot:60,cap:1}); facRowsDraw(); }
+function facSave(){
+  if(facDraft.some(f=>!f.name)){ alert('公設名稱不能空白'); return; }
+  if(facDraft.some(f=>tm(f.close)<=tm(f.open))){ alert('結束時間要晚於開始時間'); return; }
+  D.settings.facilities=facDraft; facDraft=null; save(); render(); toast('已儲存公設');
+}
+function bldRowsDraw(){
+  const box=$('bldRows'); if(!box) return;
+  box.innerHTML = '<table><tr><th>代號</th><th>名稱</th><th>樓層數</th><th>每層戶數</th><th>特殊樓層</th><th>戶數</th><th></th></tr>'+bldDraft.map((b,i)=>`<tr>
+    <td><input value="${esc(b.code)}" style="width:60px" onchange="bldDraft[${i}].code=this.value.trim().toUpperCase()"></td>
+    <td><input value="${esc(b.name)}" style="width:120px" onchange="bldDraft[${i}].name=this.value.trim()"></td>
+    <td><input type="number" min="1" max="99" value="${b.floors}" onchange="bldDraft[${i}].floors=Math.max(1,parseInt(this.value)||1);bldRowsDraw()"></td>
+    <td><input type="number" min="1" max="30" value="${b.perFloor}" onchange="bldDraft[${i}].perFloor=Math.max(1,parseInt(this.value)||1);bldRowsDraw()"></td>
+    <td>${floorSummary(b)}<button class="b s" onclick="floorEdit(${i})">各層不同…</button></td>
+    <td>${buildingTotal(b)}</td><td>${bldDraft.length>1?`<button class="b s d" onclick="bldDraft.splice(${i},1);bldRowsDraw()">移除</button>`:''}</td></tr>`).join('')+'</table>';
+  $('bldSum').textContent = '合計 '+bldDraft.reduce((t,b)=>t+buildingTotal(b),0)+' 戶（不含合併、分戶的調整）';
+}
+function floorSummary(b){
+  const fc=b.floorCounts||{}; const ks=Object.keys(fc).filter(f=>+f<=b.floors && fc[f]!==b.perFloor).sort((a,c)=>a-c);
+  return ks.length? '<span class="muted">'+ks.map(f=>f+'F：'+fc[f]+' 戶').join('、')+'</span> ' : '';
+}
+function floorEdit(i){
+  const b=bldDraft[i]; let h='';
+  for(let f=b.floors; f>=1; f--) h+='<div class="row" style="align-items:center;margin-bottom:4px"><b style="width:40px">'+f+'F</b><input type="number" min="0" max="30" id="fc_'+f+'" value="'+floorCount(b,f)+'"> 戶</div>';
+  modal('<h2>'+esc(b.name)+' 各層戶數</h2><p class="muted">例如 1 樓是店面只有 2 戶、頂樓只有 1 戶，就在這裡改。填 0 代表這層沒有住戶（例如大廳、機房）。改完回到設定頁按「套用」才會生效。</p>'
+    +'<div style="max-height:50vh;overflow:auto">'+h+'</div><div class="actions"><button class="b" onclick="closeModal()">取消</button><button class="b" onclick="floorReset('+i+')">全部恢復每層 '+b.perFloor+' 戶</button><button class="b p" onclick="floorSave('+i+')">確定</button></div>');
+}
+function floorSave(i){
+  const b=bldDraft[i]; const fc={};
+  for(let f=1; f<=b.floors; f++){ const v=parseInt($('fc_'+f).value); if(!isNaN(v) && v>=0 && v!==b.perFloor) fc[f]=Math.min(30,v); }
+  b.floorCounts=fc; closeModal(); bldRowsDraw(); toast('記得按「套用」');
+}
+function floorReset(i){ bldDraft[i].floorCounts={}; closeModal(); bldRowsDraw(); toast('記得按「套用」'); }
+function bldAdd(){ const used=bldDraft.map(b=>b.code); let c='A'; while(used.includes(c)) c=String.fromCharCode(c.charCodeAt(0)+1); bldDraft.push({code:c,name:c+'棟',floors:5,perFloor:4,floorCounts:{}}); bldRowsDraw(); }
+function bldApply(){
+  const codes=bldDraft.map(b=>b.code);
+  if(codes.some(c=>!c) || new Set(codes).size!==codes.length){ alert('每一棟的代號都要填，而且不能重複'); return; }
+  const before = D.settings.buildings; D.settings.buildings = bldDraft;
+  const testRemoved = D.units.filter(u=>{ const b=bldDraft.find(x=>x.code===u.code); return (!b || u.floor>b.floors || u.no>floorCount(b,u.floor)) && (u.owner||u.residents); });
+  if(testRemoved.length && !confirm('這樣設定會拿掉 '+testRemoved.length+' 戶已有資料的戶別（例：'+testRemoved.slice(0,3).map(u=>u.label).join('、')+'）。舊的進出、包裹、帳務紀錄會保留。確定嗎？')){ D.settings.buildings=before; return; }
+  buildUnits(); save(); render(); toast('已套用，共 '+activeUnits().length+' 戶');
+}
+function saveBasic(){ D.settings.name=val('s_name')||'我的社區'; save(); render(); toast('已儲存'); }
+function saveFee(){ const s=D.settings; s.feeMode=val('s_mode'); s.feePerPing=num('s_pp'); s.fixedFee=num('s_fx'); s.parkingFee=num('s_pk'); s.dueDay=num('s_due')||15; save(); render(); toast('已儲存'); }
+function lines(id){ return val(id).split('\n').map(x=>x.trim()).filter(Boolean); }
+function saveLists(){ const s=D.settings; s.visitorTypes=lines('s_vt'); s.carriers=lines('s_ca'); s.parcelKinds=lines('s_pk2'); s.expenseCats=lines('s_ec'); save(); render(); toast('已儲存'); }
+function download(name, text, type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+function exportJSON(){ download('公寓大廈備份_'+today()+'.json', JSON.stringify(D,null,1), 'application/json'); }
+function exportCSV(){
+  const rows=[['戶別','坪數','車位','屋主','電話','住戶','承租人','緊急聯絡人','車號','月管理費','備註']].concat(activeUnits().map(u=>[u.label,u.ping,u.parking,u.owner,u.phone,u.residents,u.tenant,u.emergency,u.cars,unitFee(u),u.note]));
+  download('住戶名冊_'+today()+'.csv', '﻿'+rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\r\n'), 'text/csv');
+}
+function importJSON(inp){
+  const f=inp.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>{
+    try{ const d=JSON.parse(r.result); if(!d.settings||!Array.isArray(d.units)) throw 0;
+      if(!confirm('匯入會取代目前所有資料，確定嗎？')) return;
+      D=Object.assign(blankData(), d); D.settings=Object.assign(blankData().settings, d.settings); normalize(); save(); tab='home'; render(); toast('匯入完成');
+    }catch(e){ alert('這不是本系統的備份檔'); }
+  }; r.readAsText(f);
+}
+function resetAll(){ if(!confirm('確定清空全部資料？清空前建議先匯出備份。')) return; if(!confirm('再確認一次：真的要清空嗎？')) return; localStorage.removeItem(KEY); D=null; render(); }
+
+/* --- 共用彈窗 --- */
+function modal(html){ $('modalRoot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">'+html+'</div></div>'; }
+function closeModal(){ $('modalRoot').innerHTML=''; }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+/* --- 啟動 --- */
+function tick(){ const d=new Date(); $('clock').textContent = d.getFullYear()+'/'+p2(d.getMonth()+1)+'/'+p2(d.getDate())+' '+'日一二三四五六'[d.getDay()]+' '+p2(d.getHours())+':'+p2(d.getMinutes()); }
+tick(); setInterval(tick, 30000);
+D = load();
+if(D) normalize();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國小英語單字發音</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, simple, made for a child and a parent beside them
+   IDEA: a box of picture flash cards for the whole textbook series, tap to hear
+   PICTURE: one big card with a picture, the word, KK phonetics, play buttons
+   COLOUR and TYPE: sky blue ground, textbook magenta accent, sunny yellow; Fredoka + Noto Sans TC
+   LAYOUT: book chips, unit tabs, big card, all words as small cards, sentences */
+:root{color-scheme:light dark;
+--bg:light-dark(#cfe9fb,#0f2233);--card:light-dark(#ffffff,#1b3449);--ink:light-dark(#1d2a38,#eef5fb);
+--soft:light-dark(#5b6b7b,#a9bccd);--pink:light-dark(#d6195f,#ff6a9e);--sun:#ffd23f;--line:light-dark(#b7d8ef,#2a4a63);--tile:light-dark(#fff6d6,#24425a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans TC","Fredoka",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,44px) max(5vw,16px);max-width:1000px;margin:0 auto}
+h1{font:700 clamp(30px,6vw,46px)/1.05 Fredoka,"Noto Sans TC",sans-serif;color:var(--pink);margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 16px;font-size:15px}
+.vrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+.vrow label{font-size:14px;color:var(--soft)}
+.vrow select{font:16px "Noto Sans TC",sans-serif;min-height:44px;padding:0 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%;flex:1 1 220px}
+.vrow button{font:600 15px "Noto Sans TC",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--sun);color:#3a2b00;cursor:pointer}
+.lbl{font-size:14px;color:var(--soft);margin:0 0 6px}
+.books,.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.books button,.tabs button{font:600 15px "Noto Sans TC",sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.books button small{font-weight:500;color:var(--soft);margin-left:4px}
+.books button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.books button[aria-pressed=true] small{color:inherit;opacity:.75}
+.tabs button[aria-selected=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.now{font-size:12px;background:var(--sun);color:#3a2b00;border-radius:8px;padding:1px 6px;margin-left:6px}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.big{background:var(--card);border-radius:28px;padding:clamp(18px,4vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;box-shadow:0 10px 0 var(--line);margin-top:6px}
+.pic{aspect-ratio:1;max-width:280px;width:100%;justify-self:center;background:var(--tile);border-radius:24px;display:grid;place-items:center;cursor:pointer;border:0;padding:12px;color:var(--ink);overflow:hidden}
+.em{font-size:clamp(90px,18vw,150px);line-height:1}
+.tx{font:700 clamp(34px,7vw,56px)/1.05 Fredoka,sans-serif;color:var(--pink);text-align:center;overflow-wrap:anywhere}
+.sw{width:72%;height:72%;border-radius:50%;box-shadow:inset 0 -10px 0 #0002}
+.word{font:700 clamp(36px,7.5vw,64px)/1.05 Fredoka,sans-serif;margin:0;overflow-wrap:anywhere}
+.kk{font:500 21px/1.4 "Noto Sans TC","Fredoka",sans-serif;color:var(--soft);margin:8px 0 2px}
+.zh{font-size:22px;font-weight:700;margin:0 0 6px}
+.ex{font:500 17px/1.4 Fredoka,sans-serif;color:var(--soft);margin:0 0 16px}
+.play{display:flex;flex-wrap:wrap;gap:10px}
+.play button,.nav button{font:600 17px "Noto Sans TC",sans-serif;min-height:52px;padding:0 20px;border-radius:26px;border:0;cursor:pointer}
+.p1{background:var(--pink);color:#fff}.p2{background:var(--sun);color:#3a2b00}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.nav button{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.count{color:var(--soft);font-family:Fredoka,sans-serif}
+h2{font:700 23px/1.2 "Noto Sans TC",sans-serif;margin:32px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.mini{background:var(--card);border:2px solid transparent;border-radius:18px;padding:10px 8px;text-align:center;cursor:pointer;color:var(--ink);font:inherit;min-height:120px}
+.mini[aria-current=true]{border-color:var(--pink)}
+.mini i{display:grid;place-items:center;height:56px;font-style:normal;font-size:42px;line-height:1}
+.mini i .em{font-size:40px}.mini i .tx{font-size:22px}.mini i .sw{width:44px;height:44px}
+.mini b{display:block;font:600 18px/1.2 Fredoka,sans-serif;margin-top:4px}.mini span{font-size:14px;color:var(--soft)}
+.sent{display:grid;gap:10px}
+.row{background:var(--card);border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:14px}
+.row button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--pink);color:#fff;cursor:pointer;display:grid;place-items:center}
+.row .en{font:600 19px/1.3 Fredoka,sans-serif}.row .c{font-size:15px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin-top:26px}
+.warn{display:none;background:var(--sun);color:#3a2b00;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:15px}
+@media(max-width:600px){.big{grid-template-columns:1fr;text-align:center}.play{justify-content:center}.pic{max-width:210px}}
+@media(prefers-reduced-motion:no-preference){.pic.bounce>*{animation:b .45s ease}@keyframes b{40%{transform:scale(1.12) rotate(-4deg)}}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>國小英語單字發音</h1>
+  <p class="sub">國小一到六年級常見的英語單字和句型．點圖片或按鈕就會念出來</p>
+  <div class="warn" id="warn">這個瀏覽器不支援語音朗讀，請改用 Chrome、Safari 或 Edge 開啟。</div>
+  <div class="vrow" id="vrow"><label for="voice">聲音</label><select id="voice"><option>載入中…</option></select><button id="test">試聽</button></div>
+  <p class="lbl">選年級</p>
+  <div class="books" id="books"></div>
+  <p class="lbl">選主題</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <section class="big">
+    <button class="pic" id="pic" aria-label="念出這個單字"></button>
+    <div>
+      <p class="word" id="word"></p>
+      <p class="kk" id="kk"></p>
+      <p class="zh" id="zh"></p>
+      <p class="ex" id="ex"></p>
+      <div class="play">
+        <button class="p1" id="say">🔊 念念看</button>
+        <button class="p2" id="slow">慢慢念</button>
+        <button class="p2" id="phr">念整句</button>
+      </div>
+    </div>
+  </section>
+  <div class="nav"><button id="prev">← 上一個</button><span class="count" id="count"></span><button id="next">下一個 →</button></div>
+
+  <h2 id="allh"></h2>
+  <div class="grid" id="grid"></div>
+
+  <h2>句型與生活用語</h2>
+  <div class="sent" id="sent"></div>
+
+  <p class="note">單字與句型依國小英語常見的主題整理，不是任何出版社的官方教材；各校進度不同，年級只是大概的參考。發音由裝置內建的美式英語語音念出；音標為 KK 音標。</p>
+</main>
+<script>
+{
+// unit: [tab, title, sentenceTemplate, words, phrases]; word: [display, kk, zh, pic, sentenceOverride]
+const B=[
+{n:0,g:'一上',u:[
+['打招呼','打招呼','{w}!',[['hello','[həˈlo]','哈囉','👋'],['goodbye','[gʊdˈbaɪ]','再見','🙋'],['good morning','[gʊd ˈmɔrnɪŋ]','早安','🌅'],['good afternoon','[gʊd ͵æftɚˈnun]','午安','🌤️'],['good night','[gʊd ˈnaɪt]','晚安','🌙']],[['Hello! I\'m Amy.','哈囉！我是 Amy。'],['Hi! I\'m Tom.','嗨！我是 Tom。'],['Good morning, teacher.','老師早安。'],['Goodbye! See you.','再見！下次見。']]],
+['教室用語','教室用語','{w}, please.',[['stand up','[stænd ʌp]','起立','🧍'],['sit down','[sɪt daʊn]','坐下','🪑'],['open your book','[ˈopən jʊr bʊk]','打開你的書','📖'],['close your book','[kloz jʊr bʊk]','闔上你的書','📕'],['raise your hand','[rez jʊr hænd]','舉手','🙋'],['be quiet','[bi ˈkwaɪət]','安靜','🤫']],[['Stand up, please.','請起立。'],['Sit down, please.','請坐下。'],['Raise your hand.','舉手。'],['Be quiet, please.','請安靜。'],['Thank you.','謝謝你。']]],
+['身體','身體','Touch your {w}.',[['head','[hɛd]','頭','🙂'],['eyes','[aɪz]','眼睛','👀'],['ears','[ɪrz]','耳朵','👂'],['nose','[noz]','鼻子','👃'],['mouth','[maʊθ]','嘴巴','👄'],['hands','[hændz]','手','🙌']],[['Touch your nose.','摸摸你的鼻子。'],['Clap your hands.','拍拍你的手。'],['Close your eyes.','閉上你的眼睛。'],['Open your mouth.','張開你的嘴巴。']]],
+['形狀','形狀',"It's {w}.",[['a circle','[ˈsɝkḷ]','圓形','⚪'],['a square','[skwɛr]','正方形','🟥'],['a triangle','[ˈtraɪ͵æŋgḷ]','三角形','🔺'],['a star','[stɑr]','星形','⭐'],['a heart','[hɑrt]','愛心','❤️']],[["What's this?",'這是什麼？'],["It's a circle.",'它是圓形。'],["It's a red heart.",'它是紅色的愛心。']]]
+]},
+{n:0,g:'一下',u:[
+['動作','動作',"Let's {w}!",[['clap','[klæp]','拍手','👏'],['jump','[dʒʌmp]','跳','🦘'],['hop','[hɑp]','單腳跳','🐇'],['walk','[wɔk]','走路','🚶'],['turn around','[tɝn əˈraʊnd]','轉圈','🔄']],[["Let's jump!",'我們來跳吧！'],['Clap, clap, clap!','拍、拍、拍！'],['Turn around.','轉一圈。'],['Ready, go!','預備，開始！']]],
+['大小長短','大小長短',"It's {w}.",[['big','[bɪg]','大的','🐘'],['small','[smɔl]','小的','🐭'],['tall','[tɔl]','高的','🦒'],['long','[lɔŋ]','長的','🐍'],['short','[ʃɔrt]','短的','✂️']],[['The elephant is big.','大象很大。'],['The mouse is small.','老鼠很小。'],['The giraffe is tall.','長頸鹿很高。']]],
+['點心','點心','I like {w}.',[['cake','[kek]','蛋糕','🍰'],['candy','[ˈkændɪ]','糖果','🍬'],['bread','[brɛd]','麵包','🍞'],['eggs','[ɛgz]','蛋','🥚'],['cookies','[ˈkʊkɪz]','餅乾','🍪']],[['I like cake.','我喜歡蛋糕。'],['Do you like candy?','你喜歡糖果嗎？'],["Yes, I do. / No, I don't.",'是的，我喜歡。／不，我不喜歡。'],['Yummy!','好好吃！']]],
+['兒童節','兒童節',"Happy Children's Day!",[['a balloon','[bəˈlun]','氣球','🎈'],['a party','[ˈpɑrtɪ]','派對','🎉'],['a game','[gem]','遊戲','🎲'],['a toy','[tɔɪ]','玩具','🧸'],['a song','[sɔŋ]','歌','🎵']],[["Happy Children's Day!",'兒童節快樂！'],["Let's play a game!",'我們來玩遊戲吧！']]]
+]},
+{n:1,g:'二上',u:[
+['數字','數字 1～5','{w}',[['one','[wʌn]','一','1'],['two','[tu]','二','2'],['three','[θri]','三','3'],['four','[for]','四','4'],['five','[faɪv]','五','5']],[["What's this?",'這是什麼？'],["It's an apple.",'它是一顆蘋果。'],["What's your name?",'你叫什麼名字？'],["My name is Leo.",'我的名字是 Leo。']]],
+['年齡','年齡',"I'm {w} years old.",[['six','[sɪks]','六','6'],['seven','[ˈsɛvən]','七','7'],['eight','[et]','八','8'],['nine','[naɪn]','九','9'],['ten','[tɛn]','十','10']],[['How old are you?','你幾歲？'],["I'm nine.",'我九歲。'],["I'm nine years old.",'我九歲。'],['Thank you.','謝謝你。'],["You're welcome.",'不客氣。']]],
+['情緒','情緒','Are you {w}? Yes, I am.',[['angry','[ˈæŋgrɪ]','生氣的','😠'],['happy','[ˈhæpɪ]','快樂的','😄'],['sad','[sæd]','難過的','😢'],['hungry','[ˈhʌŋgrɪ]','餓的','😋'],['thirsty','[ˈθɝstɪ]','口渴的','🥤']],[['Are you hungry?','你餓了嗎？'],['Yes, I am.','是的，我是。'],["No, I'm not.",'不，我不是。'],['Are you OK?','你還好嗎？'],['Here you are.','給你。']]],
+['玩具','玩具',"What's this? It's {w}.",[['a ball','[bɔl]','球','⚽'],['a car','[kɑr]','汽車','🚗'],['a doll','[dɑl]','洋娃娃','🪆'],['a kite','[kaɪt]','風箏','🪁'],['a robot','[ˈrobət]','機器人','🤖'],['a yo-yo','[ˈjo͵jo]','溜溜球','🪀']],[["What's this?",'這是什麼？（近的東西）'],["It's a kite.",'它是一個風箏。'],["What's that?",'那是什麼？（遠的東西）'],["It's a robot.",'它是一個機器人。'],['Come here.','過來這裡。'],["I'm sorry.",'對不起。']]],
+['顏色','顏色',"What color is it? It's {w}.",[['blue','[blu]','藍色','#2f7dff'],['green','[grin]','綠色','#2dbd5a'],['pink','[pɪŋk]','粉紅色','#ff8cc0'],['purple','[ˈpɝpḷ]','紫色','#8a4dff'],['red','[rɛd]','紅色','#ff3b3b'],['yellow','[ˈjɛlo]','黃色','#ffd23f']],[['What color is it?','它是什麼顏色？'],["It's red.",'它是紅色的。'],['Try again.','再試一次。'],['Good job!','做得好！']]],
+['耶誕節','耶誕節','Merry Christmas!',[['a Christmas tree','[ˈkrɪsməs tri]','耶誕樹','🎄'],['Santa Claus','[ˈsæntə ͵klɔz]','耶誕老人','🎅'],['a snowman','[ˈsno͵mæn]','雪人','⛄'],['a star','[stɑr]','星星','⭐'],['a stocking','[ˈstɑkɪŋ]','耶誕襪','🧦']],[['Merry Christmas!','耶誕快樂！']]]
+]},
+{n:2,g:'二下',u:[
+['數字','數字 11～15','{w}',[['eleven','[ɪˈlɛvən]','十一','11'],['twelve','[twɛlv]','十二','12'],['thirteen','[θɝˈtin]','十三','13'],['fourteen','[forˈtin]','十四','14'],['fifteen','[fɪfˈtin]','十五','15']],[]],
+['動物','動物','Is it {w}? Yes, it is.',[['a bird','[bɝd]','鳥','🐦'],['a cat','[kæt]','貓','🐱'],['a dog','[dɔg]','狗','🐶'],['a frog','[frɑg]','青蛙','🐸'],['a rabbit','[ˈræbɪt]','兔子','🐰'],['an ox','[ɑks]','公牛','🐂']],[['Is it a cat?','它是貓嗎？'],['Yes, it is.','是的，它是。'],["No, it's not. It's a dog.",'不，它不是。它是狗。'],['Hurry up!','快一點！'],['Are you ready? Yes!','準備好了嗎？好了！']]],
+['才能','才能','Can you {w}? Yes, I can.',[['dance','[dæns]','跳舞','💃'],['draw','[drɔ]','畫畫','🖍️'],['sing','[sɪŋ]','唱歌','🎤'],['swim','[swɪm]','游泳','🏊'],['fly a kite','[flaɪ ə kaɪt]','放風箏','🪁'],['ride a bike','[raɪd ə baɪk]','騎腳踏車','🚲']],[['Can you dance?','你會跳舞嗎？'],['Yes, I can.','是的，我會。'],["No, I can't.",'不，我不會。'],['Wait a minute.','等一下。'],['Stop!','停！']]],
+['家人','家人',"Who's he? He's my {w}.",[['grandfather','[ˈgrænd͵fɑðɚ]','祖父（grandpa）','👴'],['grandmother','[ˈgrænd͵mʌðɚ]','祖母（grandma）','👵',"Who's she? She's my grandmother."],['father','[ˈfɑðɚ]','爸爸（dad）','👨'],['mother','[ˈmʌðɚ]','媽媽（mom）','👩',"Who's she? She's my mother."],['brother','[ˈbrʌðɚ]','兄弟','👦'],['sister','[ˈsɪstɚ]','姊妹','👧',"Who's she? She's my sister."]],[["Who's he?",'他是誰？'],["He's my father.",'他是我爸爸。'],["Who's she?",'她是誰？'],["She's my mother.",'她是我媽媽。'],['Nice to meet you.','很高興認識你。'],['Nice to meet you, too.','我也很高興認識你。']]],
+['職業','職業','Is he {w}? Yes, he is.',[['a cook','[kʊk]','廚師','🧑‍🍳'],['a doctor','[ˈdɑktɚ]','醫生','🩺'],['a nurse','[nɝs]','護理師','🧑‍⚕️','Is she a nurse? Yes, she is.'],['a student','[ˈstjudnt]','學生','🎒'],['a teacher','[ˈtitʃɚ]','老師','🧑‍🏫']],[['Is he a teacher?','他是老師嗎？'],["Yes, he is. / No, he's not.",'是的，他是。／不，他不是。'],['Is she a nurse?','她是護理師嗎？'],['See you.','再見。'],["Sorry, I'm late.",'抱歉，我遲到了。']]],
+['母親節','母親節',"Happy Mother's Day!",[['a card','[kɑrd]','卡片','💌'],['a flower','[ˈflaʊɚ]','花','🌷'],['a gift','[gɪft]','禮物','🎁'],['a hug','[hʌg]','擁抱','🤗'],['a kiss','[kɪs]','親吻','😘']],[["Happy Mother's Day!",'母親節快樂！']]]
+]},
+{n:3,g:'三上',u:[
+['數字','數字 16～20','{w}',[['sixteen','[sɪksˈtin]','十六','16'],['seventeen','[͵sɛvənˈtin]','十七','17'],['eighteen','[eˈtin]','十八','18'],['nineteen','[naɪnˈtin]','十九','19'],['twenty','[ˈtwɛntɪ]','二十','20']],[]],
+['天氣','天氣',"How's the weather? It's {w}.",[['cloudy','[ˈklaʊdɪ]','多雲的','☁️'],['rainy','[ˈrenɪ]','下雨的','🌧️'],['sunny','[ˈsʌnɪ]','晴朗的','☀️'],['windy','[ˈwɪndɪ]','颳風的','🌬️'],['cold','[kold]','冷的','🥶'],['hot','[hɑt]','熱的','🥵']],[["How's the weather?",'天氣如何？'],["It's sunny.",'天氣晴朗。'],['Line up, please.','請排隊。'],["Let's go.",'我們走吧。']]],
+['時間','時間',"What time is it? It's twelve {w}.",[['fifteen','[fɪfˈtin]','十五','12:15'],['twenty','[ˈtwɛntɪ]','二十','12:20'],['twenty-five','[͵twɛntɪˈfaɪv]','二十五','12:25'],['thirty','[ˈθɝtɪ]','三十','12:30'],['forty','[ˈfɔrtɪ]','四十','12:40'],['fifty','[ˈfɪftɪ]','五十','12:50']],[['What time is it?','現在幾點？'],["It's twelve o'clock.",'現在十二點。'],["It's twelve thirty.",'現在十二點半。'],['Listen!','聽！'],['Great!','太棒了！']]],
+['文具','文具','Is this your {w}? Yes, it is.',[['book','[bʊk]','書','📕'],['eraser','[ɪˈresɚ]','橡皮擦',''],['marker','[ˈmɑrkɚ]','麥克筆','🖍️'],['pen','[pɛn]','原子筆','🖊️'],['pencil','[ˈpɛnsḷ]','鉛筆','✏️'],['ruler','[ˈrulɚ]','尺','📏']],[['Is this your pencil?','這是你的鉛筆嗎？'],['Yes, it is.','是的，它是。'],["No, it's not.",'不，它不是。'],['What happened?','發生什麼事了？'],['Nice!','很好！']]],
+['位置','位置',"Where's the eraser? It's {w} the box.",[['in','[ɪn]','在……裡面','📥'],['on','[ɑn]','在……上面',''],['under','[ˈʌndɚ]','在……下面',''],['box','[bɑks]','盒子','📦',"It's in the box."],['chair','[tʃɛr]','椅子','🪑',"It's under the chair."],['desk','[dɛsk]','書桌','',"It's on the desk."]],[["Where's the eraser?",'橡皮擦在哪裡？'],["It's under the chair.",'它在椅子下面。'],['Give me a hand.','幫我一下。'],['Watch out!','小心！']]]
+]},
+{n:4,g:'三下',u:[
+['數字','數字（十位數）','{w}',[['thirty','[ˈθɝtɪ]','三十','30'],['forty','[ˈfɔrtɪ]','四十','40'],['fifty','[ˈfɪftɪ]','五十','50'],['sixty','[ˈsɪkstɪ]','六十','60'],['seventy','[ˈsɛvəntɪ]','七十','70'],['eighty','[ˈetɪ]','八十','80'],['ninety','[ˈnaɪntɪ]','九十','90'],['one hundred','[wʌn ˈhʌndrəd]','一百','100']],[]],
+['房間','房間',"Where are you? I'm in the {w}.",[['bathroom','[ˈbæθ͵rum]','浴室','🛁'],['bedroom','[ˈbɛd͵rum]','臥室','🛏️'],['kitchen','[ˈkɪtʃɪn]','廚房','🍳'],['dining room','[ˈdaɪnɪŋ ͵rum]','餐廳（飯廳）','🍽️'],['living room','[ˈlɪvɪŋ ͵rum]','客廳','🛋️']],[['Where are you?','你在哪裡？'],["I'm in the bedroom.",'我在臥室。'],["Where's Leo? He's in the dining room.",'Leo 在哪？他在飯廳。'],["Where's Mom? She's in the living room.",'媽媽在哪？她在客廳。'],['This is for you.','這是給你的。'],['Cool!','酷！']]],
+['動作','動作',"What are you doing? I'm {w}.",[['cooking','[ˈkʊkɪŋ]','煮飯','🍳'],['eating','[ˈitɪŋ]','吃東西','🍚'],['sleeping','[ˈslipɪŋ]','睡覺','😴'],['writing','[ˈraɪtɪŋ]','寫字','✍️'],['running','[ˈrʌnɪŋ]','跑步','🏃'],['reading','[ˈridɪŋ]','閱讀','📖']],[['What are you doing?','你在做什麼？'],["I'm reading.",'我在閱讀。'],["What's he doing? He's sleeping.",'他在做什麼？他在睡覺。'],["What's she doing? She's eating.",'她在做什麼？她在吃東西。'],["I'm done.",'我做完了。'],['Me, too.','我也是。']]],
+['食物','食物','What do you want for lunch? I want {w}.',[['a hamburger','[ˈhæmbɝgɚ]','漢堡','🍔'],['a hot dog','[ˈhɑt ͵dɔg]','熱狗','🌭'],['milk','[mɪlk]','牛奶','🥛','I want some milk.'],['juice','[dʒus]','果汁','🧃','I want some juice.'],['water','[ˈwɔtɚ]','水','💧','I want some water.'],['ice cream','[ˈaɪs ͵krim]','冰淇淋','🍦','I want some ice cream.']],[['What do you want for lunch?','你午餐想吃什麼？'],['I want a hot dog.','我想要一個熱狗。'],['I want two hamburgers.','我想要兩個漢堡。'],['I want some juice.','我想要一些果汁。'],['Good idea!','好主意！'],['How about you?','你呢？']]],
+['動物園','動物園','Do you like {w}? Yes, I do.',[['bears','[bɛrz]','熊','🐻'],['lions','[ˈlaɪənz]','獅子','🦁'],['monkeys','[ˈmʌŋkɪz]','猴子','🐒'],['tigers','[ˈtaɪgɚz]','老虎','🐯'],['zebras','[ˈzibrəz]','斑馬','🦓']],[['Do you like bears?','你喜歡熊嗎？'],['Yes, I do.','是的，我喜歡。'],["No, I don't.",'不，我不喜歡。'],['Have fun!','玩得開心！'],['Help!','救命！']]]
+]},
+{n:5,g:'四上',u:[
+['飲料','飲料','Do you like {w}? Yes, I do.',[['coffee','[ˈkɔfɪ]','咖啡','☕'],['cola','[ˈkolə]','可樂','🥤'],['soda','[ˈsodə]','汽水','🫧'],['tea','[ti]','茶','🍵'],['bubble tea','[ˈbʌbḷ ͵ti]','珍珠奶茶','🧋'],['hot chocolate','[hɑt ˈtʃɑkəlɪt]','熱可可','🍫'],['soy milk','[ˈsɔɪ ͵mɪlk]','豆漿','🥛']],[['Do you like cola?','你喜歡可樂嗎？'],["Yes, I do. / No, I don't.",'是的，我喜歡。／不，我不喜歡。'],['I like soy milk.','我喜歡豆漿。'],['Does she like tea?','她喜歡茶嗎？'],['He likes coffee.','他喜歡咖啡。'],['Are you done?','你好了嗎？'],['Amazing!','太厲害了！']]],
+['水果','水果','How many {w} do you need? I need two {w}.',[['apples','[ˈæpḷz]','蘋果','🍎'],['bananas','[bəˈnænəz]','香蕉','🍌'],['grapes','[greps]','葡萄','🍇'],['guavas','[ˈgwɑvəz]','芭樂','🍈'],['papayas','[pəˈpaɪəz]','木瓜',''],['pineapples','[ˈpaɪn͵æpḷz]','鳳梨','🍍'],['oranges','[ˈɔrɪndʒɪz]','柳橙','🍊']],[['How many apples do you need?','你需要幾顆蘋果？'],['I need two apples.','我需要兩顆蘋果。'],['How many oranges does she need?','她需要幾顆柳橙？'],['She needs seven oranges.','她需要七顆柳橙。']]],
+['星期','星期',"What day is today? It's {w}.",[['Sunday','[ˈsʌnde]','星期日','SUN'],['Monday','[ˈmʌnde]','星期一','MON'],['Tuesday','[ˈtjuzde]','星期二','TUE'],['Wednesday','[ˈwɛnzde]','星期三','WED'],['Thursday','[ˈθɝzde]','星期四','THU'],['Friday','[ˈfraɪde]','星期五','FRI'],['Saturday','[ˈsætɚde]','星期六','SAT']],[['What day is today?','今天星期幾？'],["It's Sunday.",'今天星期日。'],['Is it Monday today?','今天是星期一嗎？'],["No, it isn't. It's Tuesday.",'不，不是。今天星期二。']]],
+['科目','科目',"What's your favorite subject? My favorite subject is {w}.",[['art','[ɑrt]','美術','🎨'],['Chinese','[tʃaɪˈniz]','國語','中'],['English','[ˈɪŋglɪʃ]','英語','ABC'],['math','[mæθ]','數學','➗'],['music','[ˈmjuzɪk]','音樂','🎵'],['PE','[ˈpiˈi]','體育','🤸'],['science','[ˈsaɪəns]','自然','🔬'],['social studies','[ˈsoʃəl ͵stʌdɪz]','社會','🌏']],[["What's your favorite subject?",'你最喜歡的科目是什麼？'],['My favorite subject is English.','我最喜歡英語。'],["What's her favorite subject?",'她最喜歡的科目是什麼？'],['Her favorite subject is science.','她最喜歡自然。']]],
+['農曆新年','農曆新年','Happy Chinese New Year!',[['firecrackers','[ˈfaɪɚ͵krækɚz]','鞭炮','🧨'],['lion dance','[ˈlaɪən ͵dæns]','舞獅','🦁'],['lucky money','[ˈlʌkɪ ͵mʌnɪ]','紅包','🧧'],['rice cake','[ˈraɪs ͵kek]','年糕','🍘'],['spring couplet','[ˈsprɪŋ ͵kʌplɪt]','春聯','📜'],['tangerines','[ˈtændʒə͵rinz]','橘子','🍊']],[['Happy Chinese New Year!','新年快樂！']]]
+]},
+{n:6,g:'四下',u:[
+['場所','場所',"Where are you going? I'm going to the {w}.",[['bakery','[ˈbekərɪ]','麵包店','🥐'],['bank','[bæŋk]','銀行','🏦'],['bookstore','[ˈbʊk͵stor]','書店','📚'],['hospital','[ˈhɑspɪtḷ]','醫院','🏥'],['park','[pɑrk]','公園','🌳'],['post office','[ˈpost ͵ɔfɪs]','郵局','🏤'],['restaurant','[ˈrɛstərənt]','餐廳','🍽️'],['supermarket','[ˈsupɚ͵mɑrkɪt]','超市','🛒']],[['Where are you going?','你要去哪裡？'],["I'm going to the park.",'我要去公園。'],['Are you going to the bakery?','你要去麵包店嗎？'],["Yes, I am. / No, I'm not.",'是的。／不是。']]],
+['交通','交通','How can we get to the park? We can get there by {w}.',[['bike','[baɪk]','腳踏車','🚲'],['bus','[bʌs]','公車','🚌'],['car','[kɑr]','汽車','🚗'],['MRT','[͵ɛm ɑr ˈti]','捷運','🚇'],['plane','[plen]','飛機','✈️'],['scooter','[ˈskutɚ]','機車','🛵'],['taxi','[ˈtæksɪ]','計程車','🚕'],['train','[tren]','火車','🚆']],[['How can we get to the park?','我們要怎麼去公園？'],['We can get there by bike.','我們可以騎腳踏車去。'],['Can we get to the park by bike?','我們可以騎腳踏車去公園嗎？'],["Yes, we can. / No, we can't.",'可以。／不可以。']]],
+['衣物','衣物',"How much is the {w}? It's nine hundred dollars.",[['dress','[drɛs]','洋裝','👗'],['skirt','[skɝt]','裙子',''],['sweater','[ˈswɛtɚ]','毛衣','🧶'],['T-shirt','[ˈti͵ʃɝt]','T 恤','👕'],['pants','[pænts]','長褲','👖',"How much are the pants? They're four hundred and fifty dollars."],['shorts','[ʃɔrts]','短褲','🩳',"How much are the shorts? They're three hundred dollars."],['sneakers','[ˈsnikɚz]','運動鞋','👟',"How much are the sneakers? They're one thousand dollars."],['socks','[sɑks]','襪子','🧦',"How much are the socks? They're fifty dollars."]],[['How much is the dress?','這件洋裝多少錢？'],["It's nine hundred dollars.",'九百元。'],['How much are the pants?','這件長褲多少錢？'],["They're four hundred and fifty dollars.",'四百五十元。']]],
+['所有物','所有物',"Whose {w} is it? It's Leo's {w}.",[['jacket','[ˈdʒækɪt]','夾克','🧥'],['smartphone','[ˈsmɑrt͵fon]','智慧型手機','📱'],['umbrella','[ʌmˈbrɛlə]','雨傘','☂️'],['watch','[wɑtʃ]','手錶','⌚'],['water bottle','[ˈwɔtɚ ͵bɑtḷ]','水壺',''],['key','[ki]','鑰匙','🔑'],['glasses','[ˈglæsɪz]','眼鏡','👓',"Whose glasses are they? They're my glasses."]],[['Whose jacket is it?','這是誰的夾克？'],["It's Leo's jacket.",'是 Leo 的夾克。'],['Whose glasses are they?','這是誰的眼鏡？'],["They're my glasses.",'是我的眼鏡。'],["It's my watch.",'這是我的手錶。']]],
+['地球日','地球日','Reduce, reuse, recycle!',[['reduce','[rɪˈdjus]','減量','📉'],['reuse','[riˈjuz]','重複使用','🔁'],['recycle','[riˈsaɪkḷ]','回收','♻️']],[['Reduce, reuse, recycle!','減量、重複使用、回收！']]]
+]},
+{n:7,g:'五上',u:[
+['國家','國家',"Where are you from? I'm from {w}.",[['Australia','[ɔˈstreljə]','澳洲','AU'],['Canada','[ˈkænədə]','加拿大','CA'],['France','[fræns]','法國','FR'],['India','[ˈɪndɪə]','印度','IN'],['Japan','[dʒəˈpæn]','日本','JP'],['Taiwan','[ˈtaɪˈwɑn]','臺灣','TW'],['the UK','[ðə ͵juˈke]','英國','UK'],['the USA','[ðə ͵ju ɛs ˈe]','美國','USA']],[['Where are you from?','你來自哪裡？'],["I'm from Japan.",'我來自日本。'],['Is she from the USA?','她來自美國嗎？'],["No, she's not. She's from the UK.",'不，她來自英國。']]],
+['病症','病症',"What's wrong? I have a {w}.",[['cold','[kold]','感冒','🤧'],['cough','[kɔf]','咳嗽','😷'],['fever','[ˈfivɚ]','發燒','🤒'],['headache','[ˈhɛd͵ek]','頭痛','🤕'],['stomachache','[ˈstʌmək͵ek]','肚子痛',''],['toothache','[ˈtuθ͵ek]','牙痛','🦷'],['runny nose','[ˈrʌnɪ ͵noz]','流鼻水','👃'],['sore throat','[͵sor ˈθrot]','喉嚨痛','']],[["What's wrong?",'你怎麼了？'],['I have a headache.','我頭痛。'],['Does he have a fever?','他發燒了嗎？'],["Yes, he does. / No, he doesn't.",'是的。／沒有。'],['She has a cough.','她咳嗽。']]],
+['中秋節','中秋節','Happy Moon Festival!',[['moon cake','[ˈmun ͵kek]','月餅','🥮'],['pomelo','[ˈpɑməlo]','柚子',''],['full moon','[͵fʊl ˈmun]','滿月','🌕'],['have a barbecue','[hæv ə ˈbɑrbɪkju]','烤肉','🍖']],[['Happy Moon Festival!','中秋節快樂！']]],
+['食物','食物',"What would you like to eat? I'd like some {w}, please.",[['pizza','[ˈpitsə]','披薩','🍕'],['rice','[raɪs]','飯','🍚'],['soup','[sup]','湯','🍲'],['steak','[stek]','牛排','🥩'],['dumplings','[ˈdʌmplɪŋz]','水餃','🥟'],['noodles','[ˈnudḷz]','麵','🍜'],['sandwiches','[ˈsændwɪtʃɪz]','三明治','🥪'],['French fries','[͵frɛntʃ ˈfraɪz]','薯條','🍟']],[['What would you like to eat?','你想吃什麼？'],["I'd like some pizza, please.",'我想要一些披薩，謝謝。'],['Would you like some pizza?','你想要一些披薩嗎？'],['Yes, please. / No, thank you.','好的，謝謝。／不用了，謝謝。']]],
+['作息','作息','What time do you {w}? I {w} at six thirty.',[['get up','[gɛt ʌp]','起床','⏰'],['have breakfast','[hæv ˈbrɛkfəst]','吃早餐','🥞'],['go to school','[go tə skul]','去上學','🏫'],['have lunch','[hæv lʌntʃ]','吃午餐','🍱'],['go home','[go hom]','回家','🏠'],['have dinner','[hæv ˈdɪnɚ]','吃晚餐','🍛'],['do my homework','[du maɪ ˈhom͵wɝk]','寫功課','📝','What time do you do your homework? I do my homework at seven.'],['go to bed','[go tə bɛd]','上床睡覺','🛏️']],[['What time do you get up?','你幾點起床？'],['I get up at six thirty.','我六點半起床。'],['Do you have lunch at twelve?','你十二點吃午餐嗎？'],["Yes, I do. / No, I don't.",'是的。／不是。'],['I have lunch at twelve thirty.','我十二點半吃午餐。']]]
+]},
+{n:8,g:'五下',u:[
+['過去時間','過去時間','Where were you {w}? I was at the supermarket.',[['two days ago','[tu dez əˈgo]','兩天前','📅'],['yesterday','[ˈjɛstɚde]','昨天','⬅️'],['last night','[læst naɪt]','昨晚','🌙'],['two hours ago','[tu aʊrz əˈgo]','兩小時前','🕑'],['an hour ago','[æn aʊr əˈgo]','一小時前','🕐']],[['Where were you last night?','你昨晚在哪裡？'],['I was at the supermarket.','我在超市。'],['Where was she yesterday?','她昨天在哪裡？'],['She was at the park.','她在公園。']]],
+['地點','地點','Were you at the {w} yesterday? Yes, I was.',[['library','[ˈlaɪ͵brɛrɪ]','圖書館','📚'],['museum','[mjuˈziəm]','博物館','🏛️'],['coffee shop','[ˈkɔfɪ ͵ʃɑp]','咖啡店','☕'],['movie theater','[ˈmuvɪ ͵θiətɚ]','電影院','🎬'],['night market','[ˈnaɪt ͵mɑrkɪt]','夜市','🏮'],['sports center','[ˈsports ͵sɛntɚ]','運動中心','🏟️']],[['Were you at the library yesterday?','你昨天在圖書館嗎？'],["Yes, I was. / No, I wasn't.",'是的。／不是。'],['Was he at the museum two days ago?','他兩天前在博物館嗎？'],['He was at the sports center.','他在運動中心。']]],
+['休閒','休閒','What do you like to do in your free time? I like to {w}.',[['listen to music','[ˈlɪsn tə ˈmjuzɪk]','聽音樂','🎧'],['play basketball','[ple ˈbæskɪt͵bɔl]','打籃球','🏀'],['watch TV','[wɑtʃ ͵tiˈvi]','看電視','📺'],['go camping','[go ˈkæmpɪŋ]','去露營','⛺'],['go hiking','[go ˈhaɪkɪŋ]','去健行','🥾'],['go shopping','[go ˈʃɑpɪŋ]','去購物','🛍️'],['go swimming','[go ˈswɪmɪŋ]','去游泳','🏊']],[['What do you like to do in your free time?','你空閒時喜歡做什麼？'],['I like to go hiking.','我喜歡去健行。'],['Do you like to go camping in your free time?','你空閒時喜歡去露營嗎？'],["Yes, I do. / No, I don't.",'是的。／不是。']]],
+['職業','職業','What do you want to be? I want to be {w}.',[['an artist','[ˈɑrtɪst]','藝術家','🧑‍🎨'],['an engineer','[͵ɛndʒəˈnɪr]','工程師','🧑‍🔧'],['a dentist','[ˈdɛntɪst]','牙醫','🦷'],['a singer','[ˈsɪŋɚ]','歌手','🎤'],['a writer','[ˈraɪtɚ]','作家','✍️'],['a basketball player','[ˈbæskɪt͵bɔl ͵pleɚ]','籃球員','⛹️'],['a police officer','[pəˈlis ͵ɔfəsɚ]','警察','👮']],[['What do you want to be?','你將來想當什麼？'],['I want to be a police officer.','我想當警察。'],['Do you want to be a writer?','你想當作家嗎？'],["Yes, I do. / No, I don't.",'是的。／不是。']]]
+]},
+{n:0,g:'六上',u:[
+['季節','季節',"What's your favorite season? I like {w}.",[['spring','[sprɪŋ]','春天','🌸'],['summer','[ˈsʌmɚ]','夏天','🏖️'],['fall','[fɔl]','秋天','🍁'],['winter','[ˈwɪntɚ]','冬天','☃️']],[["What's your favorite season?",'你最喜歡哪個季節？'],['I like summer. I can go swimming.','我喜歡夏天，我可以去游泳。'],["It's cold in winter.",'冬天很冷。']]],
+['月份','月份',"When is your birthday? It's in {w}.",[['January','[ˈdʒænjʊ͵ɛrɪ]','一月','JAN'],['February','[ˈfɛbrʊ͵ɛrɪ]','二月','FEB'],['March','[mɑrtʃ]','三月','MAR'],['April','[ˈeprəl]','四月','APR'],['May','[me]','五月','MAY'],['June','[dʒun]','六月','JUN'],['July','[dʒuˈlaɪ]','七月','JUL'],['August','[ˈɔgəst]','八月','AUG'],['September','[sɛpˈtɛmbɚ]','九月','SEP'],['October','[ɑkˈtobɚ]','十月','OCT'],['November','[noˈvɛmbɚ]','十一月','NOV'],['December','[dɪˈsɛmbɚ]','十二月','DEC']],[['When is your birthday?','你的生日是什麼時候？'],["It's in October.",'在十月。'],['Is your birthday in May?','你的生日在五月嗎？'],["Yes, it is. / No, it isn't.",'是的。／不是。']]],
+['上週末','上週末','What did you do last weekend? I {w}.',[['played basketball','[pled ˈbæskɪt͵bɔl]','打了籃球','🏀'],['watched TV','[wɑtʃt ͵tiˈvi]','看了電視','📺'],['visited my grandparents','[ˈvɪzɪtɪd maɪ ˈgrænd͵pɛrənts]','去看了祖父母','👵'],['cleaned my room','[klind maɪ rum]','打掃了房間','🧹'],['went to the beach','[wɛnt tə ðə bitʃ]','去了海邊','🏖️'],['had a party','[hæd ə ˈpɑrtɪ]','開了派對','🎉']],[['What did you do last weekend?','你上週末做了什麼？'],['I played basketball.','我打了籃球。'],['Did you watch TV?','你有看電視嗎？'],["Yes, I did. / No, I didn't.",'有。／沒有。']]],
+['比較','比較','Tom is {w} than Amy.',[['taller','[ˈtɔlɚ]','比較高','📏'],['shorter','[ˈʃɔrtɚ]','比較矮','🧒'],['bigger','[ˈbɪgɚ]','比較大','🐘'],['smaller','[ˈsmɔlɚ]','比較小','🐭'],['faster','[ˈfæstɚ]','比較快','🐆'],['older','[ˈoldɚ]','年紀比較大','🎂']],[['Who is taller, Tom or Amy?','Tom 和 Amy 誰比較高？'],['Tom is taller than Amy.','Tom 比 Amy 高。'],['A cheetah is faster than a dog.','獵豹比狗跑得快。']]]
+]},
+{n:0,g:'六下',u:[
+['問路','問路','{w}.',[['go straight','[go stret]','直走','⬆️'],['turn left','[tɝn lɛft]','左轉','⬅️'],['turn right','[tɝn raɪt]','右轉','➡️'],['next to','[nɛkst tu]','在……旁邊','',"The bank is next to the park."],['across from','[əˈkrɔs frʌm]','在……對面','',"The school is across from the library."],['between','[bɪˈtwin]','在……中間','',"The bakery is between the bank and the park."]],[['Excuse me. Where is the library?','不好意思，請問圖書館在哪裡？'],['Go straight and turn left.','直走再左轉。'],["It's next to the post office.",'它在郵局旁邊。'],['Thank you very much.','非常謝謝你。']]],
+['頻率','頻率','I {w} walk to school.',[['always','[ˈɔlwez]','總是','100%'],['usually','[ˈjuʒʊəlɪ]','通常','80%'],['often','[ˈɔfən]','常常','60%'],['sometimes','[ˈsʌm͵taɪmz]','有時候','30%'],['never','[ˈnɛvɚ]','從不','0%']],[['How often do you read books?','你多常看書？'],['I often read books.','我常常看書。'],['I never eat breakfast late.','我從不晚吃早餐。']]],
+['序數與日期','序數與日期','My birthday is on May {w}.',[['first','[fɝst]','第一','1st'],['second','[ˈsɛkənd]','第二','2nd'],['third','[θɝd]','第三','3rd'],['fourth','[fɔrθ]','第四','4th'],['fifth','[fɪfθ]','第五','5th'],['tenth','[tɛnθ]','第十','10th'],['twentieth','[ˈtwɛntɪɪθ]','第二十','20th']],[["What's the date today?",'今天幾月幾號？'],["It's June tenth.",'今天六月十號。'],['I am the first in line.','我排在第一個。']]],
+['暑假計畫','暑假計畫',"What are you going to do this summer? I'm going to {w}.",[['go to the beach','[go tə ðə bitʃ]','去海邊','🏖️'],['visit my grandma','[ˈvɪzɪt maɪ ˈgrænd͵mɑ]','去看奶奶','👵'],['take a trip','[tek ə trɪp]','去旅行','🧳'],['learn to swim','[lɝn tə swɪm]','學游泳','🏊'],['read books','[rid bʊks]','看書','📚'],['stay home','[ste hom]','待在家','🏠']],[['What are you going to do this summer?','你這個暑假要做什麼？'],["I'm going to take a trip.",'我要去旅行。'],['Are you going to learn to swim?','你要去學游泳嗎？'],["Yes, I am. / No, I'm not.",'是的。／不是。']]],
+['畢業','畢業','Congratulations!',[['graduation','[͵grædʒʊˈeʃən]','畢業','🎓'],['classmate','[ˈklæs͵met]','同學','🧑‍🤝‍🧑'],['memory','[ˈmɛmərɪ]','回憶','📷'],['future','[ˈfjutʃɚ]','未來','🚀'],['dream','[drim]','夢想','🌈']],[['Congratulations!','恭喜！'],['I will miss you.','我會想念你。'],['Keep in touch.','保持聯絡。'],['Good luck!','祝你好運！']]]
+]}
+];
+const GR={'一上':'一年級上','一下':'一年級下','二上':'二年級上','二下':'二年級下','三上':'三年級上','三下':'三年級下','四上':'四年級上','四下':'四年級下','五上':'五年級上','五下':'五年級下','六上':'六年級上','六下':'六年級下'};
+const NOW={b:0,u:0};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isTx=p=>/^[\x20-\x7e一-鿿]+$/.test(p);
+function pic(w){const p=w[3];
+  if(!p)return `<span class="tx">${esc(w[0])}</span>`;
+  if(p[0]==='#')return `<span class="sw" style="background:${p}"></span>`;
+  if(isTx(p))return `<span class="tx">${esc(p)}</span>`;
+  return `<span class="em">${p}</span>`}
+const sentence=(un,w)=>w[4]||un[2].split('{w}').join(w[0]);
+let b=NOW.b,u=NOW.u,i=0,voice=null;
+const ok='speechSynthesis' in window;
+if(!ok)$('warn').style.display='block';
+let vlist=[];
+const VKEY='wwvoice';
+function pickVoice(){if(!ok)return;const all=speechSynthesis.getVoices();if(!all.length)return;
+  const us=all.filter(x=>/en[-_]US/i.test(x.lang)),oth=all.filter(x=>/^en/i.test(x.lang)&&!/en[-_]US/i.test(x.lang));
+  vlist=us.concat(oth);
+  let saved=null;try{saved=localStorage.getItem(VKEY)}catch(e){}
+  voice=vlist.find(x=>x.voiceURI===saved)||us.find(x=>/Samantha|Google US|Aria|Jenny/i.test(x.name))||us[0]||oth[0]||null;
+  const sel=$('voice');
+  if(!vlist.length){sel.innerHTML='<option>此裝置沒有英語語音</option>';return}
+  sel.innerHTML=vlist.map((x,k)=>`<option value="${k}"${x===voice?' selected':''}>${esc(x.name)}${/en[-_]US/i.test(x.lang)?'（美式）':'（'+esc(x.lang)+'）'}</option>`).join('')}
+if(ok){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else{$('vrow').style.display='none'}
+$('voice').onchange=e=>{voice=vlist[+e.target.value]||voice;try{localStorage.setItem(VKEY,voice.voiceURI)}catch(x){}speak('Hello! How are you?')};
+$('test').onclick=()=>speak('Hello! How are you?');
+function speak(t,rate){if(!ok)return;try{speechSynthesis.cancel();const s=new SpeechSynthesisUtterance(t);s.lang=voice?voice.lang:'en-US';if(voice)s.voice=voice;s.rate=rate||0.9;speechSynthesis.speak(s)}catch(e){$('warn').style.display='block'}}
+try{const s=JSON.parse(localStorage.getItem('wwsel2')||'null');if(s&&B[s.b]&&B[s.b].u[s.u]){b=s.b;u=s.u}}catch(e){}
+const save=()=>{try{localStorage.setItem('wwsel2',JSON.stringify({b,u}))}catch(e){}};
+const U=()=>B[b].u[u];
+function books(){$('books').innerHTML=B.map((x,k)=>`<button aria-pressed="${k===b}" data-k="${k}">${GR[x.g]||x.g}</button>`).join('')}
+function tabs(){$('tabs').innerHTML=B[b].u.map((x,k)=>`<button role="tab" aria-selected="${k===u}" data-k="${k}">${esc(x[0])}</button>`).join('')}
+function show(){const un=U(),w=un[3][i];$('pic').innerHTML=pic(w);$('word').textContent=w[0];$('kk').textContent=w[1];$('zh').textContent=w[2];$('ex').textContent=sentence(un,w);
+  $('count').textContent=`${i+1} / ${un[3].length}`;document.querySelectorAll('.mini').forEach((m,k)=>m.setAttribute('aria-current',k===i))}
+function render(){const un=U();books();tabs();$('allh').textContent=`${GR[B[b].g]||B[b].g}．${un[1]}`;
+  $('grid').innerHTML=un[3].map((w,k)=>`<button class="mini" data-k="${k}"><i>${pic(w)}</i><b>${esc(w[0])}</b><span>${esc(w[2])}</span></button>`).join('');
+  const ps=un[4].length?un[4]:un[3].map(w=>[w[0],w[2]]);
+  $('sent').innerHTML=ps.map((s,k)=>`<div class="row"><button data-k="${k}" aria-label="念出 ${esc(s[0])}">▶</button><div><div class="en">${esc(s[0])}</div><div class="c">${esc(s[1])}</div></div></div>`).join('');
+  $('sent').dataset.list=JSON.stringify(ps.map(s=>s[0]));show()}
+function bounce(){const p=$('pic');p.classList.remove('bounce');void p.offsetWidth;p.classList.add('bounce')}
+const cur=()=>U()[3][i];
+$('pic').onclick=$('say').onclick=()=>{speak(cur()[0]);bounce()};
+$('slow').onclick=()=>speak(cur()[0],0.55);
+$('phr').onclick=()=>speak(sentence(U(),cur()),0.85);
+$('prev').onclick=()=>{const n=U()[3].length;i=(i-1+n)%n;show()};
+$('next').onclick=()=>{i=(i+1)%U()[3].length;show()};
+$('books').onclick=e=>{const t=e.target.closest('button');if(!t)return;b=+t.dataset.k;u=0;i=0;save();render()};
+$('tabs').onclick=e=>{const t=e.target.closest('button');if(!t)return;u=+t.dataset.k;i=0;save();render()};
+$('grid').onclick=e=>{const t=e.target.closest('.mini');if(!t)return;i=+t.dataset.k;show();speak(cur()[0]);bounce();$('pic').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('sent').onclick=e=>{const t=e.target.closest('button');if(!t)return;const l=JSON.parse($('sent').dataset.list);speak(l[+t.dataset.k],0.85)};
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+render();
+}
+</script>
+</body>
+</html>

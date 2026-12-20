@@ -1,0 +1,3175 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>實況野球：二度押模擬器 7.4 (bug 修正版)</title>
+    <style>
+    * {
+        box-sizing: border-box;
+        touch-action: manipulation;
+    }
+
+    body {
+        background: #1e272e;
+        color: #fff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        user-select: none;
+    }
+
+    #top-monitor {
+        width: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        padding: 10px 5px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 14px;
+        color: #2ecc71;
+        border-bottom: 2px solid #2ecc71;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(10px);
+    }
+
+    #main-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+        width: 100%;
+        max-width: 820px; /* 下方功能列加寬（原本 600px） */
+        box-sizing: border-box;
+    }
+
+    /* 窄螢幕時整塊等比例縮小，內部座標維持 320x320 */
+    #game-wrap {
+        width: 320px;
+        height: 320px;
+        margin-bottom: 10px;
+        flex-shrink: 0;
+    }
+
+    #game-scale {
+        width: 320px;
+        height: 320px;
+        transform-origin: 0 0;
+    }
+
+    #game-area {
+        position: relative;
+        width: 320px;
+        height: 320px;
+        background: #2c3e50;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        /* 外框改用內陰影畫：不佔空間，內部座標 (0~320) 才會和球、好球帶、游標完全對齊 */
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), inset 0 0 0 3px #485460;
+        background: radial-gradient(circle, #34495e 0%, #1e272e 100%);
+        transition: transform 0.1s;
+        flex-shrink: 0;
+        cursor: crosshair;
+    }
+
+    .tunnel-vision {
+        box-shadow: inset 0 0 0 3px #485460, inset 0 0 120px 60px rgba(0, 0, 0, 0.9) !important;
+    }
+
+    .shake {
+        animation: shake 0.2s infinite;
+    }
+
+    @keyframes shake {
+        0% { transform: translate(1px, 1px); }
+        50% { transform: translate(-1px, -1px); }
+        100% { transform: translate(1px, -1px); }
+    }
+
+    #target-ball {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background: radial-gradient(circle at 35% 35%, #fff 0%, #e8e8e8 60%, #c0c0c0 100%);
+        border-radius: 50%;
+        z-index: 10;
+        overflow: hidden;
+        transition: opacity 0.1s;
+    }
+
+    #target-ball::before, #target-ball::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 2.5px solid rgba(231, 76, 60, 0.85);
+    }
+
+    #target-ball::before { left: -75%; }
+    #target-ball::after { right: -75%; }
+
+    #perfect-target {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(0, 191, 255, 0.45);
+        z-index: 1;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.1s, height 0.1s, opacity 0.1s;
+    }
+
+    /* 收縮圈改用 canvas 繪製：每格只重畫圓，不觸發版面重排，縮放時也維持滿幀 */
+    #shrinking-circle {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 320px;
+        height: 320px;
+        z-index: 20;
+        pointer-events: none;
+    }
+
+    #ability-effect {
+        position: absolute;
+        top: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #3498db;
+        font-weight: 900;
+        font-size: 13px;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+        z-index: 50;
+        display: none;
+        background: rgba(0, 0, 0, 0.75);
+        padding: 6px 12px;
+        border-radius: 10px;
+        border: 1px solid currentColor;
+        letter-spacing: 1px;
+        width: 90%;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.3;
+    }
+
+    .pitch-dot {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        z-index: 12; /* 在白球(10)之上，才不會被中間的球蓋住；仍在縮圈(20)與游標(25)之下 */
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+    }
+
+    .pitch-dot.strike { box-shadow: 0 0 6px #e74c3c; border: 1px solid #e74c3c; }
+    .pitch-dot.ball { box-shadow: 0 0 6px #3498db; border: 1px solid #3498db; }
+    .pitch-dot.edge {
+        box-shadow: 0 0 8px #f1c40f;
+        border: 1.5px solid #f1c40f;
+        background: #fff;
+        z-index: 13;
+    }
+
+    .hide-cursor-active #aim-cursor { display: none !important; }
+    .hide-dots-active .pitch-dot { display: none !important; }
+
+    .timing-container {
+        width: 100%;
+        max-width: 600px; /* 時機條維持原本寬度 */
+        margin-bottom: 12px;
+        background: #1e272e;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #485460;
+        box-sizing: border-box;
+    }
+
+    .timing-bar {
+        position: relative;
+        width: 100%;
+        height: 14px;
+        background: #2c3e50;
+        border-radius: 7px;
+        overflow: hidden;
+        margin-top: 5px;
+    }
+
+    .timing-center {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 8%;
+        height: 100%;
+        background: rgba(0, 191, 255, 0.4);
+        transform: translateX(-50%);
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+        border-right: 1px solid rgba(255, 255, 255, 0.4);
+        transition: width 0.2s ease;
+        z-index: 2;
+    }
+
+    .timing-marker {
+        position: absolute;
+        width: 3px;
+        height: 14px;
+        background: #fff;
+        transform: translateX(-50%);
+        z-index: 3;
+    }
+
+    #medal-effect, #miss-effect, #ms-effect, #total-ms-effect {
+        position: absolute;
+        z-index: 35;
+        top: 25%;
+        display: none;
+        pointer-events: none;
+        text-align: center;
+    }
+
+    #medal-effect {
+        width: 85px;
+        height: 85px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #f1c40f, #b8860b);
+        border: 4px solid #fff;
+        box-shadow: 0 0 30px #f1c40f;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 900;
+        font-size: 24px;
+    }
+
+    #miss-effect {
+        font-size: 110px;
+        font-weight: 900;
+        color: #ff3f34;
+        text-shadow: 0 0 20px #000;
+    }
+
+    #ms-effect {
+        font-size: 36px;
+        color: #f1c40f;
+        text-shadow: 0 0 15px #f1c40f;
+        font-weight: 900;
+        top: 40%;
+        width: 100%;
+    }
+
+    #total-ms-effect {
+        font-size: 20px;
+        color: #3498db;
+        text-shadow: 0 0 20px #3498db;
+        font-weight: 900;
+        top: 45%;
+        width: 100%;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); opacity: 1; }
+        80% { transform: scale(1.2); opacity: 1; }
+        100% { transform: scale(1); opacity: 0; }
+    }
+
+    .show-effect {
+        display: flex !important;
+        animation: pop 0.8s ease-out forwards;
+    }
+
+    .controls {
+        background: #2c3e50;
+        padding: 16px;
+        border-radius: 15px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        box-sizing: border-box;
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        font-weight: bold;
+        position: relative;
+        margin-bottom: 2px;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    input[type="range"] {
+        flex-grow: 1;
+        margin: 0 10px;
+        cursor: pointer;
+    }
+
+    select, input[type="checkbox"] {
+        background: #1e272e;
+        color: #fff;
+        border: 1px solid #7f8c8d;
+        padding: 4px;
+        border-radius: 4px;
+        font-size: 12px;
+        margin-left: 2px;
+    }
+
+    input[type="number"] {
+        background: #1e272e;
+        color: #fff;
+        border: 1px solid #7f8c8d;
+        padding: 4px;
+        border-radius: 4px;
+        font-size: 12px;
+        margin-left: 2px;
+        text-align: center;
+    }
+
+    #message {
+        font-size: 28px;
+        font-weight: bold;
+        min-height: 40px;
+        text-align: center;
+        margin-bottom: 2px;
+    }
+
+    .tip-label {
+        color: #ecf0f1;
+        cursor: pointer;
+        border-bottom: 1px dashed rgba(127, 140, 141, 0.8);
+    }
+
+    #hint-box {
+        position: absolute;
+        background: #f1c40f;
+        color: #1e272e;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: bold;
+        z-index: 1000;
+        display: none;
+        pointer-events: none;
+        box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.5);
+        max-width: 220px;
+        line-height: 1.4;
+        border: 1px solid #d4ac0d;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 6px;
+        margin-top: 5px;
+        flex-wrap: wrap;
+    }
+
+    button {
+        flex: 1;
+        padding: 12px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        transition: background 0.15s, transform 0.1s;
+        min-width: 80px;
+    }
+
+    button:active {
+        transform: scale(0.97);
+    }
+
+    .btn-primary { background: #3498db; flex: 2; min-width: 150px; }
+    .btn-primary:hover { background: #2980b9; }
+    .btn-reset { background: #eb4d4b; }
+    .btn-reset:hover { background: #c0392b; }
+    .btn-save { background: #27ae60; }
+    .btn-save:hover { background: #219150; }
+    .btn-export { background: #8e44ad; }
+    .btn-export:hover { background: #71368a; }
+
+    .scoreboard {
+        display: flex;
+        flex-wrap: wrap;
+        background: #1e272e;
+        padding: 8px;
+        border-radius: 8px;
+        margin-top: 5px;
+        gap: 4px;
+        border: 1px solid #3d4e5f;
+    }
+
+    .item {
+        text-align: center;
+        font-size: 10px;
+        flex: 1 1 18%;
+        color: #95a5a6;
+        border-bottom: 1px solid #2c3e50;
+        padding: 6px 0;
+    }
+
+    .val {
+        display: block;
+        font-size: 14px;
+        font-weight: bold;
+        color: #ecf0f1;
+        margin-top: 2px;
+    }
+
+    .history-panel {
+        width: 100%;
+        background: #2c3e50;
+        border-radius: 15px;
+        margin-top: 15px;
+        padding: 16px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        border: 1px solid #485460;
+        box-sizing: border-box;
+    }
+
+    .history-title {
+        font-size: 14px;
+        font-weight: bold;
+        color: #f1c40f;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .history-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+        text-align: center;
+    }
+
+    .history-table th {
+        border-bottom: 1px solid #7f8c8d;
+        color: #95a5a6;
+        padding: 5px;
+    }
+
+    .history-table td {
+        padding: 5px;
+        border-bottom: 1px solid #3d4e5f;
+    }
+
+    #history-body tr:nth-child(odd) { background: rgba(0, 0, 0, 0.2); }
+    #history-body tr:nth-child(even) { background: rgba(255, 255, 255, 0.05); }
+
+    .scroll-box {
+        max-height: 140px;
+        overflow-y: auto;
+    }
+
+    #strike-zone {
+        position: absolute;
+        width: 140px;
+        height: 160px;
+        border: 2px solid rgba(255, 255, 255, 0.6);
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr 1fr;
+        z-index: 5;
+        pointer-events: none;
+    }
+
+    .sz-cell {
+        border: 1px dashed rgba(255, 255, 255, 0.25);
+        box-sizing: border-box;
+    }
+
+    /* 極簡十字點設計 (Crosshair Point) */
+    #aim-cursor {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        z-index: 25;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        color: #f39c12;
+        transition: color 0.1s;
+    }
+
+    #aim-cursor::before, #aim-cursor::after {
+        content: '';
+        position: absolute;
+        background: currentColor;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 3px rgba(0, 0, 0, 0.9);
+    }
+
+    #aim-cursor::before {
+        width: 2px;
+        height: 18px;
+    }
+
+    #aim-cursor::after {
+        width: 18px;
+        height: 2px;
+    }
+
+    /* 指定落點：粉紅靶圈（圈的大小 = 命中範圍） */
+    #aim-target {
+        position: absolute;
+        border: 2px solid #ff4dd2;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 15;
+        pointer-events: none;
+        display: none;
+        box-shadow: 0 0 8px rgba(255, 77, 210, 0.8), inset 0 0 6px rgba(255, 77, 210, 0.5);
+        box-sizing: border-box;
+    }
+
+    #aim-target::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 4px;
+        height: 4px;
+        background: #ff4dd2;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .ex-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        margin-right: 4px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .ex-chip input { margin: 0 1px 0 0; }
+
+    .ex-chip:has(input:checked) {
+        color: #ff7979;
+        text-decoration: line-through;
+    }
+
+    #pitch-result-ball {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        background: #fff;
+        border-radius: 50%;
+        z-index: 30;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        display: none;
+        box-shadow: 0 0 10px #fff, 0 0 5px #3498db;
+    }
+
+    /* Modal Styles */
+    #custom-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    #modal-content-box {
+        background: #2c3e50;
+        padding: 20px;
+        border-radius: 12px;
+        border: 2px solid #3498db;
+        max-width: 400px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    }
+
+    #modal-text {
+        white-space: pre-wrap;
+        line-height: 1.5;
+        font-size: 14px;
+        margin-bottom: 20px;
+        color: #ecf0f1;
+    }
+
+    .modal-btn-group {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .overridden {
+        opacity: 0.4;
+        pointer-events: none;
+        filter: grayscale(100%);
+    }
+    </style>
+</head>
+<body>
+
+    <div id="custom-modal">
+        <div id="modal-content-box">
+            <div id="modal-text"></div>
+            <div class="modal-btn-group">
+                <button id="modal-ok" style="padding:8px 20px; background:#3498db; border:none; border-radius:5px; color:#fff; cursor:pointer; font-weight: bold;">確定</button>
+                <button id="modal-cancel" style="padding:8px 20px; background:#e74c3c; border:none; border-radius:5px; color:#fff; cursor:pointer; font-weight: bold; display:none;">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="hint-box"></div>
+    <div id="top-monitor">
+        🧠 近十球完美%: 
+        <span id="top-recent-val">0%</span>
+         | 誤差: 
+        <span id="top-avg-offset">±0ms</span>
+         | 本組: 
+        <span id="top-set-count" style="color:#f1c40f">0</span>
+         | 好球%: 
+        <span id="top-strike-rate-val">0%</span>
+         | 球數: 
+        <span id="count-b" style="color:#3498db">0</span>
+        B - 
+        <span id="count-s" style="color:#e74c3c">0</span>
+        S
+    </div>
+    <div id="main-content">
+        <div id="message">READY</div>
+        <div id="game-wrap"><div id="game-scale">
+        <div id="game-area">
+            <div id="ability-effect"></div>
+            <div id="strike-zone">
+                <div class="sz-cell"></div>
+                <div class="sz-cell"></div>
+                <div class="sz-cell"></div>
+                <div class="sz-cell"></div>
+                <div class="sz-cell"></div>
+                <div class="sz-cell"></div>
+                <div class="sz-cell"></div>
+                <div class="sz-cell"></div>
+                <div class="sz-cell"></div>
+            </div>
+            
+            <div id="aim-cursor" style="left:160px; top:160px;"></div>
+            <div id="pitch-result-ball"></div>
+            <div id="aim-target"></div>
+            <div id="target-ball"></div>
+            <canvas id="shrinking-circle" width="320" height="320"></canvas>
+            <div id="perfect-target"></div>
+            <div id="medal-effect">完美</div>
+            <div id="miss-effect">！</div>
+            <div id="ms-effect"></div>
+            <div id="total-ms-effect"></div>
+        </div>
+        </div></div>
+
+        <div class="timing-container">
+            <div style="display:flex; justify-content:space-between; font-size:10px; color:#95a5a6;">
+                <span>太早</span>
+                <span id="offset-msg" style="color:#fff;">擊發位移 (ms)</span>
+                <span>太慢</span>
+            </div>
+            <div class="timing-bar" id="timing-bar">
+                <div class="timing-center" id="timing-center"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="row" style="background: rgba(230, 126, 34, 0.15); padding: 8px; border-radius: 5px; border: 1px solid #e67e22; margin-bottom: 5px; flex-wrap: wrap; flex-direction: column; align-items: stretch; gap: 5px;">
+                <div style="display:flex; justify-content:space-between; width:100%; align-items: center; flex-wrap: wrap; gap: 5px;">
+                    <span style="color: #e67e22; font-weight: bold;">
+                        🔄 自訂投手輪值 (最高 5 人)： 
+                                  
+                        <button onclick="randomizeRotation()" style="background:#8e44ad; color:white; border:none; border-radius:4px; padding:4px 8px; font-size:11px; cursor:pointer; margin-left:10px;">🎲 隨機洗牌</button>
+                    </span>
+                    <label class="tip-label" data-h="啟用後，下方的姿勢/控球/球速/調子將被鎖定取代">
+                        <input type="checkbox" id="chk-custom-rotation" onchange="toggleRotationUI()">
+                        啟用輪值
+                    </label>
+                </div>
+                <div id="rot-exclude" style="display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; font-size:11px; color:#ecf0f1; padding:2px 2px 4px;">
+                    <span class="tip-label" data-h="打勾的項目，按「隨機洗牌」（或每輪自動洗牌）時不會被抽到。全部打勾時視為不排除。" style="color:#e67e22; font-weight:bold;">🚫 洗牌排除：</span>
+                    <span>控球 <label class="ex-chip"><input type="checkbox" class="ex-ctl" value="0.10">S</label><label class="ex-chip"><input type="checkbox" class="ex-ctl" value="0.08">A</label><label class="ex-chip"><input type="checkbox" class="ex-ctl" value="0.06">B</label><label class="ex-chip"><input type="checkbox" class="ex-ctl" value="0.05">C</label><label class="ex-chip"><input type="checkbox" class="ex-ctl" value="0.035">D</label><label class="ex-chip"><input type="checkbox" class="ex-ctl" value="0.025">E</label><label class="ex-chip"><input type="checkbox" class="ex-ctl" value="0.015">F</label><label class="ex-chip"><input type="checkbox" class="ex-ctl" value="0.008">G</label></span>
+                    <span>調子 <label class="ex-chip"><input type="checkbox" class="ex-cond" value="1.15">絕好調</label><label class="ex-chip"><input type="checkbox" class="ex-cond" value="1.05">好調</label><label class="ex-chip"><input type="checkbox" class="ex-cond" value="1.0">普通</label><label class="ex-chip"><input type="checkbox" class="ex-cond" value="0.95">不調</label><label class="ex-chip"><input type="checkbox" class="ex-cond" value="0.85">絕不調</label></span>
+                    <span>前置 <label class="ex-chip"><input type="checkbox" class="ex-mo" value="short">短</label><label class="ex-chip"><input type="checkbox" class="ex-mo" value="normal">標準</label><label class="ex-chip"><input type="checkbox" class="ex-mo" value="long">長</label><label class="ex-chip"><input type="checkbox" class="ex-mo" value="random-windup">隨機</label></span>
+                    <label class="tip-label" data-h="所有投手輪完一圈後，自動重新洗牌（套用排除設定）。" style="color:#f1c40f;"><input type="checkbox" id="chk-rot-autoshuffle">每輪自動洗牌</label>
+                </div>
+                <div id="rotation-panel" style="display:flex; flex-direction: column; background: rgba(0,0,0,0.3); padding: 6px; border-radius: 5px; gap: 4px;">
+                    <div class="rot-row">
+                        <input type="checkbox" id="rot-act-0" checked>
+                        <span style="color:#f1c40f; font-weight:bold; width:20px; display:inline-block;">P1</span>
+                        數:
+                        <input type="number" id="rot-cnt-0" value="20" min="1" style="width:44px;">
+                        前置:
+                        <select id="rot-mo-0">
+                            <option value="normal" selected>標準</option>
+                            <option value="short">短</option>
+                            <option value="long">長</option>
+                            <option value="random-windup">隨機</option>
+                        </select>
+                        控:
+                        <select id="rot-ctl-0">
+                            <option value="0.10">S</option>
+                            <option value="0.08">A</option>
+                            <option value="0.06">B</option>
+                            <option value="0.05" selected>C</option>
+                            <option value="0.035">D</option>
+                            <option value="0.025">E</option>
+                            <option value="0.015">F</option>
+                            <option value="0.008">G</option>
+                        </select>
+                        速:
+                        <input type="number" id="rot-spd-0" value="1.2" step="0.1" style="width:50px;">
+                        調:
+                        <select id="rot-cond-0">
+                            <option value="1.15">絕好調</option>
+                            <option value="1.05">好調</option>
+                            <option value="1.0" selected>普通</option>
+                            <option value="0.95">不調</option>
+                            <option value="0.85">絕不調</option>
+                        </select>
+                    </div>
+                    <div class="rot-row">
+                        <input type="checkbox" id="rot-act-1" checked>
+                        <span style="color:#f1c40f; font-weight:bold; width:20px; display:inline-block;">P2</span>
+                        數:
+                        <input type="number" id="rot-cnt-1" value="20" min="1" style="width:44px;">
+                        前置:
+                        <select id="rot-mo-1">
+                            <option value="normal">標準</option>
+                            <option value="short">短</option>
+                            <option value="long" selected>長</option>
+                            <option value="random-windup">隨機</option>
+                        </select>
+                        控:
+                        <select id="rot-ctl-1">
+                            <option value="0.10">S</option>
+                            <option value="0.08">A</option>
+                            <option value="0.06">B</option>
+                            <option value="0.05">C</option>
+                            <option value="0.035">D</option>
+                            <option value="0.025">E</option>
+                            <option value="0.015" selected>F</option>
+                            <option value="0.008">G</option>
+                        </select>
+                        速:
+                        <input type="number" id="rot-spd-1" value="0.9" step="0.1" style="width:50px;">
+                        調:
+                        <select id="rot-cond-1">
+                            <option value="1.15">絕好調</option>
+                            <option value="1.05">好調</option>
+                            <option value="1.0">普通</option>
+                            <option value="0.95">不調</option>
+                            <option value="0.85" selected>絕不調</option>
+                        </select>
+                    </div>
+                    <div class="rot-row">
+                        <input type="checkbox" id="rot-act-2" checked>
+                        <span style="color:#f1c40f; font-weight:bold; width:20px; display:inline-block;">P3</span>
+                        數:
+                        <input type="number" id="rot-cnt-2" value="20" min="1" style="width:44px;">
+                        前置:
+                        <select id="rot-mo-2">
+                            <option value="normal">標準</option>
+                            <option value="short" selected>短</option>
+                            <option value="long">長</option>
+                            <option value="random-windup">隨機</option>
+                        </select>
+                        控:
+                        <select id="rot-ctl-2">
+                            <option value="0.10">S</option>
+                            <option value="0.08">A</option>
+                            <option value="0.06">B</option>
+                            <option value="0.05">C</option>
+                            <option value="0.035" selected>D</option>
+                            <option value="0.025">E</option>
+                            <option value="0.015">F</option>
+                            <option value="0.008">G</option>
+                        </select>
+                        速:
+                        <input type="number" id="rot-spd-2" value="1.5" step="0.1" style="width:50px;">
+                        調:
+                        <select id="rot-cond-2">
+                            <option value="1.15" selected>絕好調</option>
+                            <option value="1.05">好調</option>
+                            <option value="1.0">普通</option>
+                            <option value="0.95">不調</option>
+                            <option value="0.85">絕不調</option>
+                        </select>
+                    </div>
+                    <div class="rot-row">
+                        <input type="checkbox" id="rot-act-3" checked>
+                        <span style="color:#f1c40f; font-weight:bold; width:20px; display:inline-block;">P4</span>
+                        數:
+                        <input type="number" id="rot-cnt-3" value="20" min="1" style="width:44px;">
+                        前置:
+                        <select id="rot-mo-3">
+                            <option value="normal" selected>標準</option>
+                            <option value="short">短</option>
+                            <option value="long">長</option>
+                            <option value="random-windup">隨機</option>
+                        </select>
+                        控:
+                        <select id="rot-ctl-3">
+                            <option value="0.10">S</option>
+                            <option value="0.08">A</option>
+                            <option value="0.06">B</option>
+                            <option value="0.05">C</option>
+                            <option value="0.035">D</option>
+                            <option value="0.025">E</option>
+                            <option value="0.015">F</option>
+                            <option value="0.008" selected>G</option>
+                        </select>
+                        速:
+                        <input type="number" id="rot-spd-3" value="1.2" step="0.1" style="width:50px;">
+                        調:
+                        <select id="rot-cond-3">
+                            <option value="1.15">絕好調</option>
+                            <option value="1.05">好調</option>
+                            <option value="1.0" selected>普通</option>
+                            <option value="0.95">不調</option>
+                            <option value="0.85">絕不調</option>
+                        </select>
+                    </div>
+                    <div class="rot-row">
+                        <input type="checkbox" id="rot-act-4">
+                        <span style="color:#f1c40f; font-weight:bold; width:20px; display:inline-block;">P5</span>
+                        數:
+                        <input type="number" id="rot-cnt-4" value="20" min="1" style="width:44px;">
+                        前置:
+                        <select id="rot-mo-4">
+                            <option value="normal" selected>標準</option>
+                            <option value="short">短</option>
+                            <option value="long">長</option>
+                            <option value="random-windup">隨機</option>
+                        </select>
+                        控:
+                        <select id="rot-ctl-4">
+                            <option value="0.10">S</option>
+                            <option value="0.08">A</option>
+                            <option value="0.06">B</option>
+                            <option value="0.05">C</option>
+                            <option value="0.035">D</option>
+                            <option value="0.025">E</option>
+                            <option value="0.015">F</option>
+                            <option value="0.008">G</option>
+                        </select>
+                        速:
+                        <input type="number" id="rot-spd-4" value="1.0" step="0.1" style="width:50px;">
+                        調:
+                        <select id="rot-cond-4">
+                            <option value="1.15">絕好調</option>
+                            <option value="1.05">好調</option>
+                            <option value="1.0">普通</option>
+                            <option value="0.95">不調</option>
+                            <option value="0.85">絕不調</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="background: rgba(255, 77, 210, 0.12); padding: 8px; border-radius: 5px; border: 1px solid #ff4dd2; margin-bottom: 5px; flex-wrap: wrap; justify-content: flex-start; gap: 8px 14px;">
+                <span style="color: #ff8fe3; font-weight: bold; width: 100%; margin-bottom: 2px;">🎯 指定落點練習 (時機 + 位置)：</span>
+                <label class="tip-label" data-h="每球隨機出一個粉紅靶圈。放球那一刻游標在圈內 = 命中。計分板會分開顯示命中率與「完美＋命中」雙達成率。">
+                    <input type="checkbox" id="chk-target">
+                    啟用
+                </label>
+                <span class="tip-label" data-h="投球前：上一球結束就先顯示下一個目標。前置動作中：按下開始後才出現。放球時：圈圈出現那一刻才出現（最接近臨時改配球）。">
+                    出現時機：
+                    <select id="target-timing">
+                        <option value="before">投球前</option>
+                        <option value="windup" selected>前置動作中 (最接近實戰)</option>
+                        <option value="release">放球時</option>
+                    </select>
+                </span>
+                <span class="tip-label" data-h="九宮格：好球帶 9 格的中心。四邊四角：好球帶邊緣與角落（實戰最常投的位置）。隨機：好球帶附近任意一點。">
+                    目標範圍：
+                    <select id="target-area">
+                        <option value="grid9">九宮格中心</option>
+                        <option value="edge" selected>四邊四角</option>
+                        <option value="free">隨機任意點</option>
+                    </select>
+                </span>
+                <span class="tip-label" data-h="靶圈的半徑：游標中心離目標多近才算命中。">
+                    命中範圍：
+                    <select id="target-radius">
+                        <option value="12">嚴格 (12px)</option>
+                        <option value="18" selected>標準 (18px)</option>
+                        <option value="26">寬鬆 (26px)</option>
+                    </select>
+                </span>
+            </div>
+
+            <div class="row" style="background: rgba(243, 156, 18, 0.15); padding: 8px; border-radius: 5px; border: 1px solid #f39c12; margin-bottom: 5px; flex-wrap: wrap; justify-content: flex-start; gap: 8px;">
+                <span style="color: #f39c12; font-weight: bold; width: 100%; margin-bottom: 2px;">📋 課表特訓 (配球循環)：</span>
+                <label class="tip-label" data-h="變化球固定會比直球慢 0.3 秒，隨當前投手基速浮動">
+                    <input type="checkbox" id="chk-sequence">
+                    啟用序列
+                </label>
+                <label>
+                    直球: 
+                    <input type="number" id="seq-fast" value="1" min="0" max="10" style="width:40px;">
+                </label>
+                <label>
+                    變化: 
+                    <input type="number" id="seq-break" value="1" min="0" max="10" style="width:40px;">
+                </label>
+                <label class="tip-label" data-h="完美才推進下一球">
+                    <input type="checkbox" id="chk-seq-strict">
+                    完美才換
+                </label>
+            </div>
+
+            <div class="row" style="background: rgba(155, 89, 182, 0.2); padding: 8px; border-radius: 5px; border: 1px solid #9b59b6; margin-bottom: 5px; flex-wrap: wrap; justify-content: flex-start; gap: 8px;">
+                <span style="color: #d2b4de; font-weight: bold; width: 100%; margin-bottom: 2px;">😈 突破極限特訓：</span>
+                <label class="tip-label" data-h="收縮圈前段隱形，最後一刻才閃現">
+                    <input type="checkbox" id="chk-ghost">
+                    殘影閃現
+                </label>
+                <span class="tip-label" data-h="整體放寬或壓縮完美窗。覺得太難就選寬鬆，想挑戰就選地獄。">
+                    判定倍率：
+                    <select id="hell-mode" style="background:#8e44ad; color:white; font-weight:bold; border:none; border-radius:4px; cursor:pointer;">
+                        <option value="1.5">150% (寬鬆)</option>
+                        <option value="1.25">125% (略鬆)</option>
+                        <option value="1.0" selected>100% (標準)</option>
+                        <option value="0.5">50% (地獄)</option>
+                        <option value="0.3">30% (修羅)</option>
+                    </select>
+                </span>
+                <label class="tip-label" data-h="隨機等待 0.5~1.5 秒啟動">
+                    <input type="checkbox" id="chk-delay">
+                    啟動延遲
+                </label>
+            </div>
+
+            <div class="row" style="background: rgba(26, 188, 156, 0.15); padding: 8px; border-radius: 5px; border: 1px solid #1abc9c; margin-bottom: 5px; flex-wrap: wrap; justify-content: flex-start; gap: 8px;">
+                <span style="color: #1abc9c; font-weight: bold; width: 100%; margin-bottom: 2px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">🎮 遊戲擬真 (依官方/攻略資料)：
+                    <button onclick="applyNormalPractice()" class="tip-label" data-h="一般情況：無跑者、體力充足、不疲勞、無干擾特效、無隨機延遲、無被打懵、無地獄判定、無紅藍特能。保留控球、時機飄移、前置動作與你選的投手設定。" style="background:#16a085; color:white; border:none; border-radius:4px; padding:4px 8px; font-size:11px; cursor:pointer; flex: 0 0 auto; min-width: 0;">🎯 一般情況練習</button>
+                </span>
+                <span class="tip-label" data-h="官方 2022 起的規則：控球越差，每球的完美時機越會前後飄。「判定偏移」：圈圈照常縮，但完美點提早或延後（依實戰觀察）。「圈圈跟著變」：整段縮圈時間一起伸縮（依官方訪談的說法）。判定偏移：S 不偏、C 最多 ±4.5ms、G 最多 ±10ms。圈圈跟著變：S 不變、G 最多 ±15%。">
+                    控球時機飄移：
+                    <select id="drift-mode">
+                        <option value="judge" selected>判定偏移 (圈圈不變)</option>
+                        <option value="visual">圈圈跟著變</option>
+                        <option value="off">關閉</option>
+                    </select>
+                    <select id="drift-strength">
+                        <option value="1" selected>幅度 100%</option>
+                        <option value="0.5">幅度 50%</option>
+                        <option value="0.25">幅度 25%</option>
+                    </select>
+                </span>
+                <label class="tip-label" data-h="依實戰觀察：控球好的投手縮圈比較慢，控球很差的比較快。S 慢 15%、A 慢 10%、B 慢 6%；C 為基準；D 快 3%、E 快 6%；F 快 12%、G 快 28%。完美窗的毫秒數不受縮圈快慢影響。">
+                    <input type="checkbox" id="chk-ctl-speed" checked>
+                    控球影響縮圈速度
+                </label>
+                <label class="tip-label" data-h="攻略觀察：直球失投容易跑到正中間，變化球失投容易變成大壞球。">
+                    <input type="checkbox" id="chk-miss-zone" checked>
+                    失投落點依球種
+                </label>
+                <span class="tip-label" data-h="攻略文說遊戲的完美要在 1/60 秒內按下（未經官方證實）。嚴格模式改用幀來判定，完美窗固定，不受控球/調子/捕手等影響（控球改由「時機飄移」體現）。">
+                    判定窗：
+                    <select id="strict-mode">
+                        <option value="off">模擬器原始</option>
+                        <option value="1">嚴格：只有 1 幀</option>
+                        <option value="3">嚴格：±1 幀</option>
+                    </select>
+                </span>
+                <label class="tip-label" data-h="依實戰觀察：體力耗盡（體力選「耗盡」或自動疲勞累積到 40% 以上）或投手被打懵時，圈圈縮到「消失點」後就看不見。">
+                    <input type="checkbox" id="chk-vanish-state" checked>
+                    體力耗盡/被打懵時圈圈消失
+                </label>
+                <label class="tip-label" data-h="最近 5 球裡有 2 球以上失投，就進入「被打懵」：完美窗縮小 20%、時機飄移變 1.5 倍、圈圈可能中途消失。連續投出不失投的球後自動恢復。">
+                    <input type="checkbox" id="chk-auto-shaken">
+                    自動被打懵 (近 5 球 ≥2 失投)
+                </label>
+                <label class="tip-label" data-h="不管成績如何，每球都當作被打懵（練習崩盤局面用）。">
+                    <input type="checkbox" id="chk-force-shaken">
+                    強制被打懵
+                </label>
+            </div>
+
+            <div class="row" style="background: rgba(52, 152, 219, 0.15); padding: 8px; border-radius: 5px; border: 1px solid #3498db; margin-bottom: 5px; flex-wrap: wrap; justify-content: flex-start; gap: 8px;">
+                <span style="color: #3498db; font-weight: bold; width: 100%; margin-bottom: 2px;">⚾ 裝備藍特能 (正面)：</span>
+                <label class="tip-label" data-h="兩好球時有 30% 機率發動，判定容錯 +20%">
+                    <input type="checkbox" id="chk-strikeout">
+                    奪三振
+                </label>
+                <label class="tip-label" data-h="失投仍算失投，但落點偏移最多以 50ms 計算（不會大暴投）">
+                    <input type="checkbox" id="chk-escape">
+                    逃げ球
+                </label>
+                <label class="tip-label" data-h="壘上有人時進入極速縮圈(0.55倍)">
+                    <input type="checkbox" id="chk-quickA">
+                    クイックA
+                </label>
+                <label class="tip-label" data-h="總投球數達 70 球後，判定容錯 +15%">
+                    <input type="checkbox" id="chk-latebloom">
+                    尻上がり
+                </label>
+            </div>
+
+            <div class="row" style="background: rgba(231, 76, 60, 0.15); padding: 8px; border-radius: 5px; border: 1px solid #e74c3c; margin-bottom: 5px; flex-wrap: wrap; justify-content: flex-start; gap: 8px;">
+                <span style="color: #e74c3c; font-weight: bold; width: 100%; margin-bottom: 2px;">😡 裝備紅特能 (負面)：</span>
+                <label class="tip-label" data-h="隨機 15% 機率將「良好」強行退格成「大失投」">
+                    <input type="checkbox" id="chk-ippatsu">
+                    一発
+                </label>
+                <label class="tip-label" data-h="總球數達 80 球後，完美窗縮小 20%">
+                    <input type="checkbox" id="chk-sunzen">
+                    寸前
+                </label>
+                <label class="tip-label" data-h="三壞球時，完美窗重挫 25%">
+                    <input type="checkbox" id="chk-shikyuu">
+                    四球
+                </label>
+                <label class="tip-label" data-h="未完美時，實體擊發位移自動放大 1.25 倍">
+                    <input type="checkbox" id="chk-karuitama">
+                    軽い球
+                </label>
+                <label class="tip-label" data-h="完美窗直接縮減 20%">
+                    <input type="checkbox" id="chk-lefty-weak">
+                    對左打苦手
+                </label>
+            </div>
+
+            <div class="row" style="background: rgba(149, 165, 166, 0.15); padding: 8px; border-radius: 5px; border: 1px solid #95a5a6; margin-bottom: 5px; flex-wrap: wrap; justify-content: flex-start; gap: 8px 14px;">
+                <span style="color: #ecf0f1; font-weight: bold; width: 100%; margin-bottom: 2px;">🕹️ 手把搖桿 (游標靈敏度)：
+                    <span id="stick-readout" style="font-weight: normal; color: #95a5a6; margin-left: 8px;">推動搖桿可看即時數值</span>
+                </span>
+                <span class="tip-label" data-h="搖桿推到這個幅度以下視為沒推（游標停在中間）。搖桿飄移時調大。">
+                    內死區：
+                    <input type="range" id="stick-dz" min="0" max="0.4" step="0.01" value="0.10" style="width:90px; flex-grow:0;">
+                    <span id="stick-dz-v">0.10</span>
+                </span>
+                <span class="tip-label" data-h="搖桿推到這個幅度時，游標就到最遠。數字越小越靈敏（輕推就到邊）。">
+                    滿推點：
+                    <input type="range" id="stick-max" min="0.4" max="1" step="0.01" value="0.65" style="width:90px; flex-grow:0;">
+                    <span id="stick-max-v">0.65</span>
+                </span>
+                <span class="tip-label" data-h="搖桿推的幅度與游標位置的關係。線性＝推一半走一半；指數越大，中間越細膩、邊緣越快。">
+                    曲線：
+                    <select id="stick-curve">
+                        <option value="0.7">0.7 (中間靈敏)</option>
+                        <option value="1" selected>1.0 (線性)</option>
+                        <option value="1.5">1.5 (中間細膩)</option>
+                        <option value="2">2.0 (更細膩)</option>
+                    </select>
+                </span>
+                <span class="tip-label" data-h="搖桿推到底時，游標離中心最遠的距離。150 = 到畫面邊緣；調小則只能在好球帶附近移動。">
+                    游標範圍：
+                    <input type="range" id="stick-reach" min="70" max="150" step="5" value="150" style="width:90px; flex-grow:0;">
+                    <span id="stick-reach-v">150px</span>
+                </span>
+                <span class="tip-label" data-h="圓形：斜推到底只到圓周，到不了四個角。方形：斜推到底可以到角落（多數遊戲的做法）。">
+                    範圍形狀：
+                    <select id="stick-shape">
+                        <option value="square" selected>方形</option>
+                        <option value="circle">圓形</option>
+                    </select>
+                </span>
+                <span class="tip-label" data-h="用哪一支搖桿控制游標。">
+                    搖桿：
+                    <select id="stick-which">
+                        <option value="L" selected>左</option>
+                        <option value="R">右</option>
+                    </select>
+                </span>
+                <span class="tip-label" data-h="滑鼠/觸控移動的倍率（與手把無關）。">
+                    滑鼠倍率：
+                    <input type="range" id="mouse-mul" min="1" max="3" step="0.1" value="2" style="width:70px; flex-grow:0;">
+                    <span id="mouse-mul-v">2.0x</span>
+                </span>
+            </div>
+
+            <div class="row" id="conflict-zone-1" style="background: rgba(46, 204, 113, 0.15); padding: 5px; border-radius: 5px; border: 1px solid #2ecc71; margin-bottom: 5px;">
+                <span class="tip-label" data-h="投手放球前的前置動作長度（這段時間沒有圈圈）。放球那一刻圈圈才出現，並且一律等速縮小；縮圈快慢由「基速」決定。" style="color:#f1c40f;">前置動作：</span>
+                <select id="motion-type">
+                    <option value="normal" selected>標準前置 (0.7 秒)</option>
+                    <option value="short">短前置 (0.3 秒)</option>
+                    <option value="long">長前置 (1.2 秒)</option>
+                    <option value="random-windup">隨機前置 (0.3~1.5 秒)</option>
+                </select>
+                <span class="tip-label" data-h="遊戲裡放球後是等速縮圈。晚加速、早加速不是遊戲機制，留作特訓參考；三種曲線都在同一時刻縮到球的大小，判定標準相同。">
+                    縮圈：
+                    <select id="curve-type">
+                        <option value="linear" selected>等速 (遊戲)</option>
+                        <option value="late-accel">晚加速 (參考)</option>
+                        <option value="early-accel">早加速 (參考)</option>
+                        <option value="random-curve">三種隨機 (參考)</option>
+                    </select>
+                </span>
+                <span class="tip-label" data-h="隱球">
+                    隱球：
+                    <input type="checkbox" id="hide-ball">
+                </span>
+                <span class="tip-label" data-h="隱游標">
+                    隱標：
+                    <input type="checkbox" id="hide-cursor">
+                </span>
+                <span class="tip-label" data-h="隱落點">
+                    隱落點：
+                    <input type="checkbox" id="hide-dots">
+                </span>
+                <span class="tip-label" data-h="抖動干擾特效" style="color:#e74c3c;">
+                    干擾：
+                    <input type="checkbox" id="distraction-master" checked>
+                </span>
+            </div>
+
+            <div class="row" id="conflict-zone-2">
+                <span class="tip-label" data-h="單一球種模式。方向鍵（或手把十字鍵）←→↓ 指定下一球為變化球，↑ 回到直球。選「隨機切換」時，輪值模式也會隨機混變化球" style="color:#f1c40f;">單獨球種：</span>
+                <select id="preset" onchange="applyPreset()">
+                    <option value="1.2">直球 (1.2s)</option>
+                    <option value="1.5">變化球 (1.5s)</option>
+                    <option value="0.9">快投 (0.9s)</option>
+                    <option value="random">隨機切換</option>
+                </select>
+                <span class="tip-label" id="ctl-group" data-h="建議平時用 E 級練習。">
+                    單獨控球：
+                            
+                    <select id="ctl">
+                        <option value="0.10">S</option>
+                        <option value="0.08">A</option>
+                        <option value="0.06">B</option>
+                        <option value="0.05" selected>C</option>
+                        <option value="0.035">D</option>
+                        <option value="0.025">E</option>
+                        <option value="0.015">F</option>
+                        <option value="0.008">G</option>
+                    </select>
+                </span>
+            </div>
+
+            <div class="row" id="conflict-zone-3">
+                <span class="tip-label" data-h="單獨縮圈秒數">單獨基速：</span>
+                <input type="range" id="spd" min="0.4" max="2.5" step="0.1" value="1.2">
+                <span id="spv" style="width:35px;">1.2s</span>
+            </div>
+
+            <div class="row">
+                <span class="tip-label" data-h="隨球數增加完美窗縮窄。">
+                    自動疲勞：
+                    <select id="fatigue-step">
+                        <option value="0">關閉</option>
+                        <option value="20">20球</option>
+                        <option value="50">50球</option>
+                        <option value="100">100球</option>
+                    </select>
+                </span>
+                <span class="tip-label" data-h="模擬各種壓力情境。">
+                    情境：
+                    <select id="sit">
+                        <option value="n">正常</option>
+                        <option value="r">壘上有人</option>
+                        <option value="d">氣絕(減半)</option>
+                        <option value="random" selected>隨機隨球</option>
+                    </select>
+                </span>
+            </div>
+            <div class="row">
+                <span class="tip-label" data-h="體力耗盡增加加速感。">
+                    原始體力：
+                    <select id="sta">
+                        <option value="1">充足</option>
+                        <option value="0.85">疲勞</option>
+                        <option value="0.6">耗盡</option>
+                    </select>
+                </span>
+                <span class="tip-label" data-h="高級捕手擴大判定。">
+                    捕手引導：
+                    <select id="cat">
+                        <option value="1.25">A 級</option>
+                        <option value="1.1">B 級</option>
+                        <option value="1" selected>C/D 級</option>
+                        <option value="0.9">E 級</option>
+                        <option value="0.75">F/G 級</option>
+                    </select>
+                </span>
+            </div>
+            <div class="row">
+                <span id="cond-group">
+                    <span class="tip-label" data-h="影響判定窗寬度。" style="color:#2ecc71;">選手調子：</span>
+                    <select id="cond">
+                        <option value="1.15">絕好調</option>
+                        <option value="1.05">好調</option>
+                        <option value="1.0" selected>普通</option>
+                        <option value="0.95">不調</option>
+                        <option value="0.85">絕不調</option>
+                    </select>
+                </span>
+                <span class="tip-label" data-h="模擬線上對戰延遲：按鍵會晚這麼多毫秒才生效，需要提早按。">
+                    網路延遲：
+                    <input type="range" id="lag" min="0" max="200" step="10" value="0">
+                    <span id="lv" style="width:35px;">0ms</span>
+                </span>
+            </div>
+
+            <div class="row">
+                <span class="tip-label" data-h="中心白球的物理尺寸。">球體大小：</span>
+                <input type="range" id="size" min="20" max="100" value="60">
+                <span id="sv" style="width:35px;">60px</span>
+            </div>
+            <div class="row">
+                <span class="tip-label" data-h="淺藍色代表判定寬度。建議設為 30px。">判定光暈：</span>
+                <input type="range" id="halo" min="0" max="80" value="30">
+                <span id="hv" style="width:35px;">30px</span>
+            </div>
+
+            <div class="row" style="background: rgba(0,0,0,0.2); padding: 5px; border-radius: 5px;">
+                <span class="tip-label" data-h="圈圈縮到消失點即隱形。">
+                    傳統盲投：
+                    <input type="checkbox" id="blind">
+                </span>
+                <span class="tip-label" data-h="殘影閃現或盲投觸發百分比。">
+                    消失點：
+                    <input type="range" id="blind-thresh" min="10" max="90" value="50">
+                    <span id="btv" style="width:30px;">50%</span>
+                </span>
+                <span class="tip-label" data-h="輔助節奏音效。">
+                    節拍器：
+                    <input type="checkbox" id="metro">
+                </span>
+                <span class="tip-label" data-h="每球產生 ±30ms 誤差。" style="color:#f1c40f;">
+                    隨機擾動：
+                    <input type="checkbox" id="jitter" checked>
+                </span>
+                <span class="tip-label" data-h="開啟判定回饋音效。">
+                    音效：
+                    <input type="checkbox" id="audio" checked>
+                </span>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-primary" id="action-btn">開始 (空白/手把)</button>
+                <button class="btn-reset" id="clear-btn">重置</button>
+                <button class="btn-save" id="save-btn">保存成果 (S)</button>
+                <button class="btn-export" id="export-btn">導出總表</button>
+            </div>
+            <div class="scoreboard">
+                <div class="item">
+                    總球數
+                    <span class="val" id="t0">0</span>
+                </div>
+                <div class="item" style="color:#2ecc71">
+                    完美
+                    <span class="val" id="t1">0</span>
+                </div>
+                <div class="item" style="color:#f1c40f">
+                    良好
+                    <span class="val" id="tg">0</span>
+                </div>
+                <div class="item" style="color:#ff3f34">
+                    失投
+                    <span class="val" id="t2">0</span>
+                </div>
+                <div class="item" style="color:#e67e22">
+                    Total S%
+                    <span class="val" id="strike-rate">0%</span>
+                </div>
+                <div class="item" style="color:#3498db">
+                    連準
+                    <span class="val" id="s1">0</span>
+                </div>
+                <div class="item" style="color:#e67e22">
+                    最高連準
+                    <span class="val" id="s2">0</span>
+                </div>
+                <div class="item" style="color:#ff7979">
+                    疲勞+
+                    <span class="val" id="f-lvl">0%</span>
+                </div>
+                <div class="item" style="color:#fff">
+                    穩定度(σ)
+                    <span class="val" id="avg-offset">±0ms</span>
+                </div>
+                <div class="item">
+                    Perf%
+                    <span class="val" id="r1">0%</span>
+                </div>
+                <div class="item" style="color:#9b59b6">
+                    完美容錯
+                    <span class="val" id="perf-window-ms">±60ms</span>
+                </div>
+                <div class="item">
+                    好球
+                    <span class="val" id="total-strikes" style="color:#e74c3c">0</span>
+                </div>
+                <div class="item">
+                    壞球
+                    <span class="val" id="total-balls" style="color:#3498db">0</span>
+                </div>
+                <div class="item">
+                    壓線球
+                    <span class="val" id="total-edge" style="color:#f1c40f">0</span>
+                </div>
+                <div class="item" style="color:#ff8fe3">
+                    🎯命中率
+                    <span class="val" id="aim-hit-rate">—</span>
+                </div>
+                <div class="item" style="color:#ff8fe3">
+                    平均偏差
+                    <span class="val" id="aim-avg">—</span>
+                </div>
+                <div class="item" style="color:#ff8fe3">
+                    完美+命中
+                    <span class="val" id="aim-both">—</span>
+                </div>
+            </div>
+            <div id="status-bar" style="font-size:10px; color:#95a5a6; margin-top:5px;">手把狀態：等待連接... ｜ 動畫：<span id="fps-val">—</span></div>
+        </div>
+
+        <div class="history-panel">
+            <div class="history-title">
+                📈 歷史日誌 (快捷鍵 S 保存並導出) 
+                <button onclick="clearHistoryReq()" style="background:#eb4d4b; color:white; border:none; padding:2px 8px; font-size:10px; cursor:pointer; border-radius:4px;">清除歷史</button>
+            </div>
+            <div class="scroll-box">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>時間</th>
+                            <th>球數</th>
+                            <th style="color:#2ecc71">完美率</th>
+                            <th>穩定度</th>
+                            <th>連準</th>
+                            <th>評級</th>
+                            <th style="color:#ff8fe3">命中</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Modal Logic to replace alert/confirm safely
+    let confirmCallback = null;
+    function showModal(text, isConfirm=false, callback=null) {
+        document.getElementById('modal-text').textContent = text;
+        document.getElementById('custom-modal').style.display = 'flex';
+        if (isConfirm) {
+            document.getElementById('modal-cancel').style.display = 'inline-block';
+            confirmCallback = callback;
+        } else {
+            document.getElementById('modal-cancel').style.display = 'none';
+            confirmCallback = null;
+        }
+    }
+    document.getElementById('modal-ok').addEventListener('click', () => {
+        document.getElementById('custom-modal').style.display = 'none';
+        if (confirmCallback)
+            confirmCallback();
+    });
+    document.getElementById('modal-cancel').addEventListener('click', () => {
+        document.getElementById('custom-modal').style.display = 'none';
+        confirmCallback = null;
+    });
+
+    // Safe JSON Storage Helper
+    function getSafeHistory() {
+        try {
+            let h = JSON.parse(localStorage.getItem('pitch_log_v700'));
+            return Array.isArray(h) ? h : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    // Core Variables Initialization
+    var ball = document.getElementById('target-ball'),
+        circCanvas = document.getElementById('shrinking-circle'),
+        pt = document.getElementById('perfect-target'),
+        medal = document.getElementById('medal-effect'),
+        miss = document.getElementById('miss-effect'),
+        msEffect = document.getElementById('ms-effect'),
+        totalMs = document.getElementById('total-ms-effect'),
+        btn = document.getElementById('action-btn'),
+        clearBtn = document.getElementById('clear-btn'),
+        saveBtn = document.getElementById('save-btn'),
+        exportBtn = document.getElementById('export-btn'),
+        msg = document.getElementById('message'),
+        sBar = document.getElementById('status-bar'),
+        tBar = document.getElementById('timing-bar'),
+        area = document.getElementById('game-area'),
+        spdIn = document.getElementById('spd'),
+        topVal = document.getElementById('top-recent-val'),
+        topOff = document.getElementById('top-avg-offset'),
+        topStrikeRate = document.getElementById('top-strike-rate-val'),
+        hBox = document.getElementById('hint-box'),
+        abilityUI = document.getElementById('ability-effect');
+
+
+    // ===== 收縮圈 canvas 繪製 =====
+    var FRAME_MS = 1000 / 60; // 遊戲幀長
+    var animCfg = { ghost: false, blind: false, thresh: 0.5, motion: 'normal', gridStart: null, lastTick: -1 };
+    var circ = (function() {
+        var ctx = circCanvas.getContext('2d');
+        var dpr = 1, shown = false;
+        function setupDpr() {
+            // 依實際顯示倍率配置解析度（含窄螢幕縮放），線條保持銳利
+            var scale = (window.devicePixelRatio || 1);
+            var rect = circCanvas.getBoundingClientRect();
+            if (rect.width > 0) scale *= rect.width / 320;
+            scale = Math.max(1, Math.min(3, scale));
+            if (Math.abs(scale - dpr) > 0.01 || circCanvas.width !== Math.round(320 * scale)) {
+                dpr = scale;
+                circCanvas.width = Math.round(320 * dpr);
+                circCanvas.height = Math.round(320 * dpr);
+            }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        setupDpr();
+        window.addEventListener('resize', setupDpr);
+        return {
+            draw: function(diameter, visible) {
+                ctx.clearRect(0, 0, 320, 320);
+                shown = true;
+                if (!visible) return;
+                var r = Math.max(diameter, 5) / 2 - 1.5; // 3px 線寬畫在直徑內側，與原本外觀一致
+                ctx.beginPath();
+                ctx.arc(160, 160, Math.max(r, 1), 0, Math.PI * 2);
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = 'rgba(0, 191, 255, 0.8)';
+                ctx.stroke();
+            },
+            hide: function() {
+                if (shown) { ctx.clearRect(0, 0, 320, 320); shown = false; }
+            },
+            resize: setupDpr
+        };
+    })();
+
+    // ===== 幀率監測：每球顯示實際動畫幀率 =====
+    var fpsMon = {
+        n: 0, draws: 0, first: 0, last: 0, lastDraw: 0, worst: 0, active: false,
+        begin: function() { this.n = 0; this.draws = 0; this.first = 0; this.last = 0; this.lastDraw = 0; this.worst = 0; this.active = true; },
+        frame: function(t) {
+            if (!this.active) return;
+            if (this.n === 0) this.first = t;
+            this.last = t;
+            this.n++;
+        },
+        draw: function() {
+            if (!this.active) return;
+            var t = this.last;
+            if (this.draws > 0) this.worst = Math.max(this.worst, t - this.lastDraw);
+            this.lastDraw = t;
+            this.draws++;
+        },
+        end: function() {
+            if (!this.active) return;
+            this.active = false;
+            if (this.n < 3 || this.last <= this.first) return;
+            var span = this.last - this.first;
+            var hz = Math.round((this.n - 1) * 1000 / span);
+            var fps = Math.round((this.draws - 1) * 1000 / span);
+            var el = document.getElementById('fps-val');
+            el.textContent = '圈圈 ' + fps + ' fps（螢幕 ' + hz + 'Hz，最長間隔 ' + Math.round(this.worst) + 'ms）';
+            // 60 幀一格約 16.7ms；超過 25ms 代表有掉幀
+            el.style.color = (fps >= 58 && fps <= 62 && this.worst < 25) ? '#2ecc71' : '#ff7979';
+        }
+    };
+
+    var lastStatus = '';
+    function setStatus(t) {
+        if (t !== lastStatus) { sBar.firstChild.nodeValue = t + ' ｜ 動畫：'; lastStatus = t; }
+    }
+
+
+    // ===== 指定落點練習 =====
+    var curTarget = null;      // 本球目標 {x, y, r}；null = 沒有目標
+    var pendingTarget = null;  // 已抽好、尚未顯示的目標
+    function targetOn() { return document.getElementById('chk-target').checked; }
+    function pickTarget() {
+        var area_ = document.getElementById('target-area').value;
+        var r = parseFloat(document.getElementById('target-radius').value) || 18;
+        var x, y;
+        if (area_ === 'grid9') {
+            // 好球帶 90~230 × 80~240，九格中心
+            var xs = [113.3, 160, 206.7], ys = [106.7, 160, 213.3];
+            x = xs[Math.floor(Math.random() * 3)];
+            y = ys[Math.floor(Math.random() * 3)];
+        } else if (area_ === 'edge') {
+            // 四角與四邊中點，貼著好球帶邊框內側 10px
+            var L = 100, R = 220, T = 90, B = 230, CX = 160, CY = 160;
+            var pts = [[L, T], [R, T], [L, B], [R, B], [CX, T], [CX, B], [L, CY], [R, CY]];
+            var pt = pts[Math.floor(Math.random() * pts.length)];
+            x = pt[0]; y = pt[1];
+        } else {
+            // 好球帶外擴 20px 內的任意點
+            x = 70 + Math.random() * 180;
+            y = 60 + Math.random() * 200;
+        }
+        return { x: x, y: y, r: r };
+    }
+    function showTarget(t, dim) {
+        var el = document.getElementById('aim-target');
+        if (!t) { el.style.display = 'none'; return; }
+        el.style.opacity = dim ? '0.3' : '1'; // 淡色 = 上一球的目標（對照落點用）
+        el.style.left = t.x + 'px';
+        el.style.top = t.y + 'px';
+        el.style.width = (t.r * 2) + 'px';
+        el.style.height = (t.r * 2) + 'px';
+        el.style.display = 'block';
+    }
+    // phase: 'start'（按下開始）、'release'（圈圈出現）、'after'（結算完）、'idle'（設定改變）
+    function targetPhase(phase) {
+        if (!targetOn()) { curTarget = null; pendingTarget = null; showTarget(null); return; }
+        var timing = document.getElementById('target-timing').value;
+        if (phase === 'start') {
+            if (!pendingTarget) pendingTarget = pickTarget();
+            curTarget = pendingTarget;
+            if (timing === 'release') showTarget(null);  // 先藏起來，放球時才出現
+            else showTarget(curTarget);
+        } else if (phase === 'release') {
+            if (!curTarget) curTarget = pendingTarget || pickTarget();
+            showTarget(curTarget);
+        } else if (phase === 'after' || phase === 'idle') {
+            // 抽下一個目標；「投球前」模式立即顯示，其他模式等到開始/放球
+            var lastT = curTarget;
+            pendingTarget = pickTarget();
+            if (phase === 'after') curTarget = null;
+            if (timing === 'before') showTarget(pendingTarget);
+            else if (phase === 'idle') showTarget(null);
+            else showTarget(lastT, true); // 其他模式：上一球目標淡色保留，下一球開始時換掉
+        }
+    }
+
+    var stats = {
+        t: 0, p: 0, g: 0, b: 0, s1: 0, s2: 0, fMul: 1,
+        totalOffset: 0, early: 0, late: 0, allOffsets: [],
+        recentResults: [], recentOffsets: [], recentPitchTypes: [],
+        segments: {}, nonPerfStreak: 0, atBatStrikes: 0,
+        atBatBalls: 0, totalStrikes: 0, totalBalls: 0, totalEdge: 0
+    };
+    var isP = false, isWaiting = false, isResolving = false,
+        sT = 0, dur = 1200, bS = 60, gpPressed = false,
+        audioCtx = null, currentSit = 'n';
+    var aimX = 160, aimY = 160, prevAimX = 160, prevAimY = 160;
+    var metroTimeout = null, delayTimer = null;
+    var isStrikeoutActive = false;
+
+    // Sequence Variables
+    var seqCurrentType = 'fast';
+    var seqCurrentIndex = 0;
+
+    // Rotation Variables
+    var rotCurrentIndex = 0;
+    var rotCurrentPitchCount = 0;
+
+    // Internal State for logic
+    var currentPitchDir = 'center';   // 本球實際球種方向
+    var userPitchDir = 'center';      // 使用者用方向鍵指定的球種（投完會保留）
+    var pitchIsBreaking = false;      // 本球是否為變化球（start 時決定，判定時使用）
+    var isShikyuuActivePitch = false; // 本球是否發動四球
+    var countResetPending = false;    // 三振/四壞後，下一球開始時才歸零球數
+    var rotCurrentLabel = 1;          // 輪值目前投手的真實編號 (P1~P5)
+    var pitchToken = 0;               // 重置時作廢尚未結算的球
+    var gpStickActive = false;
+    var lastStickReadout = '';
+    var stickCfg = { dz: 0.10, max: 0.65, curve: 1, reach: 150, which: 'L', shape: 'square' };
+    function readStickCfg() {
+        stickCfg.dz = parseFloat(document.getElementById('stick-dz').value) || 0;
+        stickCfg.max = Math.max(stickCfg.dz + 0.05, parseFloat(document.getElementById('stick-max').value) || 0.65);
+        stickCfg.curve = parseFloat(document.getElementById('stick-curve').value) || 1;
+        stickCfg.reach = parseFloat(document.getElementById('stick-reach').value) || 150;
+        stickCfg.which = document.getElementById('stick-which').value;
+        stickCfg.shape = document.getElementById('stick-shape').value;
+        document.getElementById('stick-dz-v').textContent = stickCfg.dz.toFixed(2);
+        document.getElementById('stick-max-v').textContent = parseFloat(document.getElementById('stick-max').value).toFixed(2);
+        document.getElementById('stick-reach-v').textContent = stickCfg.reach + 'px';
+        document.getElementById('mouse-mul-v').textContent = (parseFloat(document.getElementById('mouse-mul').value) || 2).toFixed(1) + 'x';
+    }
+    var gpDpadPrev = {};
+    var keysDown = {};
+
+    function intOr(v, def) {
+        var n = parseInt(v);
+        return isNaN(n) ? def : n;
+    }
+
+    function setAim(x, y) {
+        aimX = Math.max(10, Math.min(310, x));
+        aimY = Math.max(10, Math.min(310, y));
+        if (aimX !== prevAimX || aimY !== prevAimY) {
+            document.getElementById('aim-cursor').style.left = aimX + 'px';
+            document.getElementById('aim-cursor').style.top = aimY + 'px';
+            prevAimX = aimX;
+            prevAimY = aimY;
+        }
+    }
+
+    // 雙倍靈敏度；換算成 320x320 內部座標（畫面縮放時也正確）
+    function updateAimFromEvent(clientX, clientY) {
+        var rect = area.getBoundingClientRect();
+        var k = rect.width > 0 ? 320 / rect.width : 1;
+        var rawX = (clientX - rect.left) * k;
+        var rawY = (clientY - rect.top) * k;
+        var mm = parseFloat(document.getElementById('mouse-mul').value) || 2;
+        setAim(160 + (rawX - 160) * mm, 160 + (rawY - 160) * mm);
+    }
+
+    function fitGame() {
+        var mc = document.getElementById('main-content');
+        var avail = mc.clientWidth - 30;
+        var k = Math.min(1, Math.max(0.5, avail / 320));
+        var wrap = document.getElementById('game-wrap');
+        wrap.style.width = (320 * k) + 'px';
+        wrap.style.height = (320 * k) + 'px';
+        document.getElementById('game-scale').style.transform = k < 1 ? 'scale(' + k + ')' : '';
+        if (typeof circ !== 'undefined') circ.resize();
+    }
+    window.addEventListener('resize', fitGame);
+
+    area.addEventListener('mousemove', function(e) {
+        updateAimFromEvent(e.clientX, e.clientY);
+    });
+    area.addEventListener('touchmove', function(e) {
+        if (e.touches.length > 0)
+            updateAimFromEvent(e.touches[0].clientX, e.touches[0].clientY);
+        e.preventDefault();
+    }, { passive: false });
+    area.addEventListener('touchstart', function(e) {
+        if (e.touches.length > 0)
+            updateAimFromEvent(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    function setPitchDirection(dir, announce) {
+        if (isP || isWaiting || isResolving) return;
+        var newDir = dir || 'center';
+        userPitchDir = newDir;
+        if (announce) {
+            var arrows = { left: '←', right: '→', down: '↓' };
+            msg.textContent = newDir === 'center' ? '下一球：直球' : '下一球：變化球 ' + arrows[newDir];
+            msg.style.color = newDir === 'center' ? '#fff' : '#9b59b6';
+        }
+        if (currentPitchDir === newDir) return;
+        currentPitchDir = newDir;
+        if (typeof updateUI === 'function') updateUI();
+    }
+
+    // 判定窗的唯一計算來源：畫面顯示與實際判定共用，避免兩邊不一致
+    function computePerf(opts) {
+        // 完美窗以固定毫秒計（不隨縮圈快慢放大），再換算成本球進度比例
+        var perf = ctlWindowMs(parseFloat(document.getElementById('ctl').value) || 0.05) / (opts.dur || 1200)
+            * (parseFloat(document.getElementById('cat').value) || 1)
+            * (parseFloat(document.getElementById('sta').value) || 1)
+            * (parseFloat(document.getElementById('cond').value) || 1)
+            * (parseFloat(document.getElementById('hell-mode').value) || 1)
+            * (stats.fMul || 1);
+        if (opts.isBreaking) perf *= 0.85;
+        if (opts.sit === 'd') perf *= 0.5;
+        if (opts.strikeout) perf *= 1.2;
+        if (document.getElementById('chk-latebloom').checked && stats.t >= 70) perf *= 1.15;
+        if (document.getElementById('chk-sunzen').checked && stats.t >= 80) perf *= 0.8;
+        if (document.getElementById('chk-lefty-weak').checked) perf *= 0.8;
+        if (opts.shikyuu) perf *= 0.75;
+        if (opts.shaken) perf *= 0.8;
+        return perf;
+    }
+
+    // 四球：三壞球時才發動（依實戰觀察）
+    function shikyuuCondition() {
+        var balls = countResetPending ? 0 : stats.atBatBalls;
+        return document.getElementById('chk-shikyuu').checked && balls === 3;
+    }
+
+    // 被打懵：最近 5 球有 2 球以上失投（或強制開啟）
+    function shakenState() {
+        if (document.getElementById('chk-force-shaken').checked) return true;
+        if (!document.getElementById('chk-auto-shaken').checked) return false;
+        var rm = stats.recentMiss || [];
+        return rm.reduce(function(a, b) { return a + b; }, 0) >= 2;
+    }
+
+    // 體力耗盡：體力選「耗盡」，或自動疲勞累積到 40% 以上
+    function exhaustedState() {
+        return document.getElementById('sta').value === '0.6' || (stats.fMul || 1) <= 0.6;
+    }
+    var pitchShaken = false, pitchExhausted = false;
+
+    function resetCountIfPending() {
+        if (countResetPending) {
+            stats.atBatStrikes = 0;
+            stats.atBatBalls = 0;
+            countResetPending = false;
+            updateStats();
+        }
+    }
+
+    function saveSettings() {
+        var rotData = [];
+        for (let i = 0; i < 5; i++) {
+            rotData.push({
+                act: document.getElementById('rot-act-' + i).checked,
+                cnt: document.getElementById('rot-cnt-' + i).value,
+                mo: document.getElementById('rot-mo-' + i).value,
+                ctl: document.getElementById('rot-ctl-' + i).value,
+                spd: document.getElementById('rot-spd-' + i).value,
+                cond: document.getElementById('rot-cond-' + i).value
+            });
+        }
+
+        const config = {
+            p: document.getElementById('preset').value,
+            c: document.getElementById('cond').value,
+            s: document.getElementById('sit').value,
+            sp: document.getElementById('spd').value,
+            sz: document.getElementById('size').value,
+            h: document.getElementById('halo').value,
+            st: document.getElementById('sta').value,
+            ca: document.getElementById('cat').value,
+            cl: document.getElementById('ctl').value,
+            lg: document.getElementById('lag').value,
+            bl: document.getElementById('blind').checked,
+            bt: document.getElementById('blind-thresh').value,
+            me: document.getElementById('metro').checked,
+            ji: document.getElementById('jitter').checked,
+            au: document.getElementById('audio').checked,
+            fa: document.getElementById('fatigue-step').value,
+            mo: document.getElementById('motion-type').value,
+            cv: document.getElementById('curve-type').value,
+            dm: document.getElementById('distraction-master').checked,
+            hb: document.getElementById('hide-ball').checked,
+            hc: document.getElementById('hide-cursor').checked,
+            hd: document.getElementById('hide-dots').checked,
+            chkSO: document.getElementById('chk-strikeout').checked,
+            chkES: document.getElementById('chk-escape').checked,
+            chkQA: document.getElementById('chk-quickA').checked,
+            chkLB: document.getElementById('chk-latebloom').checked,
+            chkIP: document.getElementById('chk-ippatsu').checked,
+            chkSZ: document.getElementById('chk-sunzen').checked,
+            chkSQ: document.getElementById('chk-shikyuu').checked,
+            chkKT: document.getElementById('chk-karuitama').checked,
+            chkLW: document.getElementById('chk-lefty-weak').checked,
+            chkGhost: document.getElementById('chk-ghost').checked,
+            hm: document.getElementById('hell-mode').value,
+            chkDelay: document.getElementById('chk-delay').checked,
+            chkSeq: document.getElementById('chk-sequence').checked,
+            seqF: document.getElementById('seq-fast').value,
+            seqB: document.getElementById('seq-break').value,
+            chkSeqStr: document.getElementById('chk-seq-strict').checked,
+            chkRot: document.getElementById('chk-custom-rotation').checked,
+            driftMode: document.getElementById('drift-mode').value,
+            driftStr: document.getElementById('drift-strength').value,
+            chkMissZone: document.getElementById('chk-miss-zone').checked,
+            strict: document.getElementById('strict-mode').value,
+            chkVanish2: document.getElementById('chk-vanish-state').checked,
+            chkCtlSpeed: document.getElementById('chk-ctl-speed').checked,
+            chkTarget: document.getElementById('chk-target').checked,
+            exCtl: Object.keys(excludedSet('ctl')),
+            exCond: Object.keys(excludedSet('cond')),
+            exMo: Object.keys(excludedSet('mo')),
+            rotAuto: document.getElementById('chk-rot-autoshuffle').checked,
+            tgTiming: document.getElementById('target-timing').value,
+            tgArea: document.getElementById('target-area').value,
+            tgRadius: document.getElementById('target-radius').value,
+            stDz: document.getElementById('stick-dz').value,
+            stMax: document.getElementById('stick-max').value,
+            stCurve: document.getElementById('stick-curve').value,
+            stReach: document.getElementById('stick-reach').value,
+            stWhich: document.getElementById('stick-which').value,
+            stShape: document.getElementById('stick-shape').value,
+            mouseMul: document.getElementById('mouse-mul').value,
+            chkAutoShaken2: document.getElementById('chk-auto-shaken').checked,
+            chkForceShaken: document.getElementById('chk-force-shaken').checked,
+            rotD: rotData
+        };
+        try {
+            localStorage.setItem('v700_final_params', JSON.stringify(config));
+        } catch (e) {}
+    }
+
+    function loadSettings() {
+        let saved = null;
+        try {
+            saved = JSON.parse(localStorage.getItem('v700_final_params')) || JSON.parse(localStorage.getItem('v690_final_params'));
+        } catch (e) {}
+
+        if (saved) {
+            document.getElementById('preset').value = saved.p || '1.2';
+            document.getElementById('cond').value = saved.c || '1.0';
+            document.getElementById('sit').value = saved.s || 'n';
+            document.getElementById('spd').value = saved.sp || '1.2';
+            document.getElementById('size').value = saved.sz || '60';
+            document.getElementById('halo').value = saved.h || '30';
+            document.getElementById('sta').value = saved.st || '1';
+            document.getElementById('cat').value = saved.ca || '1';
+            document.getElementById('ctl').value = saved.cl || '0.05';
+            document.getElementById('lag').value = saved.lg || '0';
+            document.getElementById('blind').checked = !!saved.bl;
+            document.getElementById('blind-thresh').value = saved.bt || 50;
+            document.getElementById('metro').checked = !!saved.me;
+            document.getElementById('jitter').checked = !!saved.ji;
+            document.getElementById('audio').checked = saved.au !== false;
+            document.getElementById('fatigue-step').value = saved.fa || '0';
+            if (saved.mo) document.getElementById('motion-type').value = saved.mo;
+            if (saved.cv) document.getElementById('curve-type').value = saved.cv;
+            // 舊版把加速曲線存在「姿勢」欄位，轉移到縮圈曲線
+            if (saved.mo === 'late-accel' || saved.mo === 'early-accel') document.getElementById('curve-type').value = saved.mo;
+            if (saved.dm !== undefined) document.getElementById('distraction-master').checked = saved.dm;
+            if (saved.hb !== undefined) document.getElementById('hide-ball').checked = saved.hb;
+            if (saved.hc !== undefined) document.getElementById('hide-cursor').checked = saved.hc;
+            if (saved.hd !== undefined) document.getElementById('hide-dots').checked = saved.hd;
+            if (saved.chkSO !== undefined) document.getElementById('chk-strikeout').checked = saved.chkSO;
+            if (saved.chkES !== undefined) document.getElementById('chk-escape').checked = saved.chkES;
+            if (saved.chkQA !== undefined) document.getElementById('chk-quickA').checked = saved.chkQA;
+            if (saved.chkLB !== undefined) document.getElementById('chk-latebloom').checked = saved.chkLB;
+            if (saved.chkIP !== undefined) document.getElementById('chk-ippatsu').checked = saved.chkIP;
+            if (saved.chkSZ !== undefined) document.getElementById('chk-sunzen').checked = saved.chkSZ;
+            if (saved.chkSQ !== undefined) document.getElementById('chk-shikyuu').checked = saved.chkSQ;
+            if (saved.chkKT !== undefined) document.getElementById('chk-karuitama').checked = saved.chkKT;
+            if (saved.chkLW !== undefined) document.getElementById('chk-lefty-weak').checked = saved.chkLW;
+            if (saved.chkGhost !== undefined) document.getElementById('chk-ghost').checked = saved.chkGhost;
+            if (saved.hm !== undefined) document.getElementById('hell-mode').value = saved.hm;
+            if (saved.chkDelay !== undefined) document.getElementById('chk-delay').checked = saved.chkDelay;
+            if (saved.chkSeq !== undefined) document.getElementById('chk-sequence').checked = saved.chkSeq;
+            if (saved.seqF !== undefined) document.getElementById('seq-fast').value = saved.seqF;
+            if (saved.seqB !== undefined) document.getElementById('seq-break').value = saved.seqB;
+            if (saved.chkSeqStr !== undefined) document.getElementById('chk-seq-strict').checked = saved.chkSeqStr;
+            if (saved.driftMode !== undefined) document.getElementById('drift-mode').value = saved.driftMode;
+            if (saved.driftStr !== undefined) document.getElementById('drift-strength').value = saved.driftStr;
+            if (saved.chkMissZone !== undefined) document.getElementById('chk-miss-zone').checked = saved.chkMissZone;
+            if (saved.strict !== undefined) document.getElementById('strict-mode').value = saved.strict;
+            if (saved.chkVanish2 !== undefined) document.getElementById('chk-vanish-state').checked = saved.chkVanish2;
+            if (saved.chkCtlSpeed !== undefined) document.getElementById('chk-ctl-speed').checked = saved.chkCtlSpeed;
+            if (saved.chkTarget !== undefined) document.getElementById('chk-target').checked = saved.chkTarget;
+            [['exCtl', 'ctl'], ['exCond', 'cond'], ['exMo', 'mo']].forEach(function(pair) {
+                if (Array.isArray(saved[pair[0]])) document.querySelectorAll('.ex-' + pair[1]).forEach(function(el) { el.checked = saved[pair[0]].indexOf(el.value) >= 0; });
+            });
+            if (saved.rotAuto !== undefined) document.getElementById('chk-rot-autoshuffle').checked = saved.rotAuto;
+            if (saved.tgTiming !== undefined) document.getElementById('target-timing').value = saved.tgTiming;
+            if (saved.tgArea !== undefined) document.getElementById('target-area').value = saved.tgArea;
+            if (saved.tgRadius !== undefined) document.getElementById('target-radius').value = saved.tgRadius;
+            if (saved.stDz !== undefined) document.getElementById('stick-dz').value = saved.stDz;
+            if (saved.stMax !== undefined) document.getElementById('stick-max').value = saved.stMax;
+            if (saved.stCurve !== undefined) document.getElementById('stick-curve').value = saved.stCurve;
+            if (saved.stReach !== undefined) document.getElementById('stick-reach').value = saved.stReach;
+            if (saved.stWhich !== undefined) document.getElementById('stick-which').value = saved.stWhich;
+            if (saved.stShape !== undefined) document.getElementById('stick-shape').value = saved.stShape;
+            if (saved.mouseMul !== undefined) document.getElementById('mouse-mul').value = saved.mouseMul;
+            if (saved.chkAutoShaken2 !== undefined) document.getElementById('chk-auto-shaken').checked = saved.chkAutoShaken2;
+            if (saved.chkForceShaken !== undefined) document.getElementById('chk-force-shaken').checked = saved.chkForceShaken;
+
+            if (saved.rotD && saved.rotD.length === 5) {
+                for (let i = 0; i < 5; i++) {
+                    if (saved.rotD[i].act !== undefined) document.getElementById('rot-act-' + i).checked = saved.rotD[i].act;
+                    if (saved.rotD[i].cnt !== undefined) document.getElementById('rot-cnt-' + i).value = saved.rotD[i].cnt;
+                    if (saved.rotD[i].mo !== undefined) document.getElementById('rot-mo-' + i).value = saved.rotD[i].mo;
+                    if (saved.rotD[i].ctl !== undefined) document.getElementById('rot-ctl-' + i).value = saved.rotD[i].ctl;
+                    if (saved.rotD[i].spd !== undefined) document.getElementById('rot-spd-' + i).value = saved.rotD[i].spd;
+                    if (saved.rotD[i].cond !== undefined) document.getElementById('rot-cond-' + i).value = saved.rotD[i].cond;
+                }
+            }
+
+            // 舊存檔裡已移除的姿勢 → 改回標準
+            ['motion-type', 'rot-mo-0', 'rot-mo-1', 'rot-mo-2', 'rot-mo-3', 'rot-mo-4'].forEach(function(id) {
+                var sel = document.getElementById(id);
+                if (sel.selectedIndex < 0) sel.value = 'normal';
+            });
+
+            if (saved.chkRot !== undefined) {
+                document.getElementById('chk-custom-rotation').checked = saved.chkRot;
+                toggleRotationUI();
+            }
+
+            updateUI();
+        }
+    }
+
+    // ===== 前置動作：放球前沒有圈圈的時間；放球後圈圈一律等速縮小 =====
+    var WINDUP_MS = { 'normal': 700, 'short': 300, 'long': 1200 };
+    var lastWindupMs = 0;
+    var CURVE_NAMES = { 'linear': '等速', 'late-accel': '晚加速', 'early-accel': '早加速' };
+    function pickCurve(sel) {
+        if (sel === 'random-curve') { var k = ['linear', 'late-accel', 'early-accel']; return k[Math.floor(Math.random() * 3)]; }
+        return CURVE_NAMES[sel] ? sel : 'linear';
+    }
+    function curveP(r, c) {
+        r = Math.max(r, 0);
+        if (c === 'late-accel') return Math.pow(r, 1.5);
+        if (c === 'early-accel') return Math.pow(r, 0.7);
+        return r;
+    }
+    function getWindupMs(sel) {
+        if (sel === 'random-windup') return 300 + Math.random() * 1200;
+        return WINDUP_MS[sel] !== undefined ? WINDUP_MS[sel] : 700;
+    }
+
+    // ===== 控球時機飄移（官方 2022 起）：S 不飄，G 最多 ±15% =====
+    var DRIFT_TABLE = [[0.10, 0], [0.08, 0.02], [0.06, 0.04], [0.05, 0.06], [0.035, 0.08], [0.025, 0.10], [0.015, 0.12], [0.008, 0.15]];
+    function driftForCtl(ctl) {
+        if (ctl >= DRIFT_TABLE[0][0]) return 0;
+        for (var i = 1; i < DRIFT_TABLE.length; i++) {
+            var hi = DRIFT_TABLE[i - 1], lo = DRIFT_TABLE[i];
+            if (ctl >= lo[0]) return lo[1] + (hi[1] - lo[1]) * (ctl - lo[0]) / (hi[0] - lo[0]);
+        }
+        return DRIFT_TABLE[DRIFT_TABLE.length - 1][1];
+    }
+    // 判定偏移（圈圈不變）用的較小幅度：偏移看不到，必須比完美窗小，才練得起來
+    // 判定偏移（圈圈不變）最大毫秒數：一律小於完美窗，才練得起來
+    var JUDGE_DRIFT_MS = [[0.10, 0], [0.08, 1.5], [0.06, 3], [0.05, 4.5], [0.035, 6], [0.025, 7.5], [0.015, 9], [0.008, 10]];
+    function judgeDriftMs(ctl) { return interpTable(JUDGE_DRIFT_MS, ctl); }
+
+    // 完美窗（毫秒）：約 1.5 幀上下，等級之間差距不大。S ±30 … C ±25 … G ±20
+    var CTL_WINDOW_MS = [[0.10, 30], [0.08, 28.5], [0.06, 27], [0.05, 25], [0.035, 23.5], [0.025, 22], [0.015, 21], [0.008, 20]];
+    function ctlWindowMs(ctl) { return interpTable(CTL_WINDOW_MS, ctl); }
+
+    function interpTable(tb, x) {
+        if (x >= tb[0][0]) return tb[0][1];
+        for (var i = 1; i < tb.length; i++) {
+            var hi = tb[i - 1], lo = tb[i];
+            if (x >= lo[0]) return lo[1] + (hi[1] - lo[1]) * (x - lo[0]) / (hi[0] - lo[0]);
+        }
+        return tb[tb.length - 1][1];
+    }
+    // 控球影響縮圈速度（依實戰觀察）：S ×1.15、A ×1.10、B ×1.06 變慢；C 基準；D ×0.97、E ×0.94 略快；F ×0.88、G ×0.72 明顯變快
+    var CTL_SPEED_TABLE = [[0.10, 1.15], [0.08, 1.10], [0.06, 1.06], [0.05, 1.0], [0.035, 0.97], [0.025, 0.94], [0.015, 0.88], [0.008, 0.72]];
+    function ctlSpeedMul() {
+        if (!document.getElementById('chk-ctl-speed').checked) return 1;
+        return interpTable(CTL_SPEED_TABLE, parseFloat(document.getElementById('ctl').value) || 0.05);
+    }
+    var lastDrift = 0;
+    var judgeShift = 0; // 判定偏移：完美點 = 圈圈縮到球的時刻 × (1 + judgeShift)
+
+    // ===== 嚴格判定（以幀計）：P = 完美允許幀數，G = 良好允許幀數 =====
+    function strictFrames() {
+        var v = document.getElementById('strict-mode').value;
+        if (v === '1') return { P: 0, G: 1, label: '只有 1 幀' };
+        if (v === '3') return { P: 1, G: 2, label: '±1 幀' };
+        return null;
+    }
+
+    function getStdDev(arr) {
+        if (!arr || !arr.length) return 0;
+        const n = arr.length;
+        const mean = arr.reduce((a, b) => a + b) / n;
+        return Math.sqrt(arr.map(x => Math.pow(x - mean, 2)).reduce((a, b) => a + b) / n);
+    }
+
+    document.querySelectorAll('.tip-label').forEach(label => {
+        label.onmouseover = function(e) {
+            hBox.innerHTML = this.getAttribute('data-h');
+            hBox.style.display = 'block';
+            hBox.style.left = (e.pageX + 15) + 'px';
+            hBox.style.top = (e.pageY + 15) + 'px';
+        };
+        label.onmousemove = function(e) {
+            hBox.style.left = (e.pageX + 15) + 'px';
+            hBox.style.top = (e.pageY + 15) + 'px';
+        };
+        label.onmouseout = function() {
+            hBox.style.display = 'none';
+        };
+    });
+
+    // 一鍵切到「一般情況」：關掉各種干擾，只練最常見情境下的穩定度
+    function applyNormalPractice() {
+        if (isP || isWaiting || isResolving) return;
+        var set = function(id, v) { var el = document.getElementById(id); if (el.type === 'checkbox') el.checked = v; else el.value = v; };
+        set('sit', 'n');
+        set('sta', '1');
+        set('fatigue-step', '0');
+        set('chk-delay', false);
+        set('distraction-master', false);
+        set('chk-ghost', false);
+        set('blind', false);
+        set('hell-mode', '1.0');
+        set('chk-auto-shaken', false);
+        set('chk-force-shaken', false);
+        set('lag', '0');
+        ['chk-strikeout', 'chk-escape', 'chk-quickA', 'chk-latebloom', 'chk-ippatsu', 'chk-sunzen',
+         'chk-shikyuu', 'chk-karuitama', 'chk-lefty-weak'].forEach(function(id) { set(id, false); });
+        stats.recentMiss = [];
+        updateUI();
+        totalMs.textContent = "🎯 已切到一般情況";
+        totalMs.style.color = "#1abc9c";
+        totalMs.classList.remove('show-effect');
+        void totalMs.offsetWidth;
+        totalMs.classList.add('show-effect');
+    }
+
+    function toggleRotationUI() {
+        var isRot = document.getElementById('chk-custom-rotation').checked;
+        var cz1 = document.getElementById('conflict-zone-1');
+        // 球種選單保留可用（輪值時可選「隨機切換」混變化球），只鎖控球
+        var cz2 = document.getElementById('ctl-group');
+        var cz3 = document.getElementById('conflict-zone-3');
+        var condGroup = document.getElementById('cond-group');
+
+        if (isRot) {
+            cz1.classList.add('overridden');
+            cz2.classList.add('overridden');
+            cz3.classList.add('overridden');
+            if (condGroup) condGroup.classList.add('overridden');
+            applyCurrentRotationPitcher(true);
+        } else {
+            cz1.classList.remove('overridden');
+            cz2.classList.remove('overridden');
+            cz3.classList.remove('overridden');
+            if (condGroup) condGroup.classList.remove('overridden');
+            rotCurrentIndex = 0;
+            rotCurrentPitchCount = 0;
+        }
+        updateUI();
+    }
+
+    function applyCurrentRotationPitcher(force=false) {
+        if (!document.getElementById('chk-custom-rotation').checked)
+            return null;
+        let activePitchers = [];
+        for (let i = 0; i < 5; i++) {
+            if (document.getElementById('rot-act-' + i).checked) {
+                activePitchers.push({
+                    idx: i + 1,
+                    cnt: parseInt(document.getElementById('rot-cnt-' + i).value) || 20,
+                    mo: document.getElementById('rot-mo-' + i).value,
+                    ctl: document.getElementById('rot-ctl-' + i).value,
+                    spd: parseFloat(document.getElementById('rot-spd-' + i).value) || 1.2,
+                    cond: document.getElementById('rot-cond-' + i).value
+                });
+            }
+        }
+        if (activePitchers.length === 0)
+            return null;
+
+        if (rotCurrentIndex >= activePitchers.length)
+            rotCurrentIndex = 0;
+        let p = activePitchers[rotCurrentIndex];
+
+        if (rotCurrentPitchCount >= p.cnt || force) {
+            if (!force) {
+                rotCurrentIndex = (rotCurrentIndex + 1) % activePitchers.length;
+                // 輪完一圈：自動重新洗牌（重新讀取這位投手洗牌後的設定）
+                if (rotCurrentIndex === 0 && document.getElementById('chk-rot-autoshuffle').checked) {
+                    randomizeRotation(true);
+                    var pi = activePitchers[0].idx - 1;
+                    activePitchers[0].mo = document.getElementById('rot-mo-' + pi).value;
+                    activePitchers[0].ctl = document.getElementById('rot-ctl-' + pi).value;
+                    activePitchers[0].spd = parseFloat(document.getElementById('rot-spd-' + pi).value) || 1.2;
+                    activePitchers[0].cond = document.getElementById('rot-cond-' + pi).value;
+                }
+                p = activePitchers[rotCurrentIndex];
+                rotCurrentPitchCount = 0;
+
+                abilityUI.textContent = "🔄 換投：P" + p.idx;
+                abilityUI.style.color = "#f1c40f";
+                abilityUI.style.display = "block";
+                playSound(1000, "square", 0.5, 0.3);
+            }
+
+            document.getElementById('motion-type').value = p.mo;
+            document.getElementById('ctl').value = p.ctl;
+            document.getElementById('spd').value = p.spd;
+            document.getElementById('cond').value = p.cond; 
+
+            updateUI();
+        }
+        rotCurrentLabel = p.idx;
+        return p;
+    }
+
+    // 依「洗牌排除」過濾抽選池；全部被排除時退回完整池
+    function excludedSet(cls) {
+        var set = {};
+        document.querySelectorAll('.ex-' + cls).forEach(function(el) { if (el.checked) set[el.value] = true; });
+        return set;
+    }
+    function filterPool(pool, cls) {
+        var ex = excludedSet(cls);
+        var out = pool.filter(function(v) { return !ex[v]; });
+        return out.length ? out : pool;
+    }
+
+    // quiet：自動洗牌時不跳提示、不重新套用（由呼叫端處理）
+    function randomizeRotation(quiet) {
+        const motions = filterPool(['normal', 'short', 'long', 'random-windup'], 'mo');
+        const ctlPool = filterPool(['0.10', '0.08', '0.06', '0.05', '0.05', '0.05', '0.05', '0.035', '0.035', '0.035', '0.035', '0.025', '0.025', '0.025', '0.025', '0.015', '0.015', '0.015', '0.015', '0.008'], 'ctl');
+        const spds = ['0.8', '0.9', '1.0', '1.1', '1.2', '1.3', '1.4', '1.5'];
+        const condPool = filterPool(['1.15', '1.05', '1.05', '1.05', '1.0', '1.0', '1.0', '1.0', '1.0', '0.95', '0.95', '0.95', '0.85'], 'cond');
+
+        for (let i = 0; i < 5; i++) {
+            let mo = motions[Math.floor(Math.random() * motions.length)];
+            let ctl = ctlPool[Math.floor(Math.random() * ctlPool.length)];
+            let spd = spds[Math.floor(Math.random() * spds.length)];
+            let cond = condPool[Math.floor(Math.random() * condPool.length)];
+
+            document.getElementById('rot-mo-' + i).value = mo;
+            document.getElementById('rot-ctl-' + i).value = ctl;
+            document.getElementById('rot-spd-' + i).value = spd;
+            document.getElementById('rot-cond-' + i).value = cond;
+        }
+
+        if (quiet === true) return;
+
+        if (document.getElementById('chk-custom-rotation').checked) {
+            rotCurrentPitchCount = 0;
+            applyCurrentRotationPitcher(true);
+        }
+
+        totalMs.textContent = "🎲 投手已加權洗牌！";
+        totalMs.style.color = "#8e44ad";
+        totalMs.classList.remove('show-effect');
+        void totalMs.offsetWidth;
+        totalMs.classList.add('show-effect');
+        updateUI();
+    }
+
+    // 瀏覽器規定：音效必須在「點擊/觸控/鍵盤」之後才能啟動（手把按鍵不算）。
+    // 任何一次點擊或按鍵都順便解鎖，之後用手把也有聲音。
+    var audioUnlocked = false;
+    function initAudio() {
+        if (!document.getElementById('audio').checked)
+            return;
+        try {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state !== 'running') {
+                audioCtx.resume();
+            }
+            if (!audioUnlocked) {
+                // iOS/Safari 需要先播一段無聲音訊才算解鎖
+                var buf = audioCtx.createBuffer(1, 1, 22050),
+                    src = audioCtx.createBufferSource();
+                src.buffer = buf;
+                src.connect(audioCtx.destination);
+                src.start(0);
+                audioUnlocked = true;
+            }
+        } catch (e) {}
+    }
+    ['pointerdown', 'touchend', 'keydown', 'click'].forEach(function(ev) {
+        document.addEventListener(ev, initAudio, { capture: true, passive: true });
+    });
+
+    function playSound(f, t="sine", d=0.1, v=0.2) {
+        if (!document.getElementById('audio').checked)
+            return;
+        try {
+            if (!audioCtx)
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        } catch (e) { return; }
+        var play = function() {
+            var now = audioCtx.currentTime;
+            var o = audioCtx.createOscillator(),
+                g = audioCtx.createGain();
+            o.type = t;
+            o.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(v, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + d);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now);
+            o.stop(now + d);
+        };
+        if (audioCtx.state === 'running') {
+            play();
+        } else {
+            // 暫停中：先恢復再播放，避免聲音被排在凍結的時間點而聽不到
+            audioCtx.resume().then(function() {
+                if (audioCtx.state === 'running') play();
+            }).catch(function() {});
+        }
+    }
+
+    function audioStatusText() {
+        if (!document.getElementById('audio').checked) return '';
+        if (!audioCtx || audioCtx.state !== 'running') return ' ｜ 🔇 音效未啟動：請先點一下畫面或按空白鍵';
+        return '';
+    }
+
+    function applyPreset() {
+        var v = document.getElementById('preset').value;
+        // 輪值時速度由投手決定，不覆蓋
+        if (v !== 'random' && !document.getElementById('chk-custom-rotation').checked) {
+            spdIn.value = v;
+            updateUI();
+        }
+    }
+
+    function updateUI() {
+        readStickCfg();
+        bS = parseInt(document.getElementById('size').value);
+        document.getElementById('sv').textContent = bS + 'px';
+        ball.style.width = bS + 'px';
+        ball.style.height = bS + 'px';
+        var hV = parseInt(document.getElementById('halo').value);
+        document.getElementById('hv').textContent = hV + 'px';
+
+        // 投球中/結算中：用本球實際狀態；待機：預覽下一球
+        var inFlight = (isP || isResolving);
+        var isSeq = document.getElementById('chk-sequence').checked;
+        var isBreakingBall = inFlight ? pitchIsBreaking
+            : (isSeq ? (seqCurrentType === 'break') : (currentPitchDir !== 'center'));
+        var activeHv = isBreakingBall ? hV * 0.75 : hV;
+        pt.style.width = (bS + activeHv) + 'px';
+        pt.style.height = (bS + activeHv) + 'px';
+
+        document.getElementById('spv').textContent = document.getElementById('spd').value + 's';
+        document.getElementById('btv').textContent = document.getElementById('blind-thresh').value + '%';
+        document.getElementById('lv').textContent = document.getElementById('lag').value + 'ms';
+
+        var hb = document.getElementById('hide-ball').checked;
+        ball.style.opacity = hb ? '0' : '1';
+        pt.style.opacity = hb ? '0' : '1';
+        
+        if (document.getElementById('hide-cursor').checked) area.classList.add('hide-cursor-active');
+        else area.classList.remove('hide-cursor-active');
+        
+        if (document.getElementById('hide-dots').checked) area.classList.add('hide-dots-active');
+        else area.classList.remove('hide-dots-active');
+
+        var m_sit = document.getElementById('sit').value;
+        var actSit = inFlight ? currentSit : (m_sit === 'random' ? 'n' : m_sit);
+
+        var calcDur;
+        if (inFlight) {
+            calcDur = dur; // 本球實際秒數（含隨機速度、壘上、體力、擾動）
+        } else {
+            // 與 start() 相同：一律以基速滑桿為準，變化球 +0.3 秒
+            var pBaseSpd = parseFloat(document.getElementById('spd').value) * 1000 || 1200;
+            calcDur = isBreakingBall ? pBaseSpd + 300 : pBaseSpd;
+            if (actSit === 'r') {
+                calcDur *= document.getElementById('chk-quickA').checked ? 0.55 : 0.7;
+            }
+            if (document.getElementById('sta').value === '0.6') {
+                calcDur *= 1.15;
+            }
+            calcDur *= ctlSpeedMul();
+        }
+
+        // 奪三振是投球當下才擲 30%，待機時不預先計入
+        var basePerf = computePerf({
+            isBreaking: isBreakingBall,
+            sit: actSit,
+            strikeout: inFlight ? isStrikeoutActive : false,
+            shikyuu: inFlight ? isShikyuuActivePitch : shikyuuCondition(),
+            dur: calcDur,
+            shaken: inFlight ? pitchShaken : shakenState()
+        });
+
+        var sfUI = strictFrames();
+        if (sfUI) {
+            basePerf = (sfUI.P + 0.5) * FRAME_MS / calcDur; // 與判定一致
+            document.getElementById('perf-window-ms').textContent = sfUI.label;
+        } else {
+            var msWindow = Math.round(basePerf * calcDur);
+            document.getElementById('perf-window-ms').textContent = "±" + msWindow + "ms";
+        }
+        
+        var barWidthPercent = (2 * basePerf / 0.6) * 100; 
+        document.getElementById('timing-center').style.width = Math.max(0.5, Math.min(100, barWidthPercent)) + '%';
+        
+        saveSettings();
+    }
+
+    function start() {
+        if (isP || isWaiting || isResolving)
+            return;
+
+        applyCurrentRotationPitcher();
+        targetPhase('start');
+
+        // 前置動作（每球都有）+ 額外的隨機啟動延遲（選用）
+        var hasDelay = true;
+        lastWindupMs = getWindupMs(document.getElementById('motion-type').value);
+        var extraDelay = document.getElementById('chk-delay').checked ? (Math.random() * 1000 + 500) : 0;
+        var delayMs = lastWindupMs + extraDelay;
+        isWaiting = true;
+        var sitSel = document.getElementById('sit').value;
+        msg.textContent = '投球動作中...';
+        msg.style.color = '#f1c40f';
+        btn.textContent = '準備中...';
+        medal.classList.remove('show-effect');
+        miss.classList.remove('show-effect');
+        msEffect.classList.remove('show-effect');
+        totalMs.classList.remove('show-effect');
+        if (!document.getElementById('chk-custom-rotation').checked || rotCurrentPitchCount !== 0) {
+            abilityUI.style.display = 'none';
+        }
+
+        document.getElementById('aim-cursor').style.color = '#e74c3c';
+        document.getElementById('pitch-result-ball').style.display = 'none';
+        circ.hide();
+
+        var triggerAction = function() {
+            isWaiting = false;
+            resetCountIfPending();
+            isP = true;
+            targetPhase('release');
+            // 每格會用到的設定，在投球開始時讀一次，不在動畫迴圈裡反覆查 DOM
+            animCfg.ghost = document.getElementById('chk-ghost').checked;
+            animCfg.blind = document.getElementById('blind').checked;
+            animCfg.thresh = parseInt(document.getElementById('blind-thresh').value) / 100;
+            animCfg.gridStart = null;
+            animCfg.lastTick = -1;
+            fpsMon.begin();
+            circ.draw(320, !animCfg.ghost);
+            msg.textContent = 'FOCUS...';
+            msg.style.color = '#fff';
+            btn.textContent = '釋放！';
+
+            var fStep = parseInt(document.getElementById('fatigue-step').value);
+            var isRotActive = document.getElementById('chk-custom-rotation').checked;
+            var effectivePitches = isRotActive ? rotCurrentPitchCount : stats.t;
+
+            stats.fMul = (fStep > 0 && effectivePitches > 0) ? Math.max(0.2, 1 - (Math.floor(effectivePitches / fStep) * 0.1)) : 1;
+            document.getElementById('f-lvl').textContent = Math.round((1 - stats.fMul) * 100) + "%";
+
+            var sitSel = document.getElementById('sit').value;
+            if (sitSel === 'random') {
+                var s = ['n', 'r', 'd'];
+                currentSit = s[Math.floor(Math.random() * s.length)];
+            } else {
+                currentSit = sitSel;
+            }
+
+            var base = 1200;
+            var pBaseSpd = parseFloat(document.getElementById('spd').value) * 1000 || 1200;
+            var preAlerts = [];
+            var nextIsBreaking = false;
+            var nextDir = 'center';
+
+            if (document.getElementById('chk-sequence').checked) {
+                var fCount = Math.max(0, intOr(document.getElementById('seq-fast').value, 1));
+                var bCount = Math.max(0, intOr(document.getElementById('seq-break').value, 1));
+
+                if (fCount === 0 && bCount > 0) seqCurrentType = 'break';
+                if (bCount === 0 && fCount > 0) seqCurrentType = 'fast';
+                if (fCount === 0 && bCount === 0) seqCurrentType = 'fast';
+
+                nextIsBreaking = (seqCurrentType === 'break');
+                nextDir = nextIsBreaking ? 'left' : 'center';
+            } else {
+                var m = document.getElementById('preset').value;
+                if (m === 'random') {
+                    // 輪值模式：速度用該投手的設定，只隨機球種
+                    if (!document.getElementById('chk-custom-rotation').checked) {
+                        var randomSpds = [0.9, 1.2, 1.5];
+                        pBaseSpd = randomSpds[Math.floor(Math.random() * randomSpds.length)] * 1000;
+                    }
+                    nextIsBreaking = Math.random() > 0.5;
+                    nextDir = nextIsBreaking ? (Math.random() > 0.5 ? 'left' : 'right') : 'center';
+                } else {
+                    // 方向鍵/十字鍵指定的球種
+                    nextIsBreaking = (userPitchDir !== 'center');
+                    nextDir = userPitchDir;
+                }
+            }
+
+            currentPitchDir = nextDir;
+            pitchIsBreaking = nextIsBreaking;
+
+            base = nextIsBreaking ? pBaseSpd + 300 : pBaseSpd;
+
+            var hasQuickA = document.getElementById('chk-quickA').checked;
+            if (currentSit === 'r') {
+                dur = hasQuickA ? base * 0.55 : base * 0.7;
+            } else {
+                dur = base;
+            }
+            if (document.getElementById('sta').value === '0.6')
+                dur *= 1.15;
+            dur *= ctlSpeedMul(); // 控球好縮圈慢
+
+            if (document.getElementById('jitter').checked) {
+                dur += (Math.random() * 60 - 30);
+            }
+
+            pitchShaken = shakenState();
+            pitchExhausted = exhaustedState();
+
+            // 控球時機飄移：整段縮圈時間依控球隨機伸縮，圈圈跟著變（看圈圈就能對上）
+            lastDrift = 0;
+            judgeShift = 0;
+            var driftMode = document.getElementById('drift-mode').value;
+            if (driftMode !== 'off') {
+                var ctlNow = parseFloat(document.getElementById('ctl').value) || 0.05;
+                var driftMul = (parseFloat(document.getElementById('drift-strength').value) || 1) * (pitchShaken ? 1.5 : 1);
+                var rnd = Math.random() * 2 - 1;
+                if (driftMode === 'visual') {
+                    lastDrift = rnd * driftForCtl(ctlNow) * driftMul;
+                    dur *= (1 + lastDrift);                                    // 圈圈一起伸縮
+                } else {
+                    judgeShift = rnd * judgeDriftMs(ctlNow) * driftMul / dur;  // 圈圈不變，完美點偏移（固定毫秒）
+                    lastDrift = judgeShift;
+                }
+            }
+
+            animCfg.curve = pickCurve(document.getElementById('curve-type').value);
+            animCfg.vanish = document.getElementById('chk-vanish-state').checked && (pitchShaken || pitchExhausted);
+
+            var masterOn = document.getElementById('distraction-master').checked;
+            if (masterOn && currentSit === 'd')
+                area.classList.add('tunnel-vision');
+            else
+                area.classList.remove('tunnel-vision');
+            if (masterOn && stats.s1 >= 15)
+                area.classList.add('shake');
+            else
+                area.classList.remove('shake');
+
+            isStrikeoutActive = (document.getElementById('chk-strikeout').checked && stats.atBatStrikes === 2 && Math.random() < 0.3);
+            isShikyuuActivePitch = shikyuuCondition();
+            var isShikyuuActive = isShikyuuActivePitch;
+
+            updateUI();
+
+            if (document.getElementById('chk-sequence').checked || document.getElementById('preset').value === 'random') {
+                preAlerts.push(nextIsBreaking ? "🌀變化球" : "⚾直球");
+            }
+            if (currentSit === 'r') {
+                preAlerts.push(hasQuickA ? "🏃‍♂️壘上+クイックA" : "🏃‍♂️壘上有人");
+            }
+            if (currentSit === 'd') {
+                preAlerts.push("😵氣絕 (窗減半)");
+            }
+            if (isStrikeoutActive) preAlerts.push("🔵奪三振");
+            if (document.getElementById('chk-latebloom').checked && stats.t >= 70) preAlerts.push("🔵尻上がり");
+            if (document.getElementById('chk-sunzen').checked && stats.t >= 80) preAlerts.push("🔴寸前");
+            if (document.getElementById('chk-lefty-weak').checked) preAlerts.push("🔴對左打苦手");
+            if (isShikyuuActive) preAlerts.push("🔴四球");
+            if (pitchShaken) preAlerts.push("🔴被打懵");
+            if (pitchExhausted) preAlerts.push("🔴體力耗盡");
+
+            if (preAlerts.length > 0 && (!document.getElementById('chk-custom-rotation').checked || rotCurrentPitchCount !== 0)) {
+                abilityUI.textContent = preAlerts.join(" | ");
+                abilityUI.style.color = preAlerts.some(s => s.includes("🔴") || s.includes("😵")) ? "#ff3f34" : "#f1c40f";
+                abilityUI.style.display = "block";
+            }
+
+            if (metroTimeout) clearTimeout(metroTimeout);
+            if (document.getElementById('metro').checked) {
+                playSound(600, "sine", 0.05, 0.2);
+                metroTimeout = setTimeout(function() {
+                    playSound(880, "sine", 0.05, 0.2);
+                }, dur);
+            }
+
+            sT = performance.now();
+            requestAnimationFrame(anim);
+        };
+
+        if (delayMs > 0) {
+            if (delayTimer) clearTimeout(delayTimer);
+            delayTimer = setTimeout(triggerAction, delayMs);
+        } else {
+            triggerAction();
+        }
+    }
+
+    function anim(t) {
+        if (!isP)
+            return;
+
+        // 以真實時間判斷逾時（不受晚加速/早加速曲線影響）
+        var rawNow = (t - sT) / dur;
+        if (rawNow > 1.3) {
+            finish(rawNow);
+            return;
+        }
+
+        // 鎖 60 幀：跟遊戲一樣每 1/60 秒才前進一格。
+        // 60Hz 螢幕每格都畫；120/144Hz 螢幕只在跨到下一個 60 幀刻度時才重畫。
+        fpsMon.frame(t);
+        if (animCfg.gridStart === null) animCfg.gridStart = t;
+        var tick = Math.floor((t - animCfg.gridStart) / FRAME_MS + 0.25);
+        if (tick === animCfg.lastTick) {
+            requestAnimationFrame(anim);
+            return;
+        }
+        animCfg.lastTick = tick;
+        fpsMon.draw();
+        var rawP = (animCfg.gridStart + tick * FRAME_MS - sT) / dur;
+        var p = curveP(rawP, animCfg.curve); // 預設等速
+
+        var visible;
+        if (animCfg.ghost) visible = p >= animCfg.thresh;
+        else if (animCfg.blind) visible = p <= animCfg.thresh;
+        else visible = true;
+        if (animCfg.vanish && p > animCfg.thresh) visible = false; // 體力耗盡/被打懵：縮到消失點後看不見
+
+        circ.draw(320 - (320 - bS) * p, visible);
+        requestAnimationFrame(anim);
+    }
+
+    // timeoutRawP：逾時自動結算時傳入；手動按鍵時不傳
+    // pressTime：按鍵事件本身的時間戳（比處理當下更準，不受掉幀影響）
+    function finish(timeoutRawP, pressTime) {
+        if (!isP)
+            return;
+        isP = false;
+        isResolving = true;
+        area.classList.remove('shake');
+        fpsMon.end();
+
+        var now = performance.now();
+        var clickTime = (typeof pressTime === 'number' && pressTime > sT && pressTime <= now + 1) ? pressTime : now;
+        var lagVal = parseInt(document.getElementById('lag').value || 0);
+        var myToken = pitchToken;
+        var pressAimX = aimX, pressAimY = aimY; // 按下那一刻的游標位置（位置判定與落點都用這個）
+        var pressTarget = curTarget;
+
+        setTimeout(function() {
+            if (myToken !== pitchToken) return; // 已按重置，這球作廢
+            circ.hide();
+
+            // 判定用真實時間：圈圈不論加速曲線，都在 rawP = 1 時縮到球的大小
+            // 網路延遲：按鍵晚 lagVal 毫秒才生效
+            // 判定偏移：以「偏移後的完美點」為基準計算早晚
+            var prg = ((typeof timeoutRawP === 'number') ? timeoutRawP : (clickTime + lagVal - sT) / dur) - judgeShift;
+            var offsetMs = Math.round((prg - 1) * dur);
+
+            var perf, goodLimit;
+            var sf = strictFrames();
+            if (sf) {
+                // 嚴格模式：跟遊戲一樣以 60 幀為單位讀取按鍵
+                if (typeof timeoutRawP !== 'number') {
+                    var gs = animCfg.gridStart !== null ? animCfg.gridStart : sT;
+                    var pressF = Math.round((clickTime + lagVal - gs) / FRAME_MS);
+                    var targetF = Math.round((sT + dur * (1 + judgeShift) - gs) / FRAME_MS);
+                    offsetMs = Math.round((pressF - targetF) * FRAME_MS);
+                    prg = 1 + offsetMs / dur;
+                }
+                perf = (sf.P + 0.5) * FRAME_MS / dur;
+                goodLimit = (sf.G + 0.5) * FRAME_MS / dur;
+            } else {
+                perf = computePerf({
+                    isBreaking: pitchIsBreaking,
+                    sit: currentSit,
+                    strikeout: isStrikeoutActive,
+                    shikyuu: isShikyuuActivePitch,
+                    shaken: pitchShaken,
+                    dur: dur
+                });
+                goodLimit = perf * 2.2;
+            }
+
+            stats.t++;
+            var d = Math.abs(1 - prg);
+            var col = '#fff';
+            var isPerfect = (d <= perf);
+            var isGood = !isPerfect && (d <= goodLimit);
+
+            if (document.getElementById('chk-sequence').checked) {
+                var isStrict = document.getElementById('chk-seq-strict').checked;
+                if (!isStrict || isPerfect) {
+                    seqCurrentIndex++;
+                }
+                var fCount = Math.max(0, intOr(document.getElementById('seq-fast').value, 1));
+                var bCount = Math.max(0, intOr(document.getElementById('seq-break').value, 1));
+
+                if (seqCurrentType === 'fast' && seqCurrentIndex >= fCount) {
+                    if (bCount > 0) seqCurrentType = 'break';
+                    seqCurrentIndex = 0;
+                } else if (seqCurrentType === 'break' && seqCurrentIndex >= bCount) {
+                    if (fCount > 0) seqCurrentType = 'fast';
+                    seqCurrentIndex = 0;
+                }
+            }
+
+            if (document.getElementById('chk-custom-rotation').checked) {
+                rotCurrentPitchCount++;
+            }
+
+            if (document.getElementById('chk-sequence').checked) {
+                btn.textContent = seqCurrentType === 'fast' ? '再來一球 (直球)' : '再來一球 (變化球)';
+            } else {
+                btn.textContent = '再來一球';
+            }
+
+            // 一発：良好有 15% 機率降格成失投（球跑到正中間）
+            var ippatsuTriggered = false, karuiTriggered = false, escapeTriggered = false;
+            if (isGood && document.getElementById('chk-ippatsu').checked && Math.random() < 0.15) {
+                ippatsuTriggered = true;
+                prg = 1 + (goodLimit * 1.15) * (prg >= 1 ? 1 : -1);
+                offsetMs = Math.round((prg - 1) * dur);
+                d = Math.abs(1 - prg);
+                isGood = false;
+            }
+            // 軽い球：未完美時誤差放大 1.25 倍
+            if (!isPerfect && document.getElementById('chk-karuitama').checked) {
+                offsetMs = Math.round(offsetMs * 1.25);
+                prg = 1 + (offsetMs / dur);
+                d = Math.abs(1 - prg);
+                isGood = !ippatsuTriggered && (d <= goodLimit);
+                karuiTriggered = true;
+            }
+            // 逃げ球：判定照舊（失投仍是失投），只限制落點偏移
+            var hasEscape = document.getElementById('chk-escape').checked;
+            if (hasEscape && !isPerfect && !isGood && Math.abs(offsetMs) > 50) {
+                escapeTriggered = true;
+            }
+
+            var info = [(offsetMs > 0 ? "+" : "") + offsetMs + " ms"];
+            if (sf && typeof timeoutRawP !== 'number') info[0] += '（' + (offsetMs === 0 ? '同一幀' : (offsetMs > 0 ? '+' : '') + Math.round(offsetMs / FRAME_MS) + ' 幀') + '）';
+            if (document.getElementById('motion-type').value === 'random-windup') info.push('前置 ' + (lastWindupMs / 1000).toFixed(1) + 's');
+            if (animCfg.curve && animCfg.curve !== 'linear') info.push(CURVE_NAMES[animCfg.curve]);
+            if (lastDrift !== 0) info.push((judgeShift !== 0 ? '完美點 ' : '時機 ') + (lastDrift > 0 ? '+' : '') + Math.round(lastDrift * dur) + 'ms');
+            document.getElementById('offset-msg').textContent = info.join(' ｜ ');
+            stats.totalOffset += Math.abs(offsetMs);
+            stats.allOffsets.push(offsetMs);
+            if (offsetMs < 0)
+                stats.early++;
+            else if (offsetMs > 0)
+                stats.late++;
+            stats.recentOffsets.push(offsetMs);
+            if (stats.recentOffsets.length > 10)
+                stats.recentOffsets.shift();
+            stats.recentResults.push(isPerfect ? 1 : 0);
+            stats.recentMiss = stats.recentMiss || [];
+            stats.recentMiss.push(!isPerfect && !isGood ? 1 : 0);
+            if (stats.recentMiss.length > 5) stats.recentMiss.shift();
+            if (stats.recentResults.length > 10)
+                stats.recentResults.shift();
+
+            if (isPerfect) {
+                msg.textContent = '完美！';
+                msg.style.color = '#2ecc71';
+                stats.p++;
+                stats.s1++;
+                stats.nonPerfStreak = 0;
+                if (stats.s1 > stats.s2)
+                    stats.s2 = stats.s1;
+                medal.classList.add('show-effect');
+                col = '#2ecc71';
+                playSound(880, "sine", 0.2, 0.2);
+                if ([5, 10, 20, 50, 100].includes(stats.s1)) {
+                    msEffect.textContent = "MASTER x" + stats.s1;
+                    msEffect.classList.add('show-effect');
+                    playSound(1320, "square", 0.4);
+                }
+            } else if (isGood) {
+                msg.textContent = '良好';
+                msg.style.color = '#f1c40f';
+                stats.g++;
+                stats.s1 = 0;
+                stats.nonPerfStreak++;
+                col = '#f1c40f';
+                playSound(440, "sine", 0.1, 0.1);
+            } else {
+                msg.textContent = (prg < 1 ? '太早' : '太慢') + '！';
+                msg.style.color = '#ff3f34';
+                stats.b++;
+                stats.s1 = 0;
+                stats.nonPerfStreak++;
+                miss.classList.add('show-effect');
+                col = '#ff3f34';
+                if (prg < 1)
+                    playSound(150, "sawtooth", 0.3, 0.2);
+                else
+                    playSound(110, "sawtooth", 0.3, 0.2);
+            }
+
+            var m = document.createElement('div');
+            m.className = 'timing-marker';
+            m.style.left = Math.max(0, Math.min(100, (prg - 0.7) / 0.6 * 100)) + '%';
+            m.style.background = col;
+            tBar.appendChild(m);
+            if (tBar.children.length > 51) {
+                tBar.removeChild(tBar.children[1]);
+            }
+
+            if (ippatsuTriggered) {
+                abilityUI.textContent = "💥一發 (降格失投)！";
+                abilityUI.style.color = "#ff3f34";
+                abilityUI.style.display = "block";
+            }
+            else if (karuiTriggered && !isPerfect) {
+                abilityUI.textContent = "🎈軽い球 (誤差放大)！";
+                abilityUI.style.color = "#ff7979";
+                abilityUI.style.display = "block";
+            }
+            else if (escapeTriggered) {
+                abilityUI.textContent = "逃げ球 發動！(落點偏移壓在 50ms)";
+                abilityUI.style.color = "#3498db";
+                abilityUI.style.display = "block";
+            }
+
+            document.getElementById('aim-cursor').style.color = '#f39c12';
+
+            // 使用擊發當下真正的即時 aimX, aimY
+            var finalX = pressAimX,
+                finalY = pressAimY;
+            var ctlMultiplier = 1 / (parseFloat(document.getElementById('ctl').value) * 10);
+            var baseDeviation = Math.abs(offsetMs);
+            if (escapeTriggered) baseDeviation = Math.min(baseDeviation, 50);
+
+            if (ippatsuTriggered) {
+                finalX = 160;
+                finalY = 160;
+            }
+            else if (!isPerfect) {
+                var spreadMul = isGood ? 0.4 : 1.5;
+                var spread = baseDeviation * ctlMultiplier * spreadMul;
+                var angle = Math.random() * Math.PI * 2;
+                finalX += Math.cos(angle) * spread;
+                finalY += Math.sin(angle) * spread;
+
+                // 失投落點依球種：直球偏向正中間，變化球變成大壞球（逃げ球發動時不套用）
+                if (!isGood && !escapeTriggered && document.getElementById('chk-miss-zone').checked) {
+                    if (!pitchIsBreaking) {
+                        // 直球失投：落在正中間附近（中間那一格內）
+                        finalX = 160 + (Math.random() - 0.5) * 40;
+                        finalY = 160 + (Math.random() - 0.5) * 46;
+                    } else {
+                        var dx = finalX - 160, dy = finalY - 160;
+                        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) {
+                            var ang2 = Math.random() * Math.PI * 2;
+                            dx = Math.cos(ang2); dy = Math.sin(ang2);
+                        }
+                        // 從好球帶中心沿原方向推到框外 15~35px
+                        var tx = dx > 0 ? 70 / dx : dx < 0 ? -70 / dx : Infinity;
+                        var ty = dy > 0 ? 80 / dy : dy < 0 ? -80 / dy : Infinity;
+                        var tEdge = Math.min(tx, ty);
+                        var len = Math.sqrt(dx * dx + dy * dy);
+                        var tOut = tEdge + (15 + Math.random() * 20) / len;
+                        var curLen = Math.max(Math.abs(dx) / 70, Math.abs(dy) / 80);
+                        if (curLen <= 1.0) { // 還在好球帶內才推
+                            finalX = 160 + dx * tOut;
+                            finalY = 160 + dy * tOut;
+                        }
+                    }
+                }
+            }
+
+            finalX = Math.max(10, Math.min(310, finalX));
+            finalY = Math.max(10, Math.min(310, finalY));
+
+            var isStrike = (finalX >= 90 && finalX <= 230 && finalY >= 80 && finalY <= 240);
+            var isEdge = false;
+            if (isStrike) {
+                stats.atBatStrikes++;
+                stats.totalStrikes++;
+                if (finalX <= 96 || finalX >= 224 || finalY <= 86 || finalY >= 234) {
+                    isEdge = true;
+                    stats.totalEdge++;
+                }
+            }
+            else {
+                stats.atBatBalls++;
+                stats.totalBalls++;
+            }
+            stats.recentPitchTypes.push(isStrike ? 1 : 0);
+            if (stats.recentPitchTypes.length > 10)
+                stats.recentPitchTypes.shift();
+
+            var dot = document.createElement('div');
+            dot.className = 'pitch-dot ' + (isEdge ? 'edge' : (isStrike ? 'strike' : 'ball'));
+            dot.style.left = finalX + 'px';
+            dot.style.top = finalY + 'px';
+            area.appendChild(dot);
+            var rb = document.getElementById('pitch-result-ball');
+            rb.style.left = finalX + 'px';
+            rb.style.top = finalY + 'px';
+            rb.style.display = 'block';
+
+            var allDots = area.getElementsByClassName('pitch-dot');
+            if (allDots.length > 40) {
+                allDots[0].remove();
+            }
+
+            // 指定落點：以按下那一刻的游標判定
+            if (pressTarget) {
+                var adx = pressAimX - pressTarget.x, ady = pressAimY - pressTarget.y;
+                var aimDist = Math.sqrt(adx * adx + ady * ady);
+                var aimHit = aimDist <= pressTarget.r;
+                stats.aimN = (stats.aimN || 0) + 1;
+                stats.aimHits = (stats.aimHits || 0) + (aimHit ? 1 : 0);
+                stats.aimErrSum = (stats.aimErrSum || 0) + aimDist;
+                stats.aimBoth = (stats.aimBoth || 0) + (aimHit && isPerfect ? 1 : 0);
+                msg.textContent += aimHit ? ' 🎯命中' : ' ✗偏 ' + Math.round(aimDist) + 'px';
+                var om = document.getElementById('offset-msg');
+                om.textContent += ' ｜ 位置偏 ' + Math.round(aimDist) + 'px';
+            }
+
+            // 三振/四壞：球數保留顯示，下一球開始時才歸零（避免 1 秒內再投被清掉）
+            if (stats.atBatStrikes >= 3 || stats.atBatBalls >= 4) {
+                countResetPending = true;
+            }
+            updateStats();
+
+            isResolving = false;
+            currentPitchDir = userPitchDir; // 回到使用者指定的球種
+            targetPhase('after');
+            updateUI();
+        }, lagVal);
+    }
+
+    function updateStats() {
+        var an = stats.aimN || 0;
+        document.getElementById('aim-hit-rate').textContent = an ? Math.round((stats.aimHits || 0) / an * 100) + '%' : '—';
+        document.getElementById('aim-avg').textContent = an ? Math.round((stats.aimErrSum || 0) / an) + 'px' : '—';
+        document.getElementById('aim-both').textContent = an ? Math.round((stats.aimBoth || 0) / an * 100) + '%' : '—';
+        document.getElementById('count-b').textContent = stats.atBatBalls;
+        document.getElementById('count-s').textContent = stats.atBatStrikes;
+        document.getElementById('total-strikes').textContent = stats.totalStrikes;
+        document.getElementById('total-balls').textContent = stats.totalBalls;
+        document.getElementById('total-edge').textContent = stats.totalEdge;
+        var tp = stats.totalStrikes + stats.totalBalls;
+        document.getElementById('strike-rate').textContent = tp > 0 ? Math.round((stats.totalStrikes / tp) * 100) + '%' : '0%';
+        document.getElementById('t0').textContent = stats.t;
+        document.getElementById('t1').textContent = stats.p;
+        document.getElementById('tg').textContent = stats.g;
+        document.getElementById('t2').textContent = stats.b;
+        document.getElementById('s1').textContent = stats.s1;
+        document.getElementById('s2').textContent = stats.s2;
+        document.getElementById('r1').textContent = stats.t ? Math.round(stats.p / stats.t * 100) + '%' : '0%';
+        document.getElementById('avg-offset').textContent = stats.t ? "±" + Math.round(getStdDev(stats.allOffsets)) + "ms" : "±0ms";
+        var recentSum = stats.recentResults.reduce((a, b) => a + b, 0);
+        var recentRate = Math.round((recentSum / stats.recentResults.length) * 100);
+        document.getElementById('top-recent-val').textContent = (isNaN(recentRate) ? 0 : recentRate) + "%";
+        document.getElementById('top-recent-val').style.color = (recentRate < 30 && stats.recentResults.length === 10) ? "#ff7979" : "#2ecc71";
+        var recentAbsOffsets = stats.recentOffsets.map(Math.abs);
+        var recentOffSum = recentAbsOffsets.reduce((a, b) => a + b, 0);
+        var recentOffAvg = Math.round(recentOffSum / stats.recentOffsets.length);
+        document.getElementById('top-avg-offset').textContent = "±" + (isNaN(recentOffAvg) ? 0 : recentOffAvg) + "ms";
+        var recentStrikeSum = stats.recentPitchTypes.reduce((a, b) => a + b, 0);
+        var recentStrikeRate = Math.round((recentStrikeSum / stats.recentPitchTypes.length) * 100);
+        document.getElementById('top-strike-rate-val').textContent = (isNaN(recentStrikeRate) ? 0 : recentStrikeRate) + "%";
+
+        if (document.getElementById('chk-custom-rotation').checked) {
+            document.getElementById('top-set-count').textContent = `P${rotCurrentLabel} (${rotCurrentPitchCount})`;
+        } else {
+            document.getElementById('top-set-count').textContent = stats.t === 0 ? 0 : ((stats.t - 1) % 50 + 1);
+        }
+    }
+
+    function getRating(rate, offset) {
+        let r = parseInt(rate) || 0;
+        let oStr = String(offset || "0").replace('±', '');
+        let o = Math.abs(parseInt(oStr) || 0);
+
+        if (r >= 90 && o <= 15) return "S (神經大師)";
+        if (r >= 80 && o <= 25) return "A (頂尖王牌)";
+        if (r >= 70 && o <= 40) return "B (核心先發)";
+        if (r >= 60 && o <= 50) return "C (穩定輪值)";
+        if (r >= 50) return "D (平庸水準)";
+        if (r >= 40) return "E (反應遲鈍)";
+        return "G (砍掉重練)";
+    }
+
+    function loadHistory() {
+        var history = getSafeHistory();
+        var html = history.map(h => {
+            var gradeFull = h.rating || getRating(h.rate, h.avg);
+            var gradeChar = gradeFull.charAt ? gradeFull.charAt(0) : 'G';
+            var gColor = '#95a5a6';
+
+            if (gradeChar === 'S') gColor = '#f1c40f';
+            else if (gradeChar === 'A') gColor = '#3498db';
+            else if (gradeChar === 'B') gColor = '#2ecc71';
+            else if (gradeChar === 'C') gColor = '#f39c12';
+            else if (gradeChar === 'D') gColor = '#e67e22';
+            else gColor = '#e74c3c';
+            return `<tr><td>${h.date || ''}</td><td>${h.total || 0}</td><td style="color:#2ecc71; font-weight:bold;">${h.rate || '0%'}</td><td>${h.avg || '±0ms'}</td><td>${h.maxS || 0}</td><td style="color:${gColor}; font-weight:bold; font-size:12px;">${gradeChar}</td><td style="color:#ff8fe3;">${h.aimHit || '—'}</td></tr>`;
+        }).join('');
+        document.getElementById('history-body').innerHTML = html;
+    }
+
+    function doSave() {
+        if (stats.t === 0)
+            return false;
+        var history = getSafeHistory();
+        var rate = document.getElementById('r1').textContent;
+        var avg = document.getElementById('avg-offset').textContent;
+
+        var isDup = history.length > 0 && history[0].total === stats.t && history[0].rate === rate && history[0].avg === avg;
+        if (isDup) {
+            showModal("同樣紀錄已儲存，不增加重複紀錄。");
+            return false;
+        }
+
+        var std = Math.round(getStdDev(stats.allOffsets));
+        var rating = getRating(rate, avg);
+        var entry = {
+            date: new Date().toLocaleString('zh-TW'),
+            total: stats.t, rate: rate, avg: avg, std: std,
+            early: stats.early, late: stats.late, maxS: stats.s2,
+            p: stats.p, g: stats.g, b: stats.b, rating: rating,
+            aimHit: document.getElementById('aim-hit-rate').textContent,
+            aimAvg: document.getElementById('aim-avg').textContent,
+            aimBoth: document.getElementById('aim-both').textContent
+        };
+        history.unshift(entry);
+        if (history.length > 100) history.pop();
+
+        try {
+            localStorage.setItem('pitch_log_v700', JSON.stringify(history));
+            loadHistory();
+            showModal(`【本次訓練評價】\n等級：${rating}\n完美率：${rate}\n穩定度：${avg}\n紀錄已成功保存！`);
+            return true;
+        } catch (e) {
+            console.error("存檔失敗：", e);
+            showModal("儲存失敗！\n您的瀏覽器本機空間可能已滿，或是處於嚴格保護的模式 (如無痕模式)。\n建議：點擊「清除歷史」釋放空間後再試。");
+            return false;
+        }
+    }
+    saveBtn.onclick = function() { doSave(); };
+
+    exportBtn.onclick = function() {
+        var history = getSafeHistory();
+        if (history.length === 0) return;
+        var csv = "\ufeff日期,總球數,完美率,平均偏移,太早次數,太慢次數,最高連準,完美,良好,失投,最終評級,命中率,平均位置偏差,完美+命中\n";
+        history.forEach(h => {
+            csv += `${h.date || ''},${h.total || 0},${h.rate || '0%'},${h.avg || '±0ms'},${h.early || 0},${h.late || 0},${h.maxS || 0},${h.p || 0},${h.g || 0},${h.b || 0},${h.rating || 'G'},${h.aimHit || '—'},${h.aimAvg || '—'},${h.aimBoth || '—'}\n`;
+        });
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "特訓分析_v700_完整版.csv";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function() { URL.revokeObjectURL(link.href); }, 1000);
+    };
+
+    function clearHistoryReq() {
+        showModal("確定要清除所有歷史紀錄嗎？", true, () => {
+            localStorage.removeItem('pitch_log_v700');
+            loadHistory();
+        });
+    }
+
+    function scanGP() {
+        var gps = navigator.getGamepads ? navigator.getGamepads() : [];
+        var f = false;
+        for (var i = 0; i < gps.length; i++) {
+            if (gps[i]) {
+                f = true;
+                setStatus("手把已連接: " + gps[i].id + audioStatusText());
+
+                if (gps[i].buttons[0].pressed || (gps[i].buttons[7] && gps[i].buttons[7].pressed)) {
+                    if (!gpPressed) {
+                        if (document.getElementById('custom-modal').style.display === 'flex') {
+                            document.getElementById('modal-ok').click();
+                            gpPressed = true;
+                            continue;
+                        }
+
+                        initAudio();
+                        if (!isP && !isWaiting && !isResolving)
+                            start();
+                        else if (isP)
+                            finish(undefined, gps[i].timestamp);
+                        gpPressed = true;
+                    }
+                } else {
+                    gpPressed = false;
+                }
+
+                // 十字鍵指定球種：12↑ 直球、13↓ 14← 15→ 變化球
+                var dpad = { 12: 'center', 13: 'down', 14: 'left', 15: 'right' };
+                for (var bi in dpad) {
+                    var bp = !!(gps[i].buttons[bi] && gps[i].buttons[bi].pressed);
+                    if (bp && !gpDpadPrev[bi]) setPitchDirection(dpad[bi], true);
+                    gpDpadPrev[bi] = bp;
+                }
+
+                // 搖桿 → 游標（絕對位置：推多少到哪裡，放開回中間）
+                // 圓形死區 → 依滿推點正規化 → 套曲線 → 乘上游標範圍
+                var useR = stickCfg.which === 'R';
+                var axI = useR ? 2 : 0, ayI = useR ? 3 : 1;
+                if (gps[i].axes && gps[i].axes.length > ayI) {
+                    var ax = gps[i].axes[axI] || 0,
+                        ay = gps[i].axes[ayI] || 0;
+                    var mag = Math.sqrt(ax * ax + ay * ay);
+                    var outN = 0;
+                    if (mag > stickCfg.dz) {
+                        var n = Math.min(1, (mag - stickCfg.dz) / Math.max(0.01, stickCfg.max - stickCfg.dz));
+                        outN = Math.pow(n, stickCfg.curve);
+                        var ux = ax / mag, uy = ay / mag;
+                        if (stickCfg.shape === 'square') {
+                            // 把圓形方向放大到方形邊界，斜推到底可到角落
+                            var k = 1 / Math.max(Math.abs(ux), Math.abs(uy));
+                            ux *= k; uy *= k;
+                        }
+                        setAim(160 + ux * outN * stickCfg.reach, 160 + uy * outN * stickCfg.reach);
+                        gpStickActive = true;
+                    } else if (gpStickActive) {
+                        setAim(160, 160);
+                        gpStickActive = false;
+                    }
+                    // 即時讀數（只在數值改變時更新畫面）
+                    var ro = '原始 ' + mag.toFixed(2) + (mag <= stickCfg.dz ? '（死區內）' : '') + ' → 游標 ' + Math.round(outN * 100) + '%';
+                    if (ro !== lastStickReadout) { document.getElementById('stick-readout').textContent = ro; lastStickReadout = ro; }
+                }
+                break;
+            }
+        }
+        if (!f)
+            setStatus("手把狀態：等待連接..." + audioStatusText());
+        requestAnimationFrame(scanGP);
+    }
+
+    btn.onclick = function(e) {
+        initAudio();
+        if (!isP && !isWaiting && !isResolving)
+            start();
+        else if (isP)
+            finish(undefined, e && e.timeStamp);
+        btn.blur();
+    };
+
+    clearBtn.onclick = function() {
+        if (delayTimer) clearTimeout(delayTimer);
+        if (metroTimeout) clearTimeout(metroTimeout);
+        pitchToken++; // 作廢延遲中尚未結算的球
+        judgeShift = 0;
+        lastDrift = 0;
+        pitchShaken = false;
+        pitchExhausted = false;
+        countResetPending = false;
+        pitchIsBreaking = false;
+        isStrikeoutActive = false;
+        isShikyuuActivePitch = false;
+        isWaiting = false;
+        isP = false;
+        isResolving = false;
+        seqCurrentType = 'fast';
+        seqCurrentIndex = 0;
+        rotCurrentIndex = 0;
+        rotCurrentPitchCount = 0;
+        stats = {
+            t: 0, p: 0, g: 0, b: 0, s1: 0, s2: 0, fMul: 1,
+            totalOffset: 0, early: 0, late: 0, allOffsets: [],
+            recentResults: [], recentOffsets: [], recentPitchTypes: [],
+            segments: {}, nonPerfStreak: 0, atBatStrikes: 0,
+            atBatBalls: 0, totalStrikes: 0, totalBalls: 0, totalEdge: 0
+        };
+        updateStats();
+        var markers = tBar.querySelectorAll('.timing-marker');
+        markers.forEach(el => el.remove());
+        document.querySelectorAll('.pitch-dot').forEach(el => el.remove());
+        document.getElementById('pitch-result-ball').style.display = 'none';
+        msg.textContent = "READY";
+        msg.style.color = "#fff";
+        abilityUI.style.display = "none";
+        btn.textContent = "開始 (空白/手把)";
+        circ.hide();
+        fpsMon.end();
+        setPitchDirection('center');
+
+        document.getElementById('sta').value = '1';
+        document.getElementById('fatigue-step').value = '0';
+        document.getElementById('f-lvl').textContent = "0%";
+        
+        updateUI();
+        curTarget = null;
+        targetPhase('idle');
+    };
+
+    document.addEventListener('keydown', function(e) {
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+            e.preventDefault();
+        }
+        keysDown[e.code] = true;
+        var arrowDir = { ArrowUp: 'center', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' }[e.code];
+        if (arrowDir && !e.repeat) {
+            setPitchDirection(arrowDir, true);
+        }
+        if (e.code === 'Space') {
+            if (e.repeat) return; // 長按不會自動連發第二次按鍵
+            if (document.getElementById('custom-modal').style.display === 'flex') {
+                document.getElementById('modal-ok').click();
+                return;
+            }
+            initAudio();
+            if (!isP && !isWaiting && !isResolving)
+                start();
+            else if (isP)
+                finish(undefined, e.timeStamp);
+        }
+        if (e.code === 'KeyS') {
+            if (e.repeat) return;
+            if (doSave()) exportBtn.click(); // 保存成功才導出
+        }
+    }, { passive: false });
+
+    document.addEventListener('keyup', function(e) {
+        keysDown[e.code] = false;
+    });
+
+    document.querySelectorAll('input[type="range"], select, input[type="checkbox"], input[type="number"]').forEach(el => {
+        if (el.id === 'chk-escape') {
+            el.addEventListener('change', function() {
+                if (this.checked) {
+                    document.getElementById('chk-ippatsu').checked = false;
+                    document.getElementById('chk-karuitama').checked = false;
+                }
+                updateUI();
+            });
+        }
+        else if (el.id === 'chk-ippatsu' || el.id === 'chk-karuitama') {
+            el.addEventListener('change', function() {
+                if (this.checked)
+                    document.getElementById('chk-escape').checked = false;
+                updateUI();
+            });
+        }
+        else if (el.id === 'chk-ghost') {
+            el.addEventListener('change', function() {
+                if (this.checked)
+                    document.getElementById('blind').checked = false;
+                updateUI();
+            });
+        }
+        else if (el.id === 'blind') {
+            el.addEventListener('change', function() {
+                if (this.checked)
+                    document.getElementById('chk-ghost').checked = false;
+                updateUI();
+            });
+        }
+        else if (el.id !== 'chk-custom-rotation') {
+            el.addEventListener('change', updateUI);
+        }
+    });
+
+    fitGame();
+    ['chk-target', 'target-timing', 'target-area', 'target-radius'].forEach(function(id) {
+        document.getElementById(id).addEventListener('change', function() {
+            if (!isP && !isWaiting && !isResolving) targetPhase('idle');
+        });
+    });
+    // 搖桿/滑鼠滑桿拖動時即時更新數值
+    ['stick-dz', 'stick-max', 'stick-reach', 'mouse-mul'].forEach(function(id) {
+        document.getElementById(id).addEventListener('input', readStickCfg);
+    });
+    loadSettings();
+    updateUI();   // 首次開啟（沒有存檔）也要初始化光暈與數值
+    targetPhase('idle');
+    updateStats();
+    loadHistory();
+    scanGP();
+    </script>
+</body>
+</html>
