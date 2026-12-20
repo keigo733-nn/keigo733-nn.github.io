@@ -1,9 +1,9 @@
 /* 薪資試算共用：長說明自動收合＋問題與回報（首頁、教師、軍人、護理社工、類科選擇器都載入這個檔） */
 (function(){
   var VERSION='2026-12-20';
-  /* 回報送到哪裡：填 Google 表單網址（FORM_URL）或收件信箱（MAIL），兩個都填也可以 */
-  var FORM_URL='';
-  var MAIL='';
+  /* 回報跟白紙六法一樣用 Web3Forms 送出，自動寄到館長信箱（網頁裡只有存取金鑰，沒有信箱） */
+  var WEB3FORMS_KEY='8fd246af-b4a8-4458-82d5-edce492075ec';
+  var RPT_MAX=5;  /* 每台裝置每天最多送幾則 */
   var QS=new URLSearchParams(location.search);
   var EMBED=QS.get('embed')==='1';
   var VPAGE={teacher:'teacher.html', nurse:'nurse-social-worker.html', military:'military.html'};
@@ -68,7 +68,7 @@
   /* ---------- 問題與回報 ---------- */
   function topPage(){ var v=QS.get('v'); return './'+(VPAGE[v]||'')+'#qtReport'; }
   /* 表格下面那行「到頻道留言」改成連到回報區 */
-  var READY=!!(FORM_URL||MAIL);  /* 還沒設定回報去處就不顯示回報區，保留原本的頻道連結 */
+  var READY=!!WEB3FORMS_KEY;
   function fixQfb(){
     if(!READY) return;
     var p=document.querySelector('#qt .qfb'); if(!p || p.dataset.r) return;
@@ -80,13 +80,8 @@
   if(EMBED || !READY) return;  /* 嵌在其他頁裡的表格不放回報區，外面那頁有 */
 
   var PAGE=document.title.replace(/[|｜].*$/,'').trim()||'薪資試算';
-  var btns='';
-  if(FORM_URL) btns+='<button type="button" class="rbtn pri" id="rpForm">送出回報</button>';
-  if(MAIL) btns+='<button type="button" class="rbtn'+(FORM_URL?'':' pri')+'" id="rpMail">寫信回報</button>';
-  btns+='<button type="button" class="rbtn'+(FORM_URL||MAIL?'':' pri')+'" id="rpCopy">複製內容</button>';
-  var hint=FORM_URL?'按「送出回報」會先把內容複製起來，再打開回報表單，貼上就能送出，不用登入。'
-    :(MAIL?'按「寫信回報」會打開你的郵件 App，信已經寫好，確認後按寄出就好。':'')
-    +(MAIL&&!FORM_URL?'手機沒有設定郵件的話，按「複製內容」，再貼到 Gmail 寄出。':'');
+  var btns='<button type="button" class="rbtn pri" id="rpSend">送出回報</button>';
+  var hint='按「送出回報」就會直接送到作者手上，不用登入、不用開郵件 App。想收到回覆，再留 Email。';
   var box=document.createElement('section'); box.id='qtReport';
   box.innerHTML='<details><summary>💬 問題與回報<small>數字不對、看不懂、想要什麼功能，都可以說</small></summary><div class="rb">'
    +'<div class="rt" role="group" aria-label="回報類型">'
@@ -95,6 +90,7 @@
    +'<label>哪個地方（可不填）<input type="text" id="rpWhere" placeholder="例：高考三級那一列的退休金、軍人版的退伍年齡"></label>'
    +'<label>想說的話<textarea id="rpText" rows="4" placeholder="例：我是 112 年考上的高考三級，實際每月實領是 5 萬 2 千左右"></textarea></label>'
    +'<label>你是（可不填）<select id="rpWho"><option value="">不填</option><option>考生</option><option>現職公務員</option><option>老師</option><option>軍人</option><option>護理師、社工師</option><option>國營事業員工</option><option>家長、家人</option><option>其他</option></select></label>'
+   +'<label>想收到回覆的話，留個 Email（可不填）<input type="text" id="rpEmail" inputmode="email" autocomplete="email" placeholder="你的 Email"></label>'
    +'<label class="ck"><input type="checkbox" id="rpCond" checked><span>一起附上我在表格填的條件（年齡、月薪、準備幾年…），比較好對照</span></label>'
    +'<div class="row">'+btns+'<span class="msg" id="rpMsg"></span></div>'
    +'<p class="hint">'+hint+'版本 '+VERSION+'</p>'
@@ -133,26 +129,23 @@
   }
   function need(){ if(!document.getElementById('rpText').value.trim()){ msg('先寫下想說的話'); document.getElementById('rpText').focus(); return false; } return true; }
   function msg(s){ var m=document.getElementById('rpMsg'); m.textContent=s; clearTimeout(msg.t); msg.t=setTimeout(function(){ m.textContent=''; },5000); }
-  function copy(txt,done){
-    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,function(){ fallback(txt); done(); });
-    else { fallback(txt); done(); }
-  }
-  function fallback(t){ var a=document.createElement('textarea'); a.value=t; a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); }catch(e){} a.remove(); }
-  var bf=document.getElementById('rpForm');
-  if(bf) bf.addEventListener('click',function(){
+  function today(){ return 'qtRpt:'+new Date().toISOString().slice(0,10); }
+  function used(){ try{ return +localStorage.getItem(today())||0; }catch(e){ return 0; } }
+  function count(){ try{ localStorage.setItem(today(), used()+1); }catch(e){} }
+  var sendBtn=document.getElementById('rpSend');
+  sendBtn.addEventListener('click',function(){
     if(!need()) return;
-    var w=window.open(FORM_URL,'_blank','noopener');
-    copy(body(),function(){ msg('內容已複製，在表單裡貼上就能送出'); });
-    if(!w) location.href=FORM_URL;
-  });
-  var bm=document.getElementById('rpMail');
-  if(bm) bm.addEventListener('click',function(){
-    if(!need()) return;
-    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('薪資試算回報：'+type+'（'+PAGE+'）')+'&body='+encodeURIComponent(body());
-    msg('已經打開郵件 App；沒反應的話，改按「複製內容」');
-  });
-  document.getElementById('rpCopy').addEventListener('click',function(){
-    if(!need()) return;
-    copy('主旨：薪資試算回報：'+type+'\n\n'+body(),function(){ msg('已複製'); });
+    if(used()>=RPT_MAX){ msg('今天已經送出 '+RPT_MAX+' 則回報了，謝謝你！明天可以再送'); return; }
+    var email=document.getElementById('rpEmail').value.trim();
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg('Email 格式好像不對'); return; }
+    var data={access_key:WEB3FORMS_KEY, subject:'薪資試算回報：'+type+'（'+PAGE+'）', from_name:'薪資試算', message:body()};
+    if(email) data.replyto=email;
+    sendBtn.disabled=true; msg('送出中…');
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+      .then(function(r){ if(!r.ok) throw 0; count();
+        document.getElementById('rpText').value=''; document.getElementById('rpWhere').value='';
+        msg('已經送出，謝謝你！'); })
+      .catch(function(){ msg('沒有送出成功，請檢查網路後再試一次'); })
+      .then(function(){ sendBtn.disabled=false; });
   });
 })();
