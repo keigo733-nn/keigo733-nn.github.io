@@ -295,6 +295,7 @@
   <header class="top"><button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色">🎨<span>配色</span></button><div class="kick">YELLOW 思考路徑・薪資試算</div><h1>護理師、社工師薪資試算</h1>
   <p class="sub">資料更新至 <b>115 年 12 月</b>，用現行公告金額與補助標準。每個數字的來源在最下面。</p></header>
   <section id="qtEmbed" aria-label="一張表比完">
+    <div id="qtWait" style="padding:18px 4px;color:var(--muted,#888);font-size:.95rem">「一張表比完」載入中…</div>
     <iframe id="qtFrame" src="./?v=nurse&amp;embed=1" title="一張表比完：護理師、社工師，到底領多少？" style="display:block;width:100%;border:0;min-height:640px;background:transparent" loading="eager"></iframe>
     <p class="note" style="margin:6px 0 14px">這張表和<a href="./">公務人員薪資試算</a>用同一套算法；下面是護理師、社工師（夜班費、聘用社工、醫院）的細項試算。</p>
   </section>
@@ -303,7 +304,7 @@
     function sendQt(){ try{ f.contentWindow.postMessage({qtData:{nurse:{hosp:(window.WAGE_DEF||{}).hospNurse, priv:(window.WAGE_DEF||{}).privNurse, ngo:(window.NGO||{}).sw, feeH:(window.FEE_DEF||{}).hospNurse, feeP:(window.FEE_DEF||{}).privNurse, mohw:window.MOHW_NIGHT?[MOHW_NIGHT.s,MOHW_NIGHT.l]:null}}}, location.origin); }catch(err){} }
     addEventListener('load', function(){ setTimeout(sendQt, 300); });
     addEventListener('message',function(e){ if(e.origin!==location.origin || !e.data) return;
-      if(e.data.qtH){ f.style.height=e.data.qtH+'px'; }
+      if(e.data.qtH){ f.style.height=e.data.qtH+'px'; var w=document.getElementById('qtWait'); if(w) w.remove(); }
       if(e.data.qtReady){ sendQt(); }
       if(e.data.qtTop){ var y=f.getBoundingClientRect().top+window.scrollY-8; window.scrollTo({top:y, behavior:'smooth'}); } });
   })();
