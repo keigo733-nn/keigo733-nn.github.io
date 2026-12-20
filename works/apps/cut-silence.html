@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>剪空白</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow work column, top to bottom = 放影片 → 看波形 → 調滑桿 → 下載 */
+:root{
+  --bg:#eef0ee; --panel:#fbfcfb; --ink:#1d2421; --muted:#5f6b66; --line:#d5dbd8;
+  --wave:#7d8d86; --accent:#1f7a68; --accent-ink:#ffffff; --cut:#d4553a; --cut-soft:rgba(212,85,58,.16);
+  --body:"Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --panel:#1c2320; --ink:#e4ebe7; --muted:#97a59f; --line:#2f3a36;
+  --wave:#6f817a; --accent:#4cbfa3; --accent-ink:#0d1714; --cut:#f07a5e; --cut-soft:rgba(240,122,94,.2); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --panel:#1c2320; --ink:#e4ebe7; --muted:#97a59f; --line:#2f3a36;
+  --wave:#6f817a; --accent:#4cbfa3; --accent-ink:#0d1714; --cut:#f07a5e; --cut-soft:rgba(240,122,94,.2); color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding-block:28px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:20px}
+header h1{margin:0;font-size:28px;font-weight:700;letter-spacing:.02em;text-wrap:balance}
+header p{margin:4px 0 0;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:22px 16px;text-align:center;cursor:pointer;color:var(--muted);transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--cut-soft);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.drop strong{display:block;color:var(--ink);font-size:17px}
+.drop:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+video{width:100%;max-width:100%;border-radius:8px;background:#000;display:block;max-height:52vh}
+.status{font-size:14px;color:var(--muted)}
+.status.err{color:var(--cut)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--line);color:var(--muted);margin-left:6px;vertical-align:2px}
+.wave-box{position:relative}
+canvas{width:100%;height:120px;display:block;cursor:pointer;border-radius:6px;background:var(--bg)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{display:flex;flex-direction:column}
+.stat span{font-size:13px;color:var(--muted)}
+.stat b{font-family:var(--mono);font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.stat b.saved{color:var(--cut)}
+.sliders{display:flex;flex-direction:column;gap:16px}
+.sl label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:500}
+.sl output{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--accent);font-weight:500}
+.sl small{display:block;color:var(--muted);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:6px 0 0}
+.strength label{font-size:18px}
+.strength output{font-size:18px}
+.strength input{height:28px}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+h2.sub{font-size:14px;color:var(--muted);font-weight:500;border-top:1px solid var(--line);padding-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:500;border-radius:8px;padding:10px 18px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.on{background:var(--cut);border-color:var(--cut);color:#fff}
+select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.linkbtn{background:none;border:none;color:var(--accent);padding:0;font-size:13px;text-decoration:underline}
+h2{margin:0;font-size:16px;font-weight:700}
+ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+ol b{font-weight:700}
+.note{font-size:13px;color:var(--muted);max-width:65ch;margin:0}
+@media (max-width:480px){.stat b{font-size:18px}}
+.toolnav{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.toolnav button{border:none;border-radius:8px 8px 0 0;background:none;padding:10px 18px;font-size:16px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.toolnav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+.tool{display:flex;flex-direction:column;gap:20px}
+.intro{margin:0;color:var(--muted);max-width:65ch}
+.zgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.zgrid{grid-template-columns:minmax(0,1fr)}}
+.zside{display:flex;flex-direction:column;gap:20px;min-width:0}
+textarea{font:inherit;font-size:15px;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical;line-height:1.8}
+input[type=radio],input[type=checkbox]{accent-color:var(--accent)}
+.list{display:flex;flex-direction:column;max-height:60vh;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+.item{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:7px 12px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item time{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px}
+.item .t{overflow-wrap:anywhere}
+.eta{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:8px;background:var(--bg)}
+.eta b{font-family:var(--body);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.eta span{font-size:13px;color:var(--muted)}
+.notice{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px 16px;border-radius:8px;border:1px solid var(--cut);background:var(--cut-soft)}
+.notice b{display:block;font-size:15px;margin-bottom:2px}
+.notice span{display:block;font-size:14px;max-width:60ch}
+.notice button{flex:none;padding:6px 14px;font-size:14px}
+.gpu{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.switch{display:flex;gap:12px;align-items:center;cursor:pointer}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .knob{flex:none;width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:background .15s}
+.switch .knob::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
+.switch input:checked + .knob{background:var(--accent)}
+.switch input:checked + .knob::after{left:21px}
+.switch input:focus-visible + .knob{outline:2px solid var(--accent);outline-offset:2px}
+.switch input:disabled + .knob{opacity:.45}
+.switch b{display:block;font-size:15px}
+.switch small{display:block;font-size:13px;color:var(--muted)}
+.gpu.used{border-color:var(--accent)}
+.queue{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;max-height:320px;overflow-y:auto}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 12px;border-bottom:1px solid var(--line);align-items:center}
+.qrow:last-child{border-bottom:none}
+.qrow .qn{font-weight:500;overflow-wrap:anywhere}
+.qrow .qt{grid-column:1;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.qrow .qt.miss{color:var(--cut)}
+.qrow .qs{grid-column:2;grid-row:1 / span 2;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);text-align:right}
+.qrow.run{background:var(--cut-soft)}
+.qrow.ok .qs{color:var(--accent);font-weight:500}
+.qrow button{padding:4px 10px;font-size:13px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar div{height:100%;width:0;background:var(--accent);transition:width .3s}
+.item.weak{background:var(--cut-soft)}
+#zOut{min-height:50vh}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <h1>剪空白</h1>
+    <p>剪片用的兩個小工具。檔案只在你的電腦上處理，不會上傳。請用 <b>Chrome</b> 打開。</p>
+  </header>
+
+  <nav class="toolnav" role="tablist">
+    <button type="button" role="tab" id="navCut" aria-selected="true">① 剪空白</button>
+    <button type="button" role="tab" id="navSub" aria-selected="false">② 文稿匹配</button>
+  </nav>
+
+  <div class="tool" id="toolCut">
+  <p class="intro">把太長的停頓縮短，留下自然的氣口，輸出達芬奇時間線。</p>
+
+  <section class="panel">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="選擇影片">
+      <strong>把影片拖進來，或點這裡選擇</strong>
+      mp4、mov 都可以
+    </div>
+    <input type="file" id="file" accept="video/*,audio/*" hidden>
+    <video id="video" controls playsinline hidden></video>
+    <div class="status" id="status">下面是範例聲音，可以先拉滑桿看看效果。</div>
+  </section>
+
+  <section class="panel">
+    <div class="row" style="justify-content:space-between">
+      <h2 id="waveTitle">聲音波形<span class="tag">範例</span></h2>
+      <div class="legend"><span><i style="background:var(--cut)"></i>會被剪掉</span><span><i style="background:var(--accent)"></i>安靜門檻</span></div>
+    </div>
+    <div class="wave-box"><canvas id="wave" aria-label="聲音波形，紅色是會被剪掉的地方"></canvas></div>
+    <div class="stats">
+      <div class="stat"><span>原本</span><b id="sBefore">--:--</b></div>
+      <div class="stat"><span>剪完</span><b id="sAfter">--:--</b></div>
+      <div class="stat"><span>省下</span><b class="saved" id="sSaved">0 秒</b></div>
+    </div>
+  </section>
+
+  <section class="panel sliders">
+    <div class="sl strength">
+      <label for="power">力道 <output id="oPower"></output></label>
+      <small>一個滑桿調全部。往右剪得越多、節奏越緊湊；往左越保守、留越多氣口。</small>
+      <input type="range" id="power" min="1" max="10" step="1" value="6">
+      <div class="scale"><span>保守</span><span>適中</span><span>很兇</span></div>
+    </div>
+    <h2 class="sub">細部調整 <span class="tag">動這裡，力道會變成「自訂」</span></h2>
+    <div class="sl">
+      <label for="minSil">停頓超過幾秒才剪 <output id="oMin"></output></label>
+      <small>比這短的停頓完全不動。想剪更多 → 往左拉；氣口被剪掉 → 往右拉。</small>
+      <input type="range" id="minSil" min="0.15" max="3" step="0.05" value="1">
+    </div>
+    <div class="sl">
+      <label for="keep">停頓縮成多長 <output id="oKeep"></output></label>
+      <small>拉到 0 就是整段剪光。講話太趕 → 往右拉。</small>
+      <input type="range" id="keep" min="0" max="1" step="0.05" value="0.4">
+    </div>
+    <div class="sl">
+      <label for="thr">多小聲算安靜 <output id="oThr"></output></label>
+      <small>背景吵、停頓剪不到 → 往右拉；小聲講話被剪掉 → 往左拉。</small>
+      <input type="range" id="thr" min="-65" max="-5" step="1" value="-35">
+    </div>
+    <div class="sl">
+      <label for="bridge">忽略短雜音 <output id="oBridge"></output></label>
+      <small>停頓中間的呼吸聲、嘴巴聲、碰撞聲短於這個長度，就當作安靜一起剪。</small>
+      <input type="range" id="bridge" min="0" max="0.5" step="0.05" value="0.15">
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="row">
+      <button id="preview" type="button" disabled>▶ 預覽剪完的樣子</button>
+      <button id="download" class="primary" type="button" disabled>下載達芬奇時間線</button>
+      <label class="row" style="gap:6px;font-size:14px;color:var(--muted)">幀率
+        <select id="fps">
+          <option value="24000/1001">23.976</option><option value="24/1">24</option><option value="25/1">25</option>
+          <option value="30000/1001">29.97</option><option value="30/1" selected>30</option>
+          <option value="50/1">50</option><option value="60000/1001">59.94</option><option value="60/1">60</option>
+        </select>
+      </label>
+    </div>
+    <p class="note">預覽時會自動跳過紅色的地方，聽聽看節奏對不對。幀率選錄影時的設定，不確定就用 30（手機預設）。</p>
+    <div class="status" id="dlStatus"></div>
+  </section>
+
+  <section class="panel">
+    <h2>在達芬奇打開</h2>
+    <ol>
+      <li>下載後會得到一個 <b>.fcpxml</b> 檔（如果是 zip，先雙擊解開）。</li>
+      <li>在達芬奇把<b>同一支原始影片</b>拖進媒體池。</li>
+      <li>選單「檔案 → 匯入 → 時間線」，選那個 .fcpxml。</li>
+      <li>跳出的視窗裡，<b>取消勾選</b>「自動將來源片段匯入媒體池」，按確定。</li>
+      <li>時間線上每一段就是一刀。哪裡剪太多，把片段邊緣往外拉就回來了。</li>
+    </ol>
+    <p class="note">如果片段顯示紅色（找不到影片），在媒體池對影片按右鍵選「重新連結」，指到原始影片即可。</p>
+  </section>
+  </div>
+
+  <div class="tool" id="toolSub" hidden>
+    <p class="intro">放入影片或音檔，再放入逐字稿 .txt，網頁會自己聽聲音，把逐字稿對上時間軸，輸出 .srt。逐字稿一行就是一條字幕，不限字數、不會被切開。</p>
+    <div class="zgrid">
+      <section class="panel">
+        <h2>① 影片或音檔</h2>
+        <div class="drop" id="zDrop" tabindex="0" role="button" aria-label="選擇影片或音檔">
+          <strong>把影片或音檔拖進來，或點這裡選擇</strong>
+          可以一次放好幾支；連同「同檔名」的 .txt 逐字稿一起拖進來，就會自動配對
+        </div>
+        <input type="file" id="zFile" accept="video/*,audio/*,.txt,text/plain" multiple hidden>
+        <div class="status" id="zStatus">還沒有放檔案。</div>
+        <div class="queue" id="zQueue" hidden></div>
+      </section>
+
+      <section class="panel">
+        <div class="row" style="justify-content:space-between">
+          <h2>② 逐字稿 <span class="tag" id="zCount">0 行</span></h2>
+          <button type="button" id="zLoadTxt">讀取 .txt</button>
+        </div>
+        <input type="file" id="zTxt" accept=".txt,text/plain" hidden>
+        <textarea id="zOut" spellcheck="false" aria-label="逐字稿" placeholder="把逐字稿貼在這裡，或按「讀取 .txt」。一行一條字幕。&#10;&#10;例如：&#10;所有在職考試的同學，其實最大的問題&#10;就是面臨根本沒有時間讀書&#10;今天我就要跟你分享&#10;在職考生如何搶救你的時間"></textarea>
+        <p class="note" id="zOutHint" hidden><b>一次處理好幾支時：</b>每支影片用「同檔名」的 .txt，這個框裡的文字不會用到。</p>
+        <p class="note">一行 = 一條字幕，空白行會被忽略。標點、繁簡、少數字跟實際講的不同都沒關係。</p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="notice" id="zNotice" role="alert" hidden>
+        <div><b id="zNoticeTitle"></b><span id="zNoticeText"></span></div>
+        <button type="button" id="zNoticeClose" aria-label="關閉提示">知道了</button>
+      </div>
+      <div class="gpu" id="zGpuBox">
+        <label class="switch" for="zGpu">
+          <input type="checkbox" id="zGpu" checked>
+          <span class="knob" aria-hidden="true"></span>
+          <span><b>使用顯示卡加速</b><small id="zGpuNote">檢查這台電腦是否支援…</small></span>
+        </label>
+      </div>
+      <div class="row">
+        <button type="button" id="zMatch" class="primary">③ 開始匹配</button>
+        <span class="status" id="zMsg"></span>
+      </div>
+      <div class="eta" id="zEta" hidden></div>
+      <div class="bar" id="zBarBox" hidden><div id="zBar"></div></div>
+      <p class="note">第一次使用會下載語音模型（約 250～550MB，看電腦是否能用顯示卡加速），之後會留在瀏覽器裡，不用再下載。一次處理好幾支時，Chrome 第一次可能會問「是否允許下載多個檔案」，請按允許。開始聽聲音後，上方會顯示預計還要多久。跑的時候可以切到別的視窗，但不要關掉這個頁面。</p>
+      <div class="row" id="zDoneRow" hidden>
+        <button type="button" id="zSave" class="primary">下載 .srt</button>
+      </div>
+      <div class="list" id="zPreview" hidden></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const WIN = 0.02; // 每 20 毫秒算一次音量
+let db = null, duration = 0, fileInfo = null, cuts = [], previewing = false;
+let floor = -52;        // 背景噪音音量（放影片後自動量）
+let custom = false;     // 是否手動動過細部滑桿
+
+/* ---------- 設定記憶 ---------- */
+const store = {
+  get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
+  set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
+};
+{ const p = store.get("jkb_power"); if (p) $("power").value = p; }
+
+/* ---------- 力道 → 細部設定 ---------- */
+function applyPower(){
+  const f = (+$("power").value - 1) / 9;            // 0 = 最保守, 1 = 最兇
+  $("minSil").value = (1.6 - 1.4*f).toFixed(2);     // 1.6 秒 → 0.2 秒
+  $("keep").value   = (0.6 - 0.55*f).toFixed(2);    // 0.6 秒 → 0.05 秒
+  $("thr").value    = Math.round(Math.min(-5, floor + 6 + 10*f)); // 噪音 +6 → +16 dB
+  $("bridge").value = (0.35*f).toFixed(2);          // 0 → 0.35 秒
+  custom = false;
+}
+
+/* ---------- 範例資料 ---------- */
+function demo(){
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const len = Math.round(75 / WIN), a = new Float32Array(len); let i = 0;
+  const pauses = [0.4,0.3,2.6,0.6,0.35,1.8,0.5,0.3,3.4,0.45,0.7,1.4,0.3,0.5,2.2,0.4];
+  let p = 0;
+  while (i < len){
+    const talk = Math.round((2 + rnd()*4) / WIN);
+    for (let k=0;k<talk&&i<len;k++,i++) a[i] = -24 + Math.sin(k*0.35)*6 + rnd()*8 - (rnd()<0.08 ? 14 : 0);
+    const gap = Math.round(pauses[p++ % pauses.length] / WIN);
+    for (let k=0;k<gap&&i<len;k++,i++) a[i] = -52 + rnd()*6;
+  }
+  db = a; duration = len * WIN;
+}
+
+/* ---------- 讀取影片 ---------- */
+const drop = $("drop"), input = $("file");
+drop.onclick = () => input.click();
+drop.onkeydown = e => { if (e.key==="Enter"||e.key===" "){ e.preventDefault(); input.click(); } };
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); };
+input.onchange = () => { if (input.files[0]) load(input.files[0]); };
+
+function setStatus(t, err){ const s=$("status"); s.textContent=t; s.classList.toggle("err",!!err); }
+
+async function load(file){
+  setStatus("讀取中…（長影片需要一點時間）");
+  $("preview").disabled = $("download").disabled = true;
+  const v = $("video");
+  if (v.src && v.src.startsWith("blob:")) URL.revokeObjectURL(v.src);
+  v.src = URL.createObjectURL(file); v.hidden = false;
+  try{
+    const buf = await file.arrayBuffer();
+    setStatus("分析聲音中…");
+    const ctx = new OfflineAudioContext(1, 1, 16000);
+    const audio = await ctx.decodeAudioData(buf);
+    const ch = [];
+    for (let c=0;c<audio.numberOfChannels;c++) ch.push(audio.getChannelData(c));
+    const step = Math.round(WIN * audio.sampleRate), n = Math.floor(audio.length / step);
+    const a = new Float32Array(n);
+    for (let i=0;i<n;i++){
+      let sum = 0;
+      for (const d of ch) for (let j=i*step, e=j+step; j<e; j++) sum += d[j]*d[j];
+      const rms = Math.sqrt(sum / (step*ch.length));
+      a[i] = rms > 0 ? Math.max(-90, 20*Math.log10(rms)) : -90;
+    }
+    db = a; duration = audio.duration;
+    await new Promise(r => v.readyState >= 1 ? r() : v.addEventListener("loadedmetadata", r, {once:true}));
+    if (isFinite(v.duration) && v.duration > 0) duration = v.duration;
+    // 有些瀏覽器（特別是 Safari）遇到 OBS 錄的影片只會讀到開頭一小段聲音
+    if (audio.duration < duration * 0.97 - 1){
+      db = null; draw();
+      setStatus(`這個瀏覽器只讀到前 ${fmt(audio.duration)} 的聲音（影片共 ${fmt(duration)}），剪不完整。請改用 Chrome 打開這個網頁再試一次。`, true);
+      return;
+    }
+    fileInfo = { name:file.name, w:v.videoWidth||1920, h:v.videoHeight||1080, channels:audio.numberOfChannels, hasVideo:v.videoWidth>0 };
+    // 量背景噪音，安靜門檻會依力道往上加
+    const sorted = Array.from(a).filter(x=>x>-89).sort((x,y)=>x-y);
+    floor = Math.max(-70, Math.min(-25, sorted.length ? sorted[Math.floor(sorted.length*0.08)] : -60));
+    applyPower();
+    $("waveTitle").innerHTML = "聲音波形";
+    setStatus(file.name);
+    $("preview").disabled = $("download").disabled = false;
+    update();
+  }catch(e){
+    setStatus("這個檔案讀不出聲音。請換成 mp4 再試，或改用 Chrome 瀏覽器。", true);
+  }
+}
+
+/* ---------- 計算要剪哪裡 ---------- */
+function compute(){
+  const minSil = +$("minSil").value, keep = Math.min(+$("keep").value, minSil), thr = +$("thr").value;
+  const bridge = Math.round(+$("bridge").value / WIN);
+  const half = keep/2, out = [];
+  // 標記安靜，再把夾在安靜中間的短雜音也當成安靜
+  const sil = new Uint8Array(db.length);
+  for (let k=0;k<db.length;k++) sil[k] = db[k] < thr ? 1 : 0;
+  if (bridge > 0){
+    let k = 0;
+    while (k < sil.length){
+      if (!sil[k]){
+        let m = k; while (m < sil.length && !sil[m]) m++;
+        if (k > 0 && m < sil.length && m - k <= bridge) sil.fill(1, k, m);
+        k = m;
+      } else k++;
+    }
+  }
+  let i = 0;
+  while (i < db.length){
+    if (sil[i]){
+      let j = i; while (j < db.length && sil[j]) j++;
+      const s = i*WIN, e = Math.min(duration, j*WIN);
+      if (e - s >= minSil){
+        const head = s <= 0.01 ? 0 : s + half;
+        const tail = e >= duration - WIN*2 ? duration : e - half;
+        if (tail - head > 0.05) out.push([head, tail]);
+      }
+      i = j;
+    } else i++;
+  }
+  cuts = out;
+}
+
+const fmt = t => { t = Math.max(0,t); const m = Math.floor(t/60), s = t - m*60; return String(m).padStart(2,"0")+":"+s.toFixed(1).padStart(4,"0"); };
+
+function update(){
+  $("oPower").textContent = custom ? "自訂" : $("power").value;
+  $("oMin").textContent = (+$("minSil").value).toFixed(2)+" 秒";
+  $("oKeep").textContent = Math.min(+$("keep").value, +$("minSil").value).toFixed(2)+" 秒";
+  $("oThr").textContent = $("thr").value+" dB";
+  $("oBridge").textContent = (+$("bridge").value).toFixed(2)+" 秒";
+  compute();
+  const saved = cuts.reduce((a,[s,e])=>a+e-s,0);
+  $("sBefore").textContent = fmt(duration);
+  $("sAfter").textContent = fmt(duration - saved);
+  $("sSaved").textContent = saved.toFixed(1)+" 秒・"+cuts.length+" 刀";
+  draw();
+}
+$("power").oninput = () => { store.set("jkb_power", $("power").value); applyPower(); update(); };
+["minSil","keep","thr","bridge"].forEach(id => $(id).oninput = () => { custom = true; update(); });
+
+/* ---------- 波形 ---------- */
+const cv = $("wave");
+function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function draw(){
+  if (!db){ const g = cv.getContext("2d"); g.clearRect(0,0,cv.width,cv.height); return; }
+  const dpr = devicePixelRatio||1, W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W*dpr; cv.height = H*dpr;
+  const g = cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  const lo = -65, hi = -5, y = d => H - Math.max(0, Math.min(1,(d-lo)/(hi-lo))) * (H-6) - 3;
+  const x = t => t / duration * W;
+  g.fillStyle = css("--cut-soft");
+  for (const [s,e] of cuts) g.fillRect(x(s), 0, Math.max(1, x(e)-x(s)), H);
+  g.fillStyle = css("--wave");
+  const per = db.length / W;
+  for (let px=0; px<W; px++){
+    let m = -90; for (let k=Math.floor(px*per), e=Math.floor((px+1)*per); k<=e && k<db.length; k++) if (db[k]>m) m = db[k];
+    const top = y(m), mid = H; g.fillRect(px, top, 1, mid-top);
+  }
+  g.fillStyle = css("--cut");
+  for (const [s,e] of cuts) g.fillRect(x(s), H-4, Math.max(1, x(e)-x(s)), 4);
+  g.strokeStyle = css("--accent"); g.setLineDash([5,4]); g.lineWidth = 1.5;
+  const ty = y(+$("thr").value); g.beginPath(); g.moveTo(0,ty); g.lineTo(W,ty); g.stroke(); g.setLineDash([]);
+  const v = $("video");
+  if (!v.hidden && fileInfo){ g.fillStyle = css("--ink"); g.fillRect(x(v.currentTime)-1, 0, 2, H); }
+}
+new ResizeObserver(draw).observe(cv);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+new MutationObserver(draw).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+cv.onclick = e => {
+  const v = $("video"); if (v.hidden || !fileInfo) return;
+  const r = cv.getBoundingClientRect(); v.currentTime = (e.clientX - r.left) / r.width * duration; draw();
+};
+
+/* ---------- 預覽（跳過紅色） ---------- */
+const v = $("video");
+function tick(){
+  if (previewing && !v.paused){
+    const t = v.currentTime;
+    for (const [s,e] of cuts) if (t >= s && t < e - 0.03){ v.currentTime = e; break; }
+  }
+  draw();
+  if (!v.paused) requestAnimationFrame(tick);
+}
+v.addEventListener("play", () => requestAnimationFrame(tick));
+v.addEventListener("seeked", draw);
+v.addEventListener("pause", () => { if (previewing) setPreview(false); });
+function setPreview(on){
+  previewing = on;
+  const b = $("preview"); b.classList.toggle("on", on);
+  b.textContent = on ? "■ 停止預覽" : "▶ 預覽剪完的樣子";
+}
+$("preview").onclick = () => {
+  if (previewing){ v.pause(); return; }
+  setPreview(true); if (v.currentTime >= duration - 0.1) v.currentTime = 0; v.play();
+};
+
+/* ---------- 達芬奇時間線（FCPXML） ---------- */
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function buildXml(){
+  const [num, den] = $("fps").value.split("/").map(Number); // 幀率 = num/den
+  const fr = t => Math.round(t * num / den);
+  const tm = n => n === 0 ? "0s" : (n*den)+"/"+num+"s";
+  const total = fr(duration), name = esc(fileInfo.name), stem = esc(fileInfo.name.replace(/\.[^.]+$/,""));
+  const keepSegs = []; let cur = 0;
+  for (const [s,e] of cuts){ if (s > cur) keepSegs.push([cur,s]); cur = e; }
+  if (cur < duration) keepSegs.push([cur, duration]);
+  let off = 0; const clips = [];
+  for (const [s,e] of keepSegs){
+    const a = fr(s), b = Math.min(fr(e), total); if (b <= a) continue;
+    clips.push(`        <asset-clip ref="r2" name="${name}" offset="${tm(off)}" start="${tm(a)}" duration="${tm(b-a)}" format="r1" tcFormat="NDF"/>`);
+    off += b - a;
+  }
+  const stereo = fileInfo.channels !== 1;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.8">
+  <resources>
+    <format id="r1" frameDuration="${den}/${num}s" width="${fileInfo.w}" height="${fileInfo.h}"/>
+    <asset id="r2" name="${name}" src="file:///${encodeURIComponent(fileInfo.name)}" start="0s" duration="${tm(total)}" hasVideo="${fileInfo.hasVideo?1:0}" hasAudio="1" format="r1" audioSources="1" audioChannels="${fileInfo.channels}" audioRate="48000"/>
+  </resources>
+  <library>
+    <event name="剪空白">
+      <project name="${stem}_剪空白">
+        <sequence format="r1" duration="${tm(off)}" tcStart="0s" tcFormat="NDF" audioLayout="${stereo?"stereo":"mono"}" audioRate="48k">
+          <spine>
+${clips.join("\n")}
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>
+`;
+}
+
+/* 最簡單的 zip（不壓縮），因為下載只允許 zip 這類格式 */
+const CRC = (() => { const t = new Uint32Array(256); for (let n=0;n<256;n++){ let c=n; for (let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(b){ let c = 0xFFFFFFFF; for (let i=0;i<b.length;i++) c = CRC[(c^b[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function zip(filename, text){
+  const enc = new TextEncoder(), name = enc.encode(filename), data = enc.encode(text), crc = crc32(data);
+  const d = new Date(), time = (d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1), date = ((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  const lh = new DataView(new ArrayBuffer(30)), cd = new DataView(new ArrayBuffer(46)), eo = new DataView(new ArrayBuffer(22));
+  [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,time,2],[12,date,2],[14,crc,4],[18,data.length,4],[22,data.length,4],[26,name.length,2],[28,0,2]]
+    .forEach(([o,v,s]) => s===4 ? lh.setUint32(o,v,true) : lh.setUint16(o,v,true));
+  [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,time,2],[14,date,2],[16,crc,4],[20,data.length,4],[24,data.length,4],[28,name.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,0,4]]
+    .forEach(([o,v,s]) => s===4 ? cd.setUint32(o,v,true) : cd.setUint16(o,v,true));
+  const cdOff = 30 + name.length + data.length, cdSize = 46 + name.length;
+  [[0,0x06054b50,4],[4,0,2],[6,0,2],[8,1,2],[10,1,2],[12,cdSize,4],[16,cdOff,4],[20,0,2]]
+    .forEach(([o,v,s]) => s===4 ? eo.setUint32(o,v,true) : eo.setUint16(o,v,true));
+  return new Blob([lh, name, data, cd, name, eo]);
+}
+
+let downloads = null;
+(async () => { try{ downloads = await window.claude?.use?.("downloads"); }catch(e){} })();
+$("download").onclick = async () => {
+  const st = $("dlStatus");
+  const stem = fileInfo.name.replace(/\.[^.]+$/,"");
+  if (!window.claude){
+    // 獨立網頁：直接下載 .fcpxml
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([buildXml()], {type:"application/xml"}));
+    a.download = stem + "_達芬奇.fcpxml";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    st.textContent = "已下載到「下載項目」資料夾，照下面的步驟匯入達芬奇。";
+    return;
+  }
+  if (!downloads){ st.textContent = "這個畫面無法下載檔案，請在 claude.ai 網頁上打開這個工具。"; return; }
+  try{
+    await downloads.save({ filename: stem+"_達芬奇.zip", data: zip(stem+"_達芬奇.fcpxml", buildXml()) });
+    st.textContent = "已下載。解開 zip 後，照下面的步驟匯入達芬奇。";
+  }catch(e){
+    st.textContent = e && e.code === "declined" ? "已取消下載。" : "下載沒有成功，請再按一次。";
+  }
+};
+
+demo(); applyPower(); update();
+
+/* ---------- 分頁 ---------- */
+function showTool(which){
+  $("toolCut").hidden = which !== "cut"; $("toolSub").hidden = which !== "sub";
+  $("navCut").setAttribute("aria-selected", which === "cut"); $("navSub").setAttribute("aria-selected", which === "sub");
+  store.set("jkb_tab", which); if (which === "cut") draw(); else { const v = $("video"); if (!v.paused) v.pause(); }
+}
+$("navCut").onclick = () => showTool("cut");
+$("navSub").onclick = () => showTool("sub");
+if (location.hash === "#sub" || store.get("jkb_tab") === "sub") showTool("sub");
+
+window.__jkb = { store, zip, getDownloads: () => downloads };
+})();
+</script>
+
+<script>
+/* ================= 文稿匹配：音檔 + 逐字稿 → .srt ================= */
+(() => {
+const $ = id => document.getElementById(id);
+const { store, zip, getDownloads } = window.__jkb;
+const TF_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1";
+const OPENCC_URL = "https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js";
+const PINYIN_URL = "https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js";
+const MODEL = "onnx-community/whisper-base";
+const WIN = 30;            // 每次辨識 30 秒
+let media = null, mediaName = "", lastSrt = "", busy = false;
+
+const toTs = t => { t = Math.max(0, t); const ms = Math.round(t*1000); const h = Math.floor(ms/3600000), m = Math.floor(ms/60000)%60, s = Math.floor(ms/1000)%60, r = ms%1000;
+  return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")},${String(r).padStart(3,"0")}`; };
+const short = t => `${String(Math.floor(t/60)).padStart(2,"0")}:${(t%60).toFixed(1).padStart(4,"0")}`;
+const msg = t => { $("zMsg").textContent = t; };
+const bar = f => { $("zBarBox").hidden = f == null; if (f != null) $("zBar").style.width = Math.round(f*100) + "%"; };
+
+/* ---------- 載入外部元件 ---------- */
+function loadScript(src){
+  return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("load")); document.head.appendChild(s); });
+}
+/* ---------- 語音辨識在背景執行（畫面不會卡住） ---------- */
+const WORKER_SRC = `
+let asr = null, wasr = null;
+const short = t => String(Math.floor(t/60)).padStart(2,"0") + ":" + (t%60).toFixed(1).padStart(4,"0");
+self.onmessage = async (ev) => {
+  const { pcm, model, win } = ev.data;
+  try {
+    if (!asr) {
+      const { pipeline } = await import("${TF_URL}");
+      const files = {};
+      // 只載入一個模型：它同時能給「整句時間」和「逐字時間」
+      asr = wasr = await pipeline("automatic-speech-recognition", model + "_timestamped", { device: "wasm", dtype: "q8",
+        progress_callback: p => {
+          if (p.status === "progress" && p.total) { files[p.file] = [p.loaded, p.total];
+            const v = Object.values(files), l = v.reduce((a,x)=>a+x[0],0), t = v.reduce((a,x)=>a+x[1],0);
+            self.postMessage({ type: "progress", f: l/t, text: "下載語音模型中… " + Math.round(l/1048576) + " / " + Math.round(t/1048576) + " MB" }); }
+        } });
+    }
+    const total = pcm.length / 16000;
+    self.postMessage({ type: "progress", f: 0, done: 0, total, text: "開始聽聲音… 00:00.0 / " + short(total) });
+    // 判斷是不是「卡住重複」：正常說話每秒最多約 8 個字，也不會一直重複同樣的詞
+    const looping = (text, sec) => {
+      const t = text.replace(/[\s，。、,.!?！？()（）]/g, "");
+      if (t.length < 12) return false;
+      if (t.length / Math.max(sec, 1) > 9) return true;
+      const bi = new Set(); for (let k = 0; k + 1 < t.length; k++) bi.add(t.slice(k, k + 2));
+      return bi.size / (t.length - 1) < 0.35;
+    };
+    const cjk = t => t.replace(/[^\u3400-\u9fffA-Za-z0-9]/g, "").length;
+    // 整句模式：文字最完整，但雜音多時時間容易偏
+    const bySentence = async (piece, base) => {
+      const out = await asr(piece, { language: "chinese", task: "transcribe", return_timestamps: true });
+      const len = piece.length / 16000, res = [];
+      for (const c of (out.chunks || [])) {
+        const tx = (c.text || "").trim(); if (!tx) continue;
+        const a = Math.min(len, c.timestamp[0] ?? 0), b = Math.min(len, c.timestamp[1] ?? len);
+        if (looping(tx, b - a)) return null;
+        res.push({ s: base + a, e: base + Math.max(b, a + 0.1), t: tx });
+      }
+      if (looping(res.map(x => x.t).join(""), len)) return null;
+      return res;
+    };
+    // 逐字模式：每個字的時間，在雜音裡比較準；但偶爾會只寫幾個字就停，這時改用整句模式
+    const byChar = async (piece, base) => {
+      const out = await wasr(piece, { language: "chinese", task: "transcribe", return_timestamps: "word" });
+      const len = piece.length / 16000, res = [];
+      let stuck = 0;
+      for (const c of (out.chunks || [])) {
+        const tx = (c.text || "").trim(); if (!tx) continue;
+        const a = Math.min(len, c.timestamp[0] ?? len), b = Math.min(len, c.timestamp[1] ?? len);
+        if (a >= len - 0.05 || b - a < 0.001) stuck++;
+        // 辨識器會把字前面的停頓算進這個字：一個字最長約 0.25 秒，用比較準的結束時間往回推
+        res.push({ s: base + Math.max(a, b - 0.25 * Math.max(1, cjk(tx))), e: base + Math.max(b, a + 0.02), t: tx });
+      }
+      const text = res.map(x => x.t).join("");
+      if (looping(text, len)) return null;
+      return { res, stuck, n: cjk(text) };
+    };
+    const listen = async (piece, base) => {
+      const w = await byChar(piece, base);
+      if (w && w.stuck <= 1 && w.n >= 2) {
+        // 檢查逐字模式有沒有漏掉一大段：跟整句模式比對字數（只在可疑時才多聽一次）
+        const sec = piece.length / 16000;
+        if (w.n / Math.max(sec, 1) >= 1.2 || sec < 5) return w.res;
+      }
+      const s = await bySentence(piece, base);
+      if (s && w && w.stuck <= 1 && w.n >= cjk(s.map(x => x.t).join("")) * 0.8) return w.res;
+      return s;
+    };
+    const segs = [], step = win * 16000, n = Math.ceil(pcm.length / step);
+    for (let i = 0; i < n; i++) {
+      const piece = pcm.subarray(i*step, Math.min(pcm.length, (i+1)*step));
+      if (piece.length < 1600) break;
+      let e = 0; for (let k = 0; k < piece.length; k += 16) e += piece[k]*piece[k];
+      if (Math.sqrt(e / (piece.length/16)) > 0.003) {
+        const got = await listen(piece, i * win);
+        if (got) segs.push(...got);
+        else {
+          // 這 30 秒辨識器「卡住重複」了（常見於機器聲、雜音）：改成每 10 秒重聽一次，卡住的那段直接丟掉
+          for (let k = 0; k < piece.length; k += 10 * 16000) {
+            const sub = piece.subarray(k, Math.min(piece.length, k + 10 * 16000));
+            if (sub.length < 1600) continue;
+            const got2 = await listen(sub, i * win + k / 16000);
+            if (got2) segs.push(...got2);
+          }
+        }
+      }
+      self.postMessage({ type: "progress", f: (i+1)/n, done: Math.min((i+1)*win, total), total, text: "聽聲音中… " + short(Math.min((i+1)*win, total)) + " / " + short(total) });
+    }
+    self.postMessage({ type: "done", segs });
+  } catch (err) {
+    self.postMessage({ type: "error", message: String(err && err.message || err) });
+  }
+};
+`;
+let worker = null;
+function getWorker(){
+  if (!worker) worker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: "text/javascript" })));
+  return worker;
+}
+
+/* ---------- 讀取聲音（轉成 16kHz 單聲道） ---------- */
+async function decode(file){
+  const ctx = new OfflineAudioContext(1, 1, 16000);
+  const ab = await ctx.decodeAudioData(await file.arrayBuffer());
+  const n = ab.length, ch = ab.numberOfChannels;
+  let mono;
+  if (ch === 1) mono = ab.getChannelData(0);
+  else { mono = new Float32Array(n); for (let c = 0; c < ch; c++){ const d = ab.getChannelData(c); for (let i = 0; i < n; i++) mono[i] += d[i] / ch; } }
+  // 有些瀏覽器（Safari）不會自動轉成 16kHz，這裡自己轉，避免時間被拉長
+  if (ab.sampleRate !== 16000){
+    const r = ab.sampleRate / 16000, m = Math.floor(n / r), out = new Float32Array(m);
+    for (let i = 0; i < m; i++){ const x = i * r, k = Math.floor(x), f = x - k; out[i] = mono[k] * (1 - f) + (mono[k+1] ?? mono[k]) * f; }
+    mono = out;
+  }
+  return { pcm: mono, dur: mono.length / 16000 };
+}
+
+/* ---------- 有聲 / 無聲（每 20 毫秒一格） ---------- */
+const FR = 0.02;
+function voiced(pcm){
+  const step = FR * 16000, n = Math.floor(pcm.length / step), db = new Float32Array(n);
+  for (let i = 0; i < n; i++){ let e = 0; for (let k = i*step, z = k + step; k < z; k++) e += pcm[k]*pcm[k]; const r = Math.sqrt(e/step); db[i] = r > 0 ? 20*Math.log10(r) : -100; }
+  const sorted = Array.from(db).sort((a,b) => a-b), floor = sorted[Math.floor(n*0.08)] ?? -60;
+  const thr = Math.max(-55, Math.min(-25, floor + 12));
+  const v = new Uint8Array(n); for (let i = 0; i < n; i++) v[i] = db[i] > thr ? 1 : 0;
+  // 補掉字與字之間很短的空隙（< 0.12 秒）
+  for (let i = 0; i < n;){ if (!v[i]){ let j = i; while (j < n && !v[j]) j++; if (i > 0 && j < n && j - i <= 6) v.fill(1, i, j); i = j; } else i++; }
+  return v;
+}
+
+/* ---------- 辨識：每 30 秒一段，取得每句話的時間 ---------- */
+function recognize(pcm, onProgress){
+  return new Promise((resolve, reject) => {
+    const w = getWorker();
+    w.onmessage = ev => {
+      const d = ev.data;
+      if (d.type === "progress") onProgress(d.f, d.text, d.done, d.total);
+      else if (d.type === "done") resolve(d.segs);
+      else if (d.type === "error"){ worker = null; w.terminate(); reject(new Error(d.message)); }
+    };
+    w.onerror = e => { worker = null; w.terminate(); reject(new Error(e.message || "worker")); };
+    w.postMessage({ pcm: pcm.slice(), model: MODEL, win: WIN });
+  });
+}
+
+/* ---------- 比對 ---------- */
+const DIG = { "0":"零","1":"一","2":"二","3":"三","4":"四","5":"五","6":"六","7":"七","8":"八","9":"九" };
+const PUNC = /[，。、；：？！…,.;:?!「」『』（）()《》〈〉"'“”‘’\-—~～\s]/g;
+let toTW = t => t;
+// 阿拉伯數字改成中文讀法（22 → 二十二），因為辨識器有時寫數字、有時寫國字
+const ZD = "零一二三四五六七八九";
+function numZh(n){
+  if (n === 0) return "零";
+  const sec = x => { let s = "", zero = false; const u = ["", "十", "百", "千"];
+    for (let i = 3; i >= 0; i--){ const d = Math.floor(x / 10**i) % 10;
+      if (!d){ if (s) zero = true; continue; } if (zero){ s += "零"; zero = false; } s += ZD[d] + u[i]; }
+    return s; };
+  const hi = Math.floor(n / 10000), lo = n % 10000; let s = "";
+  if (hi){ s = sec(hi) + "萬"; if (lo && lo < 1000) s += "零"; }
+  s += sec(lo);
+  return s.startsWith("一十") ? s.slice(1) : s;
+}
+const normNum = t => t.replace(/\d+/g, m => m.length > 8 ? m.replace(/\d/g, d => DIG[d]) : numZh(+m));
+// 用拼音（不分聲調）比對：辨識器常把「在職」寫成「再職」，字不同但音相同，照樣可以對上
+const units = t => { const s = normNum(toTW(t).replace(PUNC, "").toLowerCase()), arr = [...s];
+  if (window.pinyinPro){ const py = pinyinPro.pinyin(s, { toneType: "none", type: "array" }); if (py.length === arr.length) return py; }
+  return arr; };
+
+function matchPairs(a, b){
+  const N = a.length, M = b.length, max = N + M, off = max + 1;
+  const V = new Int32Array(2*max + 3), trace = [];
+  const limit = Math.min(max, 12000);
+  let found = false, d;
+  for (d = 0; d <= limit; d++){
+    trace.push(V.slice(off - d - 1, off + d + 2));
+    for (let k = -d; k <= d; k += 2){
+      let x = (k === -d || (k !== d && V[off+k-1] < V[off+k+1])) ? V[off+k+1] : V[off+k-1] + 1;
+      let y = x - k;
+      while (x < N && y < M && a[x] === b[y]){ x++; y++; }
+      V[off+k] = x;
+      if (x >= N && y >= M){ found = true; break; }
+    }
+    if (found) break;
+  }
+  if (!found) return null;
+  const pairs = []; let x = N, y = M;
+  for (; d >= 0; d--){
+    const v = trace[d], g = kk => v[kk + d + 1], k = x - y;
+    const pk = (k === -d || (k !== d && g(k-1) < g(k+1))) ? k + 1 : k - 1;
+    const px = g(pk), py = px - pk;
+    while (x > px && y > py){ pairs.push([x-1, y-1]); x--; y--; }
+    if (d > 0){ x = px; y = py; }
+  }
+  return pairs.reverse();
+}
+
+function align(segs, lines, vad){
+  const A = [], AS = [], AE = [];
+  for (const c of segs){
+    const u = units(c.t); if (!u.length) continue;
+    const w = u.map(ch => /[a-z]/.test(ch) ? 0.4 : 1), tot = w.reduce((x,y)=>x+y, 0);
+    // 只把字分配在「有聲音」的時間上，避開句前句後的安靜
+    const f0 = Math.floor(c.s / FR), f1 = Math.min(vad ? vad.length : 0, Math.ceil(c.e / FR));
+    const frames = []; if (vad) for (let f = f0; f < f1; f++) if (vad[f]) frames.push(f);
+    if (frames.length >= 3){
+      const at = x => { const k = Math.min(frames.length - 1, Math.floor(x)); return frames[k] * FR; };
+      let acc = 0;
+      u.forEach((ch, i) => { const a = acc / tot * frames.length, b = (acc + w[i]) / tot * frames.length; acc += w[i];
+        A.push(ch); AS.push(at(a)); AE.push(at(Math.max(a, b - 1)) + FR); });
+    } else {
+      let t = c.s;
+      u.forEach((ch, i) => { const dur = (c.e - c.s) * w[i] / tot; A.push(ch); AS.push(t); AE.push(t + dur); t += dur; });
+    }
+  }
+  const B = [], line = [];
+  lines.forEach((l, li) => units(l).forEach(ch => { B.push(ch); line.push(li); }));
+  if (!B.length) throw new Error("逐字稿是空的。");
+  if (!A.length) throw new Error("影片裡聽不到說話的聲音。");
+  let pairs = matchPairs(A, B);
+  // 單獨一個字的巧合配對（例如雜訊裡的「的」「我們」）不可靠，只保留連續兩個字以上的配對
+  if (pairs){
+    const keep = pairs.map((p, k) => {
+      const prev = pairs[k-1], next = pairs[k+1];
+      return (prev && prev[0] === p[0]-1 && prev[1] === p[1]-1) || (next && next[0] === p[0]+1 && next[1] === p[1]+1);
+    });
+    const kept = pairs.filter((p, k) => keep[k]);
+    if (kept.length >= B.length * 0.25) pairs = kept;
+  }
+  if (!pairs || pairs.length < B.length * 0.25) throw new Error("逐字稿和影片的內容對不起來，請確認是同一支影片的逐字稿。");
+  const ms = new Float64Array(B.length).fill(NaN), me = new Float64Array(B.length).fill(NaN);
+  for (const [i, j] of pairs){ ms[j] = AS[i]; me[j] = AE[i]; }
+  const known = []; for (let j = 0; j < B.length; j++) if (!isNaN(ms[j])) known.push(j);
+  let p = 0;
+  for (let j = 0; j < B.length; j++){
+    if (!isNaN(ms[j])) continue;
+    while (p < known.length && known[p] < j) p++;
+    const L = known[p-1], R = known[p];
+    if (L === undefined){ ms[j] = me[j] = ms[R]; }
+    else if (R === undefined){ ms[j] = me[j] = me[L]; }
+    else {
+      // 只把字分在「有聲音」的時間上，不要分進換氣停頓
+      const a = me[L], b = ms[R]; let t = a + (b - a) * (j - L) / (R - L);
+      if (vad && b - a > 0.5){
+        const fr = []; for (let f = Math.ceil(a / FR); f < Math.floor(b / FR); f++) if (vad[f]) fr.push(f);
+        if (fr.length >= 3) t = fr[Math.min(fr.length - 1, Math.floor(fr.length * (j - L) / (R - L)))] * FR;
+      }
+      ms[j] = me[j] = t;
+    }
+  }
+  const hit = new Uint8Array(B.length); for (const [, j] of pairs) hit[j] = 1;
+  const out = lines.map(t => ({ t, s: Infinity, e: -Infinity, n: 0, hit: 0 }));
+  for (let j = 0; j < B.length; j++){ const o = out[line[j]]; o.s = Math.min(o.s, ms[j]); o.e = Math.max(o.e, me[j]); o.n++; o.hit += hit[j]; }
+  // 太長的字幕：一句話不會講到二十秒（常發生在長時間車縫的雜音裡）。
+  // 把它縮回自然長度，放在「這句最多字被聽到」的位置
+  const byLine = lines.map(() => []);
+  for (let j = 0; j < B.length; j++) byLine[line[j]].push(j);
+  out.forEach((o, li) => {
+    const js = byLine[li], n = js.length; if (!n) return;
+    const D = 0.6 + 0.3 * n;                         // 自然長度：每字約 0.3 秒
+    if (o.e - o.s <= D * 1.8) return;
+    const hits = js.filter(j => hit[j]);
+    if (!hits.length){ o.e = o.s + D; return; }
+    let best = hits[0], bestC = -1;
+    for (const a of hits){ let c = 0; for (const b of hits) if (ms[b] >= ms[a] && ms[b] <= ms[a] + D) c++; if (c > bestC){ bestC = c; best = a; } }
+    const inWin = hits.filter(b => ms[b] >= ms[best] && ms[b] <= ms[best] + D);
+    o.s = ms[best];
+    o.e = Math.max(o.s + 0.3 * n, ...inWin.map(b => me[b]));
+  });
+  const res = out.filter(o => isFinite(o.s));
+  for (let i = 0; i < res.length; i++){
+    const o = res[i], next = res[i+1];
+    if (i > 0 && o.s < res[i-1].e) o.s = res[i-1].e;
+    if (o.e < o.s + 0.4) o.e = o.s + 0.4;
+    if (next){ if (next.s > o.e && next.s - o.e < 0.6) o.e = next.s; if (o.e > next.s && next.s > o.s) o.e = next.s; }
+  }
+  return res;
+}
+
+/* ---------- 強制對齊（跟剪映「文稿匹配」同類的做法） ----------
+   1. 聲學模型每 0.02 秒算出「這一刻在念哪個字」的機率
+   2. 用 Viterbi 動態規劃，把逐字稿的每個字釘在機率最高的位置
+   全部在背景執行，畫面不會卡住。 */
+const CTC_MODEL = "onnx-community/wav2vec2-large-xlsr-53-chinese-zh-cn-ONNX";
+const CTC_SRC = `
+let model = null, vocab = null, device = "";
+const short = t => String(Math.floor(t/60)).padStart(2,"0") + ":" + (t%60).toFixed(1).padStart(4,"0");
+const files = {};
+const progress_callback = p => {
+  if (p.status === "progress" && p.total) { files[p.file] = [p.loaded, p.total];
+    const v = Object.values(files), l = v.reduce((a,x)=>a+x[0],0), t = v.reduce((a,x)=>a+x[1],0);
+    self.postMessage({ type: "progress", f: l/t, text: "下載語音模型中… " + Math.round(l/1048576) + " / " + Math.round(t/1048576) + " MB" }); }
+};
+const norm = x => { const c = x.slice(), n = c.length; let m = 0; for (let i = 0; i < n; i++) m += c[i]; m /= n;
+  let v = 0; for (let i = 0; i < n; i++) { c[i] -= m; v += c[i]*c[i]; } const sd = Math.sqrt(v / n) + 1e-7; for (let i = 0; i < n; i++) c[i] /= sd; return c; };
+const argmaxes = out => { const lg = out.logits.data, T = out.logits.dims[1], V = out.logits.dims[2], r = new Int32Array(T);
+  for (let f = 0; f < T; f++) { let b = 0, mx = -1e30; for (let k = 0; k < V; k++) if (lg[f*V+k] > mx) { mx = lg[f*V+k]; b = k; } r[f] = b; } return r; };
+self.onmessage = async (ev) => {
+  const { pcm, lines, modelId, force } = ev.data;
+  try {
+    const TF = await import("${TF_URL}");
+    if (!model) {
+      // 先試顯示卡：拿前 20 秒同時用顯示卡和一般模式算，結果一致才用顯示卡
+      let gpuOK = false;
+      const hasGPU = force === "gpu-sim" || (self.navigator && self.navigator.gpu && await self.navigator.gpu.requestAdapter().catch(() => null));
+      if (hasGPU && force !== "cpu") {
+        try {
+          const gdev = force === "gpu-sim" ? "wasm" : "webgpu";
+          const g = await TF.AutoModelForCTC.from_pretrained(modelId, { device: gdev, dtype: "q4", progress_callback });
+          const c = await TF.AutoModelForCTC.from_pretrained(modelId, { device: "wasm", dtype: "q4", progress_callback });
+          self.postMessage({ type: "progress", f: 0, text: "檢查顯示卡加速是否正常…" });
+          const x = norm(pcm.subarray(0, Math.min(pcm.length, 20 * 16000)));
+          const a1 = argmaxes(await g({ input_values: new TF.Tensor("float32", x, [1, x.length]) }));
+          const a2 = argmaxes(await c({ input_values: new TF.Tensor("float32", x, [1, x.length]) }));
+          let same = 0; for (let i = 0; i < a1.length; i++) if (a1[i] === a2[i]) same++;
+          gpuOK = a1.length === a2.length && same / a1.length >= 0.95;
+          if (c.dispose) await c.dispose();
+          if (gpuOK) { model = g; device = "顯示卡加速"; }
+          else if (g.dispose) await g.dispose();
+        } catch (e) { gpuOK = false; }
+      }
+      if (!model) { model = await TF.AutoModelForCTC.from_pretrained(modelId, { device: "wasm", dtype: "q8", progress_callback }); device = "一般模式"; }
+    }
+    if (!vocab) vocab = await (await fetch("https://huggingface.co/" + modelId + "/resolve/main/vocab.json")).json();
+
+    // 逐字稿 → 模型認得的字（每個字記住屬於第幾行）
+    const toks = [], owner = [];
+    lines.forEach((l, li) => { for (const ch of l) { const id = vocab[ch]; if (id !== undefined && id > 4) { toks.push(id); owner.push(li); } } });
+    if (!toks.length) throw new Error("NOTOKENS");
+    const uniq = [0, ...new Set(toks)], col = new Map(uniq.map((v, i) => [v, i])), U = uniq.length;
+
+    // 1. 聲學模型：每 20 秒一段，只保留逐字稿用得到的字的機率（壓成 1 byte，省記憶體）
+    const total = pcm.length / 16000, step = 20 * 16000;
+    const parts = [], times = [];
+    self.postMessage({ type: "progress", f: 0, done: 0, total, text: "開始聽聲音… 00:00.0 / " + short(total) });
+    for (let a = 0; a < pcm.length; a += step) {
+      const len = Math.min(step, pcm.length - a); if (len < 400) break;
+      const c = norm(pcm.subarray(a, a + len));
+      const out = await model({ input_values: new TF.Tensor("float32", c, [1, len]) });
+      const lg = out.logits.data, Tc = out.logits.dims[1], V = out.logits.dims[2];
+      const q = new Uint8Array(Tc * U);
+      for (let f = 0; f < Tc; f++) {
+        const o = f * V; let mx = -1e30; for (let k = 0; k < V; k++) if (lg[o+k] > mx) mx = lg[o+k];
+        let se = 0; for (let k = 0; k < V; k++) se += Math.exp(lg[o+k] - mx);
+        const lse = mx + Math.log(se);
+        for (let u = 0; u < U; u++) q[f*U+u] = Math.min(255, Math.round((lse - lg[o+uniq[u]]) * 8));
+        times.push(a / 16000 + (f + 0.5) * (len / 16000) / Tc);
+      }
+      parts.push(q);
+      const done = Math.min((a + len) / 16000, total);
+      self.postMessage({ type: "progress", f: done / total, done, total, text: "聽聲音中（" + device + "）… " + short(done) + " / " + short(total) });
+    }
+    const T = times.length, Q = new Uint8Array(T * U); { let o = 0; for (const p of parts) { Q.set(p, o); o += p.length; } }
+
+    // 2. Viterbi：狀態 = 空白、字1、空白、字2…；只存每 512 格的中間結果，回溯時再分段重算（長影片也不會爆記憶體）
+    const L = toks.length, S = 2 * L + 1, NEG = -1e30, K = 512;
+    const lab = new Int32Array(S), skip = new Uint8Array(S);
+    for (let s = 0; s < S; s++) { lab[s] = s % 2 ? col.get(toks[(s-1)/2]) : 0; skip[s] = (s % 2 && s >= 3 && toks[(s-1)/2] !== toks[(s-3)/2]) ? 1 : 0; }
+    if (T < L) throw new Error("TOOSHORT");
+    const lp = (t, s) => -Q[t*U + lab[s]] / 8;
+    let prev = new Float32Array(S).fill(NEG), cur = new Float32Array(S);
+    prev[0] = lp(0, 0); prev[1] = lp(0, 1);
+    const ck = [prev.slice()];
+    const stepFwd = (t, A, B, bp) => {
+      const lo = Math.max(0, S - 2 * (T - t)), hi = Math.min(S - 1, 2 * t + 1);
+      B.fill(NEG);
+      for (let s = lo; s <= hi; s++) {
+        let best = A[s], k = 0;
+        if (s > 0 && A[s-1] > best) { best = A[s-1]; k = 1; }
+        if (skip[s] && A[s-2] > best) { best = A[s-2]; k = 2; }
+        if (best <= NEG / 2) continue;
+        B[s] = best + lp(t, s); if (bp) bp[s] = k;
+      }
+    };
+    for (let t = 1; t < T; t++) { stepFwd(t, prev, cur, null); [prev, cur] = [cur, prev]; if (t % K === 0) ck.push(prev.slice()); }
+    const path = new Int32Array(T);
+    path[T-1] = prev[S-1] >= prev[S-2] ? S - 1 : S - 2;
+    const bp = new Uint8Array(K * S);
+    for (let c = Math.floor((T - 2) / K); c >= 0; c--) {
+      const t0 = c * K, t1 = Math.min(T - 1, t0 + K);
+      let A = ck[c].slice(), B = new Float32Array(S);
+      for (let t = t0 + 1; t <= t1; t++) { stepFwd(t, A, B, bp.subarray((t - t0 - 1) * S, (t - t0) * S)); [A, B] = [B, A]; }
+      let s = path[t1];
+      for (let t = t1; t > t0; t--) { s -= bp[(t - t0 - 1) * S + s]; path[t-1] = s; }
+    }
+
+    // 3. 每個字落在哪幾格 → 每一行的開始與結束
+    const fs = new Int32Array(L).fill(-1), fe = new Int32Array(L).fill(-1), sc = new Float64Array(L), nc = new Int32Array(L);
+    for (let t = 0; t < T; t++) { const s = path[t]; if (s % 2) { const k = (s-1)/2; if (fs[k] < 0) fs[k] = t; fe[k] = t; sc[k] += lp(t, s); nc[k]++; } }
+    const per = lines.map(() => []);
+    for (let k = 0; k < L; k++) if (fs[k] >= 0) per[owner[k]].push([times[fs[k]] - 0.01, times[fe[k]] + 0.01, sc[k] / nc[k]]);
+    // 句子的第一個或最後一個字，如果離其他字超過 1.2 秒，多半是被雜音誤抓，不算進字幕時間
+    const res = per.map(t => {
+      while (t.length >= 3 && t[1][0] - t[0][1] > 1.2) t.shift();
+      while (t.length >= 3 && t[t.length-1][0] - t[t.length-2][1] > 1.2) t.pop();
+      return t.length ? { s: t[0][0], e: t[t.length-1][1], conf: t.reduce((a, x) => a + x[2], 0) / t.length } : null;
+    });
+    self.postMessage({ type: "done", device, res });
+  } catch (err) {
+    self.postMessage({ type: "error", message: String(err && err.message || err) });
+  }
+};
+`;
+let ctcWorker = null, lastDevice = "", gpuFell = false;
+function showNotice(title, text){ $("zNoticeTitle").textContent = title; $("zNoticeText").textContent = text; $("zNotice").hidden = false; }
+$("zNoticeClose").onclick = () => { $("zNotice").hidden = true; };
+// 顯示卡加速開關：記住選擇；檢查這台電腦支不支援；切換時重新載入模型
+(async () => {
+  const box = $("zGpu"), note = $("zGpuNote");
+  try{ const v = localStorage.getItem("zm_gpu"); if (v === "0") box.checked = false; }catch(e){}
+  let ok = false;
+  try{ ok = !!(navigator.gpu && await navigator.gpu.requestAdapter()); }catch(e){}
+  window.__gpuSupported = ok;
+  const paint = () => {
+    if (!ok){ box.checked = false; box.disabled = true; note.textContent = "這台電腦或瀏覽器不支援顯示卡加速，會用一般模式（約影片長度的 1.3 倍時間）"; return; }
+    note.textContent = box.checked
+      ? (gpuFell ? "上次檢查結果不一致，已自動改用一般模式；下次會再試一次" : "已開啟：開始時會先用前 20 秒檢查，結果一致才使用")
+      : "已關閉：使用一般模式（約影片長度的 1.3 倍時間）";
+  };
+  window.__paintGpu = paint;
+  // 打開開關時，如果這台電腦不支援，直接跳提示
+  if (!ok){ try{ if (localStorage.getItem("zm_gpu_warned") !== "1"){ showNotice("無法使用顯示卡加速", "這台電腦或瀏覽器不支援顯示卡加速，文稿匹配會用一般模式，時間大約是影片長度的 1.3 倍。用 Mac 版 Chrome 通常可以使用。"); localStorage.setItem("zm_gpu_warned", "1"); } }catch(e){ showNotice("無法使用顯示卡加速", "這台電腦或瀏覽器不支援顯示卡加速，文稿匹配會用一般模式。"); } }
+  $("zGpuBox").onclick = e => { if (!ok && e.target.closest(".switch")) showNotice("無法使用顯示卡加速", "這台電腦或瀏覽器不支援顯示卡加速，所以這個開關無法打開。請用 Mac 版的 Chrome 打開這個檔案再試。"); };
+  box.onchange = () => { try{ localStorage.setItem("zm_gpu", box.checked ? "1" : "0"); }catch(e){} gpuFell = false; if (ctcWorker){ ctcWorker.terminate(); ctcWorker = null; } paint(); };
+  paint();
+})();
+function ctcAlign(pcm, lines, onProgress){
+  return new Promise((resolve, reject) => {
+    if (!ctcWorker) ctcWorker = new Worker(URL.createObjectURL(new Blob([CTC_SRC], { type: "text/javascript" })));
+    const w = ctcWorker;
+    w.onmessage = ev => {
+      const d = ev.data;
+      if (d.type === "progress") onProgress(d.f, d.text, d.done, d.total);
+      else if (d.type === "done"){ lastDevice = d.device; resolve(d.res); }
+      else if (d.type === "error"){ ctcWorker = null; w.terminate(); reject(new Error(d.message)); }
+    };
+    w.onerror = e => { ctcWorker = null; w.terminate(); reject(new Error(e.message || "worker")); };
+    w.postMessage({ pcm: pcm.slice(), lines, modelId: CTC_MODEL, force: window.__ctcForce || ($("zGpu").checked ? "" : "cpu") });
+  });
+}
+// 逐字稿整理成模型認得的寫法：簡體、數字念法、英文大寫
+let toCN = t => t;
+const prepLine = t => toCN(normNum(t.replace(PUNC, ""))).toUpperCase();
+// 對齊結果 → 字幕：補上沒對到字的行、不重疊、太短的拉長、很小的空隙補起來
+function finishLines(lines, raw){
+  const res = lines.map((t, i) => ({ t, s: raw[i] ? raw[i].s : NaN, e: raw[i] ? raw[i].e : NaN, conf: raw[i] ? raw[i].conf : -99 }));
+  for (let i = 0; i < res.length; i++){
+    if (!isNaN(res[i].s)) continue;
+    const p = res.slice(0, i).reverse().find(o => !isNaN(o.e)), n = res.slice(i + 1).find(o => !isNaN(o.s));
+    res[i].s = p ? p.e : 0; res[i].e = n ? Math.max(res[i].s + 0.3, Math.min(n.s, res[i].s + 2)) : res[i].s + 1.5;
+  }
+  // 聲音在最後一個字之後還會延續一點：字幕結束往後延 0.15 秒（不超過下一句開始）
+  // （用四支影片的校正版調出來的數值）
+  for (let i = 0; i < res.length; i++){
+    const hi = i + 1 < res.length ? res[i+1].s : Infinity;
+    if (res[i].e < hi) res[i].e = Math.min(res[i].e + 0.15, hi);
+  }
+  for (let i = 0; i < res.length; i++){
+    const o = res[i], next = res[i+1];
+    if (i > 0 && o.s < res[i-1].e) o.s = res[i-1].e;
+    if (o.e < o.s + 0.3) o.e = o.s + 0.3;
+    if (next && next.s > o.e && next.s - o.e < 0.25) o.e = next.s;
+  }
+  return res;
+}
+
+/* ---------- 下載 ---------- */
+async function save(name, text){
+  if (!window.claude){
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + text], {type:"text/plain"}));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    return "已下載到「下載項目」資料夾，可以直接匯入剪映。";
+  }
+  const dl = getDownloads();
+  if (!dl) return "這個畫面無法下載檔案，請用存在電腦上的網頁檔。";
+  try{ await dl.save({ filename: name.replace(/\.srt$/, ".zip"), data: zip(name, "﻿" + text) }); return "已下載。解開 zip 就是 .srt 檔。"; }
+  catch(e){ return e && e.code === "declined" ? "已取消下載。" : "下載沒有成功，請再按一次。"; }
+}
+
+/* ---------- 倒數計時 ---------- */
+const fmtLeft = sec => { sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec/60), r = sec%60; return m ? `${m} 分 ${String(r).padStart(2,"0")} 秒` : `${r} 秒`; };
+async function withCountdown(total, run){
+  const eta = $("zEta"); eta.hidden = false;
+  let started = 0, endAt = 0, done = 0, lastAt = 0, rate = 0, tot = total;
+  eta.innerHTML = "<b>準備中…</b><span>開始聽聲音後會顯示完成百分比和剩下的時間</span>";
+  // 每秒更新：在兩次回報之間，依速度推估目前進度，百分比會一路平順往上
+  const tick = () => {
+    if (!rate) return;
+    const now = performance.now();
+    const est = Math.min(done + 30, tot * 0.99, done + (now - lastAt) / rate);
+    const pct = Math.max(0, Math.min(99, Math.floor(est / tot * 100)));
+    bar(est / tot);
+    const left = (endAt - now) / 1000;
+    eta.innerHTML = `<b>已完成 ${pct}%</b><span>${left > 1 ? "預計還要 " + fmtLeft(left) : "快好了…"}・可以先去忙別的，不要關掉這個頁面</span>`;
+  };
+  const timer = setInterval(tick, 1000);
+  try{
+    return await run((f, text, d, t) => {
+      bar(f); msg(text);
+      if (d == null){
+        if (/^下載/.test(text)) eta.innerHTML = `<b>下載語音模型 ${Math.floor(f * 100)}%</b><span>只有第一次需要下載</span>`;
+        return;
+      }
+      const now = performance.now();
+      if (t) tot = t;
+      if (d === 0){ started = now; lastAt = now; eta.innerHTML = "<b>已完成 0%</b><span>正在計算剩下的時間…</span>"; return; }
+      done = d; lastAt = now;
+      rate = (now - started) / done;                  // 每 1 秒聲音要花幾毫秒
+      const est = now + rate * (tot - done);
+      endAt = endAt ? endAt * 0.5 + est * 0.5 : est;  // 平滑，避免跳來跳去
+      tick();
+    });
+  } finally { clearInterval(timer); eta.hidden = true; }
+}
+
+/* ---------- 畫面 ---------- */
+const getLines = () => $("zOut").value.split("\n").map(l => l.trim()).filter(Boolean);
+function count(){ $("zCount").textContent = getLines().length + " 行"; store.set("zm_text", $("zOut").value); }
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function setMedia(f){ addFiles([f]); }
+function setText(t){ $("zOut").value = t; count(); }
+
+/* ---------- 一次處理好幾支：影片清單，用相同檔名配對逐字稿 ---------- */
+let jobs = [];
+const pendingTxt = new Map();
+const stemOf = n => n.replace(/\.[^.]+$/, "");
+function addFiles(files){
+  const list = [...files], txts = list.filter(f => /\.txt$/i.test(f.name)), media = list.filter(f => !/\.txt$/i.test(f.name));
+  for (const f of media){
+    if (jobs.some(j => j.file.name === f.name && j.file.size === f.size)) continue;
+    const p = pendingTxt.get(stemOf(f.name));
+    jobs.push({ file: f, stem: stemOf(f.name), text: p ? p.t : null, txtName: p ? p.n : "", status: "等待中", srt: "" });
+  }
+  Promise.all(txts.map(f => f.text().then(t => ({ t, n: f.name, stem: stemOf(f.name) })))).then(rs => {
+    for (const r of rs){
+      const j = jobs.find(j => j.stem === r.stem);
+      if (j){ j.text = r.t; j.txtName = r.n; if (j.status !== "完成") j.status = "等待中"; }
+      else { pendingTxt.set(r.stem, r); if (rs.length === 1) setText(r.t); }
+    }
+    renderQueue();
+  });
+  renderQueue();
+}
+const textFor = j => j.text != null ? j.text : (jobs.length === 1 ? $("zOut").value : null);
+function renderQueue(){
+  const q = $("zQueue"), st = $("zStatus");
+  media = jobs[0] ? jobs[0].file : null; mediaName = jobs[0] ? jobs[0].file.name : "";
+  st.classList.remove("err");
+  if (!jobs.length){ q.hidden = true; st.textContent = "還沒有放檔案。"; return; }
+  st.textContent = jobs.length === 1 ? "" : `共 ${jobs.length} 支影片，按「開始匹配」會一支接一支處理`;
+  q.hidden = false;
+  q.innerHTML = jobs.map((j, i) => {
+    const t = j.text != null ? `逐字稿：${esc(j.txtName)}` : (jobs.length === 1 ? "逐字稿：使用右邊框內的文字" : "沒有找到同檔名的 .txt，會跳過");
+    const miss = j.text == null && jobs.length > 1;
+    const right = j.status === "完成" ? `完成 <button type="button" data-dl="${i}">下載 .srt</button>`
+      : busy ? esc(j.status) : `${esc(j.status)} <button type="button" data-rm="${i}" aria-label="移除">移除</button>`;
+    return `<div class="qrow${j.status.startsWith("處理中") ? " run" : ""}${j.status === "完成" ? " ok" : ""}"><div class="qn">${esc(j.file.name)}（${Math.round(j.file.size/1048576)} MB）</div><div class="qt${miss ? " miss" : ""}">${t}</div><div class="qs">${right}</div></div>`;
+  }).join("");
+  $("zOutHint").hidden = jobs.length < 2;
+}
+$("zQueue").onclick = async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.rm != null && !busy){ jobs.splice(+b.dataset.rm, 1); renderQueue(); }
+  if (b.dataset.dl != null){ const j = jobs[+b.dataset.dl]; msg(await save(j.stem + ".srt", j.srt)); }
+};
+
+const drop = $("zDrop"), input = $("zFile");
+drop.onclick = () => input.click();
+drop.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); input.click(); } };
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); if (!busy) addFiles(e.dataTransfer.files); };
+input.onchange = () => { if (input.files.length) addFiles(input.files); input.value = ""; };
+$("zLoadTxt").onclick = () => $("zTxt").click();
+$("zTxt").onchange = () => { const f = $("zTxt").files[0]; if (f) f.text().then(setText); $("zTxt").value = ""; };
+$("zOut").oninput = count;
+$("zOut").ondragover = e => e.preventDefault();
+$("zOut").ondrop = e => { const f = e.dataTransfer.files[0]; if (f && /\.txt$/i.test(f.name)){ e.preventDefault(); f.text().then(setText); } };
+
+const isSafari = /Safari/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg/.test(navigator.userAgent);
+if (isSafari){ const z = $("zStatus"); z.textContent = "你現在用的是 Safari。文稿匹配請改用 Chrome 打開這個檔案，結果才會正確。"; z.classList.add("err"); }
+$("zMatch").onclick = async () => {
+  if (busy) return;
+  if (isSafari){ msg("請改用 Chrome 打開這個檔案。Safari 讀聲音的方式不同，字幕時間會對不準。"); return; }
+  if (window.claude){ msg("在 Claude 裡面無法下載語音模型，請用存在電腦上的「剪空白.html」，用 Chrome 打開。"); return; }
+  if (!jobs.length){ msg("請先放入影片或音檔。"); return; }
+  const todo = jobs.filter(j => j.status !== "完成");
+  if (!todo.length){ msg("清單裡的影片都已經完成了。"); return; }
+  if (jobs.length === 1 && !getLines().length){ msg("請貼上逐字稿，或讀取 .txt。"); return; }
+  busy = true; $("zMatch").disabled = true; $("zDoneRow").hidden = true; $("zPreview").hidden = true;
+  let ok = 0, skip = 0, fail = 0, lastMsg = "";
+  try{
+    msg("準備中…"); bar(0);
+    if (!window.OpenCC){ try{ await loadScript(OPENCC_URL); }catch(e){} }
+    if (window.OpenCC){ const c = OpenCC.Converter({ from: "cn", to: "tw" }); toTW = t => c(t); const c2 = OpenCC.Converter({ from: "tw", to: "cn" }); toCN = t => c2(t); }
+    for (let k = 0; k < todo.length; k++){
+      const j = todo[k], tag = todo.length > 1 ? `（第 ${k+1} / ${todo.length} 支）` : "";
+      const txt = textFor(j), lines = txt ? txt.split("\n").map(l => l.trim()).filter(Boolean) : [];
+      if (!lines.length){ j.status = "沒有逐字稿，已跳過"; skip++; renderQueue(); continue; }
+      j.status = "處理中…"; renderQueue();
+      try{
+        msg(`讀取聲音中…${tag}`);
+        let audio;
+        try{ audio = await decode(j.file); }
+        catch(e){ throw new Error("讀不到這個檔案的聲音，請換成 mp4、m4a 或 mp3 再試。"); }
+        let raw;
+        try{ raw = await withCountdown(audio.pcm.length / 16000, report => ctcAlign(audio.pcm, lines.map(prepLine),
+               (f, text, d, t) => { report(f, text + tag, d, t); if (d != null){ j.status = `處理中 ${Math.floor(f * 100)}%`; renderQueue(); } })); }
+        catch(e){
+          if (/NOTOKENS/.test(e.message)) throw new Error("逐字稿裡找不到可以對齊的中文字。");
+          if (/TOOSHORT/.test(e.message)) throw new Error("逐字稿比影片的聲音還長很多，請確認是同一支影片的逐字稿。");
+          throw e;
+        }
+        const res = finishLines(lines, raw);
+        j.srt = res.map((o, i) => `${i+1}\n${toTs(o.s)} --> ${toTs(o.e)}\n${o.t}\n`).join("\n");
+        lastSrt = j.srt; mediaName = j.file.name;
+        $("zPreview").innerHTML = res.map(o => `<div class="item"><time>${short(o.s)}–${short(o.e)}</time><div class="t">${esc(o.t)}</div></div>`).join("");
+        $("zPreview").hidden = false; bar(null);
+        lastMsg = await save(j.stem + ".srt", j.srt);
+        j.status = "完成"; ok++;
+      }catch(e){
+        j.status = "失敗：" + (e && e.message && /[一-鿿]/.test(e.message) ? e.message : "無法載入語音辨識，請確認有網路");
+        fail++; console.error(e);
+      }
+      renderQueue();
+    }
+    bar(null);
+    $("zDoneRow").hidden = !(jobs.length === 1 && ok);
+    gpuFell = $("zGpu").checked && lastDevice === "一般模式" && window.__gpuSupported;
+    $("zGpuBox").classList.toggle("used", lastDevice === "顯示卡加速");
+    if (window.__paintGpu) window.__paintGpu();
+    if (gpuFell) showNotice("這次沒有使用顯示卡加速", "開始前的檢查發現顯示卡算出來的結果跟一般模式不一致，為了確保字幕準確，這次自動改用一般模式。字幕結果不受影響，只是比較慢。");
+    if (todo.length === 1 && ok) msg(`完成（${lastDevice}）。` + lastMsg);
+    else if (todo.length === 1 && fail) msg(todo[0].status);
+    else msg(`完成 ${ok} 支` + (skip ? `，跳過 ${skip} 支（沒有逐字稿）` : "") + (fail ? `，失敗 ${fail} 支` : "") + `（${lastDevice || "—"}）。.srt 都已經下載到「下載項目」資料夾。`);
+  }catch(e){
+    bar(null);
+    msg(e && e.message && /[一-鿿]/.test(e.message) ? e.message : "發生錯誤：無法載入語音辨識。請確認有網路，並用 Chrome 打開。");
+    console.error(e);
+  }finally{ busy = false; $("zMatch").disabled = false; renderQueue(); }
+};
+$("zSave").onclick = async () => { if (lastSrt) msg(await save(mediaName.replace(/\.[^.]+$/, "") + ".srt", lastSrt)); };
+
+{ const t = store.get("zm_text"); if (t) $("zOut").value = t; }
+count();
+window.__jkbMatch = { align, recognize, decode, setMedia, voiced, ctcAlign, finishLines, prepLine };
+})();
+</script>
+
+</body>
+</html>
