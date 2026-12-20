@@ -361,6 +361,16 @@
   #qt{margin-bottom:14px}
   #qt h2{margin:0 0 4px;font-size:1.25rem}
   #qt .qlead{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+  #qt .qtip{margin:0 0 8px;padding:9px 12px;border:1px dashed var(--accent);border-radius:10px;font-size:.88rem;line-height:1.6;background:var(--row)}
+  #qt .qtip:empty{display:none}
+  #qt .qtip button{font:inherit;font-weight:700;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  #qt .qtip .x{float:right;color:var(--muted);text-decoration:none;font-weight:400;margin-left:8px}
+  #qt .qtap{display:inline-block;margin-top:5px;padding:2px 9px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-size:.76rem;font-weight:700;animation:qtapP 1.6s ease-in-out infinite}
+  @keyframes qtapP{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px rgba(229,184,0,.25)}}
+  @media (prefers-reduced-motion:reduce){#qt .qtap{animation:none}}
+  #qt .qchev{display:inline-block;margin-left:6px;color:var(--muted);font-size:.72rem;font-weight:400;white-space:nowrap}
+  #qt tr.qr.open .qchev{color:var(--accent)}
+  body.qshot #qt .qtip, body.qshot #qt .qtap, body.qshot #qt .qchev{display:none!important}
   #qt .qctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;margin-bottom:10px}
   #qt .qseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
   #qt .qseg button{border:0;background:none;color:var(--muted);font:inherit;font-size:.88rem;padding:7px 13px;min-height:38px;cursor:pointer}
@@ -573,6 +583,7 @@
     <div class="qseg" id="qtYear"><button type="button" data-y="now" class="on">115 年</button><button type="button" data-y="116">116 年（+4%）</button></div>
     <label class="qsortm">排序<select id="qtSortSel"><option value="group">分類（公職／國營／民間）</option><option value="y1">第 1 年年收</option><option value="y10">第 10 年年收</option><option value="net">每月實領</option><option value="ret">退休金</option><option value="prep">幾年內考上還划算</option><option value="gain">考上後多賺最多</option></select></label>
   </div>
+  <p class="qtip" id="qtTip"></p>
   <div class="tw">
     <table>
       <thead><tr>
@@ -3583,8 +3594,15 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   function canCmp(r){ return (r.kind==='civ' && !r.missing) || r.kind==='me' || (r.kind==='lab' && !r.none); }
   function cmpKey(r){ return r.kind==='me'?'labor':r.key; }
 
+  var TAPPED=false; try{ TAPPED=localStorage.getItem('qtTapped')==='1'; }catch(e){}
+  function tapTarget(R){
+    var ok=R.rows.filter(function(r){ return r.kind==='civ' && !r.none && !r.missing; });
+    var gao=ok.filter(function(r){ return r.key==='高'; })[0];
+    if(QV==='main') return gao||ok[0]||null;
+    return ok.filter(function(r){ return ['高','普','初'].indexOf(r.key)<0; })[0]||gao||ok[0]||null;  /* 教師、護理、軍人版：先示範本行的第一列 */
+  }
   function render(){
-    var R=rowsAll(), h='';
+    var R=rowsAll(), h='', TT=TAPPED?null:tapTarget(R);
     var GN={me:'你現在的工作', civ:Q.filter==='cross'?'公職、老師、軍人、護理師、社工師':QV==='teacher'?'正式教師、公務員':QV==='military'?'志願役軍人、公務員':QV==='nurse'?'公職護理師、社工師、公務員':'公職（考試）', soe:'國營事業', lab:'民間', co:'上市公司（全體員工中位數，不是起薪）'}, lastG='';
     R.rows.forEach(function(r){
       var t=TAG[r.kind], open=Q.open===r.key, ck=!!Q.checked[r.key];
@@ -3603,7 +3621,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
           prep+='<small class="ev">'+r.plan.N+' 年考上：'+(r.plan.diff>=0?'<b class="yrs-ok">多 '+wan(r.plan.diff)+'</b>':'<b class="yrs-no">少 '+wan(-r.plan.diff)+'</b>')+'</small>'; } }
       h+='<tr class="qr'+(open?' open':'')+(r.kind==='me'?' me':'')+'" data-k="'+r.key+'">'
         +'<td>'+(canCmp(r)?'<input type="checkbox" data-ck="'+r.key+'"'+(ck?' checked':'')+' aria-label="勾選比較 '+r.name+'">':'')+'</td>'
-        +'<td class="tl"><span class="qn">'+r.name+'<span class="qtag '+t[1]+'">'+t[0]+'</span><small>'+r.sub+'</small></span></td>'
+        +'<td class="tl"><span class="qn">'+r.name+'<span class="qtag '+t[1]+'">'+t[0]+'</span><small>'+r.sub+'</small></span>'+(TT&&TT.key===r.key&&!r.none?'<span class="qtap">點我看領多少、扣了什麼 ▾</span>':'')+(r.none?'':'<span class="qchev">'+(open?'收起 ▴':'明細 ▾')+'</span>')+'</td>'
         +(r.none?'<td colspan="6" class="na" data-l="">查無公開資料</td>'
           : r.missing?'<td class="na mo" data-l="月薪（扣前）">未公開</td><td class="na" data-l="每月實領">點開填</td><td class="hsm na">—</td><td class="na" data-l="第 10 年年收">—</td><td class="na" data-l="退休金（估）">—</td><td data-l="現在開始準備，幾年內考上還划算">'+prep+'</td>'
           : '<td class="mo" data-l="月薪（扣前）">'+fmtN(r.month)+'</td><td data-l="每月實領"><b>'+fmtN(r.net)+'</b></td><td class="hsm" data-l="第 1 年年收">'+fmtN(r.y1)+'</td>'
@@ -3614,6 +3632,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
       if(open) h+='<tr class="qd"><td colspan="8">'+detail(r)+'</td></tr>';
     });
     $('qtBody').innerHTML=h;
+    $('qtTip').innerHTML=TT?'<a href="#" class="x" data-tipx>知道了 ✕</a>👆 <b>點任一列</b>，就會展開那個工作<b>每月領多少、扣了哪些錢</b>（'+(QV==='military'?'軍保':'公保')+'、健保、退撫…）和退休怎麼算。例如點 <button type="button" data-tipk="'+TT.key+'">'+TT.name+'</button> 試試。':'';
     foldDetail();
     drawSum(R);
     [].forEach.call(document.querySelectorAll('#qt th[data-sort]'),function(th){ var on=th.dataset.sort===Q.sort; th.classList.toggle('sorted',on); th.setAttribute('aria-sort',on?'descending':'none'); });
@@ -3791,6 +3810,13 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   $('qtSortSel').addEventListener('change',function(){ Q.sort=this.value; render(); });
   $('qtMore').onclick=function(){ Q.more=!Q.more; render(); };
   var tmr=null; ['qtMine','qtBonus','qtAge','qtPlan','qtRet','qtPartPay','qtCost','qtRent','qtRentY'].forEach(function(id){ $(id).addEventListener('input',function(){ clearTimeout(tmr); tmr=setTimeout(render,350); }); });
+  function markTapped(){ TAPPED=true; try{ localStorage.setItem('qtTapped','1'); }catch(e){} }
+  $('qtTip').addEventListener('click',function(e){
+    if(e.target.closest('[data-tipx]')){ e.preventDefault(); markTapped(); render(); return; }
+    var b=e.target.closest('[data-tipk]'); if(!b) return;
+    Q.open=b.dataset.tipk; markTapped(); render();
+    var tr=document.querySelector('#qtBody tr.qr[data-k="'+Q.open+'"]'); if(tr) tr.scrollIntoView({behavior:'smooth',block:'start'});
+  });
   $('qtBody').addEventListener('click',function(e){
     if(e.target.matches('input[data-ck]')){ var k=e.target.dataset.ck;
       if(e.target.checked){ if(Object.keys(Q.checked).length>=5){ e.target.checked=false; return; } Q.checked[k]=1; } else delete Q.checked[k];
@@ -3798,7 +3824,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     if(e.target.closest('input,label')) return;
     var gt=e.target.closest('[data-goto]'); if(gt){ location.href=gt.dataset.goto; return; }
     var f=e.target.closest('[data-full]'); if(f){ full(f.dataset.full); return; }
-    var tr=e.target.closest('tr.qr'); if(tr){ Q.open=Q.open===tr.dataset.k?null:tr.dataset.k; render(); }
+    var tr=e.target.closest('tr.qr'); if(tr){ Q.open=Q.open===tr.dataset.k?null:tr.dataset.k; if(Q.open) markTapped(); render(); }
   });
   $('qtBody').addEventListener('change',function(e){ var c=e.target.closest('[data-cust]'); if(!c) return;
     var v=Number(c.value); if(v>0) Q.cust[c.dataset.cust]=v; else delete Q.cust[c.dataset.cust]; window.JUD_CUST=Q.cust.jud; render(); });
