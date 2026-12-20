@@ -394,6 +394,13 @@
   #qt tr.qd td{background:var(--row);text-align:left;font-size:.86rem;cursor:default;padding:10px 12px}
   #qt .qdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px 18px}
   #qt .qdg h4{margin:0 0 4px;font-size:.86rem}
+  #qt details.qds > summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;cursor:pointer;list-style:none;font-size:.86rem;padding:8px 0;border-top:1px solid var(--line)}
+  #qt details.qds > summary::-webkit-details-marker{display:none}
+  #qt details.qds > summary span{font-weight:700}
+  #qt details.qds > summary span::after{content:' ▾';color:var(--accent);font-weight:400}
+  #qt details.qds[open] > summary span::after{content:' ▴'}
+  #qt details.qds > summary b{white-space:nowrap}
+  #qt details.qds[open] > summary b{display:none}
   #qt .ql{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dotted var(--line)}
   #qt .ql b{font-variant-numeric:tabular-nums;white-space:nowrap}
   #qt .ql.m b{color:var(--bad)}
@@ -428,7 +435,7 @@
     #qt tr.qr td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:.72rem;color:var(--muted);font-weight:400}
     #qt td.rt .rtm{font-size:.8rem}
     #qt tr.qd{display:block}
-    #qt tr.qd td{display:block}
+    #qt tr.qd td{display:block;width:auto!important;min-width:0!important;max-width:none!important;position:static!important;padding:12px 10px!important}
   }
   #qt small.ev{display:block;font-size:.74rem;color:var(--muted);margin-top:2px;line-height:1.35}
   #qt th[data-sort]{cursor:pointer;user-select:none}
@@ -3211,6 +3218,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(fold,30); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<script src="./extra.js?v=20261220" defer></script>
 <script id="qtjs">
 /* ===== 一張表比完：沿用上面的 calc、calcLabor、civilCareer、laborCareer，不另寫算法 ===== */
 (function(){
@@ -3606,6 +3614,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
       if(open) h+='<tr class="qd"><td colspan="8">'+detail(r)+'</td></tr>';
     });
     $('qtBody').innerHTML=h;
+    foldDetail();
     drawSum(R);
     [].forEach.call(document.querySelectorAll('#qt th[data-sort]'),function(th){ var on=th.dataset.sort===Q.sort; th.classList.toggle('sorted',on); th.setAttribute('aria-sort',on?'descending':'none'); });
     $('qtMore').textContent=Q.more?'只看常見的 ▴':(QV!=='main'?'顯示上市公司 ▾':Q.filter==='all'?'顯示全部（特考、上市公司）▾':'顯示全部特考 ▾');
@@ -3675,6 +3684,21 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
         +L('　換算成今天的錢',fmtN(today(t.total,t.R-t.S))+'／月')+F('物價每年漲 1.6%（主計總處 107～114 年平均）往回換算；帳戶 '+wan(t.acc)+' ≈ 今天的 '+wan(today(t.acc,t.R-t.S)));
     }
     return h+'</div>';
+  }
+  /* 點開的明細：每月應發、扣掉的錢直接看；其他段落收起來，標題旁顯示重點數字 */
+  var QDS_OPEN={};
+  function foldDetail(){
+    var g=document.querySelector('#qtBody tr.qd .qdg'); if(!g) return;
+    [].slice.call(g.children).forEach(function(b,i){
+      var h=b.firstElementChild; if(!h || h.tagName!=='H4') return;
+      var t=h.textContent; if(i<2 || /^每月應發|^每月扣掉/.test(t)) return;
+      var key=t.replace(/[（(][\s\S]*$/,'');
+      var hs=[].slice.call(b.querySelectorAll('h4')), tt=hs.map(function(x){ return x.textContent.replace(/[（(][\s\S]*$/,'').replace(/[？?]$/,''); }).join('・');
+      var d=document.createElement('details'); d.className='qds'; if(QDS_OPEN[key]) d.open=true;
+      var s=document.createElement('summary'); s.innerHTML='<span>'+tt+'</span>';
+      h.remove(); d.appendChild(s); while(b.firstChild) d.appendChild(b.firstChild); b.appendChild(d);
+      d.addEventListener('toggle',function(){ QDS_OPEN[key]=d.open; });
+    });
   }
   function L(label,val,cls){ return '<div class="ql'+(cls?' '+cls:'')+'"><span>'+label+'</span><b>'+val+'</b></div>'; }
   function F(t){ return t?'<div class="qf">'+t+'</div>':''; }
