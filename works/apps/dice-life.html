@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>骰出人生・籃球篇</title>
+<title>骰出人生・整合版</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -178,34 +178,55 @@ aside{width:min(calc(100vw - 24px),370px);display:flex;flex-direction:column;gap
 #toast.show{opacity:1;transform:translateX(-50%)}
 .sumgrid{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:14px;background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line)}
 .sumgrid span:nth-child(odd){color:var(--muted)}
+/* ---------- 篇章選擇 / 台灣篇主題 ---------- */
+.modepick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.modepick button{border:2px solid #ffffff2a;background:#ffffff12;color:#fff;border-radius:18px;padding:12px 10px;text-align:center;transition:.15s}
+.modepick button b{display:block;font-size:18px;font-weight:900;margin-top:2px}
+.modepick button small{display:block;font-size:12px;opacity:.75;margin-top:2px}
+.modepick button .me{font-size:34px}
+.modepick button.on{border-color:var(--gold);background:#ffffff26;box-shadow:0 0 0 3px #ffd16655}
+body.tw{background:radial-gradient(1200px 600px at 15% -10%,#2c3566 0%,transparent 60%),radial-gradient(900px 600px at 110% 10%,#3b2a5c 0%,transparent 55%),#1d2340}
+body.tw .hero{background:linear-gradient(135deg,#3a4580,#262d57)}
+body.tw .hero::after{display:none}
+body.tw #title h1{text-shadow:0 3px 0 #11163a,0 6px 18px #0006}
+body.tw #title h1 span{color:var(--gold)}
+body.tw #title .sub{color:#1d2340}
+body.tw #center{background:linear-gradient(160deg,#fffaf0,#f6ead0)}
+body.tw header{background:#1d2340cc}
+body.tw header .logo span{color:var(--gold)}
+body.tw .pcard{background:linear-gradient(135deg,#262d57,#3a4580)}
+body.tw .pcard::after{content:"🎲"}
+body.tw #battle .bbox{background:radial-gradient(500px 300px at 50% 0%,#4a3a86,transparent),linear-gradient(180deg,#2a2150,#17122e)}
+body.tw #battle.boss .bbox{background:radial-gradient(500px 300px at 50% 0%,#7a1550,transparent),linear-gradient(180deg,#3b0f2e,#160b2a)}
 @media (min-width:1080px){aside{max-height:calc(100vh - 80px);overflow:auto;position:sticky;top:64px;padding-bottom:4px}}
 </style>
 </head>
 <body>
 
 <div id="title">
-  <div class="hero"><div class="ball">🏀</div>
-  <h1>骰出<span>人生</span>・籃球篇</h1>
-  <div class="sub">15 歲加入校隊，一路骰到職籃、旅外、國家隊</div></div>
+  <div class="modepick" id="modeRow"></div>
+  <div class="hero"><div class="ball" id="heroBall">🏀</div>
+  <h1 id="heroT">骰出<span>人生</span>・籃球篇</h1>
+  <div class="sub" id="heroSub">15 歲加入校隊，一路骰到職籃、旅外、國家隊</div></div>
   <div id="contBox"></div>
   <div class="panel">
-    <h2>✍️ 球員名字</h2>
+    <h2 id="nameH">✍️ 球員名字</h2>
     <input type="text" id="nameIn" maxlength="8" value="小黃">
     <h2>🚻 性別</h2>
     <div class="row" id="genRow"></div>
     <h2>💞 喜歡的對象</h2>
     <div class="row" id="likeRow"></div>
-    <h2>⛹️ 長相</h2>
+    <h2 id="avH">⛹️ 長相</h2>
     <div class="row" id="avRow"></div>
-    <h2>🏀 想打的位置</h2>
+    <h2 id="posH">🏀 想打的位置</h2>
     <div class="grid5" id="posRow"></div>
-    <h2>🧬 天賦</h2>
+    <h2 id="bgH">🧬 天賦</h2>
     <div class="row" id="bgRow"></div>
     <h2>⏳ 人生長度</h2>
     <div class="row" id="lenRow"></div>
   </div>
   <div id="legacyBox"></div>
-  <button class="big-btn" id="startBtn">🏀 跳球！開始籃球人生</button>
+  <button class="big-btn" id="startBtn"></button>
   <div style="display:flex;gap:10px;margin-top:12px">
     <button class="big-btn alt" id="loadBtn" style="font-size:16px">📂 讀取存檔</button>
     <button class="big-btn alt" id="helpBtn0" style="font-size:16px">📖 玩法說明</button>
@@ -215,7 +236,7 @@ aside{width:min(calc(100vw - 24px),370px);display:flex;flex-direction:column;gap
 
 <div id="game" class="hidden">
   <header>
-    <div class="logo">🏀 骰出<span>人生</span>・籃球篇</div>
+    <div class="logo" id="logo">🏀 骰出<span>人生</span>・籃球篇</div>
     <button class="sfxBtn">🔊 音效</button><button class="musBtn">🎵 音樂</button>
     <button id="saveBtn">💾 存檔</button>
     <button id="loadBtn2">📂 讀檔</button>
@@ -254,11 +275,11 @@ function fmt(n){n=Math.round(n);const s=n<0?'-':'';n=Math.abs(n);
 const strip=h=>h.replace(/<br>/g,' ').replace(/<\/span><span/g,'</span>、<span').replace(/<[^>]+>/g,'');
 const DICE=['⚀','⚁','⚂','⚃','⚄','⚅'];
 /* 內部欄位：int=投籃、str=體能、cha=人氣、eq=球商 */
-const NAME={int:'投籃',str:'體能',cha:'人氣',eq:'球商'};
-const ICON={int:'🎯',str:'💪',cha:'✨',eq:'🧠'};
+/* 依篇章切換的資料（在 applyMode() 裡設定） */
+let MODE='bb',SK='hoopsLife_',T={},NAME,ICON,TILES,TCOLOR,BG,LENS,SKILLS,JOBS,JOBS_BY,LIC,STATTXT,ITEMS,EVENTS;
 
 /* ================= 資料 ================= */
-const TILES=[
+const TILES_BB=[
  {t:'start',n:'中圈跳球',s:'中圈跳球',e:'🏀'},
  {t:'court',n:'學校體育館',s:'體育館',e:'⛹️'},
  {t:'monster',n:'公園球場',s:'公園球場',e:'🆚'},
@@ -296,7 +317,7 @@ const TILES=[
  {t:'exam',n:'國家隊選訓',s:'國家隊選訓',e:'🎽'},
  {t:'monster',n:'冠軍賽',s:'冠軍賽',e:'🏆'},
 ];
-const TCOLOR={start:'#f26b1d',court:'#e07a2e',school:'#5fa8d3',monster:'#d62828',event:'#9b5de5',gym:'#f4a261',work:'#6a994e',date:'#ff70a6',shop:'#52b788',hospital:'#e63946',film:'#48a9a6',exam:'#ffb703',night:'#fb8500',temple:'#bc6c25',camp:'#ff5400',house:'#9d4edd',fans:'#c77dff',bank:'#2a9d8f',mall:'#00b4d8'};
+const TCOLOR_BB={start:'#f26b1d',court:'#e07a2e',school:'#5fa8d3',monster:'#d62828',event:'#9b5de5',gym:'#f4a261',work:'#6a994e',date:'#ff70a6',shop:'#52b788',hospital:'#e63946',film:'#48a9a6',exam:'#ffb703',night:'#fb8500',temple:'#bc6c25',camp:'#ff5400',house:'#9d4edd',fans:'#c77dff',bank:'#2a9d8f',mall:'#00b4d8'};
 
 const POSN=[
  {id:'pg',n:'控球後衛',en:'PG',e:'🧠',d:'球商 +8、投籃 +2',s:{eq:8,int:2},skill:'dime',train:{l:'運球＋傳球專項',s:{eq:3}}},
@@ -306,20 +327,23 @@ const POSN=[
  {id:'c',n:'中鋒',en:'C',e:'🗼',d:'體能 +8、體力上限 +15',s:{str:8,maxBonus:15},skill:'post',train:{l:'低位腳步專項',s:{str:2,maxBonus:2}}},
 ];
 const POS_BY=Object.fromEntries(POSN.map(x=>[x.id,x]));
-const BG=[
+const BG_BB=[
  {id:'shooter',n:'天生射手',e:'🎯',d:'投籃 +10',s:{int:10}},
  {id:'beast',n:'體能怪物',e:'💪',d:'體能 +10',s:{str:10}},
  {id:'star',n:'明星臉',e:'🌟',d:'人氣 +10',s:{cha:10}},
  {id:'brain',n:'籃球腦',e:'🧠',d:'球商 +10',s:{eq:10}},
  {id:'rich',n:'富二代',e:'💎',d:'起始資金 +80 萬',s:{money:800000}},
 ];
-const LENS=[{a:35,n:'精簡人生',d:'15→35 歲・約 60 回合'},{a:45,n:'標準人生',d:'15→45 歲・約 90 回合'},{a:55,n:'完整人生',d:'15→55 歲・約 120 回合'}];
+const LENS_BB=[{a:35,n:'精簡人生',d:'15→35 歲・約 60 回合'},{a:45,n:'標準人生',d:'15→45 歲・約 90 回合'},{a:55,n:'完整人生',d:'15→55 歲・約 120 回合'}];
 const AVS_M=['⛹️‍♂️','👨','🧑','👦','🧔','👨‍🦱','👱‍♂️','👨‍🦲'];
 const AVS_F=['⛹️‍♀️','👩','👧','👩‍🦰','👱‍♀️','👩‍🦱','👩‍🦳','🧕'];
+const AVS_TW={m:['🧑','👨','🧑‍🦱','👨‍🦲','🧔','👱‍♂️','🧑‍🎓','👦'],f:['👩','👩‍🦰','👱‍♀️','👧','👩‍🦱','👩‍🎓','👩‍💼','🧕']};
+const avList=g=>MODE==='tw'?AVS_TW[g]:(g==='m'?AVS_M:AVS_F);
 const GEN=[{id:'m',n:'男生',e:'👦'},{id:'f',n:'女生',e:'👧'}];
 const LIKES=[{id:'opp',n:'異性'},{id:'same',n:'同性'},{id:'any',n:'都可以'}];
 const EDU=['高中','大學','碩士','博士'];
 function eduLabel(){const a=age(),c=S.credits;
+  if(MODE==='tw')return EDU[S.edu]+(S.edu<3&&c?`（${EDU[S.edu+1]}學分 ${c}/4）`:'');
   if(S.enrolled)return `${['大學','碩士班','博士班'][S.edu]}在學（已修 ${c}/4 學年）`;
   if(S.edu===0)return a<18?`高${Math.min(3,a-14)}在學`:'高中畢業';
   if(S.edu===1)return '大學畢業';
@@ -327,7 +351,7 @@ function eduLabel(){const a=age(),c=S.credits;
   return '博士';}
 const EDU_REQ=[0,0,40,60], EDU_FEE=[0,60000,90000,120000];
 
-const SKILLS={
+const SKILLS_BB={
  dime:{n:'妙傳助攻',e:'🎁',type:'b',d:'球商×1.3，30% 讓對手跟丟',pos:1,act:()=>{if(Math.random()<.3)B.stun=Math.max(B.stun,1);return{dmg:S.eq*1.3+5,txt:'一記不看人傳球，隊友輕鬆得分'}}},
  catchshoot:{n:'接球就投',e:'🏹',type:'b',d:'投籃×1.6 快速出手',pos:1,act:()=>({dmg:S.int*1.6+5,txt:'接球、抬手、出手一氣呵成'})},
  slash:{n:'切入拋投',e:'🌈',type:'b',d:'(投籃＋體能)×0.9，20% 造成犯規',pos:1,act:()=>{if(Math.random()<.2)B.stun=Math.max(B.stun,1);return{dmg:(S.int+S.str)*.9+5,txt:'切入後在長人頭上拋投'}}},
@@ -362,7 +386,7 @@ const SKILLS={
  superstar:{n:'巨星時刻',e:'🌠',type:'b',d:'(投籃＋體能＋人氣)×0.9 全能爆發',act:()=>({dmg:(S.int+S.str+S.cha)*.9,heal:B.pmax*.1,txt:'進入無人能擋的巨星模式'})},
 };
 
-const JOBS=[
+const JOBS_BB=[
  {id:'shoe',n:'球鞋店店員',e:'👟',sal:27000,req:{},skill:'points',main:'cha'},
  {id:'keeper',n:'球場管理員',e:'🧹',sal:25000,req:{},skill:'shortcut',main:'str'},
  {id:'vendor',minAge:18,n:'夜市攤販',e:'🍢',sal:30000,req:{},skill:'nightstall',main:'cha'},
@@ -391,10 +415,9 @@ const JOBS=[
  {id:'gm',minAge:25,n:'球隊總經理',e:'👔',sal:200000,req:{edu:2,eq:65},skill:'legend',main:'eq'},
  {id:'owner',minAge:22,n:'籃球館老闆',e:'🏟️',rand:[-80000,220000],req:{eq:45,money:1000000},skill:'taxsave',main:'eq'},
 ];
-const JOBS_BY=Object.fromEntries(JOBS.map(j=>[j.id,j]));
 
 /* 選拔與認證（取代原作的證照） */
-const LIC={
+const LIC_BB={
  school:{n:'高中校隊入隊測驗',e:'🏫',stat:'int',diff:10,fee:0,maxAge:17},
  hbl:{n:'高中甲級聯賽選拔',e:'🔥',stat:'mix',diff:22,fee:0,need:['school'],maxAge:17},
  uba:{n:'大專甲級聯賽選拔',e:'🎓',stat:'mix',diff:30,fee:0,inSchool:true,maxAge:25},
@@ -409,9 +432,9 @@ const LIC={
  ref:{n:'籃球裁判證',e:'🟨',stat:'eq',diff:22,fee:3000},
  trainer:{n:'運動防護員考試',e:'🩹',stat:'eq',diff:40,fee:4000,edu:1},
 };
-const STATTXT={int:'投籃',str:'體能',cha:'人氣',eq:'球商',mix:'投籃＋體能',mix2:'體能＋球商',all:'綜合能力'};
+const STATTXT_BB={int:'投籃',str:'體能',cha:'人氣',eq:'球商',mix:'投籃＋體能',mix2:'體能＋球商',all:'綜合能力'};
 
-const ITEMS={
+const ITEMS_BB={
  energy:{n:'運動飲料',e:'🥤',p:1500,d:'回復 30 體力',heal:30,shop:'shop'},
  bento:{n:'高蛋白便當',e:'🍱',p:3000,d:'回復 60 體力',heal:60,shop:'shop'},
  talisman:{n:'平安符',e:'🧧',p:6000,d:'比賽中固定造成 80 傷害',shop:'shop'},
@@ -449,7 +472,6 @@ const OPPS=[
 /* ================= 狀態 ================= */
 let S=null, B=null, busy=false;
 let pickGen='m', pickLike='opp', pickPos='sg', pickAv=AVS_M[0], pickBg='shooter', pickLen=45;
-const SK='hoopsLife_';
 const age=()=>Math.floor(S.ageM/12);
 const has=id=>S.skills.includes(id);
 function maxHp(){return Math.round(80+S.str*1.2+S.maxBonus+(S.married?20:0)+(S.house?HOUSE_BY[S.house].regen*3:0));}
@@ -457,13 +479,14 @@ function gain(n){return n>0&&has('sponsor')?Math.round(n*1.5):n;}
 
 function newState(o){
   const lg=o.legacy, life=lg?lg.life+1:1, b=(life-1)*3;
-  const s={name:o.name,av:o.av,bg:o.bg,posn:o.posn||'sg',gender:o.gender||'m',likes:o.likes||'opp',endAge:o.endAge,ageM:180,turn:0,life,hp:100,maxBonus:0,
-    int:12+b,str:12+b,cha:12+b,eq:12+b,money:30000,savings:0,edu:0,credits:0,lic:[],fails:{},luck:false,cram:false,
+  const tw=MODE==='tw',b0=(tw?15:12)+b;
+  const s={mode:MODE,name:o.name,av:o.av,bg:o.bg,posn:tw?null:(o.posn||'sg'),gender:o.gender||'m',likes:o.likes||'opp',endAge:o.endAge,ageM:tw?216:180,turn:0,life,hp:100,maxBonus:0,
+    int:b0,str:b0,cha:b0,eq:b0,money:tw?50000:30000,savings:0,edu:0,credits:0,lic:[],fails:{},luck:false,cram:false,
     job:null,jobsHeld:[],skills:lg?[...lg.skills]:[],partner:null,married:false,kids:0,exPartners:0,house:null,mort:null,
     items:{energy:1,remote:1},pers:{ext:0,adv:0,emo:0},pos:0,log:[],battles:0,flags:{}};
   Object.entries(BG.find(x=>x.id===o.bg).s).forEach(([k,v])=>s[k]+=v);
-  const P=POS_BY[s.posn];Object.entries(P.s).forEach(([k,v])=>s[k]+=v);
-  if(!s.skills.includes(P.skill))s.skills.unshift(P.skill);
+  if(!tw){const P=POS_BY[s.posn];Object.entries(P.s).forEach(([k,v])=>s[k]+=v);
+    if(!s.skills.includes(P.skill))s.skills.unshift(P.skill);}
   return s;
 }
 function chg(o){const parts=[];
@@ -473,19 +496,20 @@ function chg(o){const parts=[];
     if(k==='money'){S.money+=v;parts.push(dc(v,`💰金錢 ${v>0?'+':''}${fmt(v)}`));continue;}
     if(k==='hp'){S.hp=clamp(S.hp+v,0,maxHp());parts.push(dc(v,`❤️體力 ${sg(v)}`));continue;}
     if(k==='maxBonus'){S.maxBonus+=v;parts.push(dc(v,`❤️體力上限 ${sg(v)}`));continue;}
+    if(k==='int'&&v>0&&has('authority'))v=Math.ceil(v*1.5);
     S[k]=clamp(S[k]+v,0,150);parts.push(dc(v,`${ICON[k]}${NAME[k]} ${sg(v)}`));}
   S.hp=Math.min(S.hp,maxHp());
   return parts.join('');}
 const dc=(v,t)=>`<span class="dc ${v>0?'up':'dn'}">${t}</span>`;
 function log(m){S.log.unshift(m);if(S.log.length>80)S.log.pop();}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800);}
-function persTitle(){const p=S.pers;if(Math.abs(p.ext)+Math.abs(p.adv)+Math.abs(p.emo)<3)return '還在找自己球風的菜鳥';
+function persTitle(){const p=S.pers;if(Math.abs(p.ext)+Math.abs(p.adv)+Math.abs(p.emo)<3)return T.persNew;
   const k=(p.ext>=0?'E':'I')+(p.adv>=0?'A':'S')+(p.emo>=0?'F':'T');
-  return {EAF:'熱血得分王',EAT:'大心臟殺手',ESF:'溫暖的隊長',EST:'穩健的控衛',IAF:'華麗創意派',IAT:'冷靜狙擊手',ISF:'默默護框者',IST:'理性戰術家'}[k];}
+  return T.pers[k];}
 
 /* ================= 音效與配樂（全部用 Web Audio 即時合成） ================= */
 const AU={ctx:null,out:null,mus:null,fx:null,noise:null,sfxOn:true,musOn:true,scene:'board',song:null,timer:null,step:0,next:0,crowd:null};
-try{const pr=JSON.parse(localStorage.getItem(SK+'audio'));if(pr){AU.sfxOn=pr.s;AU.musOn=pr.m;}}catch(e){}
+try{const pr=JSON.parse(localStorage.getItem('hoopsLife_audio'));if(pr){AU.sfxOn=pr.s;AU.musOn=pr.m;}}catch(e){}
 function actx(){
   if(!AU.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;const c=new C();AU.ctx=c;
     const comp=c.createDynamicsCompressor();comp.connect(c.destination);
@@ -554,7 +578,7 @@ function startCrowd(){const c=AU.ctx,s=c.createBufferSource(),f=c.createBiquadFi
   s.buffer=AU.noise;s.loop=true;f.type='lowpass';f.frequency.value=380;f.Q.value=.5;g.gain.value=.02;lfo.frequency.value=.12;lg.gain.value=.008;
   lfo.connect(lg);lg.connect(g.gain);s.connect(f);f.connect(g);g.connect(AU.mus);s.start();lfo.start();AU.crowd=[s,lfo];}
 function stopCrowd(){if(AU.crowd){AU.crowd.forEach(x=>{try{x.stop()}catch(e){}});AU.crowd=null;}}
-function saveAudio(){try{localStorage.setItem(SK+'audio',JSON.stringify({s:AU.sfxOn,m:AU.musOn}));}catch(e){}}
+function saveAudio(){try{localStorage.setItem('hoopsLife_audio',JSON.stringify({s:AU.sfxOn,m:AU.musOn}));}catch(e){}}
 function audioBtns(){document.querySelectorAll('.sfxBtn').forEach(b=>b.textContent=AU.sfxOn?'🔊 音效':'🔇 音效');document.querySelectorAll('.musBtn').forEach(b=>b.textContent=AU.musOn?'🎵 音樂':'🚫 音樂');}
 document.addEventListener('pointerdown',()=>{const c=actx();if(!c)return;const go=()=>{if(!AU.timer&&AU.musOn)startMusic();};c.state==='running'?go():c.resume().then(go);},true);
 document.addEventListener('click',e=>{const b=e.target.closest('.sfxBtn,.musBtn');if(!b)return;
@@ -584,18 +608,24 @@ function licBlock(k){const L=LIC[k];
 function examChance(id){const L=LIC[id];
   let c=.3+(licStat(L)-L.diff)*.025+(S.fails[id]||0)*.08;
   if(id==='draft'&&!['hbl','uba','ncaa','tx3'].some(x=>S.lic.includes(x)))c-=.15;
-  if(has('demo'))c+=.1;if(has('scoutEye'))c+=.2;if(S.luck)c+=.15;if(S.cram)c+=.15;if((S.items.book||0)>0)c+=.2;
+  if(has('demo')||has('highlight'))c+=.1;if(has('scoutEye')||has('thinkpath'))c+=.2;if(S.luck)c+=.15;if(S.cram)c+=.15;if((S.items.book||0)>0)c+=.2;
   return clamp(c,.03,.97);}
 
 /* ================= 標題畫面 ================= */
 function initTitle(){
+  applyMode(MODE);
+  $('#modeRow').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="${k===MODE?'on':''}" data-v="${k}"><span class="me">${m.T.ball}</span><b>${m.T.tab}</b><small>${m.T.tabSub}</small></button>`).join('');
+  $('#modeRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(MODE!==b.dataset.v){MODE=b.dataset.v;applyMode(MODE);pickBg=BG[0].id;pickLen=LENS[1].a;sfx('click');}initTitle();});
+  $('#heroBall').textContent=T.ball;$('#heroT').innerHTML=T.h1;$('#heroSub').textContent=T.sub;
+  $('#nameH').textContent=T.nameH;$('#avH').textContent=T.avH;$('#bgH').textContent=T.bgH;$('#startBtn').textContent=T.startBtn;
+  $('#posH').classList.toggle('hidden',MODE==='tw');$('#posRow').classList.toggle('hidden',MODE==='tw');
   $('#genRow').innerHTML=GEN.map(g=>`<button class="opt ${g.id===pickGen?'on':''}" data-v="${g.id}" style="font-size:16px">${g.e} <b>${g.n}</b></button>`).join('');
   $('#likeRow').innerHTML=LIKES.map(g=>`<button class="opt ${g.id===pickLike?'on':''}" data-v="${g.id}"><b>${g.n}</b></button>`).join('');
-  $('#genRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(pickGen!==b.dataset.v){pickGen=b.dataset.v;pickAv=(pickGen==='m'?AVS_M:AVS_F)[0];}initTitle();});
+  $('#genRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(pickGen!==b.dataset.v){pickGen=b.dataset.v;pickAv=avList(pickGen)[0];}initTitle();});
   $('#likeRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{pickLike=b.dataset.v;initTitle();});
-  const AVS=pickGen==='m'?AVS_M:AVS_F;
+  const AVS=avList(pickGen);if(!AVS.includes(pickAv))pickAv=AVS[0];
   $('#avRow').innerHTML=AVS.map(a=>`<button class="opt av ${a===pickAv?'on':''}" data-v="${a}">${a}</button>`).join('');
-  $('#posRow').innerHTML=POSN.map(x=>`<button class="opt ${x.id===pickPos?'on':''}" data-v="${x.id}"><span class="pe">${x.e}</span><b>${x.n}</b><span class="tag">${x.en}</span><small>${x.d}</small><small>專屬技能：${SKILLS[x.skill].e}${SKILLS[x.skill].n}</small></button>`).join('');
+  $('#posRow').innerHTML=POSN.map(x=>`<button class="opt ${x.id===pickPos?'on':''}" data-v="${x.id}"><span class="pe">${x.e}</span><b>${x.n}</b><span class="tag">${x.en}</span><small>${x.d}</small><small>專屬技能：${SKILLS_BB[x.skill].e}${SKILLS_BB[x.skill].n}</small></button>`).join('');
   $('#posRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{pickPos=b.dataset.v;initTitle();});
   $('#bgRow').innerHTML=BG.map(b=>`<button class="opt ${b.id===pickBg?'on':''}" data-v="${b.id}">${b.e} <b>${b.n}</b><small>${b.d}</small></button>`).join('');
   $('#lenRow').innerHTML=LENS.map(l=>`<button class="opt ${l.a===pickLen?'on':''}" data-v="${l.a}"><b>${l.n}</b><small>${l.d}</small></button>`).join('');
@@ -603,26 +633,27 @@ function initTitle(){
   $('#bgRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{pickBg=b.dataset.v;initTitle();});
   $('#lenRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{pickLen=+b.dataset.v;initTitle();});
   let lg=null;try{lg=JSON.parse(localStorage.getItem(SK+'legacy'));}catch(e){}
-  $('#legacyBox').innerHTML=lg&&lg.skills&&lg.skills.length?`<div class="legacy">🌀 <b>前世記憶</b>：你已經打過 ${lg.life} 輩子的球，修得 ${lg.skills.length} 個技能。<br><label><input type="checkbox" id="useLegacy" checked> 帶著前世技能轉世（第 ${lg.life+1} 世，四項能力各 +${lg.life*3}）</label></div>`:'';
+  $('#legacyBox').innerHTML=lg&&lg.skills&&lg.skills.length?`<div class="legacy">🌀 <b>前世記憶</b>：你已經${MODE==='tw'?'活過 '+lg.life+' 世':'打過 '+lg.life+' 輩子的球'}，修得 ${lg.skills.length} 個技能。<br><label><input type="checkbox" id="useLegacy" checked> 帶著前世技能轉世（第 ${lg.life+1} 世，四項能力各 +${lg.life*3}）</label></div>`:'';
   let auto=null;try{auto=JSON.parse(localStorage.getItem(SK+'auto'));}catch(e){}
-  $('#contBox').innerHTML=auto?`<button class="big-btn alt" id="contBtn" style="margin-bottom:14px">▶️ 繼續上次的籃球人生（${auto.av}${auto.name}・${Math.floor(auto.ageM/12)} 歲）</button>`:'';
-  if(auto)$('#contBtn').onclick=()=>{S=auto;startGame();};
+  $('#contBox').innerHTML=auto?`<button class="big-btn alt" id="contBtn" style="margin-bottom:14px">▶️ 繼續上次的${T.cont}（${auto.av}${auto.name}・${Math.floor(auto.ageM/12)} 歲）</button>`:'';
+  if(auto)$('#contBtn').onclick=()=>{S=auto;S.mode=MODE;startGame();};
 }
 $('#startBtn').onclick=()=>{
   let lg=null;const u=$('#useLegacy');
   if(u&&u.checked){try{lg=JSON.parse(localStorage.getItem(SK+'legacy'));}catch(e){}}
   S=newState({name:$('#nameIn').value.trim()||'小黃',av:pickAv,bg:pickBg,posn:pickPos,gender:pickGen,likes:pickLike,endAge:pickLen,legacy:lg});
   S.hp=maxHp();
-  log(`🏀 ${S.name} 的第 ${S.life} 世籃球人生開始了！`);
+  log(T.born());
   startGame();
+  if(MODE==='tw'){introTW();return;}
   openModal('🏀 中圈跳球',`${S.av} <b>${S.name}</b>，15 歲，剛升上高一，夢想成為一名<b>${POS_BY[S.posn].n}（${POS_BY[S.posn].en}）</b>。<br>你已經學會位置招牌技【${SKILLS[POS_BY[S.posn].skill].e}${SKILLS[POS_BY[S.posn].skill].n}】。<br>每擲一次骰子就過了 <b>4 個月</b>。到 ${S.endAge} 歲時，你將面對心中那顆<b>「最後一球」的心魔</b>。<br><br>先在高中三年（18 歲前）通過<b>校隊入隊測驗</b>和<b>高中甲級聯賽選拔</b>，之後可以留美打 NCAA、進國內職籃、旅日、旅外，甚至挑戰美國職籃；也可以讀體育大學，走教練、裁判、球評的路。<br>這一生怎麼打，交給你和骰子決定！${S.skills.length?`<br><br>🌀 前世修得的 ${S.skills.length} 個技能，這一世依然跟著你。`:''}`,[{label:'跳球！',main:true,fn:()=>{busy=true;render();menu('📣 高一籃球隊招生','開學第一週，籃球隊在體育館門口擺了攤位：「歡迎新生參加入隊測驗！」<br><small>進了校隊，才能挑戰高中甲級聯賽；之後的留美、選秀之路也會更順。沒考上也沒關係，每年選拔季都能再試。</small>',[{l:`🏫 參加入隊測驗<small>看投籃・成功率約 ${pct(examChance('school'))}</small>`,main:true,f:()=>takeExam('school')},{l:'先專心讀書',f:()=>chg({eq:1})}],()=>{busy=false;render();autosave();});}}]);
 };
 $('#loadBtn').onclick=()=>loadMenu();
 $('#loadBtn2').onclick=()=>{if(!busy)loadMenu();};
 $('#saveBtn').onclick=()=>{if(!busy)saveMenu();};
 $('#helpBtn').onclick=$('#helpBtn0').onclick=()=>help();
-$('#homeBtn').onclick=()=>{if(busy)return;openModal('回到標題？','目前進度已自動存檔，可以從標題畫面「繼續上次的籃球人生」。',[{label:'回標題',main:true,fn:()=>{autosave();$('#game').classList.add('hidden');$('#title').classList.remove('hidden');initTitle();}},{label:'取消',fn:()=>{}}]);};
-function startGame(){busy=false;$('#title').classList.add('hidden');$('#game').classList.remove('hidden');buildBoard();render();window.scrollTo(0,0);}
+$('#homeBtn').onclick=()=>{if(busy)return;openModal('回到標題？',`目前進度已自動存檔，可以從標題畫面「繼續上次的${T.cont}」。`,[{label:'回標題',main:true,fn:()=>{autosave();$('#game').classList.add('hidden');$('#title').classList.remove('hidden');initTitle();}},{label:'取消',fn:()=>{}}]);};
+function startGame(){MODE=S.mode||(S.posn?'bb':'tw');S.mode=MODE;applyMode(MODE);$('#logo').innerHTML=T.logo;busy=false;$('#title').classList.add('hidden');$('#game').classList.remove('hidden');buildBoard();render();window.scrollTo(0,0);}
 
 /* ================= 棋盤 ================= */
 function tilePos(i){if(i<=9)return[10,10-i];if(i<=18)return[10-(i-9),1];if(i<=27)return[1,1+(i-18)];return[1+(i-27),10];}
@@ -632,12 +663,12 @@ function buildBoard(){
     d.className='tile'+(i%9===0?' corner':'');d.id='t'+i;d.style.gridArea=`${r}/${c}`;d.style.setProperty('--c',TCOLOR[t.t]);
     d.innerHTML=`<span class="te">${t.e}</span><span class="tn">${t.s}</span>`;d.title=t.n;b.appendChild(d);});
   const c=document.createElement('div');c.id='center';
-  c.innerHTML=`<svg viewBox="0 0 500 500" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4">
+  c.innerHTML=(MODE==='tw'?'':`<svg viewBox="0 0 500 500" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4">
    <rect x="8" y="8" width="484" height="484" rx="6"/><line x1="250" y1="8" x2="250" y2="492"/><circle cx="250" cy="250" r="58"/><circle cx="250" cy="250" r="16" fill="#fff" fill-opacity=".6"/>
    <rect x="8" y="180" width="120" height="140" fill="#c4572a" fill-opacity=".55"/><rect x="372" y="180" width="120" height="140" fill="#c4572a" fill-opacity=".55"/>
    <path d="M128 200 A50 50 0 0 1 128 300"/><path d="M372 200 A50 50 0 0 0 372 300"/>
    <path d="M8 60 L60 60 A190 190 0 0 1 60 440 L8 440"/><path d="M492 60 L440 60 A190 190 0 0 0 440 440 L492 440"/>
-   <circle cx="34" cy="250" r="9" stroke="#ff7a1a"/><circle cx="466" cy="250" r="9" stroke="#ff7a1a"/></g></svg><div id="cc"></div>`;
+   <circle cx="34" cy="250" r="9" stroke="#ff7a1a"/><circle cx="466" cy="250" r="9" stroke="#ff7a1a"/></g></svg>`)+'<div id="cc"></div>';
   b.appendChild(c);
 }
 function renderToken(){document.querySelectorAll('.token').forEach(x=>x.remove());document.querySelectorAll('.tile.here').forEach(x=>x.classList.remove('here'));
@@ -647,9 +678,9 @@ function render(){
   const left=S.endAge*12-S.ageM;
   const P=POS_BY[S.posn||'sg'];
   $('#cc').innerHTML=`
-    <div class="hud"><span class="posbadge">${P.e} ${P.en}・${P.n}</span>
+    <div class="hud">${S.posn?`<span class="posbadge">${P.e} ${P.en}・${P.n}</span>`:''}
     <div class="agebig">${S.av} ${age()} 歲 <small>${S.ageM%12} 個月</small></div>
-    <div class="agesub">第 ${S.life} 世・最後一球倒數 ${Math.floor(left/12)} 年 ${left%12} 個月</div></div>
+    <div class="agesub">第 ${S.life} 世・${T.countdown} ${Math.floor(left/12)} 年 ${left%12} 個月</div></div>
     <div id="dice">${S.lastDice||'🎲'}</div>
     <button id="rollBtn" ${busy?'disabled':''}>擲骰子</button>
     <div class="mini">
@@ -668,24 +699,24 @@ function renderSide(){
   const stat=(k,c)=>`<div class="statrow"><span>${ICON[k]} ${NAME[k]}</span>${bar(S[k],100,c)}<b>${S[k]}</b></div>`;
   const persRow=(k,a,b)=>`<div class="pers"><span>${a}</span><div class="track"><div class="dot" style="left:${clamp(50+S.pers[k]*4,3,97)}%"></div></div><span style="text-align:right">${b}</span></div>`;
   $('#side').innerHTML=`
-  <div class="card pcard"><div class="who"><span class="ava">${S.av}</span><div><b>${S.name}</b> <span class="posbadge">${POS_BY[S.posn||'sg'].en}</span><br><small class="muted">第 ${S.life} 世・${POS_BY[S.posn||'sg'].n}・${eduLabel()}</small><br><small class="muted">球風：<b style="color:#ffd166">${persTitle()}</b></small></div></div>
+  <div class="card pcard"><div class="who"><span class="ava">${S.av}</span><div><b>${S.name}</b> ${S.posn?`<span class="posbadge">${POS_BY[S.posn].en}</span>`:''}<br><small class="muted">第 ${S.life} 世・${S.posn?POS_BY[S.posn].n+'・':''}${eduLabel()}</small><br><small class="muted">${T.persWord}：<b style="color:#ffd166">${persTitle()}</b></small></div></div>
    <div class="statrow" style="margin-top:8px"><span>❤️ 體力</span>${bar(S.hp,mh,'linear-gradient(90deg,#ff7b7b,#e63946)')}<b>${S.hp}</b></div>
    ${stat('int','linear-gradient(90deg,#ff9a3d,#ff6b1a)')}${stat('str','linear-gradient(90deg,#ffd166,#f4a261)')}${stat('cha','linear-gradient(90deg,#ff9ccc,#ff5fa2)')}${stat('eq','linear-gradient(90deg,#7cc4ff,#4a7dff)')}</div>
-  <div class="card"><h3>🏅 籃球資歷</h3>
-   <div class="kv"><span>現在</span><b>${j?`${j.e}${j.n} Lv${S.job.lv}`:'自由球員'}</b></div>
+  <div class="card"><h3>${T.careerH}</h3>
+   <div class="kv"><span>${T.wk.now}</span><b>${j?`${j.e}${j.n} Lv${S.job.lv}`:T.wk.free}</b></div>
    ${j?`<div class="kv"><span>收入</span><b>${salText(j)}${S.job.lv>1?` ×${(1+.2*(S.job.lv-1)).toFixed(1)}`:''}</b></div>`:''}
-   ${S.career&&S.career.g?`<div class="kv"><span>生涯戰績</span><b>${S.career.g} 場 ${S.career.w} 勝</b></div><div class="kv"><span>場均</span><b>${(S.career.pts/S.career.g).toFixed(1)} 分・${(S.career.reb/S.career.g).toFixed(1)} 板・${(S.career.ast/S.career.g).toFixed(1)} 助</b></div><div class="kv"><span>單場最高</span><b>${S.career.best} 分</b></div>`:'<div class="kv"><span>生涯戰績</span><b>還沒打過正式比賽</b></div>'}
-   <div class="chips" style="margin-top:6px">${S.lic.length?S.lic.map(l=>`<span class="chip">${LIC[l].e}${LIC[l].n}</span>`).join(''):`<small style="color:#999">${age()<=18?'還沒通過任何選拔，先去「選拔測試場」挑戰校隊吧':'還沒通過任何選拔。現在還能挑戰 3x3 國手、教練證、裁判證，讀大學也能參加大專聯賽選拔'}</small>`}</div></div>
+   ${S.career&&S.career.g?`<div class="kv"><span>生涯戰績</span><b>${S.career.g} 場 ${S.career.w} 勝</b></div><div class="kv"><span>場均</span><b>${(S.career.pts/S.career.g).toFixed(1)} 分・${(S.career.reb/S.career.g).toFixed(1)} 板・${(S.career.ast/S.career.g).toFixed(1)} 助</b></div><div class="kv"><span>單場最高</span><b>${S.career.best} 分</b></div>`:(S.posn?'<div class="kv"><span>生涯戰績</span><b>還沒打過正式比賽</b></div>':'')}
+   <div class="chips" style="margin-top:6px">${S.lic.length?S.lic.map(l=>`<span class="chip">${LIC[l].e}${LIC[l].n}</span>`).join(''):`<small style="color:#999">${MODE==='tw'?'還沒有證照':age()<=18?'還沒通過任何選拔，先去「選拔測試場」挑戰校隊吧':'還沒通過任何選拔。現在還能挑戰 3x3 國手、教練證、裁判證，讀大學也能參加大專聯賽選拔'}</small>`}</div></div>
   <div class="card"><h3>💰 財產</h3>
    <div class="kv"><span>現金</span><b style="color:${S.money<0?'#e63946':'inherit'}">${fmt(S.money)}</b></div>
    ${S.savings?`<div class="kv"><span>定存</span><b>${fmt(S.savings)}</b></div>`:''}
    <div class="kv"><span>住所</span><b>${S.house?HOUSE_BY[S.house].e+HOUSE_BY[S.house].n:(age()<18?'住家裡':'租屋族')}</b></div>
    ${S.mort?`<div class="kv"><span>房貸</span><b>每回合 ${fmt(S.mort.pay)}・剩 ${S.mort.left} 期</b></div>`:''}</div>
-  <div class="card"><h3>💞 感情</h3>${S.partner?`<div class="kv"><span>${S.married?'配偶':'交往中'}</span><b>${S.partner.e}${S.partner.n}</b></div>${S.married?`<div class="kv"><span>孩子</span><b>${S.kids?'👶'.repeat(S.kids):'無'}</b></div>`:`<div class="statrow"><span>💗 愛情</span>${bar(S.partner.love,100,'#ff70a6')}<b>${S.partner.love}</b></div>`}`:'<small style="color:#999">單身中，去咖啡廳、淡水或慶功宴碰碰運氣吧</small>'}</div>
-  <div class="card"><h3>🧰 技能（永久保留・可傳承）</h3><div class="chips">${S.skills.length?S.skills.map(k=>{const s=SKILLS[k];return `<span class="chip ${s.type}" title="${s.d}">${s.type==='b'?'⚔️':'✨'}${s.e}${s.n}</span>`;}).join(''):'<small style="color:#999">擔任過的每個角色都會留下一個技能</small>'}</div></div>
+  <div class="card"><h3>💞 感情</h3>${S.partner?`<div class="kv"><span>${S.married?'配偶':'交往中'}</span><b>${S.partner.e}${S.partner.n}</b></div>${S.married?`<div class="kv"><span>孩子</span><b>${S.kids?'👶'.repeat(S.kids):'無'}</b></div>`:`<div class="statrow"><span>💗 愛情</span>${bar(S.partner.love,100,'#ff70a6')}<b>${S.partner.love}</b></div>`}`:`<small style="color:#999">${T.dateHint}</small>`}</div>
+  <div class="card"><h3>🧰 技能（永久保留・可傳承）</h3><div class="chips">${S.skills.length?S.skills.map(k=>{const s=SKILLS[k];return `<span class="chip ${s.type}" title="${s.d}">${s.type==='b'?'⚔️':'✨'}${s.e}${s.n}</span>`;}).join(''):`<small style="color:#999">${T.skillHint}</small>`}</div></div>
   <div class="card"><h3>🎒 道具</h3><div class="chips">${Object.entries(S.items).filter(([k,v])=>v>0).map(([k,v])=>`<span class="chip" title="${ITEMS[k].d}">${ITEMS[k].e}${ITEMS[k].n}×${v}${ITEMS[k].heal&&!busy?`<button data-use="${k}">用</button>`:''}</span>`).join('')||'<small style="color:#999">空空的</small>'}</div></div>
-  <div class="card"><h3>🧭 球風（你的選擇會塑造主角）</h3>${persRow('ext','內斂','外放')}${persRow('adv','穩健','冒險')}${persRow('emo','理性','熱血')}</div>
-  <div class="card"><h3>📜 生涯紀錄</h3><div id="logbox">${S.log.map(l=>`<div>${l}</div>`).join('')}</div></div>`;
+  <div class="card"><h3>🧭 ${T.persWord}（你的選擇會塑造主角）</h3>${persRow('ext',...T.persL[0])}${persRow('adv',...T.persL[1])}${persRow('emo',...T.persL[2])}</div>
+  <div class="card"><h3>${T.logH}</h3><div id="logbox">${S.log.map(l=>`<div>${l}</div>`).join('')}</div></div>`;
   $('#side').querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{const k=b.dataset.use;S.items[k]--;const m=chg({hp:ITEMS[k].heal});log(`${ITEMS[k].e} 使用${ITEMS[k].n}：${strip(m)}`);toast(strip(m));render();autosave();});
 }
 
@@ -699,7 +730,7 @@ function openModal(title,html,btns){
   $('#modal').classList.add('show');$('#modal .box').scrollTop=0;
 }
 function result(msg,done){if(!msg){done();return;}
-  if(/晉升|入選|恭喜|結婚|學位|MVP|🎊|頭獎|爆冷門|有殼族/.test(msg))sfx('fanfare');else if(/dc up/.test(msg)&&!/dc dn/.test(msg))sfx('good');else if(/dc dn/.test(msg)&&!/dc up/.test(msg))sfx('bad');else if(/金錢 \+/.test(msg))sfx('coin');openModal('📣 結果',msg,[{label:'繼續',main:true,fn:done}]);}
+  if(/晉升|升職|入選|金榜|恭喜|結婚|學位|MVP|🎊|頭獎|爆冷門|有殼族|打倒/.test(msg))sfx('fanfare');else if(/dc up/.test(msg)&&!/dc dn/.test(msg))sfx('good');else if(/dc dn/.test(msg)&&!/dc up/.test(msg))sfx('bad');else if(/金錢 \+/.test(msg))sfx('coin');openModal('📣 結果',msg,[{label:'繼續',main:true,fn:done}]);}
 function menu(title,html,opts,done){
   openModal(title,html,opts.map(o=>({label:o.l,dis:o.dis,main:o.main,fn:()=>{
     if(o.async){o.f(done);return;}
@@ -725,35 +756,38 @@ function animDice(vals,fixed){
 function afterRoll(v,fixed){
   if(has('shortcut')&&!fixed){
     const opts=[v-1,v,v+1].filter(n=>n>=1).map(n=>({label:`走 ${n} 步　→ ${TILES[(S.pos+n)%36].e}${TILES[(S.pos+n)%36].n}`,main:n===v,fn:()=>move(n)}));
-    openModal('💨 快攻推進',`骰出 ${v} 點，要不要加快或放慢節奏？`,opts);return;}
+    openModal(T.shortcut,`骰出 ${v} 點，${T.shortcutQ}`,opts);return;}
   move(v);
 }
 function move(n){
   const step=()=>{S.pos=(S.pos+1)%36;sfx('dribble');
-    if(S.pos===0&&n>1){S.money+=10000;log('🏀 繞了一圈，經過中圈：紅利 +1萬');toast('經過中圈 +1萬');}
+    if(S.pos===0&&n>1){S.money+=10000;log(`${T.ball} 繞了一圈，經過${T.lap}：紅利 +1萬`);toast(`經過${T.lap} +1萬`);}
     renderToken();n--;if(n>0)setTimeout(step,150);else setTimeout(land,320);};
   step();
 }
 function land(){
   const t=TILES[S.pos];const done=endTurn;
-  ({start:hStart,court:hCourt,school:hSchool,monster:hMonster,event:hEvent,gym:hGym,work:hWork,date:hDate,shop:d=>hShop('shop',d),
+  const H={start:hStart,court:hCourt,school:hSchool,monster:hMonster,event:hEvent,gym:hGym,work:hWork,date:hDate,shop:d=>hShop('shop',d),
     hospital:hHospital,film:hFilm,exam:hExam,night:hNight,temple:hTemple,camp:hCamp,house:hHouse,fans:hFans,
-    bank:hBank,mall:d=>hShop('mall',d)})[t.t](done);
+    bank:hBank,mall:d=>hShop('mall',d),library:hLibrary,cram:hCram,ktv:hKtv};
+  if(MODE==='tw')Object.assign(H,{start:hStartTW,school:hSchoolTW,monster:hMonsterTW,gym:hGymTW,hospital:hHospitalTW,night:hNightTW,temple:hTempleTW});
+  H[t.t](done);
 }
 function endTurn(){
-  S.turn++;S.ageM+=4;const notes=[];
+  S.turn++;S.ageM+=4;const notes=[];const bb=MODE==='bb';
   const inc=S.job?salaryTurn():0;
-  let cost=S.house?9000*4:age()<18?0:S.enrolled?3000*4:15000*4;cost+=S.kids*8000*4;if(has('taxsave'))cost*=.7;cost=Math.round(cost);
+  let cost=S.house?9000*4:age()<18?0:S.enrolled?3000*4:15000*4;cost+=S.kids*8000*4;if(has('taxsave')||has('tax'))cost*=.7;cost=Math.round(cost);
   S.money+=inc-cost;
   let mortTxt='';
   if(S.mort){S.money-=S.mort.pay;S.mort.left--;mortTxt=`、房貸 ${fmt(S.mort.pay)}`;if(S.mort.left<=0){S.mort=null;notes.push('🏠 房貸繳清了！這個家完完全全是你的了。');}}
   if(S.savings>0)S.savings=Math.round(S.savings*1.006);
   if(S.money<0){const it=Math.round(-S.money*.02);S.money-=it;notes.push(`💳 負債利息 -${fmt(it)}`);}
-  const regen=5+(has('homecourt')?6:0)+(S.married?5:0)+(S.house?HOUSE_BY[S.house].regen:0);
+  const regen=5+(has('homecourt')||has('homefood')?6:0)+(S.married?5:0)+(S.house?HOUSE_BY[S.house].regen:0);
   S.hp=Math.min(maxHp(),S.hp+regen);
-  if(S.partner&&!S.married){S.partner.love=Math.min(150,S.partner.love+1);if(S.partner.love<=0){notes.push(`💔 ${S.partner.n} 覺得你眼裡只有籃球，提了分手……`);(S.exes=S.exes||[]).push(S.partner.n);S.partner=null;S.exPartners++;}}
+  if(has('ironbowl')&&Math.random()<.2)S.eq=Math.min(150,S.eq+1);
+  if(S.partner&&!S.married){S.partner.love=Math.min(150,S.partner.love+(bb?1:-2));if(S.partner.love<=0){notes.push(`💔 ${S.partner.n} ${bb?'覺得你眼裡只有籃球':'覺得你們漸行漸遠'}，提了分手……`);(S.exes=S.exes||[]).push(S.partner.n);S.partner=null;S.exPartners++;}}
   if(has('discipline')&&Math.random()<.25)S.int=Math.min(150,S.int+1);
-  if(age()<20&&Math.random()<.5)S.str=Math.min(150,S.str+1);
+  if(bb&&age()<20&&Math.random()<.5)S.str=Math.min(150,S.str+1);
   if(S.job){const jb=JOBS_BY[S.job.id];const pl=isPlayer();if(Math.random()<(pl?.6:.3))S[jb.main]=Math.min(150,S[jb.main]+1);
     if(pl&&Math.random()<.35){const k=pick(['int','str','eq']);S[k]=Math.min(150,S[k]+1);}}
   const PEND=[];
@@ -761,19 +795,19 @@ function endTurn(){
     PEND.push(d=>menu('🏁 人生新階段',`${jb.e} 你${isP?'結束了'+jb.n+'的生涯':'離開了'+jb.n}。<br>下一步要做什麼？去「籃球營／球隊辦公室／經紀公司」找新身分，或參加選拔吧！`,[{l:'好！',main:true,f:()=>''}],d));}}
   if(S.ageM%12===0&&S.enrolled){const fee=eduFee(S.edu+1);S.credits++;S.money-=fee;notes.push(`📚 升上新學年（已修 ${S.credits}/4），學費 -${fmt(fee)}`);
     const g=gradCheck();if(g){const lv=S.edu;PEND.push(d=>menu('🎓 畢業典禮',g,[{l:'拋帽！',main:true,f:()=>''}],d));}}
-  if(S.ageM===18*12&&!S.enrolled){PEND.push(d=>menu('🎓 高中畢業了！','三年的高中生活結束了。接下來要怎麼走？<br><small>讀體育大學可以參加大專聯賽，畢業後也能當教練、防護員、球評。</small>',[
+  if(bb&&S.ageM===18*12&&!S.enrolled){PEND.push(d=>menu('🎓 高中畢業了！','三年的高中生活結束了。接下來要怎麼走？<br><small>讀體育大學可以參加大專聯賽，畢業後也能當教練、防護員、球評。</small>',[
     {l:`🎒 去讀體育大學<small>${scholar(1)?'🏅 運動績優生：學費全免！':`每年學費 ${fmt(EDU_FEE[1])}${S.money<EDU_FEE[1]?'（錢不夠，可以辦就學貸款）':''}`}</small>`,main:true,f:enroll},
     {l:'💼 直接出社會，專心打球、工作',f:()=>chg({adv:1,str:1})}],d));}
-  if(S.ageM%12===0){const el=Object.keys(LIC).filter(k=>!S.lic.includes(k)&&!licBlock(k)&&(!LIC[k].fee||S.money>=LIC[k].fee)&&examChance(k)>=.1);
+  if(bb&&S.ageM%12===0){const el=Object.keys(LIC).filter(k=>!S.lic.includes(k)&&!licBlock(k)&&(!LIC[k].fee||S.money>=LIC[k].fee)&&examChance(k)>=.1);
     if(el.length)PEND.push(d=>menu('📣 年度選拔季開跑',`新的一年，各級選拔與認證開始報名了！<br><small>沒有走到選拔格也能參加，一年一次。</small>`,[
       ...el.map(k=>{const L=LIC[k];return {l:`${L.e} ${L.n}${L.fee?'　報名費 '+fmt(L.fee):''}<small>看${STATTXT[L.stat]}・成功率約 ${pct(examChance(k))}</small>`,f:()=>takeExam(k)};}),
       {l:'今年先不參加',f:()=>''}],d));}
-  if(age()>=33&&S.ageM%12===0&&Math.random()<.6){S.str=Math.max(0,S.str-1);notes.push('🦵 歲月不饒人，體能 -1');}
+  if(bb&&age()>=33&&S.ageM%12===0&&Math.random()<.6){S.str=Math.max(0,S.str-1);notes.push('🦵 歲月不饒人，體能 -1');}
   log(`⏳ 4 個月過去：收入 ${fmt(inc)}、生活費 -${fmt(cost)}${mortTxt}`);
   notes.forEach(n=>log(n));
-  if(S.hp<=0){goHospital();log('🚑 體力透支，被送進運動醫學中心（醫藥費 -1萬）');}
+  if(S.hp<=0){goHospital();log(`🚑 體力透支，被送進${T.hosp}（醫藥費 -1萬）`);}
   if(S.ageM%12===0)log(`🎂 ${age()} 歲生日快樂！現在的你是個「${persTitle()}」。`);
-  if(S.ageM===18*12){log('🎓 高中畢業了！');}
+  if(bb&&S.ageM===18*12){log('🎓 高中畢業了！');}
   render();autosave();
   if(notes.length)toast(notes[0]);
   if(S.ageM>=S.endAge*12){busy=true;render();setTimeout(bossIntro,600);return;}
@@ -865,41 +899,42 @@ function hShop(kind,done){const t=TILES[S.pos];const disc=has('points')?.8:1;
 function hWork(done){const t=TILES[S.pos];
   if(!S.job){jobMenu(done,`${t.e} ${t.n}`);return;}
   const j=JOBS_BY[S.job.id];
-  menu(`${t.e} ${t.n}`,`現在：${j.e}<b>${j.n}</b> Lv${S.job.lv}${S.job.lv<5?`（晉升經驗 ${S.job.exp}/${S.job.lv*3}）`:'（最高等級）'}`,[
-    {l:'💪 認真投入<small>經驗 +1、獎金半個月、體力 -5</small>',f:()=>work(1)},
-    {l:'🌙 加練到深夜<small>經驗 +2、獎金一個月、體力 -20</small>',dis:S.hp<=20,f:()=>work(2)},
-    {l:'🔄 換跑道',async:true,f:d=>jobMenu(d,'🔄 換跑道')},
-    {l:'🚪 離開球隊／辭職',f:()=>{const n=j.n;S.job=null;return `你卸下了${n}的身分，決定休息一陣子。<br>`+chg({hp:20,adv:1});}}],done);}
+  const W=T.wk;
+  menu(`${t.e} ${t.n}`,`${W.now}：${j.e}<b>${j.n}</b> Lv${S.job.lv}${S.job.lv<5?`（${W.exp} ${S.job.exp}/${S.job.lv*3}）`:W.max}`,[
+    {l:`${W.w1}<small>經驗 +1、獎金半個月、體力 -5</small>`,f:()=>work(1)},
+    {l:`${W.w2}<small>經驗 +2、獎金一個月、體力 -20</small>`,dis:S.hp<=20,f:()=>work(2)},
+    {l:W.change,async:true,f:d=>jobMenu(d,W.change)},
+    {l:W.quit,f:()=>{const n=j.n;S.job=null;return W.quitMsg(n)+'<br>'+chg({hp:20,adv:1});}}],done);}
 function work(k){const j=S.job,jb=JOBS_BY[j.id];j.exp+=k;
-  let m=(k===1?'認真投入了一整季。':'練到體育館的燈都關了……')+'<br>'+chg({money:Math.round(Math.max(jobBase(),15000)*k*.5),hp:k===1?-5:-20,[jb.main]:1});
-  while(j.lv<5&&j.exp>=j.lv*3){j.exp-=j.lv*3;j.lv++;m+=`<br>🎉 <b>晉升了！</b>現在是 Lv${j.lv}，收入 ×${(1+.2*(j.lv-1)).toFixed(1)}`;}
+  let m=T.wk.m[k-1]+'<br>'+chg({money:Math.round(Math.max(jobBase(),15000)*k*.5),hp:k===1?-5:-20,[jb.main]:1});
+  while(j.lv<5&&j.exp>=j.lv*3){j.exp-=j.lv*3;j.lv++;m+=`<br>🎉 <b>${T.wk.promote}</b>現在是 Lv${j.lv}，收入 ×${(1+.2*(j.lv-1)).toFixed(1)}`;}
   return m;}
 function jobMenu(done,title){
   const list=[...JOBS].sort((a,b)=>reqOk(b)-reqOk(a));
   const opts=list.map(j=>{const ok=reqOk(j),cur=S.job&&S.job.id===j.id,sk=SKILLS[j.skill];
-    return {l:`${j.e} <b>${j.n}</b>　${salText(j)}${cur?'（現在）':''}<small>${ok?'✅ ':'🔒 '}${reqText(j)}｜技能 ${sk.e}${sk.n}${has(j.skill)?'（已習得）':''}</small>`,dis:!ok||cur,f:()=>takeJob(j)};});
-  opts.push({l:'先不要',f:()=>''});
-  menu(title,'選一條路吧！擔任過的每個角色都會留下<b>永久技能</b>，連轉世都帶得走。',opts,done);}
+    return {l:`${j.e} <b>${j.n}</b>　${salText(j)}${cur?`（${T.wk.cur}）`:''}<small>${ok?'✅ ':'🔒 '}${reqText(j)}｜技能 ${sk.e}${sk.n}${has(j.skill)?'（已習得）':''}</small>`,dis:!ok||cur,f:()=>takeJob(j)};});
+  opts.push({l:T.wk.none,f:()=>''});
+  menu(title,T.wk.intro,opts,done);}
 function takeJob(j){S.job={id:j.id,lv:1,exp:0};if(!S.jobsHeld.includes(j.id))S.jobsHeld.push(j.id);
   let m=`你成為了 ${j.e}<b>${j.n}</b>！`;
   if(!has(j.skill)){S.skills.push(j.skill);const s=SKILLS[j.skill];m+=`<br>🌟 習得技能【${s.e}${s.n}】：${s.d}`;}
   return m+'<br>'+chg({adv:1});}
 function hExam(done){const t=TILES[S.pos];
   const opts=Object.entries(LIC).filter(([k])=>!S.lic.includes(k)).map(([k,L])=>{const blk=licBlock(k);const c=examChance(k);
-    return {l:`${L.e} ${L.n}${L.fee?`　報名費 ${fmt(L.fee)}`:''}<small>${blk||`看${STATTXT[L.stat]}・成功率約 ${pct(c)}${k==='draft'&&!['hbl','uba','ncaa','tx3'].some(x=>S.lic.includes(x))?'（沒有聯賽資歷，以自由球員身分參選，難度較高）':''}${S.fails[k]?`（落選 ${S.fails[k]} 次，經驗加成）`:''}${L.minAge?`・${L.minAge}～${L.maxAge} 歲`:L.maxAge?`・${L.maxAge} 歲以下`:''}`}</small>`,dis:!!blk||(L.fee>0&&S.money<L.fee),f:()=>takeExam(k)};});
+    return {l:`${L.e} ${L.n}${L.fee?`　報名費 ${fmt(L.fee)}`:''}<small>${blk||`看${STATTXT[L.stat]}・${T.chanceW}約 ${pct(c)}${k==='draft'&&!['hbl','uba','ncaa','tx3'].some(x=>S.lic.includes(x))?'（沒有聯賽資歷，以自由球員身分參選，難度較高）':''}${S.fails[k]?`（${T.failW} ${S.fails[k]} 次，經驗加成）`:''}${L.minAge?`・${L.minAge}～${L.maxAge} 歲`:L.maxAge?`・${L.maxAge} 歲以下`:''}`}</small>`,dis:!!blk||(L.fee>0&&S.money<L.fee),f:()=>takeExam(k)};});
   opts.push({l:'離開',f:()=>''});
-  const bonus=[S.luck?'🌕聖筊':'',S.cram?'🔥私人特訓':'',S.items.book>0?'📓戰術筆記':''].filter(Boolean).join('、');
-  menu(`${t.e} ${t.n}`,`教練們拿著板夾坐在場邊。${bonus?`<br>本次加成：${bonus}`:''}`,opts,done);}
+  const bonus=[S.luck?'🌕聖筊':'',S.cram?T.cramN:'',S.items.book>0?ITEMS.book.e+ITEMS.book.n:''].filter(Boolean).join('、');
+  menu(`${t.e} ${t.n}`,`${T.examIntro}${bonus?`<br>本次加成：${bonus}`:''}`,opts,done);}
 function takeExam(k){const L=LIC[k];const c=examChance(k);S.money-=L.fee;S.luck=false;S.cram=false;if(S.items.book>0)S.items.book--;
-  if(Math.random()<c){S.lic.push(k);return `🎊 <b>${L.n}　入選！</b><br>${L.e} 新的大門打開了，快去「球隊辦公室／籃球營／經紀公司」看看新機會。<br>`+chg({eq:1,cha:2});}
-  S.fails[k]=(S.fails[k]||0)+1;return `😢 ${L.n}落選了……<br>但這次的經驗會讓下次更有把握（下次 +8%）。<br>`+chg({eq:1,hp:-10});}
-function hHouse(done){const disc=has('agentdeal')?.9:1;
+  if(Math.random()<c){S.lic.push(k);return T.pass(L)+'<br>'+chg({eq:MODE==='tw'?2:1,cha:MODE==='tw'?1:2});}
+  S.fails[k]=(S.fails[k]||0)+1;return `😢 ${L.n}${T.failW}了……<br>但這次的經驗會讓下次更有把握（下次 +8%）。<br>`+chg({eq:1,hp:-10});}
+function hHouse(done){const disc=has('agentdeal')||has('houseeye')?.9:1;
   const cur=S.house?HOUSE_BY[S.house]:null;const tradeIn=cur?Math.round(cur.p*.9):0;
   const opts=HOUSES.filter(h=>!cur||h.p>cur.p).map(h=>{const p=Math.round(h.p*disc);const net=p-tradeIn;const down=Math.round(p*.3)-tradeIn;
     return [{l:`${h.e} ${h.n}　全額 ${fmt(p)}${cur?`（舊屋折抵 ${fmt(tradeIn)}）`:''}<small>每回合體力 +${h.regen}，生活費降低</small>`,dis:S.money<net||!!S.mort,f:()=>buyHouse(h,p,tradeIn,false)},
       {l:`${h.e} ${h.n}　貸款買<small>頭期 ${fmt(Math.max(down,0))}，之後 60 期每回合 ${fmt(p*.7*1.25/60)}</small>`,dis:S.money<down||!!S.mort,f:()=>buyHouse(h,p,tradeIn,true)}];}).flat();
   opts.push({l:'看看就好',f:()=>''});
-  menu('🏠 房仲公司',`${cur?`你現在住在 ${cur.e}${cur.n}，換屋時舊屋以 9 折賣出折抵。`:'房仲熱情地遞上一疊物件資料。'}${disc<1?'<br>🤝談判專家：房價 9 折':''}${S.mort?'<br><small>（還有房貸沒繳完，不能再貸款或換屋）</small>':''}`,opts,done);}
+  menu('🏠 房仲公司',`${cur?`你現在住在 ${cur.e}${cur.n}，換屋時舊屋以 9 折賣出折抵。`:'房仲熱情地遞上一疊物件資料。'}${disc<1?`<br>${has('agentdeal')?'🤝談判專家':'🔍看屋眼光'}：房價 9 折`:''}${S.mort?'<br><small>（還有房貸沒繳完，不能再貸款或換屋）</small>':''}`,opts,done);}
 function buyHouse(h,p,tradeIn,loan){S.house=h.id;
   if(loan){const down=Math.round(p*.3);S.money-=down-tradeIn;S.mort={pay:Math.round(p*.7*1.25/60),left:60};}
   else S.money-=p-tradeIn;
@@ -907,16 +942,16 @@ function buyHouse(h,p,tradeIn,loan){S.house=h.id;
 function hBank(done){const o=[
   {l:'🏦 定存 10 萬<small>每回合利息 0.6%</small>',dis:S.money<100000,f:()=>{S.money-=100000;S.savings+=100000;return '存了 10 萬元定存，為退休做準備。<br>'+chg({adv:-1});}},
   {l:`💵 解約定存（${fmt(S.savings)}）`,dis:!S.savings,f:()=>{const s=S.savings;S.savings=0;return chg({money:s});}},
-  {l:'📈 投資運動品牌股 5 萬',dis:S.money<50000,f:()=>invest(50000)},
-  {l:'📈 投資運動品牌股 30 萬',dis:S.money<300000,f:()=>invest(300000)},
-  {l:'🎰 買一張運動彩券（100）',f:()=>{const r=Math.random();
-    if(r<1/300)return '🎉🎉 <b>爆冷門大獎！！</b><br>'+chg({money:8000000,adv:2});
+  {l:`📈 投資${T.stock} 5 萬`,dis:S.money<50000,f:()=>invest(50000)},
+  {l:`📈 投資${T.stock} 30 萬`,dis:S.money<300000,f:()=>invest(300000)},
+  {l:`🎰 買一張${T.lotto}（100）`,f:()=>{const r=Math.random();
+    if(r<1/300)return `🎉🎉 <b>${T.jackpot}！！</b><br>`+chg({money:8000000,adv:2});
     if(r<.1)return '押中了！<br>'+chg({money:1500,adv:1});return '沒押中。<br>'+chg({money:-100,adv:1});}}];
   if(S.mort){const bal=S.mort.pay*S.mort.left;o.push({l:`🏠 提前還清房貸（${fmt(bal*.9)}）`,dis:S.money<bal*.9,f:()=>{S.mort=null;return '無債一身輕！<br>'+chg({money:-Math.round(bal*.9),eq:2});}});}
   o.push({l:'離開',f:()=>''});
-  menu('🏦 銀行／股市','球員生涯很短，理財要趁早。',o,done);}
-function invest(a){const mult=rf(.5,1.7)+(S.eq-30)/400;const back=Math.round(a*mult);
-  return (back>=a?'📈 賺錢了！':'📉 套牢了……')+'<br>'+chg({money:back-a,adv:1,eq:1});}
+  menu('🏦 銀行／股市',T.bankIntro,o,done);}
+function invest(a){const st=MODE==='tw'?'int':'eq';const mult=rf(.5,1.7)+(S[st]-30)/400;const back=Math.round(a*mult);
+  return (back>=a?'📈 賺錢了！':'📉 套牢了……')+'<br>'+chg({money:back-a,adv:1,[st]:1});}
 const NEWNAMES={f:['怡萱','子晴','語彤','芷涵','宥蓁','詠晴','品萱','心妤','以安','若瑜','沛晴','亭妤'],m:['宇翔','柏宇','子軒','冠廷','承翰','品睿','俊傑','睿哲','書豪','彥均','冠霖','致遠']};
 const NEWEMO={f:['👩','👩‍🦱','👱‍♀️','👩‍🦰','👩‍💼','👩‍🎓'],m:['👨','🧑','👨‍🦱','🧔','👨‍💼','👨‍🎓']};
 function newPartner(){const g=S.gender||'m',lk=S.likes||'opp',ex=S.exes||[];
@@ -935,12 +970,12 @@ function hDate(done){const t=TILES[S.pos];
   const p=S.partner;
   if(S.married){menu(`${t.e} ${t.n}`,`和 ${p.e}<b>${p.n}</b> 的家庭時光。孩子：${S.kids?'👶'.repeat(S.kids):'還沒有'}`,[
       {l:'🚗 全家出遊（3 萬）',dis:S.money<30000,f:()=>chg({money:-30000,hp:40,emo:1})},
-      {l:'👶 迎接新生命（10 萬）<small>孩子會增加開銷，但也會成為你的力量</small>',dis:S.kids>=3||S.money<100000,f:()=>{S.kids++;return '👶 家裡多了一位新成員！說不定是未來的國手。<br>'+chg({money:-100000,eq:3,emo:1});}},
-      {l:'🏀 帶家人去公園投籃',f:()=>chg({hp:15,int:1,eq:1})}],done);return;}
+      {l:'👶 迎接新生命（10 萬）<small>孩子會增加開銷，但也會成為你的力量</small>',dis:S.kids>=3||S.money<100000,f:()=>{S.kids++;return `👶 家裡多了一位新成員！${MODE==='bb'?'說不定是未來的國手。':''}<br>`+chg({money:-100000,eq:3,emo:1});}},
+      MODE==='tw'?{l:'🍳 在家一起煮晚餐',f:()=>chg({hp:15,eq:1})}:{l:'🏀 帶家人去公園投籃',f:()=>chg({hp:15,int:1,eq:1})}],done);return;}
   const bonus=prefFit(p)>=.25?5:0;
   const opts=[
     {l:'🎬 看電影（1,000）',dis:S.money<1000,f:()=>chg({money:-1000,love:8+bonus})},
-    {l:'🏟️ 請對方來看你比賽',f:()=>chg({love:6+bonus+Math.floor(S.cha/20),hp:-5})},
+    ...(MODE==='bb'?[{l:'🏟️ 請對方來看你比賽',f:()=>chg({love:6+bonus+Math.floor(S.cha/20),hp:-5})}]:[]),
     {l:'🍝 吃大餐（5,000）',dis:S.money<5000,f:()=>chg({money:-5000,love:12+bonus})},
     {l:'✈️ 出國旅行（6 萬）',dis:S.money<60000,f:()=>chg({money:-60000,love:25+bonus,hp:20,adv:1})}];
   if(S.items.flowers>0)opts.push({l:'💐 送上花束',f:()=>{S.items.flowers--;return chg({love:15+bonus});}});
@@ -951,7 +986,7 @@ function hDate(done){const t=TILES[S.pos];
 /* ================= 人生事件 ================= */
 const job=()=>!!S.job;
 function isPlayer(){return !!S.job&&['hsplayer','hbl','uba','tx3','pro','national','star','street','ncaa','japan','overseas','nba'].includes(S.job.id);}
-const EVENTS=[
+const EVENTS_BB=[
  {t:'教練來看你打球',e:'👀',d:'聽說高中籃球隊教練今天會來體育課看人。',c:()=>age()<18,o:[
   {l:'全力表現',f:()=>'教練在本子上寫了你的名字。<br>'+chg({int:2,cha:1,ext:1})},{l:'照平常打就好',f:()=>chg({eq:2,ext:-1})}]},
  {t:'爸媽反對打球',e:'👨‍👩‍👦',d:'「打球能當飯吃嗎？給我好好讀書！」',c:()=>age()<22,o:[
@@ -1045,7 +1080,7 @@ const SP={
  physical:{k:'2',z:1.6,s:'str',d:'肉體對抗強打，命中區 ×1.6'},
  superstar:{k:'3',z:2.2,d:'巨星三分，命中區 ×2.2'},
 };
-for(const k in SP)if(SKILLS[k])SKILLS[k].d=SP[k].d;
+for(const k in SP)if(SKILLS_BB[k])SKILLS_BB[k].d=SP[k].d;
 
 function battle(o,isBoss,cb){
   const mult=isBoss?bossMult():1;
@@ -1234,19 +1269,20 @@ function careerAdd(r){const c=S.career||(S.career={g:0,w:0,pts:0,reb:0,ast:0,bes
 /* ================= 心魔決戰 ================= */
 function bossFactors(){const f=[];
   f.push(['💰 一生積蓄',Math.min(1.2,Math.max(0,S.money+S.savings)/8000000)]);
-  f.push(['🏅 選拔與認證',S.lic.length*.06]);f.push(['🎓 學歷',S.edu*.05]);
-  if(S.job)f.push(['💼 生涯成就',S.job.lv*.05]);f.push(['🧰 技能',S.skills.length*.03]);
-  if(S.married)f.push(['💍 另一半在場邊',.2]);if(S.kids)f.push(['👶 孩子的加油聲',S.kids*.06]);
-  if(S.house)f.push(['🏠 自己的家',HOUSE_BY[S.house].score/200]);f.push(['⚔️ 比賽經驗',Math.min(.3,S.battles*.01)]);
+  const L=T.bf;
+  f.push([L[0],S.lic.length*.06]);f.push(['🎓 學歷',S.edu*L[5]]);
+  if(S.job)f.push([L[1],S.job.lv*.05]);f.push(['🧰 技能',S.skills.length*.03]);
+  if(S.married)f.push([L[2],.2]);if(S.kids)f.push([L[3],S.kids*.06]);
+  if(S.house)f.push(['🏠 自己的家',HOUSE_BY[S.house].score/200]);f.push([L[4],Math.min(.3,S.battles*.01)]);
   return f.filter(x=>x[1]>0);}
 function bossMult(){return 1+bossFactors().reduce((a,b)=>a+b[1],0);}
-function bossIntro(){sfx('boss');
+function bossIntro(){if(MODE==='tw')return bossIntroTW();sfx('boss');
   const f=bossFactors();const m=bossMult();
   openModal('😈 最後一球',`<div class="big">😈</div>${S.endAge} 歲，你又站回了那座球場。<br>比賽剩下最後 3 秒，對面站著的是你心裡藏了一輩子的<b>心魔</b>。<br>「你還記得那一球嗎？你真的值得嗎？」<br><br>集結一生的能量：<br>${f.map(x=>`${x[0]}　<b>+${x[1].toFixed(2)}</b>`).join('<br>')}<br>➡️ 總能量 <b style="color:#f26b1d">×${m.toFixed(2)}</b>`,[
     {label:'🏀 接球，出手！',main:true,fn:()=>{
       const boss={n:'心魔明星隊',e:'😈',tier:3,pow:Math.round(62+(S.endAge-35)*.6+(S.life-1)*6),t:['讓你想起投丟的那一球','在你耳邊倒數「三、二、一」','放大全場的噓聲','說「你已經老了」','讓膝蓋隱隱作痛']};
       battle(boss,true,r=>ending(r.win,r));}}]);}
-function score(win){let s=Math.max(0,(S.money+S.savings))/100000+S.edu*15+S.lic.length*15+(S.job?S.job.lv*10:0)+S.jobsHeld.length*5+(S.married?40:0)+S.kids*15+(S.house?HOUSE_BY[S.house].score:0)+S.battles*2+(win?100:0);return Math.round(s);}
+function score(win){let s=Math.max(0,(S.money+S.savings))/100000+S.edu*(MODE==='tw'?20:15)+S.lic.length*15+(S.job?S.job.lv*10:0)+S.jobsHeld.length*5+(S.married?40:0)+S.kids*15+(S.house?HOUSE_BY[S.house].score:0)+S.battles*2+(win?100:0);return Math.round(s);}
 function careerTitle(){const l=S.lic;
   if(l.includes('nba'))return '🌟 登上美國職籃的台灣傳奇';
   if(l.includes('national'))return '🎽 國家隊傳奇';
@@ -1262,20 +1298,24 @@ function ending(win,r){setScene('board');sfx(win?'fanfare':'aww');
   try{localStorage.setItem(SK+'legacy',JSON.stringify(legacy));localStorage.removeItem(SK+'auto');}catch(e){}
   const j=S.job?JOBS_BY[S.job.id]:null;
   const sum=`<div class="sumgrid">
-    <span>生涯定位</span><b>${careerTitle()}</b>
-    <span>位置</span><b>${POS_BY[S.posn||'sg'].e}${POS_BY[S.posn||'sg'].n}（${POS_BY[S.posn||'sg'].en}）</b>
-    <span>球風</span><b>${persTitle()}</b>
-    <span>最後身分</span><b>${j?`${j.e}${j.n} Lv${S.job.lv}`:'自由人'}（走過 ${S.jobsHeld.length} 條路）</b>
+    ${S.posn?`<span>生涯定位</span><b>${careerTitle()}</b>
+    <span>位置</span><b>${POS_BY[S.posn].e}${POS_BY[S.posn].n}（${POS_BY[S.posn].en}）</b>`:''}
+    <span>${MODE==='tw'?'人生稱號':'球風'}</span><b>${persTitle()}</b>
+    <span>${MODE==='tw'?'最終職業':'最後身分'}</span><b>${j?`${j.e}${j.n} Lv${S.job.lv}`:'自由人'}（${MODE==='tw'?'做過 '+S.jobsHeld.length+' 種工作':'走過 '+S.jobsHeld.length+' 條路'}）</b>
     <span>學歷</span><b>${['高中畢業','大學畢業','碩士','博士'][S.edu]}</b>
     <span>選拔／認證</span><b>${S.lic.length?S.lic.map(l=>LIC[l].n).join('、'):'無'}</b>
     <span>家庭</span><b>${S.married?`${S.partner.e}${S.partner.n}${S.kids?'・'+'👶'.repeat(S.kids):''}`:'單身'}</b>
     <span>住所</span><b>${S.house?HOUSE_BY[S.house].e+HOUSE_BY[S.house].n:'租屋'}</b>
     <span>資產</span><b>${fmt(S.money+S.savings)}</b>
-    <span>比賽勝場</span><b>${S.battles}</b>
+    <span>${MODE==='tw'?'擊退煩惱':'比賽勝場'}</span><b>${S.battles}${MODE==='tw'?' 次':''}</b>
     <span>技能</span><b>${S.skills.length} 個</b>
     <span>人生分數</span><b style="font-size:20px;color:#f26b1d">${score(win)}</b></div>`;
-  const again=()=>{const o={name:S.name,av:S.av,bg:S.bg,posn:S.posn,gender:S.gender,likes:S.likes,endAge:S.endAge,legacy};S=newState(o);S.hp=maxHp();log(`🌀 ${S.name} 轉世了！這是第 ${S.life} 世，前世的 ${S.skills.length} 個技能都還在。`);startGame();};
+  const again=()=>{const o={name:S.name,av:S.av,bg:S.bg,posn:S.posn||pickPos,gender:S.gender,likes:S.likes,endAge:S.endAge,legacy};S=newState(o);S.hp=maxHp();S.mode=MODE;log(`🌀 ${S.name} 轉世了！這是第 ${S.life} 世，前世的 ${S.skills.length} 個技能都還在。`);startGame();};
   const home=()=>{$('#game').classList.add('hidden');$('#title').classList.remove('hidden');initTitle();};
+  if(MODE==='tw'){if(win)openModal('🌈 圓滿的一生',`<div class="big">🌅</div>你戰勝了心魔。回頭望去，這一生雖然跌跌撞撞，卻每一步都算數。<br><br>${sum}`,[
+    {label:`🌀 帶著技能再活一次（第 ${S.life+1} 世）`,main:true,fn:again},{label:'🏠 回到標題',fn:home}]);
+  else openModal('🌀 輪迴轉世',`<div class="big">🌀</div>心魔太過強大……你的意識漸漸遠去。<br>但前世修來的技能，將<b>世世傳承</b>。下一世，你會更強。<br><br>${sum}`,[
+    {label:`🌀 開始第 ${S.life+1} 世`,main:true,fn:again},{label:'🏠 回到標題',fn:home}]);return;}
   if(win)openModal('🌈 空心進球！',`<div class="big">🏆</div>球在空中劃過一道弧線——<b>刷！</b>空心進網。<br>全場起立。這一生跌跌撞撞，但每一步都算數。<br><br>${r?boxHtml(r)+'<br>':''}${sum}`,[
     {label:`🌀 帶著技能再打一輩子（第 ${S.life+1} 世）`,main:true,fn:again},{label:'🏠 回到標題',fn:home}]);
   else openModal('🌀 輪迴轉世',`<div class="big">🌀</div>球彈框而出……蜂鳴器響起。<br>但前世練出來的技能，將<b>世世傳承</b>。下一世，你會更強。<br><br>${r?boxHtml(r)+'<br>':''}${sum}`,[
@@ -1284,7 +1324,7 @@ function ending(win,r){setScene('board');sfx(win?'fanfare':'aww');
 
 /* ================= 存讀檔 ================= */
 function autosave(){if(!S)return;try{localStorage.setItem(SK+'auto',JSON.stringify(S));}catch(e){}}
-function slotInfo(k){try{const s=JSON.parse(localStorage.getItem(SK+k));if(!s)return null;return `${s.av}${s.name}・${Math.floor(s.ageM/12)}歲・第${s.life}世${s.savedAt?'・'+new Date(s.savedAt).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):''}`;}catch(e){return null;}}
+function slotInfo(k,key=SK){try{const s=JSON.parse(localStorage.getItem(key+k));if(!s)return null;return `${s.av}${s.name}・${Math.floor(s.ageM/12)}歲・第${s.life}世${s.savedAt?'・'+new Date(s.savedAt).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):''}`;}catch(e){return null;}}
 function encode(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))));}
 function decode(t){return JSON.parse(decodeURIComponent(escape(atob(t.trim()))));}
 function saveMenu(){
@@ -1293,25 +1333,408 @@ function saveMenu(){
       openModal('📋 存檔碼','複製下面這串文字，之後在「讀取存檔 → 貼上存檔碼」就能接著玩。',[{label:'複製存檔碼',main:true,fn:()=>{try{navigator.clipboard.writeText(encode(S)).then(()=>toast('已複製'),()=>toast('無法自動複製，請手動選取'));}catch(e){toast('無法自動複製');}}},{label:'關閉',fn:()=>{}}]);
       $('#mB').insertAdjacentHTML('beforeend',`<textarea rows="4" readonly style="margin-top:8px">${encode(S)}</textarea>`);}},{label:'取消',fn:()=>{}}]));}
 function loadMenu(){
-  const slots=['auto','s1','s2','s3'].map(k=>({k,info:slotInfo(k)}));
-  openModal('📂 讀取存檔','',slots.map(s=>({label:`${s.k==='auto'?'自動存檔':'欄位 '+s.k.slice(1)}<small>${s.info||'（空）'}</small>`,dis:!s.info,fn:()=>{try{S=JSON.parse(localStorage.getItem(SK+s.k));startGame();toast('讀取成功');}catch(e){toast('讀取失敗');}}}))
+  const slots=[];Object.entries(MODES).forEach(([m,c])=>['auto','s1','s2','s3'].forEach(k=>{const info=slotInfo(k,c.key);if(info||m===MODE)slots.push({m,key:c.key,k,info});}));
+  openModal('📂 讀取存檔','兩個篇章的存檔都在這裡。',slots.map(s=>({label:`${MODES[s.m].T.ball} ${MODES[s.m].T.tab}・${s.k==='auto'?'自動存檔':'欄位 '+s.k.slice(1)}<small>${s.info||'（空）'}</small>`,dis:!s.info,fn:()=>{try{S=JSON.parse(localStorage.getItem(s.key+s.k));S.mode=s.m;startGame();toast('讀取成功');}catch(e){toast('讀取失敗');}}}))
     .concat([{label:'📥 貼上存檔碼',fn:()=>{
       openModal('📥 貼上存檔碼','<textarea id="impTxt" rows="4" placeholder="把存檔碼貼在這裡"></textarea>',[{label:'讀取',main:true,fn:()=>{}},{label:'取消',fn:()=>{}}]);
       const btn=$('#mBtns button');btn.onclick=()=>{try{S=decode($('#impTxt').value);$('#modal').classList.remove('show');startGame();toast('讀取成功');}catch(e){toast('存檔碼格式不對');}};}},
       {label:'取消',fn:()=>{}}]));}
-function help(){openModal('📖 玩法說明',`
+function help(){if(MODE==='tw')return helpTW();openModal('📖 玩法說明',`
 <b>🎲 基本</b>：每擲一次骰子＝人生過了 4 個月，從 15 歲高一開始。四項能力是 🎯投籃、💪體能、✨人氣、🧠球商。<br>
 <b>🏀 位置</b>：開局選擇控衛、得分後衛、小前鋒、大前鋒或中鋒，各有不同的能力加成、專屬技能和體育館專項訓練。轉世時可以換位置，技能會累積下來。<br>
 <b>⛹️ 練球</b>：體育館、主場館練投籃；重訓室練體能；影片研究室練球商；球迷見面會漲人氣。<br>
 <b>📝 選拔</b>：在「選拔測試場／國家隊選訓」挑戰。路線是：校隊 → 高中甲級聯賽（18 歲前）→ 國內大專聯賽或<b>美國 NCAA 獎學金</b>（17～21 歲）→ 國內職籃選秀、<b>旅日</b>、<b>旅外</b> → 國家隊，最難的夢想是<b>美國職籃</b>（27 歲以下）。也可以考教練證、裁判證、運動防護員。落選會累積經驗，下次更容易上。<br>
 <b>💼 身分</b>：在籃球營、球隊辦公室、經紀公司選擇身分（球員、教練、球評、經紀人……）。<b>每個身分都會留下永久技能</b>，比賽技能會變成卡牌。<br>
-<b>🆚 比賽</b>：走到 🆚 格就是一場四節的正式比賽。每節你有 3 次進攻、3 次防守：進攻可以切入、跳投、投三分或傳球；防守時要看對手的假動作，在時間內選「守左路／抄傳球／守右路」，猜對就能抄截、蓋火鍋或造進攻犯規（球商越高越容易看穿假動作）；體力越低，投籃的綠色區越窄、游標越快還會手抖；防守時要看對手的假動作，在時間內選「守左路／抄傳球／守右路」，猜對就能抄截、蓋火鍋或造進攻犯規（球商越高越容易看穿假動作）；體力越低，投籃的綠色區越窄、游標越快還會手抖；出手時有一條<b>時機條</b>，游標跑進綠色區域就按「出手」（淺綠色是空心）。能力越高綠色區越寬，對手越強游標越快。最後比數接近時，最後一球會交到你手上！賽後會有完整數據：得分、命中率、籃板、助攻、上場時間。體力耗盡會受傷送醫。<br>
+<b>🆚 比賽</b>：走到 🆚 格就是一場四節的正式比賽。每節你有 3 次進攻、3 次防守：進攻可以切入、跳投、投三分或傳球；防守時要看對手的假動作，在時間內選「守左路／抄傳球／守右路」，猜對就能抄截、蓋火鍋或造進攻犯規（球商越高越容易看穿假動作）；體力越低，投籃的綠色區越窄、游標越快還會手抖；出手時有一條<b>時機條</b>，游標跑進綠色區域就按「出手」（淺綠色是空心）。能力越高綠色區越寬，對手越強游標越快。最後比數接近時，最後一球會交到你手上！賽後會有完整數據：得分、命中率、籃板、助攻、上場時間。體力耗盡會受傷送醫。<br>
 <b>🦵 年紀</b>：20 歲前會自然長高變壯；當球員時每天跟隊練習，能力會慢慢成長。33 歲以後體能下滑，球員最晚 38～40 歲退役，記得提早規劃轉型。<br>
 <b>📣 選拔季</b>：每年生日會開放一次選拔報名，就算沒走到選拔格也能參加。<br>
 <b>🎓 讀書</b>：高中畢業時可以選擇讀體育大學，之後每年自動升學年，讀滿 4 年畢業；走到體育大學格可以多修一年。<br>
 <b>💞 感情、🏠 房子、🏦 理財</b>：結婚、生小孩、買房都會成為最後決戰的力量。<br>
 <b>😈 最後一球</b>：人生走到終點時，要集結一生的能量和「心魔明星隊」打最後一場比賽。一生能量會讓你的命中區變寬、對手命中率下降。贏了是圓滿人生；輸了就<b>輪迴轉世</b>，技能世世傳承。<br>
 <b>🧭 球風</b>：你在事件中的每個選擇，都會塑造主角的球風。`,[{label:'了解！',main:true,fn:()=>{}}]);}
+
+/* ======================================================================
+   台灣篇：資料
+   ====================================================================== */
+const TILES_TW=[
+ {t:'start',n:'人生起跑線',s:'起跑線',e:'🏁'},
+ {t:'school',n:'國立大學',s:'國立大學',e:'🏫'},
+ {t:'monster',n:'暗巷',s:'暗巷',e:'👾'},
+ {t:'event',n:'人生事件',s:'事件',e:'❓'},
+ {t:'gym',n:'健身房',s:'健身房',e:'🏋️'},
+ {t:'work',n:'科技園區',s:'科技園區',e:'🏢'},
+ {t:'date',n:'文青咖啡廳',s:'咖啡廳',e:'☕'},
+ {t:'monster',n:'捷運站',s:'捷運站',e:'👾'},
+ {t:'shop',n:'便利商店',s:'超商',e:'🏪'},
+ {t:'hospital',n:'醫院',s:'醫院',e:'🏥'},
+ {t:'library',n:'圖書館',s:'圖書館',e:'📖'},
+ {t:'event',n:'人生事件',s:'事件',e:'❓'},
+ {t:'exam',n:'國考試場',s:'國考試場',e:'📝'},
+ {t:'monster',n:'辦公室',s:'辦公室',e:'👾'},
+ {t:'night',n:'夜市',s:'夜市',e:'🏮'},
+ {t:'work',n:'人力銀行',s:'人力銀行',e:'💼'},
+ {t:'event',n:'人生事件',s:'事件',e:'❓'},
+ {t:'temple',n:'行天宮',s:'行天宮',e:'🙏'},
+ {t:'cram',n:'南陽街補習班',s:'補習街',e:'✏️'},
+ {t:'monster',n:'菜市場',s:'菜市場',e:'👾'},
+ {t:'date',n:'淡水夕陽',s:'淡水',e:'🌅'},
+ {t:'event',n:'人生事件',s:'事件',e:'❓'},
+ {t:'work',n:'商業大樓',s:'商業大樓',e:'🏙️'},
+ {t:'house',n:'房仲公司',s:'房仲',e:'🏠'},
+ {t:'ktv',n:'KTV',s:'KTV',e:'🎤'},
+ {t:'monster',n:'公園',s:'公園',e:'👾'},
+ {t:'event',n:'人生事件',s:'事件',e:'❓'},
+ {t:'bank',n:'銀行／股市',s:'銀行',e:'🏦'},
+ {t:'mall',n:'3C 賣場',s:'3C賣場',e:'🛒'},
+ {t:'monster',n:'百貨週年慶',s:'週年慶',e:'👾'},
+ {t:'school',n:'研究所',s:'研究所',e:'🎓'},
+ {t:'event',n:'人生事件',s:'事件',e:'❓'},
+ {t:'date',n:'聯誼會',s:'聯誼會',e:'💞'},
+ {t:'work',n:'公家機關',s:'公家機關',e:'🏛️'},
+ {t:'exam',n:'證照考場',s:'證照考場',e:'📜'},
+ {t:'monster',n:'網路論壇',s:'論壇',e:'👾'},
+];
+const TCOLOR_TW={start:'#ffc94d',school:'#5fa8d3',monster:'#e76f51',event:'#9b5de5',gym:'#f4a261',work:'#6a994e',date:'#ff70a6',shop:'#52b788',hospital:'#e63946',library:'#48a9a6',exam:'#ffb703',night:'#fb8500',temple:'#bc6c25',cram:'#4895ef',house:'#9d4edd',ktv:'#c77dff',bank:'#2a9d8f',mall:'#00b4d8'};
+const BG_TW=[
+ {id:'book',n:'書香世家',e:'📚',d:'智力 +10',s:{int:10}},
+ {id:'sport',n:'體育班',e:'🏃',d:'體能 +10',s:{str:10}},
+ {id:'star',n:'班上人氣王',e:'🌟',d:'魅力 +10',s:{cha:10}},
+ {id:'kind',n:'好人緣',e:'🤝',d:'EQ +10',s:{eq:10}},
+ {id:'rich',n:'富二代',e:'💎',d:'起始資金 +80 萬',s:{money:800000}},
+];
+const LENS_TW=[{a:40,n:'精簡人生',d:'18→40 歲・約 66 回合'},{a:55,n:'標準人生',d:'18→55 歲・約 111 回合'},{a:65,n:'完整人生',d:'18→65 歲・約 141 回合'}];
+const EDU_REQ_TW=[0,25,50,75];
+
+const SKILLS_TW={
+ points:{n:'集點達人',e:'🏷️',type:'p',d:'超商、3C 賣場購物 8 折'},
+ shortcut:{n:'抄捷徑',e:'🛵',type:'p',d:'擲骰後可選擇 ±1 步'},
+ haggle:{n:'喊價',e:'📣',type:'p',d:'可在夜市擺攤賺錢'},
+ punch:{n:'重拳',e:'💥',type:'b',d:'體能×1.8 重擊',act:()=>({dmg:10+S.str*1.8,txt:'掄起工地練出來的拳頭'})},
+ homefood:{n:'家常菜',e:'🍲',type:'p',d:'每回合體力額外 +6'},
+ talk:{n:'三寸不爛',e:'👄',type:'b',d:'魅力傷害＋40% 讓對手愣住',act:()=>{if(Math.random()<.4)B.stun=Math.max(B.stun,1);return{dmg:S.cha*1.3+5,txt:'展開一陣話術轟炸'}}},
+ sponsor:{n:'業配',e:'🤑',type:'p',d:'人生事件賺到的錢 ×1.5'},
+ highlight:{n:'劃重點',e:'🖍️',type:'p',d:'考試成功率 +10%'},
+ ironbowl:{n:'鐵飯碗',e:'🍚',type:'p',d:'不會被裁員，EQ 會慢慢成長'},
+ checkpoint:{n:'臨檢',e:'🚨',type:'b',d:'傷害＋對手停一回合',act:()=>{B.stun=Math.max(B.stun,1);return{dmg:(S.str+S.int)/2*1.1+5,txt:'喊出「先生，請出示證件」'}}},
+ rescue:{n:'救援',e:'🧯',type:'b',d:'回復 25% 體力並減傷',act:()=>{B.guard=true;return{heal:B.pmax*.25,txt:'展開救援行動'}}},
+ houseeye:{n:'看屋眼光',e:'🔍',type:'p',d:'買房 9 折'},
+ debug:{n:'Debug',e:'🐛',type:'b',d:'智力×1.6 精準打擊',act:()=>({dmg:S.int*1.6+5,txt:'找到對手的 bug'})},
+ bylaw:{n:'依法行政',e:'📑',type:'b',d:'擋下下一次攻擊＋小傷害',act:()=>{B.shield=true;return{dmg:S.int*.6,txt:'搬出法條'}}},
+ dunk:{n:'灌籃',e:'🏀',type:'b',d:'體能×2.2 暴力灌籃',act:()=>({dmg:S.str*2.2+5,txt:'起跳——灌籃'})},
+ tax:{n:'節稅',e:'🧾',type:'p',d:'生活費 -30%'},
+ objection:{n:'異議！',e:'⚖️',type:'b',d:'這回合把攻擊 1.5 倍反彈',act:()=>{B.reflect=true;return{txt:'拍桌大喊「異議！」'}}},
+ thinkpath:{n:'思考路徑',e:'🧭',type:'b',d:'考試 +20%；戰鬥用智力＋EQ 打擊並回血',act:()=>({dmg:(S.int+S.eq)*.8,heal:B.pmax*.1,txt:'畫出一條清晰的思考路徑'})},
+ firstaid:{n:'急救',e:'🩺',type:'b',d:'回復 45% 體力',act:()=>({heal:B.pmax*.45,txt:'替自己緊急處置'})},
+ bigpie:{n:'畫大餅',e:'🥧',type:'b',d:'EQ×1.7 精神攻擊',act:()=>({dmg:S.eq*1.7+5,txt:'畫了一個超大的餅'})},
+ authority:{n:'學術權威',e:'📚',type:'b',d:'智力×1.4 打擊並回血；平時智力成長 ×1.5',act:()=>({dmg:S.int*1.4,heal:10,txt:'引用了三篇國際期刊'})},
+ meeting:{n:'開會',e:'📊',type:'b',d:'對手攻擊力永久 -30%',act:()=>{B.weak*=.7;return{dmg:S.eq*.6,txt:'召開一場兩小時的會議'}}},
+ interpellate:{n:'質詢',e:'🗣️',type:'b',d:'(魅力＋EQ)×0.9 傷害',act:()=>({dmg:(S.cha+S.eq)*.9,txt:'大喊「請部長上台備詢！」'})},
+};
+const JOBS_TW=[
+ {id:'clerk',n:'超商店員',e:'🏪',sal:27000,req:{},skill:'points',main:'eq'},
+ {id:'courier',n:'外送員',e:'🛵',sal:34000,req:{str:18},skill:'shortcut',main:'str'},
+ {id:'vendor',n:'夜市攤販',e:'🍢',sal:30000,req:{},skill:'haggle',main:'cha'},
+ {id:'builder',n:'工地師傅',e:'👷',sal:42000,req:{str:30},skill:'punch',main:'str'},
+ {id:'chef',n:'餐廳廚師',e:'👨‍🍳',sal:38000,req:{lic:['chef']},skill:'homefood',main:'str'},
+ {id:'sales',n:'業務員',e:'💼',sal:36000,req:{cha:25},skill:'talk',main:'cha'},
+ {id:'youtuber',n:'YouTuber',e:'📹',rand:[0,160000],req:{cha:35},skill:'sponsor',main:'cha'},
+ {id:'tutor',n:'補習班老師',e:'📚',sal:45000,req:{edu:1,int:35},skill:'highlight',main:'int'},
+ {id:'civil',n:'公務員（普考）',e:'🏛️',sal:40000,req:{lic:['pukao']},skill:'ironbowl',main:'eq'},
+ {id:'police',n:'警察',e:'👮',sal:55000,req:{lic:['police'],str:30},skill:'checkpoint',main:'str'},
+ {id:'fire',n:'消防員',e:'🧑‍🚒',sal:52000,req:{str:45,eq:25},skill:'rescue',main:'str'},
+ {id:'agent',n:'房仲',e:'🏠',sal:45000,req:{lic:['realty'],cha:30},skill:'houseeye',main:'cha'},
+ {id:'engineer',n:'軟體工程師',e:'💻',sal:68000,req:{edu:1,int:45},skill:'debug',main:'int'},
+ {id:'gaokao',n:'公務員（高考）',e:'🏢',sal:55000,req:{lic:['gaokao'],edu:1},skill:'bylaw',main:'int'},
+ {id:'athlete',n:'職業籃球員',e:'🏀',sal:90000,req:{str:65},skill:'dunk',main:'str'},
+ {id:'accountant',n:'會計師',e:'🧮',sal:100000,req:{lic:['cpa'],edu:1},skill:'tax',main:'int'},
+ {id:'lawyer',n:'律師',e:'⚖️',sal:120000,req:{lic:['bar'],edu:1},skill:'objection',main:'int'},
+ {id:'mentor',n:'國考名師',e:'🎤',sal:120000,req:{lic:['gaokao'],int:60,cha:50},skill:'thinkpath',main:'cha'},
+ {id:'doctor',n:'醫師',e:'🩺',sal:160000,req:{lic:['md'],edu:2},skill:'firstaid',main:'int'},
+ {id:'boss',n:'創業老闆',e:'🚀',rand:[-50000,320000],req:{eq:45,money:1000000},skill:'bigpie',main:'eq'},
+ {id:'prof',n:'大學教授',e:'🎓',sal:110000,req:{edu:3},skill:'authority',main:'int'},
+ {id:'ceo',n:'總經理',e:'👔',sal:220000,req:{edu:2,eq:65,int:60},skill:'meeting',main:'eq'},
+ {id:'legislator',n:'立法委員',e:'🗣️',sal:190000,req:{edu:2,cha:70,eq:65},skill:'interpellate',main:'cha'},
+];
+const LIC_TW={
+ chef:{n:'丙級廚師',e:'🍳',edu:0,stat:'str',diff:12,fee:2000},
+ realty:{n:'不動產經紀人',e:'🏘️',edu:0,stat:'cha',diff:25,fee:5000},
+ pukao:{n:'普通考試',e:'📗',edu:0,stat:'int',diff:30,fee:1800},
+ police:{n:'警察特考',e:'🚓',edu:0,stat:'mix',diff:30,fee:2000},
+ gaokao:{n:'高等考試',e:'📕',edu:1,stat:'int',diff:50,fee:2500},
+ cpa:{n:'會計師考試',e:'🧮',edu:1,stat:'int',diff:58,fee:4000},
+ bar:{n:'律師考試',e:'⚖️',edu:1,stat:'int',diff:65,fee:4000},
+ md:{n:'醫師國考',e:'🩺',edu:2,stat:'int',diff:72,fee:5000},
+};
+const STATTXT_TW={int:'智力',str:'體能',cha:'魅力',eq:'EQ',mix:'智力＋體能'};
+const ITEMS_TW={
+ energy:{n:'能量飲料',e:'🥤',p:1500,d:'回復 30 體力',heal:30,shop:'shop'},
+ chicken:{n:'大雞排',e:'🍗',p:3000,d:'回復 60 體力',heal:60,shop:'shop'},
+ spray:{n:'防狼噴霧',e:'🧴',p:3000,d:'戰鬥中讓對手 2 回合無法行動',shop:'shop'},
+ flowers:{n:'花束',e:'💐',p:3000,d:'約會時愛情度額外 +15',shop:'shop'},
+ talisman:{n:'平安符',e:'🧧',p:6000,d:'戰鬥中固定造成 80 傷害',shop:'mall'},
+ remote:{n:'遙控骰子',e:'🎮',p:8000,d:'自己決定走 1～6 步',shop:'mall'},
+ double:{n:'雙骰卡',e:'🎲',p:5000,d:'這回合擲兩顆骰子',shop:'mall'},
+ book:{n:'考古題',e:'📘',p:6000,d:'下次考試成功率 +20%',shop:'mall'},
+};
+const ENEMIES=[
+ {n:'拖延怪',e:'🦥',hp:60,atk:9,stat:'int',rw:12000,d:'牠一直在你耳邊說「明天再做就好」。',t:['說「明天再做」','讓你滑了三小時手機']},
+ {n:'鬧鐘惡魔',e:'⏰',hp:55,atk:11,stat:'str',rw:10000,d:'早上七點，它準時發出尖叫。',t:['發出刺耳的鈴聲','按了貪睡又響起']},
+ {n:'奧客',e:'😤',hp:80,atk:10,stat:'eq',rw:15000,d:'「我要見你們店長！」',t:['大吼「叫店長出來」','把飲料丟回櫃台']},
+ {n:'詐騙集團',e:'📞',hp:85,atk:11,stat:'int',rw:18000,steal:true,d:'「您好，這裡是健保局…」',t:['假冒檢察官恐嚇你','傳來可疑連結']},
+ {n:'慣老闆',e:'🧛',hp:110,atk:13,stat:'eq',rw:22000,d:'「年輕人不要只想著錢。」',t:['要你責任制加班','說「公司就是你家」']},
+ {n:'酸民',e:'💬',hp:70,atk:12,stat:'eq',rw:12000,d:'他在網路上留了一長串酸言酸語。',t:['留言「就這樣？」','截圖到爆料公社']},
+ {n:'卡債鬼',e:'👻',hp:100,atk:14,stat:'int',rw:20000,steal:true,d:'循環利息正在慢慢吞噬你。',t:['利滾利','寄來催繳通知']},
+ {n:'豬隊友',e:'🐷',hp:90,atk:11,stat:'cha',rw:14000,d:'分組報告，他什麼都沒做。',t:['把檔案刪掉了','報告前一天失聯']},
+ {n:'情緒勒索怪',e:'🫠',hp:100,atk:13,stat:'eq',rw:18000,d:'「我都是為了你好。」',t:['說「你變了」','讓你充滿罪惡感']},
+ {n:'惡房東',e:'🏚️',hp:110,atk:14,stat:'cha',rw:20000,d:'押金不退，還要漲房租。',t:['宣布漲房租','扣光押金']},
+ {n:'恐龍主管',e:'🦖',hp:140,atk:16,stat:'eq',rw:28000,d:'他的想法還停留在上個世紀。',t:['要你把報告印出來','在群組公開點名']},
+ {n:'颱風之亂',e:'🌀',hp:120,atk:15,stat:'str',rw:20000,d:'強颱來襲，家裡開始漏水。',t:['吹壞了你的傘','讓你的機車倒下']},
+];
+
+const EVENTS_TW=[
+ {t:'同學會邀請',e:'🎓',d:'高中群組突然熱鬧起來，大家約週末吃熱炒。',o:[
+  {l:'去！好久不見',f:()=>chg({money:-3000,cha:2,eq:1,ext:1})},{l:'已讀，在家看書',f:()=>chg({int:2,ext:-1})}]},
+ {t:'路邊撿到錢包',e:'👛',d:'裡面有 8,000 元和一張身分證。',o:[
+  {l:'送去派出所',f:()=>'失主特地打電話來道謝。<br>'+chg({eq:3,cha:1,emo:1})},{l:'錢收下，證件丟郵筒',f:()=>chg({money:8000,eq:-3,adv:1})}]},
+ {t:'朋友找你合夥開手搖飲',e:'🧋',d:'「這次一定會紅！」朋友眼睛發亮，要你投資 10 萬。',c:()=>S.money>=100000,o:[
+  {l:'投了！',f:()=>{const r=pick([-100000,-60000,20000,150000,300000]);return (r>0?'飲料店排隊排到轉角！':'店撐不到半年就收了……')+'<br>'+chg({money:gain(r),adv:2});}},
+  {l:'婉拒，風險太高',f:()=>chg({adv:-1,int:1})}]},
+ {t:'機車被拖吊',e:'🛵',d:'只是停一下下買個便當……',o:[{l:'認了',f:()=>chg({money:-2500,eq:1})}]},
+ {t:'颱風假',e:'🌀',d:'人事行政總處宣布停班停課！',o:[
+  {l:'在家耍廢一整天',f:()=>chg({hp:30,emo:1})},{l:'趁機讀書',f:()=>chg({int:3,emo:-1})}]},
+ {t:'長輩安排相親',e:'🍵',d:'阿姨說對方條件很好，約在飯店喝下午茶。',c:()=>!S.partner&&age()>=25,o:[
+  {l:'去看看',f:()=>{if(Math.random()<.35+S.cha/200){const p=newPartner();S.partner=p;return `相談甚歡！你和 ${p.e}${p.n} 開始交往了。<br>`+chg({ext:1});}return '對方客氣地說「我們當朋友吧」。<br>'+chg({eq:1});}},
+  {l:'婉拒',f:()=>chg({adv:1})}]},
+ {t:'心理測驗：走進森林',e:'🌲',d:'你走進一座森林，最先看到的動物是？',o:[
+  {l:'🦌 鹿',f:()=>'你是溫柔細膩的人。<br>'+chg({cha:1,emo:1})},{l:'🐻 熊',f:()=>'你充滿行動力。<br>'+chg({str:1,adv:1})},{l:'🦉 貓頭鷹',f:()=>'你習慣先觀察再行動。<br>'+chg({int:1,emo:-1})}]},
+ {t:'心理測驗：中了一千萬',e:'💸',d:'如果明天中了一千萬，你第一件事會做什麼？',o:[
+  {l:'環遊世界',f:()=>'你嚮往自由。<br>'+chg({cha:1,adv:1,ext:1})},{l:'全部存起來',f:()=>'你是務實派。<br>'+chg({int:1,adv:-1})},{l:'分給家人',f:()=>'你很重感情。<br>'+chg({eq:1,emo:1})}]},
+ {t:'心理測驗：派對角落',e:'🎉',d:'在一場派對上，你通常會在哪裡？',o:[
+  {l:'舞池正中央',f:()=>chg({cha:1,ext:2})},{l:'跟幾個熟朋友聊天',f:()=>chg({eq:1,emo:1})},{l:'陽台安靜地看夜景',f:()=>chg({int:1,ext:-2})}]},
+ {t:'主管要你背黑鍋',e:'🫥',d:'專案出包，主管暗示你「扛一下」。',c:job,o:[
+  {l:'默默吞下',f:()=>chg({eq:2,hp:-10,ext:-1})},
+  {l:'據理力爭',f:()=>{if(Math.random()<.3+S.eq/150){S.job.exp+=2;return '你冷靜拿出證據，老闆對你刮目相看！<br>'+chg({cha:2,ext:1});}return '吵輸了，氣氛很尷尬……<br>'+chg({hp:-15,ext:1});}}]},
+ {t:'公司裁員',e:'📦',d:'公司宣布組織重整……',c:job,o:[{l:'聽天由命',f:()=>{
+  if(has('ironbowl')&&['civil','gaokao','police','fire'].includes(S.job.id))return '🍚 鐵飯碗發威！裁員輪不到公務員。<br>'+chg({eq:1});
+  if(Math.random()<.55)return '呼……名單上沒有你。';
+  const n=JOBS_BY[S.job.id].n;const sev=Math.round(Math.max(jobBase(),20000)*3);S.job=null;return `😢 你被資遣了（${n}）。<br>`+chg({money:sev,eq:2});}}]},
+ {t:'年終獎金',e:'🧧',d:'老闆說今年業績不錯！',c:job,o:[{l:'領錢！',f:()=>{const m=Math.round(Math.max(jobBase(),20000)*R(1,4));return `發了 ${fmt(m)}！<br>`+chg({money:m});}}]},
+ {t:'爸媽住院',e:'🏥',d:'家人打電話來，說爸媽身體不舒服住院了。',c:()=>age()>=32,o:[
+  {l:'請假親自照顧',f:()=>chg({money:-40000,eq:4,hp:-15,emo:1})},{l:'請看護幫忙',f:()=>chg({money:-120000,emo:-1})}]},
+ {t:'可疑來電',e:'📞',d:'「您好，這裡是銀行，您的帳戶遭到盜用，請立刻到 ATM……」',o:[
+  {l:'冷靜掛掉，撥 165',f:()=>chg({int:2,eq:1})},{l:'照著指示操作',f:()=>'糟了，是詐騙！<br>'+chg({money:-Math.min(50000,Math.max(S.money,0)),int:1})}]},
+ {t:'統一發票開獎',e:'🧾',d:'你翻出皮夾裡的發票開始對獎……',o:[{l:'對獎！',f:()=>{const m=pick([0,0,200,200,1000,4000,10000,200000]);return m?`中了 ${fmt(m)}！<br>`+chg({money:m}):'一張都沒中 😅';}}]},
+ {t:'追劇停不下來',e:'📺',d:'新出的台劇太好看，一集接一集……',o:[
+  {l:'熬夜看完',f:()=>chg({hp:-15,cha:1,emo:1})},{l:'準時睡覺',f:()=>chg({hp:10,eq:1,emo:-1})}]},
+ {t:'朋友揪跑馬拉松',e:'🏃',d:'「報名費都幫你繳了喔！」',o:[
+  {l:'跑！',f:()=>chg({str:4,hp:-20,adv:1})},{l:'在終點幫忙加油',f:()=>chg({cha:1,eq:1})}]},
+ {t:'朋友開口借錢',e:'🤲',d:'老朋友說急用，想跟你借 2 萬。',c:()=>S.money>=20000,o:[
+  {l:'借他',f:()=>Math.random()<.55?'朋友準時還錢，還請你吃了一頓！<br>'+chg({eq:2,cha:1,emo:1}):'朋友從此人間蒸發……<br>'+chg({money:-20000,eq:2,emo:1})},
+  {l:'婉拒',f:()=>chg({emo:-1})}]},
+ {t:'影片意外爆紅',e:'📈',d:'你隨手拍的短影片衝破百萬觀看！',c:()=>S.cha>=30,o:[{l:'太好了',f:()=>chg({money:gain(30000),cha:3,ext:1})}]},
+ {t:'健檢報告滿江紅',e:'🩻',d:'醫生推了推眼鏡：「你該注意身體了。」',c:()=>age()>=36,o:[
+  {l:'開始規律運動',f:()=>chg({str:2,maxBonus:10,money:-5000})},{l:'沒事啦',f:()=>chg({maxBonus:-10,adv:1})}]},
+ {t:'好友結婚',e:'💒',get d(){return `好友要結婚了，邀請你當${S.gender==='f'?'伴娘':'伴郎'}。`},o:[{l:'義不容辭',f:()=>chg({cha:3,money:-6600,ext:1})},{l:'包紅包就好',f:()=>chg({money:-3600})}]},
+ {t:'考汽車駕照',e:'🚗',d:'該把駕照考一考了。',c:()=>!S.flags.car,o:[{l:'報名駕訓班',f:()=>{S.flags.car=1;return '路考一次就過！<br>'+chg({money:-16000,str:1,adv:1});}},{l:'坐捷運就好',f:()=>chg({adv:-1})}]},
+ {t:'淨灘志工',e:'🤝',d:'社區在招募淨灘志工。',o:[{l:'參加',f:()=>chg({eq:4,hp:-10,emo:1})},{l:'下次吧',f:()=>''}]},
+ {t:'街頭藝人',e:'🎸',d:'信義區街頭有人在唱老歌，唱得真好。',o:[{l:'打賞 500',f:()=>chg({money:-500,eq:1,emo:1})},{l:'聽完就走',f:()=>chg({emo:-1})}]},
+ {t:'迷上手遊',e:'📱',d:'新手遊的限定角色好可愛……',o:[{l:'課金抽卡',f:()=>chg({money:-20000,hp:10,adv:1})},{l:'刪掉遊戲',f:()=>chg({int:2,eq:1})}]},
+ {t:'加薪談判',e:'💹',d:'今年表現不錯，要不要跟老闆談加薪？',c:job,o:[
+  {l:'開口！',f:()=>{if(Math.random()<.3+S.cha/150){S.job.exp+=3;return '老闆點頭了！離升職更近一步。<br>'+chg({ext:1});}return '老闆說「再觀察看看」。<br>'+chg({eq:1,ext:1});}},
+  {l:'算了',f:()=>chg({ext:-1})}]},
+ {t:'中年危機',e:'🏍️',d:'某天早上，你突然覺得人生好像少了什麼……',c:()=>age()>=40,o:[
+  {l:'買一台重機',f:()=>chg({money:-400000,hp:30,adv:2})},{l:'回學校進修',f:()=>chg({int:4,money:-50000,adv:-1})},{l:'去爬百岳',f:()=>chg({str:4,hp:-10,emo:1})}]},
+ {t:'孩子要月考',e:'🧒',d:'孩子的數學一直搞不懂分數。',c:()=>S.kids>0,o:[{l:'親自陪讀',f:()=>chg({eq:3,int:1,hp:-10})},{l:'送去補習班',f:()=>chg({money:-40000})}]},
+ {t:'另一半的生日',e:'🎂',d:'再過幾天就是另一半的生日了。',c:()=>!!S.partner,o:[{l:'用心準備驚喜',f:()=>chg({money:-8000,love:15,emo:1})},{l:'一起吃頓飯就好',f:()=>chg({money:-2000,love:5})}]},
+ {t:'半夜地震',e:'🌏',d:'凌晨一陣搖晃，你從床上彈了起來。',o:[{l:'檢查家裡',f:()=>chg({hp:-10,eq:1})}]},
+ {t:'網路筆戰',e:'💬',d:'有人在你的貼文底下留言嗆你。',o:[{l:'回嘴到底',f:()=>chg({eq:-2,cha:1,ext:1})},{l:'已讀不回',f:()=>chg({eq:2,ext:-1})}]},
+ {t:'一本好書',e:'📕',d:'朋友推薦一本講思考方法的書。',o:[{l:'認真讀完',f:()=>chg({int:3,emo:-1})},{l:'放著積灰塵',f:()=>''}]},
+ {t:'過年被催婚',e:'👵',d:'親戚又問：「什麼時候要結婚啊？」',c:()=>age()>=27&&!S.married,o:[{l:'我會努力的',f:()=>chg({cha:1,eq:-1})},{l:'我單身很快樂',f:()=>chg({eq:2,adv:1})}]},
+ {t:'浪浪找上門',e:'🐈',d:'一隻小貓在你家門口喵喵叫。',c:()=>!S.flags.pet,o:[{l:'領養牠',f:()=>{S.flags.pet=1;return '你多了一個毛茸茸的家人 🐱<br>'+chg({money:-15000,eq:3,maxBonus:5,emo:2});}},{l:'聯絡中途之家',f:()=>chg({eq:1})}]},
+ {t:'連假出遊',e:'🏖️',d:'連假來了！',o:[{l:'衝墾丁',f:()=>chg({money:-15000,hp:40,ext:1})},{l:'宅在家',f:()=>chg({hp:15,ext:-1})}]},
+ {t:'考試惡夢',e:'😱',d:'你夢到考試當天忘了帶准考證……',o:[{l:'驚醒後去讀書',f:()=>chg({int:2,hp:-5})},{l:'翻身繼續睡',f:()=>chg({hp:10})}]},
+ {t:'全民瘋股票',e:'📊',d:'同事都說這支「穩賺不賠」。',c:()=>S.money>=100000,o:[
+  {l:'跟風投 10 萬',f:()=>{const r=Math.random()<.45?gain(R(30000,120000)):-R(30000,90000);return (r>0?'賺到了！':'被割韭菜了……')+'<br>'+chg({money:r,adv:1});}},{l:'不碰',f:()=>chg({adv:-1})}]},
+ {t:'年度優秀員工',e:'🏅',d:'你被選為年度優秀員工！',c:job,o:[{l:'上台領獎',f:()=>{S.job.exp+=2;return chg({cha:2,money:10000});}}]},
+ {t:'阿嬤的紅包',e:'🧓',d:'阿嬤偷偷塞給你一個紅包：「拿去買好吃的。」',o:[{l:'謝謝阿嬤',f:()=>chg({money:6000,emo:1})}]},
+ {t:'失眠的夜晚',e:'🌙',d:'最近壓力大，翻來覆去睡不著。',o:[{l:'起來冥想',f:()=>chg({eq:2,hp:-5})},{l:'滑手機到天亮',f:()=>chg({hp:-20})}]},
+ {t:'選擇的十字路口',e:'🛤️',d:'有人邀你一起去澳洲打工度假一年。',c:()=>age()<30,o:[
+  {l:'出發！',f:()=>chg({money:R(20000,150000),str:3,cha:2,adv:2,ext:1})},{l:'留在台灣穩穩發展',f:()=>chg({int:2,eq:1,adv:-2})}]},
+];
+
+/* ======================================================================
+   台灣篇：格子
+   ====================================================================== */
+function introTW(){openModal('🏁 人生起跑線',`${S.av} <b>${S.name}</b>，18 歲，剛從高中畢業。<br>從現在起每擲一次骰子就過了 <b>4 個月</b>，到 ${S.endAge} 歲時，你將面對內心最深處的<b>心魔</b>。<br><br>讀書、考證照、找工作、談戀愛、買房子……這一生要怎麼過，交給你和骰子決定！${S.skills.length?`<br><br>🌀 前世修得的 ${S.skills.length} 個技能，這一世依然跟著你。`:''}`,[{label:'出發！',main:true,fn:()=>{}}]);}
+function hStartTW(done){menu('🏁 人生起跑線','剛好停在起跑線上，回頭看看自己走了多遠。',[
+  {l:'重新出發（體力 +20、紅利 1 萬）',f:()=>chg({hp:20,money:10000})}],done);}
+function hSchoolTW(done){const t=TILES[S.pos];const opts=[];
+  if(S.edu<3){const nx=S.edu+1,need=EDU_REQ_TW[nx],fee=EDU_FEE[nx];
+    opts.push({l:`📚 修${EDU[nx]}學分（學費 ${fmt(fee)}）<small>${S.int>=need?`目前 ${S.credits}/4 學分，修滿就畢業`:`入學門檻：智力 ${need}`}</small>`,dis:S.int<need||S.money<fee,f:()=>{
+      S.credits++;let m=chg({money:-fee,int:3,hp:-8});
+      if(S.credits>=4){S.credits=0;S.edu=nx;m=`🎓 恭喜！你拿到了<b>${EDU[nx]}</b>學位！<br>`+m+chg({cha:2});}
+      else m=`上了一學期的課（${S.credits}/4 學分）。<br>`+m;return m;}});}
+  else opts.push({l:'📚 指導學生做研究',f:()=>chg({int:2,eq:1})});
+  opts.push({l:'🎧 免費旁聽講座',f:()=>chg({int:1,hp:-4})},{l:'離開',f:()=>''});
+  menu(`${t.e} ${t.n}`,`目前學歷：<b>${EDU[S.edu]}</b>。學歷是很多工作和國考的門檻。`,opts,done);}
+function hCram(done){menu('✏️ 南陽街補習班','滿街的補習班招牌，空氣中飄著雞排和焦慮的味道。',[
+  {l:'📖 報名衝刺班（3 萬）<small>智力 +4，下次考試成功率 +15%</small>',dis:S.money<30000,f:()=>{S.cram=true;return chg({money:-30000,int:4,hp:-10});}},
+  {l:'📘 買一本考古題（6,000）',dis:S.money<6000,f:()=>{S.items.book=(S.items.book||0)+1;return '買了考古題，下次考試 +20%。<br>'+chg({money:-6000});}},
+  {l:'☕ 在 K 書中心自習',f:()=>chg({int:2,hp:-6,ext:-1})},
+  {l:'離開',f:()=>''}],done);}
+function hGymTW(done){menu('🏋️ 健身房','教練看了你一眼：「你的核心太弱了。」',[
+  {l:'🏋️ 重訓課（3,000）',dis:S.money<3000,f:()=>chg({money:-3000,str:3,hp:-12})},
+  {l:'🏀 去打場三對三',f:()=>chg({str:2,cha:1,hp:-10,ext:1})},
+  {l:'🧘 瑜珈伸展',f:()=>chg({eq:1,hp:8,emo:1})},
+  {l:'離開',f:()=>''}],done);}
+function hLibrary(done){menu('📖 圖書館','安靜的閱覽室，冷氣很涼。',[
+  {l:'📚 埋頭苦讀',f:()=>chg({int:2,hp:-8,ext:-1})},
+  {l:'📰 翻翻雜誌放鬆',f:()=>chg({hp:10,eq:1})},
+  {l:'離開',f:()=>''}],done);}
+function hKtv(done){menu('🎤 KTV','朋友已經點好了一整排的歌。',[
+  {l:'🎤 唱整晚（2,500）',dis:S.money<2500,f:()=>chg({money:-2500,cha:2,eq:1,hp:-8,ext:1})},
+  {l:'🎶 在旁邊聽就好',f:()=>chg({eq:1,ext:-1})},
+  {l:'離開',f:()=>''}],done);}
+function hHospitalTW(done){const mh=maxHp();menu('🏥 醫院','消毒水的味道。掛號櫃台前排著長長的隊伍。',[
+  {l:`🩹 看診休養（部分負擔 1,000）<small>體力回滿（${S.hp}/${mh}）</small>`,dis:S.money<1000||S.hp>=mh,f:()=>{S.hp=mh;return '好好休息了一陣子，體力全滿！<br>'+chg({money:-1000});}},
+  {l:'🩺 自費健康檢查（8,000）<small>體力上限 +6</small>',dis:S.money<8000,f:()=>chg({money:-8000,maxBonus:6})},
+  {l:'離開',f:()=>''}],done);}
+function hNightTW(done){const o=[
+  {l:'🍗 吃雞排配珍奶（150）',f:()=>chg({money:-150,hp:15})},
+  {l:'🎯 打彈珠台（300）',f:()=>{const w=pick([0,0,0,100,300,800,3000]);return (w?`中了 ${fmt(w)}！`:'一顆都沒進…')+'<br>'+chg({money:w-300,adv:1});}}];
+  if(has('haggle'))o.push({l:'📣 擺攤做生意<small>攤販技能</small>',f:()=>chg({money:R(20000,60000),cha:1,hp:-15})});
+  o.push({l:'離開',f:()=>''});
+  menu('🏮 夜市','人潮擁擠，香味四溢。',o,done);}
+function hTempleTW(done){menu('🙏 行天宮','香火鼎盛，許多人雙手合十默默祈求。',[
+  {l:'🌙 擲筊問事（香油錢 100）',f:()=>{const r=Math.random();S.money-=100;
+    if(r<.5){S.luck=true;return '🌕 <b>聖筊！</b>神明允諾了。下次考試成功率 +15%。<br>'+chg({eq:1});}
+    if(r<.75)return '🌗 笑筊……神明笑而不語，再想想吧。<br>'+chg({hp:5});
+    return '🌑 陰筊，看來時機未到。<br>'+chg({int:1});}},
+  {l:'📜 求一支籤',f:()=>pick(['上上籤：「耐心等待，好運自來。」','中籤：「凡事三思而後行。」','上籤：「貴人就在身邊。」','中平籤：「先苦後甘。」'])+'<br>'+chg({eq:1,emo:1})},
+  {l:'離開',f:()=>''}],done);}
+function genEnemyTW(){const a=age();const tier=a<25?1:a<33?2:a<42?3:4;const b=pick(ENEMIES);
+  const sh=1+.55*(tier-1),sa=1+.8*(tier-1);
+  return {...b,hp:Math.round(b.hp*sh),max:Math.round(b.hp*sh),atk:b.atk*sa,rw:Math.round(b.rw*(1+.6*(tier-1)))};}
+function hMonsterTW(done){const e=genEnemyTW();
+  menu(`👾 ${TILES[S.pos].n}：遭遇${e.n}！`,`<div class="big">${e.e}</div>${e.d}<br><small>體力 ${e.max}・攻擊 ${Math.round(e.atk)}・打贏獎勵 ${fmt(e.rw)}＋${NAME[e.stat]}</small>`,[
+    {l:'⚔️ 正面迎戰',main:true,async:true,f:d=>cBattle(e,false,res=>{
+      if(res==='win'){S.battles++;const m=`🎉 打倒了${e.n}！<br>`+chg({money:e.rw,[e.stat]:R(1,3)});log(strip(m));render();result(m,d);}
+      else if(res==='flee'){log(`🏃 從${e.n}手中逃走了`);render();result('你逃離現場，什麼也沒得到。',d);}
+      else{goHospital();log(`🚑 被${e.n}打倒，送醫（-1萬）`);render();result(`😵 你被${e.n}打倒了……<br>醒來時已經躺在醫院，醫藥費 1 萬。<br><small>別灰心，失敗也是人生的一部分。</small>`,d);}})},
+    {l:`💸 花錢消災（${fmt(e.rw/2)}）`,f:()=>chg({money:-Math.round(e.rw/2),adv:-1})}],done);}
+
+/* ======================================================================
+   台灣篇：卡牌戰鬥（沿用比賽視窗）
+   ====================================================================== */
+function cBattle(e,isBoss,cb){
+  const mult=isBoss?bossMult():1;
+  const pmax=isBoss?Math.round(maxHp()*(1+(mult-1)*.8)):maxHp();
+  B={card:true,e,isBoss,cb,cd:{},shield:false,reflect:false,stun:0,weak:1,guard:false,lines:[`${e.e} ${e.n} 出現了！`],mult,pmax,php:isBoss?pmax:S.hp,over:false,lock:false,rage:false};
+  setScene(isBoss?'boss':'game');sfx(isBoss?'boss':'whistle');
+  $('#battle').classList.toggle('boss',isBoss);$('#battle').classList.add('show');renderCB();}
+function cCards(){const c=[{id:'atk',n:'揮拳',e:'👊',d:'體能傷害'},{id:'reason',n:'講道理',e:'🧠',d:'智力傷害'},{id:'breathe',n:'深呼吸',e:'😮‍💨',d:'回體力＋減傷'}];
+  if(!B.isBoss)c.push({id:'flee',n:'逃跑',e:'🏃',d:'不一定成功'});
+  S.skills.forEach(id=>{const k=SKILLS[id];if(k&&k.type==='b')c.push({id,n:k.n,e:k.e,d:k.d,cls:'sk',cd:B.cd[id]||0});});
+  ['energy','chicken','talisman','spray'].forEach(id=>{if(S.items[id]>0)c.push({id,n:ITEMS[id].n,e:ITEMS[id].e,d:ITEMS[id].d,cls:'it',cnt:S.items[id]});});
+  return c;}
+function renderCB(){const e=B.e;
+  $('#bScore').innerHTML=`<div class="phase">${B.isBoss?'😈 心魔決戰':'👾 煩惱怪來襲'}</div>`;$('#bBox').innerHTML='';
+  $('#bEnemy').innerHTML=`<div class="be" id="beE">${e.e}</div><div class="bn">${e.n}${B.isBoss?' 👑':''}</div>${bar(e.hp,e.max,'#e63946')}<div class="bhp">${Math.max(0,Math.round(e.hp))} / ${e.max}</div>`;
+  $('#bPlayer').innerHTML=`<div class="be" id="beP" style="font-size:60px">${S.av}</div><div class="bn">${S.name}</div>${bar(B.php,B.pmax,'#2ecc71')}<div class="bhp">${Math.max(0,Math.round(B.php))} / ${B.pmax}</div>${B.isBoss?`<div class="mult">一生的能量 ×${B.mult.toFixed(2)}</div>`:''}`;
+  $('#bLog').innerHTML=B.lines.slice(-5).map(l=>`<div>${l}</div>`).join('');
+  $('#bArena').innerHTML=`<div class="acts">${cCards().map(c=>`<button class="bc ${c.cls||''}" data-id="${c.id}" ${c.cd>0||B.over||B.lock?'disabled':''}><span class="ce">${c.e}</span><b>${c.n}${c.cnt?` ×${c.cnt}`:''}</b><small>${c.cd>0?`冷卻中 ${c.cd}`:c.d}</small></button>`).join('')}</div>`;
+  $('#bArena').querySelectorAll('button').forEach(b=>b.onclick=()=>cAct(b.dataset.id));}
+function cShake(id){const el=$('#'+id);if(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');}}
+function cAct(id){if(B.over||B.lock)return;B.lock=true;const e=B.e;let res={};
+  if(id==='atk')res={dmg:8+S.str*.9,txt:'揮出一拳'};
+  else if(id==='reason')res={dmg:6+S.int*.9,txt:'開始講道理'};
+  else if(id==='breathe'){B.guard=true;res={heal:10+S.eq*.6,txt:'深呼吸，穩住情緒'};}
+  else if(id==='flee'){if(Math.random()<.4+(S.str+S.eq)/300){line('🏃 你成功逃走了！');renderCB();return cEnd('flee');}res={txt:'想逃跑，但被擋住了'};}
+  else if(SKILLS[id]){res=SKILLS[id].act();B.cd[id]=3;}
+  else if(ITEMS[id]){S.items[id]--;const it=ITEMS[id];
+    if(it.heal)res={heal:it.heal,txt:`喝下／吃下${it.n}`};
+    else if(id==='spray'){B.stun=2;res={txt:'噴出防狼噴霧'};}
+    else if(id==='talisman')res={dmg:80,fixed:true,txt:'祭出平安符'};}
+  const parts=[`${res.txt}`];
+  if(res.dmg){const d=Math.max(1,Math.round(res.fixed?res.dmg:res.dmg*rf(.85,1.15)*B.mult));e.hp-=d;parts.push(`造成 <b>${d}</b> 點傷害`);sfx('clang');}
+  if(res.heal){const h=Math.round(res.heal);B.php=Math.min(B.pmax,B.php+h);parts.push(`回復 ${h} 體力`);sfx('good');}
+  line('你'+parts.join('，'));renderCB();if(res.dmg)cShake('beE');
+  if(e.hp<=0)return setTimeout(()=>{line(`${e.n} 被打倒了！`);cEnd('win');},450);
+  setTimeout(()=>{cEnemy();for(const k in B.cd)if(B.cd[k]>0)B.cd[k]--;B.lock=false;renderCB();
+    if(e.hp<=0)setTimeout(()=>cEnd('win'),450);
+    else if(B.php<=0)setTimeout(()=>cEnd('lose'),450);},600);}
+function cEnemy(){const e=B.e;
+  if(B.isBoss&&!B.rage&&e.hp<e.max/2){B.rage=true;e.atk*=1.3;line('😈 心魔暴走了！攻擊力大幅提升！');}
+  if(B.stun>0){B.stun--;line(`${e.n} 愣住了，這回合無法行動`);B.reflect=false;B.guard=false;return;}
+  const def=2+S.str/6+S.eq/8;let d=Math.max(1,Math.round(e.atk*rf(.85,1.15)*B.weak-def));
+  if(B.reflect){const rd=Math.round(d*1.5);e.hp-=rd;line(`⚖️ 異議成立！${e.n} 的攻擊被反彈 <b>${rd}</b> 點`);cShake('beE');}
+  else if(B.shield){B.shield=false;line(`📑 依法行政，擋下了 ${e.n} 的攻擊`);}
+  else{if(B.guard)d=Math.round(d/2);B.php-=d;sfx('bad');line(`${e.n} ${pick(e.t)}，你受到 <b>${d}</b> 點傷害`);cShake('beP');
+    if(e.steal&&Math.random()<.35&&S.money>0){const m=Math.min(S.money,R(2000,8000));S.money-=m;line(`💸 被騙走了 ${fmt(m)}！`);}}
+  B.reflect=false;B.guard=false;}
+function cEnd(res){B.over=true;renderCB();if(res==='win')sfx('bigcheer');
+  setTimeout(()=>{$('#battle').classList.remove('show');setScene('board');if(!B.isBoss)S.hp=clamp(Math.round(B.php),0,maxHp());B.cb(res);},800);}
+function bossIntroTW(){sfx('boss');
+  const f=bossFactors();const m=bossMult();
+  openModal('😈 心魔降臨',`<div class="big">😈</div>${S.endAge} 歲的夜晚，一個熟悉又陌生的身影出現在你面前——<br>那是你心中累積了一輩子的<b>焦慮大魔王</b>。<br>「你這一生，真的值得嗎？」<br><br>集結一生的能量：<br>${f.map(x=>`${x[0]}　<b>+${x[1].toFixed(2)}</b>`).join('<br>')}<br>➡️ 總能量 <b style="color:#e76f51">×${m.toFixed(2)}</b>`,[
+    {label:'⚔️ 集結一生的能量，決戰！',main:true,fn:()=>{
+      const hp=Math.round(500+(S.endAge-40)*15+(S.life-1)*120);
+      const boss={n:'焦慮大魔王',e:'😈',hp,max:hp,atk:26+(S.endAge-40)*.4+(S.life-1)*4,t:['低語「你這輩子真的值得嗎？」','喚起你所有的遺憾','放大你的每一次失敗','拿你和別人比較','讓你半夜三點睜開眼']};
+      cBattle(boss,true,res=>ending(res==='win'));}}]);}
+function helpTW(){openModal('📖 玩法說明（台灣篇）',`
+<b>🎲 基本</b>：從 18 歲開始，每擲一次骰子＝人生過了 4 個月。走到哪一格就觸發那一格的事情。每回合會自動領薪水、扣生活費。<br>
+<b>🎓 學歷</b>：到「國立大學／研究所」修滿 4 學分就能升學。學歷是高薪工作與國考的門檻。<br>
+<b>📝 證照</b>：在「國考試場／證照考場」報考。落榜會累積經驗，下次更容易上；行天宮聖筊、補習班衝刺班、考古題都能加成。<br>
+<b>💼 職業</b>：在工作格找工作、上班升職。<b>做過的每一種職業都會留下永久技能</b>，戰鬥技能會變成卡牌。<br>
+<b>👾 煩惱怪</b>：走到怪物格會遇到人生的各種煩惱，用卡牌戰鬥。打輸只會被送進醫院，不會結束遊戲。<br>
+<b>💞 感情</b>：在咖啡廳、淡水、聯誼會認識對象（開局可以設定性別和喜歡的對象），約會讓愛情度到 100 就能求婚。不常約會的話愛情度會慢慢下降。<br>
+<b>🏠 房子</b>：可以全額或貸款買房，有房子生活費會降低、體力恢復更快。<br>
+<b>😈 心魔</b>：人生走到終點時，要集結一生的積蓄、證照、家庭、技能……挑戰心魔。打贏就是圓滿人生；打輸就<b>輪迴轉世</b>，技能世世傳承。<br>
+<b>🧭 個性</b>：你在事件中的每一個選擇，都會讓主角越來越像你。<br>
+<b>🏀 篇章</b>：回到標題畫面可以切換到「籃球篇」，兩個篇章的存檔和前世技能各自獨立。`,[{label:'了解！',main:true,fn:()=>{}}]);}
+
+/* ======================================================================
+   篇章設定
+   ====================================================================== */
+const MODES={
+ bb:{key:'hoopsLife_',TILES:TILES_BB,TCOLOR:TCOLOR_BB,BG:BG_BB,LENS:LENS_BB,SKILLS:SKILLS_BB,JOBS:JOBS_BB,LIC:LIC_BB,STATTXT:STATTXT_BB,ITEMS:ITEMS_BB,EVENTS:EVENTS_BB,
+  NAME:{int:'投籃',str:'體能',cha:'人氣',eq:'球商'},ICON:{int:'🎯',str:'💪',cha:'✨',eq:'🧠'},
+  T:{tab:'籃球篇',tabSub:'15 歲加入校隊，打到職籃、旅外',ball:'🏀',h1:'骰出<span>人生</span>・籃球篇',sub:'15 歲加入校隊，一路骰到職籃、旅外、國家隊',logo:'🏀 骰出<span>人生</span>・籃球篇',
+   nameH:'✍️ 球員名字',avH:'⛹️ 長相',bgH:'🧬 天賦',startBtn:'🏀 跳球！開始籃球人生',cont:'籃球人生',
+   born:()=>`🏀 ${S.name} 的第 ${S.life} 世籃球人生開始了！`,
+   persNew:'還在找自己球風的菜鳥',pers:{EAF:'熱血得分王',EAT:'大心臟殺手',ESF:'溫暖的隊長',EST:'穩健的控衛',IAF:'華麗創意派',IAT:'冷靜狙擊手',ISF:'默默護框者',IST:'理性戰術家'},
+   persWord:'球風',persL:[['內斂','外放'],['穩健','冒險'],['理性','熱血']],countdown:'最後一球倒數',careerH:'🏅 籃球資歷',logH:'📜 生涯紀錄',
+   dateHint:'單身中，去咖啡廳、淡水或慶功宴碰碰運氣吧',skillHint:'擔任過的每個角色都會留下一個技能',hosp:'運動醫學中心',
+   shortcut:'💨 快攻推進',shortcutQ:'要不要加快或放慢節奏？',lap:'中圈',
+   wk:{now:'現在',cur:'現在',free:'自由球員',exp:'晉升經驗',max:'（最高等級）',w1:'💪 認真投入',w2:'🌙 加練到深夜',change:'🔄 換跑道',quit:'🚪 離開球隊／辭職',
+    quitMsg:n=>`你卸下了${n}的身分，決定休息一陣子。`,m:['認真投入了一整季。','練到體育館的燈都關了……'],promote:'晉升了！',none:'先不要',
+    intro:'選一條路吧！擔任過的每個角色都會留下<b>永久技能</b>，連轉世都帶得走。'},
+   chanceW:'成功率',failW:'落選',cramN:'🔥私人特訓',examIntro:'教練們拿著板夾坐在場邊。',
+   pass:L=>`🎊 <b>${L.n}　入選！</b><br>${L.e} 新的大門打開了，快去「球隊辦公室／籃球營／經紀公司」看看新機會。`,
+   stock:'運動品牌股',lotto:'運動彩券',jackpot:'爆冷門大獎',bankIntro:'球員生涯很短，理財要趁早。',
+   bf:['🏅 選拔與認證','💼 生涯成就','💍 另一半在場邊','👶 孩子的加油聲','⚔️ 比賽經驗',.05]}},
+ tw:{key:'diceLife_',TILES:TILES_TW,TCOLOR:TCOLOR_TW,BG:BG_TW,LENS:LENS_TW,SKILLS:SKILLS_TW,JOBS:JOBS_TW,LIC:LIC_TW,STATTXT:STATTXT_TW,ITEMS:ITEMS_TW,EVENTS:EVENTS_TW,
+  NAME:{int:'智力',str:'體能',cha:'魅力',eq:'EQ'},ICON:{int:'🧠',str:'💪',cha:'✨',eq:'🧘'},
+  T:{tab:'台灣篇',tabSub:'18 歲出社會，讀書、國考、買房',ball:'🎲',h1:'骰出<span>人生</span>・台灣篇',sub:'從 18 歲擲骰子擲到退休，最後面對自己的心魔',logo:'🎲 骰出<span>人生</span>・台灣篇',
+   nameH:'✍️ 主角名字',avH:'🙂 長相',bgH:'🏡 出身',startBtn:'🎲 開始新的人生',cont:'人生',
+   born:()=>`👶 ${S.name} 的第 ${S.life} 世人生開始了！`,
+   persNew:'還在摸索自己的新鮮人',pers:{EAF:'熱血追夢家',EAT:'冒險實業家',ESF:'溫暖人氣王',EST:'穩健領導者',IAF:'浪漫藝術家',IAT:'冷靜開拓者',ISF:'溫柔守護者',IST:'理性思考家'},
+   persWord:'個性',persL:[['內向','外向'],['穩健','冒險'],['理性','感性']],countdown:'距離心魔降臨還有',careerH:'💼 工作與證照',logH:'📜 人生紀錄',
+   dateHint:'單身中，去咖啡廳、淡水或聯誼會碰碰運氣吧',skillHint:'擔任過的職業都會留下一個技能',hosp:'醫院',
+   shortcut:'🛵 抄捷徑',shortcutQ:'要不要抄個捷徑？',lap:'人生起跑線',
+   wk:{now:'職業',cur:'現職',free:'待業中',exp:'升職經驗',max:'（最高職等）',w1:'💪 認真上班',w2:'🌙 加班爆肝',change:'🔄 換工作',quit:'🚪 遞辭呈',
+    quitMsg:n=>`你辭去了${n}的工作，決定休息一陣子。`,m:['認真工作了一陣子。','加班加到看見日出……'],promote:'升職了！',none:'先不找',
+    intro:'選一份工作吧！擔任過的職業會留下<b>永久技能</b>，連轉世都帶得走。'},
+   chanceW:'錄取機率',failW:'落榜',cramN:'✏️衝刺班',examIntro:'監考老師在發考卷了。',
+   pass:L=>`🎊 <b>${L.n}　金榜題名！</b><br>${L.e}${L.n} 到手，相關工作的大門打開了。`,
+   stock:'股票',lotto:'大樂透',jackpot:'頭獎',bankIntro:'電子看板上的數字一片紅綠交錯。',
+   bf:['📜 證照','💼 職涯成就','💍 另一半的支持','👶 孩子的笑容','⚔️ 戰鬥經驗',.06]}},
+};
+function applyMode(m){if(!MODES[m])m='bb';MODE=m;const c=MODES[m];SK=c.key;T=c.T;NAME=c.NAME;ICON=c.ICON;TILES=c.TILES;TCOLOR=c.TCOLOR;BG=c.BG;LENS=c.LENS;
+  SKILLS=c.SKILLS;JOBS=c.JOBS;JOBS_BY=Object.fromEntries(JOBS.map(j=>[j.id,j]));LIC=c.LIC;STATTXT=c.STATTXT;ITEMS=c.ITEMS;EVENTS=c.EVENTS;
+  document.body.classList.toggle('tw',m==='tw');try{localStorage.setItem('hoopsLife_mode',m);}catch(e){}}
+try{const m=localStorage.getItem('hoopsLife_mode');if(MODES[m]){MODE=m;applyMode(m);pickBg=BG[0].id;pickLen=LENS[1].a;}}catch(e){}
+applyMode(MODE);
 
 initTitle();audioBtns();
 </script>
