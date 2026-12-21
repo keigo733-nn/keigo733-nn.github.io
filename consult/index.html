@@ -102,6 +102,18 @@ details p{margin:0 0 14px;color:var(--ink)}
 footer{text-align:center;color:var(--sub);font-size:.88rem;padding:30px 0 40px;border-top:1px solid var(--line)}
 footer a{color:var(--blue)}
 .note{font-size:.85rem;color:var(--sub);background:var(--card);border:1px dashed var(--seal);border-radius:10px;padding:10px 14px;margin:10px 0 0}
+/* 學員訪談 */
+.says{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.say{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 16px;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.say:hover{border-color:var(--blue)}
+.say img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:4px}
+.say .tag{font-size:.8rem;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 10px;border-radius:99px}
+.say b{font:800 1.05rem/1.55 var(--serif);color:#fff;letter-spacing:.03em}
+.say .go{margin-top:auto;font-size:.88rem;font-weight:700;color:var(--blue)}
+.saysend{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-top:18px}
+.saysend p{margin:0;font-size:.92rem;color:var(--sub);max-width:44em}
+@media(max-width:960px){.says{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.says{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.sheet{transform:none}nav .lk{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -112,6 +124,7 @@ footer a{color:var(--blue)}
     <a class="b" href="#top"><span class="seal">Y</span>Yellow🚶思考路徑</a>
     <span class="sp"></span>
     <a class="lk" href="#plans">方案</a>
+    <a class="lk" href="#says">學員訪談</a>
     <a class="lk" href="#how">流程</a>
     <a class="lk" href="#prep">會前準備</a>
     <a class="lk" href="#about">關於我</a>
@@ -127,7 +140,7 @@ footer a{color:var(--blue)}
         <a class="btn p" href="https://forms.gle/YinbUAiy5Qn87dka8" target="_blank" rel="noopener">填預約表</a>
         <a class="btn" href="#plans">看三種方案</a>
       </div>
-      <p class="limit">為了顧好每位學員的品質，<b>每月限額 5 名</b>，依確認順序保留名額。</p>
+      <p class="limit">為了顧好每位學員的品質，<b>每月限額 5 名</b>，依匯款順序保留名額。</p>
     </div>
     <div class="sheet" aria-label="價目一覽">
       <span class="stamp">每月限額 5 名</span>
@@ -182,7 +195,44 @@ footer a{color:var(--blue)}
     </div>
     <div class="safe">
       <span class="seal">安</span>
-      <p><b>安心體驗：</b>第一次約「單次方案（NT$2,500）」的話，諮詢結束後 24 小時內決定升級成「5 次深度方案」，當次的 NT$2,500 全額折抵，只要補差額 NT$7,500，就有完整 5 次。</p>
+      <p><b>安心體驗：</b>第一次約「單次方案（NT$2,500）」的話，諮詢結束後 24 小時內決定升級成「5 次深度追蹤與除錯」，當次的 NT$2,500 全額折抵，只要補差額 NT$7,500。已經談完的這次算第 1 次，後面還有 4 次。</p>
+    </div>
+  </div>
+</section>
+
+<section id="says">
+  <div class="w">
+    <h2>學員訪談</h2>
+    <p class="intro">合作過的學員，坐下來聊整段備考過程。點進去，會從聊到我們怎麼合作的那一段開始。</p>
+    <div class="says">
+      <a class="say" href="https://www.youtube.com/watch?v=RK8UOhn3HGM&amp;t=1240s" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/RK8UOhn3HGM/mqdefault.jpg" alt="" loading="lazy">
+        <span class="tag">郵局內勤</span>
+        <b>備考的孤獨，和面對質疑的心態轉折</b>
+        <span class="go">▶ 從 20:40 開始聽</span>
+      </a>
+      <a class="say" href="https://www.youtube.com/watch?v=k0JhNdZq2ZA&amp;t=727s" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/k0JhNdZq2ZA/mqdefault.jpg" alt="" loading="lazy">
+        <span class="tag">公職護理師</span>
+        <b>輪班怎麼備考，申論怎麼準備</b>
+        <span class="go">▶ 從 12:07 開始聽</span>
+      </a>
+      <a class="say" href="https://www.youtube.com/watch?v=nDMXIsulCWQ&amp;t=903s" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/nDMXIsulCWQ/mqdefault.jpg" alt="" loading="lazy">
+        <span class="tag">一般行政普考</span>
+        <b>從落榜到上岸的底層思維</b>
+        <span class="go">▶ 從 15:03 開始聽</span>
+      </a>
+      <a class="say" href="https://www.youtube.com/watch?v=2TYJZcYHNkw&amp;t=1536s" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/2TYJZcYHNkw/mqdefault.jpg" alt="" loading="lazy">
+        <span class="tag">海巡行政三等</span>
+        <b>差一分落榜，怎麼把焦慮化為行動</b>
+        <span class="go">▶ 從 25:36 開始聽</span>
+      </a>
+    </div>
+    <div class="saysend">
+      <p>每個人的狀況不同，諮詢不保證上榜，我能做的是幫你找出卡點。</p>
+      <a class="btn" href="https://www.youtube.com/playlist?list=PL8_pWqjVCdNifFai9s_R1d_bV9wLW3duh" target="_blank" rel="noopener">看全部訪談</a>
     </div>
   </div>
 </section>
@@ -193,8 +243,8 @@ footer a{color:var(--blue)}
     <p class="intro">從填表到諮詢，就這四步。</p>
     <ol class="steps">
       <li><b>填預約表</b><span>留下稱呼、LINE ID、Email、目標類科與年度、備考階段，和最想解決的 1 個問題。</span></li>
-      <li><b>加 LINE 確認</b><span>我會用 LINE 聯絡你，確認方案。請先打開「允許利用 ID 加入好友」。</span></li>
-      <li><b>匯款並提供時段</b><span>付款方式：匯款。匯款後，請提供三個你方便的時段。</span></li>
+      <li><b>LINE 確認方案</b><span>我會用你留的 LINE ID 加你好友，確認方案和這個月的名額。請先打開「允許利用 ID 加入好友」。</span></li>
+      <li><b>匯款並提供時段</b><span>確認後再匯款，匯款完成就保留名額。接著請提供三個你方便的時段。</span></li>
       <li><b>線上諮詢 60 分鐘</b><span>用線上視訊進行。</span></li>
     </ol>
   </div>
@@ -208,7 +258,7 @@ footer a{color:var(--blue)}
       <div class="box">
         <h3>預約表會請你寫的</h3>
         <ul>
-          <li>目標考試類科與年度，例如「115 地特三等一般行政」</li>
+          <li>目標考試類科與年度，例如「116 地特三等一般行政」</li>
           <li>目前的備考階段：剛起步、全力複習或兼職備考、重考找瓶頸、考前最後衝刺</li>
           <li>最希望這次解決的「1 個核心問題」</li>
         </ul>
@@ -231,8 +281,11 @@ footer a{color:var(--blue)}
   <div class="w">
     <h2>關於我</h2>
     <div class="box">
-      <p style="margin:0">我是 Yellow，經營國考頻道第 7 年。訂閱只有 2 萬多，但一對一諮詢已經帶過上百位學員，幫助各種不同領域的考生考上公職。</p>
-      <p style="margin:12px 0 0">我的教法以輸出為導向：先看你寫出來的申論、筆記和計畫，再找出你卡在哪裡。不懂程式的我，也用 AI 協作做出完全免費、幫助考生讀書的「白紙系列」。</p>
+      <p style="margin:0">我是 Yellow，經營國考頻道第 7 年，一對一帶過上百位學員，準備的考試從公職到郵局都有。</p>
+      <p style="margin:12px 0 0">我自己也考過國考，考了幾次，沒有考上。沒上就去找工作，不甘心又辭職重考，這個循環我走過。</p>
+      <p style="margin:12px 0 0">不過，我更有興趣的是幫助別人考取，<a href="#says">我也做到了</a>。</p>
+      <p style="margin:12px 0 0">我會先看你寫出來的申論、筆記和計畫，找出你卡在哪裡，再跟你一起調整。難考的，我也會直接跟你說難考。</p>
+      <p style="margin:12px 0 0">平常讀書用得到的工具，我做成了免費的<a href="../">「白紙系列」</a>，不用諮詢也能用。</p>
     </div>
   </div>
 </section>
@@ -244,11 +297,12 @@ footer a{color:var(--blue)}
     <details><summary>還不確定要選哪個方案，可以先聊嗎？</summary><p>可以。預約表的方案選「尚未確定，希望加 LINE 確認後再決定」，我加你 LINE 之後再一起決定。</p></details>
     <details><summary>還不確定要不要考、該考哪一種？</summary><p>可以先用免費的<a href="../salary/">公務人員薪資試算</a>，照你自己的年齡、月薪、準備時間算一次，看看各種考試跟你現在的工作差多少。不用登入，算完也不會要你留資料。</p></details>
     <details><summary>多次方案有使用期限嗎？</summary><p>3 次方案要在 3 個月內用完，5 次方案要在 5 個月內用完。如果因為個人因素逾期沒有約完，恕不退費。</p></details>
-    <details><summary>名額有限制嗎？</summary><p>每月限額 5 名，依確認順序保留名額。</p></details>
-    <details><summary>單次之後還能改成 5 次嗎？</summary><p>可以。單次諮詢結束後 24 小時內決定升級，當次的 NT$2,500 全額折抵，補差額 NT$7,500 即可。</p></details>
+    <details><summary>如果是你臨時不能上線呢？</summary><p>我會盡快用 LINE 通知你，重新約時間，不算你改期，使用期限也會順延。</p></details>
+    <details><summary>名額有限制嗎？</summary><p>每月限額 5 名，匯款後才算保留名額。匯款前我會先在 LINE 跟你確認這個月還有沒有名額。</p></details>
+    <details><summary>單次之後還能改成 5 次嗎？</summary><p>可以。單次諮詢結束後 24 小時內決定升級，當次的 NT$2,500 全額折抵，補差額 NT$7,500 即可。談完的那次算第 1 次，所以後面還有 4 次。</p></details>
     <details><summary>用什麼方式上線？</summary><p>用線上視訊進行。</p></details>
-    <details><summary>怎麼付款？</summary><p>用匯款付款。匯款後，請提供三個你方便的時段。</p></details>
-    <details><summary>約好的時間可以改嗎？</summary><p>諮詢前 24 小時用 LINE 告知，可以改期一次。</p></details>
+    <details><summary>怎麼付款？</summary><p>用匯款付款。先在 LINE 確認方案和名額，再匯款，然後提供三個你方便的時段。如果三個時段我都沒辦法，我會跟你另外約。</p></details>
+    <details><summary>約好的時間可以改嗎？</summary><p>可以。諮詢前 24 小時用 LINE 告知，每次諮詢都可以改期一次。不到 24 小時才取消或沒有上線，就算用掉一次；臨時生病或有急事，先跟我說，我們再商量。</p></details>
     <details><summary>Email 會拿來寄電子報嗎？</summary><p>不會。Email 只是 LINE 聯絡不到時的備援。</p></details>
   </div>
 </section>
