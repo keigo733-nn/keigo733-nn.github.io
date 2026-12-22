@@ -130,13 +130,26 @@ body.cshot #cshotBar{display:flex;gap:8px;position:fixed;right:12px;bottom:12px;
 #cImgBox[hidden]{display:none}
 #cImgBox .ib{background:var(--card);border-radius:12px;padding:12px;max-width:min(96vw,900px);max-height:92vh;overflow:auto;text-align:center}
 #cImgBox img{max-width:100%;display:block;margin:8px auto}
+/* 頁首：跟其他薪資頁一致 */
+  .wrap{padding-top:0}
+  header.top{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;margin:0 -14px 14px;padding:18px 18px 16px;border-radius:0 0 18px 18px}
+  @media (min-width:789px){ header.top{margin:12px 0 14px;border-radius:18px} }
+  header.top .kick{font-size:.72rem;letter-spacing:.08em;color:var(--hi);font-weight:700}
+  header.top h1{color:#fff;font-size:1.5rem;margin:4px 0 4px}
+  header.top .sub{color:rgba(255,255,255,.82);margin:0}
+  header.top .sub b{color:#fff}
+  header.top .kick{color:var(--kick,var(--hi))}
+  header.top{position:relative}
+  header.top .kick{padding-right:84px}
+  header.top .sk-btn{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:.8rem;line-height:1.5;cursor:pointer}
+  header.top .sk-btn:hover,header.top .sk-btn[aria-expanded="true"]{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.6)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="cat-top"><button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色">🎨<span>配色</span></button></div>
+<header class="top"><button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色">🎨<span>配色</span></button><div class="kick">YELLOW 思考路徑・薪資試算</div>
 <h1>國考類科選擇器</h1>
-<p class="sub">比較 115 年高考三級、普考、初考各類科的需用名額、錄取人數、考科和起薪。按「＋比較」最多選 3 個類科並排看。</p>
+<p class="sub">比較 115 年高考三級、普考、初考各類科的需用名額、錄取人數、考科和起薪。按「＋比較」最多選 3 個類科並排看。</p></header>
 
 <div class="card" id="cwiz"></div>
 
@@ -372,6 +385,6 @@ render();
   mark();
 })();
 </script>
-<script src="./extra.js?v=20261220b" defer></script>
+<script src="./extra.js?v=20261222" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* 薪資試算共用：長說明自動收合＋問題與回報（首頁、教師、軍人、護理社工、類科選擇器都載入這個檔） */
 (function(){
-  var VERSION='2026-12-20';
+  var VERSION='2026-12-22';
   /* 回報跟白紙六法一樣用 Web3Forms 送出，自動寄到館長信箱（網頁裡只有存取金鑰，沒有信箱） */
   var WEB3FORMS_KEY='8fd246af-b4a8-4458-82d5-edce492075ec';
   var RPT_MAX=5;  /* 每台裝置每天最多送幾則 */
@@ -15,6 +15,18 @@
   +'.fzb{display:inline-block;background:none;border:0;padding:2px 0 6px;margin:0;font:inherit;font-size:.78rem;color:var(--accent,#e5b800);cursor:pointer;text-decoration:underline;text-underline-offset:3px}'
   +'@media print{.fz{max-height:none!important;-webkit-mask-image:none;mask-image:none}.fzb,#qtReport{display:none!important}}'
   +'#qtReport{max-width:1040px;margin:28px auto 0;padding:0 18px;box-sizing:border-box}'
+  +'#qtLog{max-width:1040px;margin:12px auto 0;padding:0 18px;box-sizing:border-box}'
+  +'#qtLog details{border:1px solid var(--line,rgba(127,127,127,.35));border-radius:14px;background:var(--card,transparent)}'
+  +'#qtLog summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;color:inherit;font-size:1rem}#qtLog summary::-webkit-details-marker{display:none}'
+  +'#qtLog summary small{font-weight:400;color:var(--muted,#999);margin-left:6px}'
+  +'#qtLog .lb{padding:2px 16px 14px}#qtLog ol,#qtLog ul{list-style:none;margin:0;padding:0}'
+  +'#qtLog ol>li{display:grid;grid-template-columns:92px 1fr;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line,rgba(127,127,127,.35))}'
+  +'#qtLog time{font-weight:700;font-variant-numeric:tabular-nums}'
+  +'#qtLog ul>li{display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:.9rem;line-height:1.7;margin-bottom:8px}#qtLog ul>li:last-child{margin-bottom:0}'
+  +'#qtLog .ltag{all:unset;justify-self:start;align-self:start;margin-top:3px;font-size:.7rem;font-weight:700;line-height:1.7;padding:0 7px;border-radius:999px;border:1px solid var(--line,#888);color:var(--muted,#999);white-space:nowrap}'
+  +'#qtLog .ltag.n{background:var(--accent-soft);border-color:transparent;color:var(--accent)}#qtLog .ltag.d{border-color:var(--accent);color:var(--accent)}'
+  +'header.top .loglink{color:inherit;white-space:nowrap;text-underline-offset:3px}'
+  +'@media (max-width:640px){#qtLog ol>li{grid-template-columns:1fr}}@media print{#qtLog{display:none!important}}'
   +'#qtReport details{border:1px solid var(--line,rgba(127,127,127,.35));border-radius:14px;background:var(--card,transparent);padding:0}'
   +'#qtReport summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none}'
   +'#qtReport summary::-webkit-details-marker{display:none}'
@@ -22,14 +34,14 @@
   +'#qtReport .rb{padding:0 16px 16px}'
   +'#qtReport .rt{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}'
   +'#qtReport .rt button,#qtReport .rbtn{font:inherit;font-size:.9rem;padding:7px 12px;border-radius:999px;border:1px solid var(--line,rgba(127,127,127,.5));background:transparent;color:inherit;cursor:pointer}'
-  +'#qtReport .rt button.on{background:var(--accent,#e5b800);border-color:var(--accent,#e5b800);color:#111;font-weight:700}'
+  +'#qtReport .rt button.on{background:var(--accent,#e5b800);border-color:var(--accent,#e5b800);color:var(--on-accent,#111);font-weight:700}'
   +'#qtReport label{display:block;margin:0 0 10px;font-size:.9rem}'
   +'#qtReport textarea,#qtReport select,#qtReport input[type=text]{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid var(--line,rgba(127,127,127,.5));background:transparent;color:inherit}'
   +'#qtReport select option{color:#111}'
   +'#qtReport .ck{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;color:var(--muted,#999)}'
   +'#qtReport .ck input{margin-top:3px}'
   +'#qtReport .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}'
-  +'#qtReport .rbtn.pri{background:var(--accent,#e5b800);border-color:var(--accent,#e5b800);color:#111;font-weight:700}'
+  +'#qtReport .rbtn.pri{background:var(--accent,#e5b800);border-color:var(--accent,#e5b800);color:var(--on-accent,#111);font-weight:700}'
   +'#qtReport .hint{font-size:.78rem;color:var(--muted,#999);margin:8px 0 0;line-height:1.6}'
   +'#qtReport .msg{font-size:.85rem;color:var(--accent,#e5b800)}';
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
@@ -37,7 +49,7 @@
   /* ---------- 長說明收合：超過 3 行就只露 2 行，按「展開說明」看全部 ---------- */
   var SEL='.note,.qf,.qnote,.warnbox,ul.note,p.plain';
   function skip(e){
-    if(e.closest('#qtReport,[data-nofold],summary')) return true;
+    if(e.closest('#qtReport,#qtLog,[data-nofold],summary')) return true;
     var d=e.closest('details'); if(d && !d.classList.contains('acc')) return true;
     return false;
   }
@@ -97,6 +109,41 @@
    +'</div></details>';
   var anchor=document.getElementById('bzSalaryNav')||document.querySelector('footer');
   if(anchor) anchor.parentNode.insertBefore(box,anchor); else document.body.appendChild(box);
+
+  /* ---------- 更新紀錄（新的放最上面；類型：新＝新功能、數＝數字資料、修＝修正） ---------- */
+  var LOG=[
+    ['115.12.22',[
+      ['新','加上更新紀錄；表格和開頭問題重新排版，每月實領放大，手機上比較好讀。'],
+      ['修','116 年加薪 4% 還沒三讀前，元旦後仍預設顯示現在實際領的薪水；三讀後各頁再一起換成 116 年。最低工資 30,900 元和勞保新費率從元旦起直接套用。']]],
+    ['115.12.21',[
+      ['數','補上法警、監所管理員、四等書記官的專業加給。官方沒有公開金額，這是用現職人員分享的薪資表換算的估計。法警危險津貼改為 3,480 元。']]],
+    ['115.12.20',[
+      ['新','跨職業一起比：公務員、老師、軍人、護理師、社工師放在同一張表。'],
+      ['新','每頁最下面可以直接回報問題，不用登入。'],
+      ['修','長說明先收起來，點了才展開；修好手機點開明細時文字被擠成一欄的問題。']]],
+    ['115.12.19',[
+      ['新','「一張表比完」：先回答幾題，就照你的年齡、月薪、準備時間算出結論，也可以下載成圖片。教師、軍人、護理社工頁都有。'],
+      ['新','退休金和一輩子的差距都換算成今天的錢，並算進所得稅。'],
+      ['修','拿掉錄取率；「幾歲考上划算」改成「準備幾年還划算」，因為每個人的條件不同，沒有通用的年齡分界。'],
+      ['數','教師加上導師費和代理教師；護理師加上夜班費；軍人改成照官階和年資退伍，不再用 60、65 歲。']]],
+    ['115.12.17',[
+      ['新','國考類科選擇器上線，可以比較各類科的名額、考科和起薪。'],
+      ['新','可以並排比 5 種工作、選 115～117 年、換配色，並加上受訓期間的薪資。'],
+      ['修','拿掉地方特考五等（113 年起停辦，併入初考）。']]],
+    ['115.12.16',[
+      ['新','公務人員、教師、志願役軍人、護理師與社工師四個試算頁上線。'],
+      ['數','加入海巡特考和司法特考的法警、監所管理員、觀護人等類科。']]]
+  ];
+  var LK={'新':'新功能','數':'資料','修':'修正'};
+  var lg=document.createElement('section'); lg.id='qtLog';
+  lg.innerHTML='<details><summary>🕘 更新紀錄<small>最近一次：'+LOG[0][0]+'</small></summary><div class="lb"><ol>'
+    +LOG.map(function(d){ return '<li><time>'+d[0]+'</time><ul>'+d[1].map(function(e){ return '<li><span class="ltag'+(e[0]==='新'?' n':e[0]==='數'?' d':'')+'">'+LK[e[0]]+'</span><span>'+e[1]+'</span></li>'; }).join('')+'</ul></li>'; }).join('')
+    +'</ol></div></details>';
+  box.parentNode.insertBefore(lg,box.nextSibling);
+  function openLog(ev){ if(ev) ev.preventDefault(); lg.querySelector('details').open=true; lg.scrollIntoView({behavior:'smooth',block:'start'}); }
+  var hs=document.querySelector('header.top .sub');
+  if(hs){ var la=document.createElement('a'); la.href='#qtLog'; la.className='loglink'; la.textContent='更新紀錄'; la.addEventListener('click',openLog); hs.appendChild(document.createTextNode(' ')); hs.appendChild(la); }
+  if(location.hash==='#qtLog') setTimeout(openLog,600);
 
   var type='數字不對';
   [].forEach.call(box.querySelectorAll('.rt button'),function(b){

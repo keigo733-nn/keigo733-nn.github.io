@@ -374,7 +374,7 @@
   #qt .qctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;margin-bottom:10px}
   #qt .qseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
   #qt .qseg button{border:0;background:none;color:var(--muted);font:inherit;font-size:.88rem;padding:7px 13px;min-height:38px;cursor:pointer}
-  #qt .qseg button.on{background:var(--accent);color:#fff}
+  #qt .qseg button.on{background:var(--accent);color:var(--on-accent);font-weight:700}
   #qt .qin{display:flex;flex-direction:column;font-size:.8rem;color:var(--muted);gap:2px}
   #qt .qin input{width:8.5em;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
   #qt .qin input.s{width:5em}
@@ -418,7 +418,7 @@
   #qt .qf{color:var(--muted);font-size:.74rem;margin:0 0 3px}
   #qt .qact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   #qt .qact button{font:inherit;font-size:.86rem;padding:8px 12px;border-radius:8px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer;min-height:40px}
-  #qt .qact button.pri{background:var(--accent);color:#fff}
+  #qt .qact button.pri{background:var(--accent);color:var(--on-accent);font-weight:700}
   #qt .qact button:disabled{opacity:.45;cursor:default}
   #qt .qnote{font-size:.78rem;color:var(--muted);margin:8px 0 0}
   #qt .qmore{background:none;border:0;color:var(--accent);font:inherit;font-size:.86rem;padding:8px 0;cursor:pointer}
@@ -547,6 +547,57 @@
   body.qshot #qtShotFoot div{font-size:.78rem;color:var(--muted);margin-top:4px}
   body.qshot #qt .qnote{font-size:.72rem}
   #qtShot{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);margin-right:8px}
+  /* ===== 畫面精緻化（115.12.22） ===== */
+  #qt h2{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  #qt h2 span{display:inline-block}
+  #qt .qtc{white-space:nowrap}
+  #qt .qlead{margin-bottom:14px;line-height:1.7}
+  #qt .qtag{padding:1px 7px;margin-left:6px;white-space:nowrap}
+  #qt .qchev{padding:1px 7px;margin-left:4px;border-radius:999px;font-size:.7rem}
+  #qt tr.qr:hover .qchev, #qt tr.qr.open .qchev{background:var(--accent-soft);color:var(--accent)}
+  #qt .qn small{margin-top:2px;line-height:1.45}
+  #qt tr.qr td:nth-child(4) b{font-size:1.12em;font-weight:800;color:var(--accent)}
+  #qt td.y10{color:var(--text);font-weight:600;white-space:nowrap}
+  #qt tr.qr.open td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+  #qt td input[type=checkbox]{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:1.5px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer;display:inline-grid;place-content:center;vertical-align:middle}
+  #qt td input[type=checkbox]:hover{border-color:var(--accent)}
+  #qt td input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+  #qt td input[type=checkbox]:checked::after{content:'';width:5px;height:10px;border:solid var(--on-accent);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+  #qt tr.qg td{color:var(--accent);padding:10px 12px 8px;border-bottom:1px solid var(--line)}
+  #qt .tw{border-radius:14px}
+  #qt select{border-radius:10px}
+  #qt button:focus-visible,#qt select:focus-visible,#qt input:focus-visible,#qt summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  #qtWiz{border-width:1px;border-radius:16px;padding:18px}
+  #qtWiz h3{font-size:1.2rem;font-weight:800}
+  #qtWiz .wbar i{border-radius:4px;transition:width .25s}
+  #qtWiz .wopts{gap:10px}
+  #qtWiz .wopts button{border-radius:12px;font-weight:600;padding:12px 14px}
+  #qtWiz .wopts button small{font-weight:400;margin-top:2px;line-height:1.45}
+  #qtWiz .wopts button:hover,#qtWiz .wopts button.on{background:var(--accent-soft)}
+  #qtSum{border-radius:16px;padding:14px 16px;border-left:4px solid var(--accent)}
+  #qt .qgrp{border-radius:14px;padding:12px 14px}
+  @media (min-width:641px){
+    #qt .tw{overflow:clip}
+    #qt thead th{position:sticky;top:0;z-index:2;box-shadow:0 1px 0 var(--line)}
+    #qt th,#qt td{padding:11px 7px}
+  }
+  @media (min-width:900px){ #qtWiz .wopts{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media (max-width:640px){
+    #qt h2{font-size:1.28rem}
+    #qtWiz{padding:14px}
+    #qtWiz .wopts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    #qtWiz .wopts button:last-child:nth-child(odd){grid-column:1 / -1}
+    #qt tr.qr{gap:8px 14px;padding:14px 12px 14px 42px}
+    #qt tr.qr td:first-child{left:11px;top:14px}
+    #qt tr.qr.open td:first-child{box-shadow:none}
+    #qt tr.qr td:nth-child(4){order:1} #qt tr.qr td:nth-child(3){order:2;display:block}
+    #qt tr.qr td.y10{order:3} #qt tr.qr td.rt{order:4} #qt tr.qr td.pp{order:5}
+    #qt tr.qr td:nth-child(4) b{font-size:1.4rem;line-height:1.25}
+    #qt tr.qr td:nth-child(3){font-size:1rem}
+    #qt tr.qr td.pp{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;border-top:1px dashed var(--line);padding-top:8px}
+    #qt tr.qr td.pp[data-l]:not([data-l=""])::before{flex:0 0 100%}
+    #qt tr.qr td.pp small.ev{margin:0 0 0 auto}
+  }
 </style>
 <div class="card" id="qt">
   <h2>一張表比完：考上公職，到底領多少？</h2>
@@ -3230,7 +3281,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(fold,30); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="./extra.js?v=20261220b" defer></script>
+<script src="./extra.js?v=20261222" defer></script>
 <script id="qtjs">
 /* ===== 一張表比完：沿用上面的 calc、calcLabor、civilCareer、laborCareer，不另寫算法 ===== */
 (function(){
@@ -3624,7 +3675,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
           prep+='<small class="ev">'+r.plan.N+' 年考上：'+(r.plan.diff>=0?'<b class="yrs-ok">多 '+wan(r.plan.diff)+'</b>':'<b class="yrs-no">少 '+wan(-r.plan.diff)+'</b>')+'</small>'; } }
       h+='<tr class="qr'+(open?' open':'')+(r.kind==='me'?' me':'')+'" data-k="'+r.key+'">'
         +'<td>'+(canCmp(r)?'<input type="checkbox" data-ck="'+r.key+'"'+(ck?' checked':'')+' aria-label="勾選比較 '+r.name+'">':'')+'</td>'
-        +'<td class="tl"><span class="qn">'+r.name+'<span class="qtag '+t[1]+'">'+t[0]+'</span><small>'+r.sub+'</small></span>'+(TT&&TT.key===r.key&&!r.none?'<span class="qtap">點我看領多少、扣了什麼 ▾</span>':'')+(r.none?'':'<span class="qchev">'+(open?'收起 ▴':'明細 ▾')+'</span>')+'</td>'
+        +'<td class="tl"><span class="qn">'+r.name+'<span class="qtc"><span class="qtag '+t[1]+'">'+t[0]+'</span>'+(r.none||(TT&&TT.key===r.key)?'':'<span class="qchev">'+(open?'收起 ▴':'明細 ▾')+'</span>')+'</span><small>'+r.sub+'</small></span>'+(TT&&TT.key===r.key&&!r.none?'<span class="qtap">點我看領多少、扣了什麼 ▾</span>':'')+'</td>'
         +(r.none?'<td colspan="6" class="na" data-l="">查無公開資料</td>'
           : r.missing?'<td class="na mo" data-l="月薪（扣前）">未公開</td><td class="na" data-l="每月實領">點開填</td><td class="hsm na">—</td><td class="na" data-l="第 10 年年收">—</td><td class="na" data-l="退休金（估）">—</td><td data-l="現在開始準備，幾年內考上還划算">'+prep+'</td>'
           : '<td class="mo" data-l="月薪（扣前）">'+fmtN(r.month)+'</td><td data-l="每月實領"><b>'+fmtN(r.net)+'</b></td><td class="hsm" data-l="第 1 年年收">'+fmtN(r.y1)+'</td>'
@@ -4106,6 +4157,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
       var send=function(){ try{ parent.postMessage({qtH:Math.ceil($('qt').getBoundingClientRect().height)+4}, location.origin); }catch(e){} };
       if(window.ResizeObserver) new ResizeObserver(send).observe($('qt')); setInterval(send,1500); send(); }
   })();
+  (function(){ var h=document.querySelector('#qt h2'); if(!h||h.children.length) return; var a=h.textContent.trim().split('：'); if(a.length===2) h.innerHTML='<span>'+a[0]+'：</span><span>'+a[1]+'</span>'; })();  /* 標題在手機上從冒號後換行 */
   render(); LAZY=0; setTimeout(render, 30);
 })();
 </script>
