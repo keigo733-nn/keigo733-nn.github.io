@@ -307,7 +307,11 @@
     addEventListener('load', function(){ setTimeout(sendQt, 300); });
     addEventListener('message',function(e){ if(e.origin!==location.origin || !e.data) return;
       if(e.data.qtH){ f.style.height=e.data.qtH+'px'; var w=document.getElementById('qtWait'); if(w) w.remove(); }
-      if(e.data.qtReady){ sendQt(); }
+      if(e.data.qtReady){ sendQt();
+        /* 調薪三讀後（首頁 YEAR_AUTO 的 confirmed 改成 true），這一頁的預設年度跟著換 */
+        var yb=e.data.qtYear&&document.querySelector('#yearChips [data-year="'+e.data.qtYear+'"]');
+        if(yb){ var tg=yb.querySelector('.tag'); if(tg){ tg.className='tag ok'; tg.textContent='已公告'; }
+          if(!((window.BZSAVE&&BZSAVE.loaded)||/[#&]s=/.test(location.hash))) yb.click(); } }
       if(e.data.qtTop){ var y=f.getBoundingClientRect().top+window.scrollY-8; window.scrollTo({top:y, behavior:'smooth'}); } });
   })();
   </script>

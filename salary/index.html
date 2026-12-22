@@ -3261,18 +3261,20 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   /* 自動換年度：日期到了，預設就改看新年度。每年的定期檢查會更新這裡（confirmed＝調薪已三讀、數字已核對）。 */
   var YEAR_AUTO={on:[2027,0,1], key:'116', label:'116', confirmed:false};
   var t0=new Date(), ya=YEAR_AUTO, yOn=new Date(ya.on[0],ya.on[1],ya.on[2]);
-  if(t0>=yOn){
-    Q.year=ya.key;
-    var tag=ya.confirmed?'':'（4% 估算，待確認）';
+  /* 日期到了但調薪還沒三讀（confirmed:false）：預設仍是實際領的舊薪水，民間的最低工資、勞健保改用新年度。
+     三讀後把 confirmed 改成 true，首頁、嵌入的表格和教師、軍人、護理社工三頁會一起換（子頁由嵌入的表格用 qtYear 通知）。 */
+  var YR_ON=t0>=yOn, YR_WAIT=YR_ON&&!ya.confirmed, YR_NEW=YR_ON&&ya.confirmed;
+  if(YR_ON){
     var bs=document.querySelectorAll('#qtYear button');
-    bs[0].textContent='115 年（去年）'; bs[1].textContent=ya.label+' 年（今年）'+tag;
-    bs[0].classList.remove('on'); bs[1].classList.add('on');
-    var chip=document.querySelector('#yearChips [data-year="'+ya.key+'"]');
-    if(chip){
-      chip.innerHTML=ya.label+' 年（今年）<span class="tag '+(ya.confirmed?'ok">已公告':'est">估算')+'</span>';
-      var nowChip=document.querySelector('#yearChips [data-year="now"]'); if(nowChip) nowChip.innerHTML='115 年（115.7.1 起）<span class="tag ok">已公告</span>';
+    bs[0].textContent=YR_WAIT?'現在實領（還沒加 4%）':'115 年（去年）';
+    bs[1].textContent=ya.label+' 年'+(YR_WAIT?'加 4%（等三讀）':'（今年）');
+    var chip=document.querySelector('#yearChips [data-year="'+ya.key+'"]'), nowChip=document.querySelector('#yearChips [data-year="now"]');
+    if(chip&&YR_NEW) chip.innerHTML=ya.label+' 年（今年）<span class="tag ok">已公告</span>';
+    if(YR_NEW){
+      Q.year=ya.key; bs[0].classList.remove('on'); bs[1].classList.add('on');
+      if(nowChip) nowChip.innerHTML='115 年（115.7.1 起）<span class="tag ok">已公告</span>';
       var saved=(window.BZSAVE&&BZSAVE.loaded)||/[#&]s=/.test(location.hash);
-      if(!saved) chip.click();
+      if(chip&&!saved) chip.click();
     }
   }
   var MAIN=['初','普','高','h:薦7','jud','sp:p4','sp:p3','sp:cg3','sp:lt7_3','sp:lt6_3','sp:j4','sp:inv3','sp:cus3'];
@@ -3370,7 +3372,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   var INF=0.016;  /* 主計總處 107～114 年消費者物價指數年增率平均約 1.6% */
   var today=function(x,years){ return x/Math.pow(1+INF,Math.max(0,years)); };
   /* 你預計準備幾年考上：準備期間沒收入，考上後一路做到退休，跟「現在直接去上班」比到退休的累計實領＋退休帳戶 */
-  var yk=function(){ return Q.year==='116'?'116':'115'; };
+  var yk=function(){ return (Q.year==='116'||YR_WAIT)?'116':'115'; };  /* 勞健保、最低工資的年度：元旦就上路，不等總預算 */
   var fmtN=function(x){ return Math.round(x).toLocaleString('zh-TW'); };
   var pct=function(x){ return (x*100).toFixed(1)+'%'; };
   var pctR=function(x){ return Math.max(1,Math.round(x*100))+'%'; };
@@ -3643,7 +3645,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     var n=Object.keys(Q.checked).length; $('qtCmp').disabled=n<1;
     $('qtCmp').textContent='並排比勾選的（'+n+'／5）：逐年累計、準備幾年還划算 ›';
     var lm=laborModel(), S=Number($('qtAge').value)||22;
-    $('qtNote').innerHTML='公職：'+(Q.year==='now'?'115 年現行':'116 年估算（加 4%，預算還在立法院審查）')+'、非主管、考績每 4 年 1 次乙等（甲等上限 75%）、個人專戶制（112.7.1 以後初任），不含地域加給、加班費；第 1 年年收＝月薪 × 12 ＋ 年終 1.5 個月 ＋ 考績獎金；第 10 年照每年考績晉一級、升職等照「'+routeName()+'」路線（考上後的升官速度可在上面改）'+careerInput(baseOpts()).raise+'%。'
+    $('qtNote').innerHTML='公職：'+(Q.year==='now'?(YR_WAIT?'現在實際領的薪水（116 年加 4% 要等總預算三讀，通過後會補發）；民間的最低工資與勞保已照 116 年':'115 年現行'):(YR_NEW?'116 年（已加 4%）':'116 年估算（加 4%，預算還在立法院審查）'))+'、非主管、考績每 4 年 1 次乙等（甲等上限 75%）、個人專戶制（112.7.1 以後初任），不含地域加給、加班費；第 1 年年收＝月薪 × 12 ＋ 年終 1.5 個月 ＋ 考績獎金；第 10 年照每年考績晉一級、升職等照「'+routeName()+'」路線（考上後的升官速度可在上面改）'+careerInput(baseOpts()).raise+'%。'
       +' 民間、國營：年收＝月薪 × 12 ＋ 年終 '+lm.bonus+' 個月（可在「準備幾年還划算」頁裡改）；統計裡已有全年總薪資的職業，直接用統計數字。'
       +' 民間第 10 年＝'+(labMode()==='age'?'起薪照各年齡薪資中位數的比例成長，再加每年 '+lm.growth+'%':'起薪每年加 '+lm.growth+'%')+'（全體平均；理工科、大型上市公司通常更快）。全體員工平均那幾列已含資深的人，不往後推。'+' <b>退休金</b>：用你填的年齡（'+S+' 歲），假設現在就開始做這份工作、一路做到 '+qR()+' 歲退休（上面可改）；帳戶＝退休時一次可領的總額；公務員＝個人專戶改月領＋公保養老年金，勞工＝勞退改月領＋勞保老年年金，帳戶都用同一個報酬率攤到 85 歲；表上換算成今天的錢（物價每年 1.6%），點開看未換算的金額。估算。'
 +' 國營：起薪用官方公告，之後的晉薪沒有公開，10 年後、退休、準備年限都用一般勞工的成長率估算（標「估」）；國營員工一樣是勞保＋勞退。'
@@ -4099,7 +4101,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
         if(dd.tpay){ for(var kk in dd.tpay) TPAY[kk]=dd.tpay[kk]; }
         if(dd.tutor) TUTOR_FEE=dd.tutor;
         render(); });
-      try{ parent.postMessage({qtReady:1}, location.origin); }catch(e){}
+      try{ parent.postMessage({qtReady:1, qtYear:YR_NEW?ya.key:''}, location.origin); }catch(e){}
       document.body.classList.add('qembed');
       var send=function(){ try{ parent.postMessage({qtH:Math.ceil($('qt').getBoundingClientRect().height)+4}, location.origin); }catch(e){} };
       if(window.ResizeObserver) new ResizeObserver(send).observe($('qt')); setInterval(send,1500); send(); }
