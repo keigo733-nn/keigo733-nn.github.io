@@ -89,6 +89,8 @@
     if(!EMBED) p.querySelector('[data-rp]').addEventListener('click',function(ev){ ev.preventDefault(); openReport(); });
   }
   fixQfb();
+  /* 館長廣播（嵌入的表格不顯示，外面那頁會顯示） */
+  if(!EMBED){ var bj=document.createElement('script'); bj.src='./broadcast.js?v=20261222'; document.head.appendChild(bj); }
   if(EMBED || !READY) return;  /* 嵌在其他頁裡的表格不放回報區，外面那頁有 */
 
   var PAGE=document.title.replace(/[|｜].*$/,'').trim()||'薪資試算';
