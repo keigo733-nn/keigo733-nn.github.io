@@ -330,7 +330,7 @@
     <h2 class="q">想看哪一年？</h2>
     <div class="ybtns" id="yBtns">
       <button type="button" class="bb" data-y="now">115 年<small>現在的薪水（已公告）</small></button>
-      <button type="button" class="bb" data-y="116">116 年<small>估算：加 4%，預算還在立法院審查</small></button>
+      <button type="button" class="bb" data-y="116">116 年<small>加 4%，等立法院審完預算</small></button>
       <button type="button" class="bb" data-y="117">117 年<small>假設：調多少由你設</small></button>
     </div>
     <div id="p117Box" class="hidden">
@@ -562,7 +562,7 @@ function rf(y){ return y==='117' ? 1.04*(1+(Number(Y117.p)||0)/100) : 1.04; }
 
 /* ===== 資料區：每年更新只改這裡 ===== */
 var DATA = {
-  updated: '115 年 12 月 16 日',
+  updated: '115 年 12 月 24 日',
   // 俸額（114.1.1 起，115 年未調）。陣列依俸級 1 級起排列。
   ranks: [
     {k:'二兵', cls:'兵', pay:[10870], pro:18280, vol:15000},
@@ -599,7 +599,7 @@ var DATA = {
     3674,3809,3944,4079,4234,4389,4544,4700,4855],
   raise116: 0.04,
   // 高考三級初任（薦任6職等本俸1級，一般行政），取自本站公務人員薪資試算
-  gov: {now:{gross:57160, net:51518}, '116':{gross:59460, net:53580}},
+  gov: {now:{gross:57160, net:51518}, '116':{gross:60050, net:54170}},
   sources: [
     ['現役軍人俸額表', '114.1.1', '軍人待遇條例附表；新北市政府人事處公告俸額表', 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=F0030038'],
     ['現役軍人專業加給表', '115.7.1', '行政院核定（臺北市政府人事處轉知）', 'https://www.personnel.ntpc.gov.tw/'],
@@ -612,7 +612,7 @@ var DATA = {
     ['健保投保金額分級表（志願役軍人適用）', '115.1.1', '衛生福利部中央健康保險署', 'https://www.nhi.gov.tw/ch/cp-19416-685c7-2572-1.html'],
     ['志願役軍人健保投保金額＝俸給總額', '現行', '國防部辦理參加全民健康保險作業規定', 'https://afrc.mnd.gov.tw/AFRCWeb/UPL/Files/StayMession/law/nhinsu_law_01.pdf'],
     ['年終工作獎金 1.5 個月（不含志願役加給）', '115 年度', '115 年軍公教人員年終工作獎金發給注意事項；國防部志願士兵答客問', 'https://law.dgpa.gov.tw/LawContent.aspx?id=GL000411'],
-    ['116 年軍公教調薪 4%', '116.1.1（預定）', '行政院人事行政總處說明（待 116 年總預算通過）', 'https://www.cna.com.tw/news/aipl/202612070032.aspx'],
+    ['116 年軍公教調薪 4%', '116.1.1（預定）', '行政院 115.12.24 院會通過，待 116 年總預算三讀', 'https://www.cna.com.tw/news/aipl/202612070032.aspx'],
     ['招募簡章薪資實例（核對用）', '114 年', '國軍 115 年志願士兵甄選簡章', 'https://rdrc.mnd.gov.tw/']
   ]
 };
@@ -622,6 +622,12 @@ function rnd(x){ return Math.round(Math.round(x*1e6)/1e6); }
 function ceil10(x){ return Math.ceil(Math.round(x*100)/100/10)*10; }
 function nf(x){ return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function raise(x, r){ return r && x ? ceil10(x*(1+r)) : x; }
+/* 116 年本俸：俸額表是「俸點 × 每點單價，不足 10 元進到 10 元」。單價＝114 年的 83.6／54.1／76.6／327.7 各乘 1.04、進到小數 1 位，
+   算出來的起薪和行政院 115.12.24 公布的相同（初考 38,820、普考 47,370、高考三級 60,050）。 */
+var PAYUP=(function(){ var A=[83.6,54.1,76.6,327.7], B=[87,56.3,79.7,340.9], m={};
+  var f=function(p,u){ var x=Math.min(p,160)*u[0]; if(p>160) x+=(Math.min(p,220)-160)*u[1]; if(p>220) x+=(Math.min(p,790)-220)*u[2]; if(p>790) x+=(p-790)*u[3]; return ceil10(x); };
+  for(var p=100;p<=800;p+=5){ var a=f(p,A); if(!(a in m)) m[a]=f(p,B); } return m; })();
+function raisePay(x, r, year){ return is116(year)&&PAYUP[x] ? raise(PAYUP[x], Math.round(((1+r)/1.04-1)*1e9)/1e9) : raise(x, r); }
 function rankOf(k){ for(var i=0;i<DATA.ranks.length;i++) if(DATA.ranks[i].k===k) return DATA.ranks[i]; }
 function nhiTable(year){
   if(year==='116'){ // 估算：第 1 級隨基本工資調為 30,900
@@ -647,7 +653,7 @@ function chiefOf(R, chief){
 function calc(o){
   var R = rankOf(o.rank), r = o.year==='116' ? DATA.raise116 : (o.year==='117' ? (1+DATA.raise116)*(1+(Number(Y117.p)||0)/100)-1 : 0);
   var step = Math.min(Math.max(Number(o.step)||0,0), R.pay.length-1);
-  var base = raise(R.pay[step], r), pro = raise(R.pro, r), chief = raise(chiefOf(R, o.chief), r);
+  var base = raisePay(R.pay[step], r, o.year), pro = raise(R.pro, r), chief = raise(chiefOf(R, o.chief), r);
   var vol = o.vol30 ? DATA.vol30 : R.vol;
   var combat = DATA.combat[o.combat] || 0;
   var region = Math.max(Number(o.region)||0,0), duty = Math.max(Number(o.duty)||0,0), food = Math.max(Number(o.food)||0,0);
@@ -655,7 +661,7 @@ function calc(o){
   var deps = Math.min(Math.max(Number(o.deps)||0,0),3);
 
   // 軍保：保險基數 × 9.94%（四捨五入）× 自付 35%（四捨五入）；志願士兵比照下士一級
-  var insBase = R.cls==='兵' ? raise(DATA.soldierInsBase, r) : base;
+  var insBase = R.cls==='兵' ? raisePay(DATA.soldierInsBase, r, o.year) : base;
   var insTotal = rnd(insBase*DATA.insRate), ins = rnd(insTotal*DATA.insSelf), insGov = insTotal-ins;
   // 退撫：本俸 × 2 × 15%，自付 35%，政府 65%
   var pfTotal = rnd(base*2*DATA.pensionRate), pf = rnd(pfTotal*DATA.pensionSelf), pfGov = pfTotal-pf;
@@ -724,7 +730,7 @@ function kv(label,val,cls,f){ return '<div class="kv '+(cls||'')+'"><span>'+labe
 var EST='<span class="tag est">估算</span>';
 function render(){
   var o=opts(), c=calc(o), e=is116(o.year), e7=(o.year==='117');
-  $('yearNote').textContent = e7 ? '117 年是假設：116 年估算再加你在第 2 步填的調幅（'+Y117.p+'%），本俸、專業加給、主管加給照這個比例，志願役加給與戰鬥部隊加給不調；健保用 116 年。117 年還沒有任何調薪決定。' : e ? '116 年本俸、專業加給、主管加給以 +4% 估算（尾數進位到十元），志願役加給與戰鬥部隊加給不調整；健保第 1 級以 30,900 估算。要等 116 年度總預算通過才會確定。' : '本俸 114.1.1 起、專業加給與主管加給 115.7.1 起（115 年 11 月追加預算通過，12 月起補發）。';
+  $('yearNote').textContent = e7 ? '117 年是假設：116 年估算再加你在第 2 步填的調幅（'+Y117.p+'%），本俸、專業加給、主管加給照這個比例，志願役加給與戰鬥部隊加給不調；健保用 116 年。117 年還沒有任何調薪決定。' : e ? '116 年本俸、專業加給、主管加給各加 4%（行政院 115.12.24 通過，尾數進位到十元），志願役加給與戰鬥部隊加給不調；要等立法院審完總預算才會發。' : '本俸 114.1.1 起、專業加給與主管加給 115.7.1 起（115 年 11 月追加預算通過，12 月起補發）。';
   $('net').textContent = nf(c.net)+' 元';
   var h='';
   h+='<div class="sec">應發</div>';
@@ -1224,7 +1230,7 @@ window.FLOWCFG={"auto": "", "subs": [["aCond", "改成你的情況（俸級、�
   var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(fold,30); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="./extra.js?v=20261222b" defer></script>
+<script src="./extra.js?v=20261224a" defer></script>
 <nav id="bzSalaryNav" style="max-width:1040px;margin:28px auto 40px;padding:16px 18px 0;border-top:1px solid rgba(127,127,127,.35);font-size:.95rem;line-height:1.9">
 <div style="font-weight:700">其他薪資試算</div>
 <div><a href="https://keigo733-nn.github.io/salary/">公務人員</a>・<a href="https://keigo733-nn.github.io/salary/nurse-social-worker.html">護理師、社工師</a>・<a href="https://keigo733-nn.github.io/salary/teacher.html">公立中小學教師</a>・<b>志願役軍人</b></div>

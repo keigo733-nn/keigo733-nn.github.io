@@ -327,7 +327,7 @@
     <h2 class="q">想看哪一年？</h2>
     <div class="ybtns" id="yBtns">
       <button type="button" class="bb" data-y="now">115 年<small>現在的薪水（已公告）</small></button>
-      <button type="button" class="bb" data-y="116">116 年<small>估算：加 4%，預算還在立法院審查</small></button>
+      <button type="button" class="bb" data-y="116">116 年<small>加 4%，等立法院審完預算</small></button>
       <button type="button" class="bb" data-y="117">117 年<small>假設：調多少由你設</small></button>
     </div>
     <div id="p117Box" class="hidden">
@@ -600,7 +600,7 @@
       <tr><td>代理教師</td><td>中小學代理教師待遇支給基準；中小學兼任代課及代理教師聘任辦法（勞保、健保、勞退）</td></tr>
       <tr><td>鐘點費</td><td>公立中小學兼任及代課教師鐘點費支給基準表（114.9.1 起）</td></tr>
     </table>
-    <div class="warnbox">估算的部分：116 年整體加薪 4%（列在 116 年度總預算，立法院還在審）；兼行政的主管加給是依職等對照推算；地域加給在採合理化方案的縣市會不同；學校另發的行政工作獎勵沒有列入。實際金額以學校人事室的薪資單為準。</div>
+    <div class="warnbox">估算的部分：116 年加薪 4%（行政院 115.12.24 通過，等立法院審完總預算）；兼行政的主管加給是依職等對照推算；地域加給在採合理化方案的縣市會不同；學校另發的行政工作獎勵沒有列入。實際金額以學校人事室的薪資單為準。</div>
   </div>
     </div>
   </details>
@@ -643,6 +643,7 @@ var GRADE_NAME = {'委1':'委任第一職等','委2':'委任第二職等','委3'
 // 專業加給（115.7.1 起）
 var PRO = {
   t2:{1:23500,2:23690,3:23750,4:24110,5:24730,6:27890,7:28830,8:31850,9:32930,10:38660,11:41190,12:45360,13:46660,14:49640},
+  t3:{1:23940,2:24220,3:24310,4:24550,5:25590,6:28460,7:29430,8:32760,9:33840,10:39280,11:42030,12:46160,13:47430,14:50180},   /* 表（三）：116 年起表（二）併入表（三） */
   t7:{1:23500,2:23690,3:25450,4:25900,5:27000,6:29750,7:30730,8:33130,9:34240,10:40640,11:43130,12:47260,13:48410,14:51590}
 };
 // 主管職務加給（115.7.1 起）
@@ -680,6 +681,12 @@ function payOfPoint(p){
   return ceil10(s);
 }
 function raise(x, r){ return r ? ceil10(x*(1+r)) : x; }
+/* 116 年本俸：俸額表是「俸點 × 每點單價，不足 10 元進到 10 元」。單價＝114 年的 83.6／54.1／76.6／327.7 各乘 1.04、進到小數 1 位，
+   算出來的起薪和行政院 115.12.24 公布的相同（初考 38,820、普考 47,370、高考三級 60,050）。 */
+var PAYUP=(function(){ var A=[83.6,54.1,76.6,327.7], B=[87,56.3,79.7,340.9], m={};
+  var f=function(p,u){ var x=Math.min(p,160)*u[0]; if(p>160) x+=(Math.min(p,220)-160)*u[1]; if(p>220) x+=(Math.min(p,790)-220)*u[2]; if(p>790) x+=(p-790)*u[3]; return ceil10(x); };
+  for(var p=100;p<=800;p+=5){ var a=f(p,A); if(!(a in m)) m[a]=f(p,B); } return m; })();
+function raisePay(x, r, year){ return is116(year)&&PAYUP[x] ? raise(PAYUP[x], Math.round(((1+r)/1.04-1)*1e9)/1e9) : raise(x, r); }
 
 var NHI_RATE=0.0517, NHI_AVG=1.56; // 115 年費率、平均眷口數 0.56（113.1.1 起）
 function nhiTable(year){
@@ -713,13 +720,13 @@ function calc(o){
   var r = (o.rOverride!==undefined) ? o.rOverride : yearRate(o);
   var n = SCALE[o.grade].n;
   var base0 = payOfPoint(o.point);
-  var pro0 = o.pro==='custom' ? (Number(o.proCustom)||0) : PRO[o.pro][n];
+  var pro0 = o.pro==='custom' ? (Number(o.proCustom)||0) : (is116(o.year)&&o.pro==='t2' ? PRO.t3 : PRO[o.pro])[n];
   var chief0 = 0;
   if(CHIEF[n]){
     if(o.chief) chief0 = CHIEF[n];
     else if(n>=10 && o.seniorHalf>0) chief0 = rnd(CHIEF[n]*o.seniorHalf);
   }
-  var base = raise(base0,r), pro = raise(pro0,r), chief = raise(chief0,r);
+  var base = raisePay(base0,r,o.year), pro = raise(pro0,r), chief = raise(chief0,r);
   var region = Number(o.region)||0;
   var gross = base+pro+chief+region;
   var deps = Math.min(Number(o.deps)||0,3);
@@ -865,7 +872,7 @@ function tStepName(edu, p){
 function calcT(o){
   var r = (o.rOverride!==undefined) ? o.rOverride : yearRate(o);
   var p = Number(o.point), y = is116(o.year)?'116':'115';
-  var base = o.baseOverride || raise(TPAY[p], r);
+  var base = o.baseOverride || raisePay(TPAY[p], r, o.year);
   var acad0 = o.acadOverride || raise(academic(p), r);
   var acad = (o.role==='sub' && !o.cert) ? rnd(acad0*0.8) : acad0;
   var tutor = o.tutor ? TUTOR : 0;
@@ -903,7 +910,7 @@ function calcT(o){
   var mA = top?2:1, mB = top?1.5:0.5, m = o.merit==='B'?mB:mA;
   // 考核獎金（成績考核辦法§17Ⅱ）：本薪、學術研究費用次學年度 8/1 晉級後的薪點；職務加給（導師費、主管）、地域加給用考核年度 7/31 所支
   var TL = tLadder(o.edu||'b'), ti = TL.indexOf(p), np = (!top && ti>=0 && ti<TL.length-1) ? TL[ti+1] : p;
-  var mBase = np===p ? base : raise(TPAY[np], r), mAcad = np===p ? acad : (o.acadOverride || raise(academic(np), r));
+  var mBase = np===p ? base : raisePay(TPAY[np], r, o.year), mAcad = np===p ? acad : (o.acadOverride || raise(academic(np), r));
   var mGross = mBase+mAcad+tutor+chief+region;
   E.merit = rnd(mGross*m); E.meritMonths = m; E.top = top; E.meritGross = mGross; E.meritPoint = np;
   E.F.merit = (np===p ? '薪給總額 '+nf(mGross) : '（次學年度 8/1 晉到 '+np+' 薪點：本薪 '+nf(mBase)+' ＋ 學術研究 '+nf(mAcad)+(tutor+chief+region?' ＋ 7/31 的導師費、主管與地域加給 '+nf(tutor+chief+region):'')+'）= '+nf(mGross))+' × '+m+' 個月';
@@ -1067,7 +1074,7 @@ function setRole(r){
 function setYear(y){
   S.year=y;
   document.querySelectorAll('#yearChips .chip').forEach(function(b){ b.classList.toggle('on', b.dataset.year===y); });
-  $('yearNote').textContent = y==='117' ? '117 年是假設：116 年估算再加你在第 2 步填的調幅（'+Y117.p+'%），本薪、學術研究加給、主管加給照這個比例；導師費、地域加給、鐘點費不調。勞保、健保用 116 年。117 年還沒有任何調薪決定。' : y==='116' ? '116 年估算：本薪、學術研究加給、主管加給各加 4%，個位數進位到十位。這是行政院列入 116 年度總預算的調幅，立法院還在審查，通過前都只是估計。導師費、地域加給、鐘點費不在調幅內，維持原數。'
+  $('yearNote').textContent = y==='117' ? '117 年是假設：116 年估算再加你在第 2 步填的調幅（'+Y117.p+'%），本薪、學術研究加給、主管加給照這個比例；導師費、地域加給、鐘點費不調。勞保、健保用 116 年。117 年還沒有任何調薪決定。' : y==='116' ? '116 年：本薪、學術研究加給、主管加給各加 4%（行政院 115.12.24 通過），個位數進位到十位。要等立法院審完總預算才會發。導師費、地域加給、鐘點費不在調幅內，維持原數。'
     : '115 年 7 月 1 日起學術研究加給調增 2,000 元，12 月補發。本薪 115 年沒有調整。';
   render();
 }
@@ -1539,7 +1546,7 @@ window.FLOWCFG={"auto": "", "subs": [["aCond", "改成你的情況（年資、�
   var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(fold,30); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="./extra.js?v=20261222b" defer></script>
+<script src="./extra.js?v=20261224a" defer></script>
 <nav id="bzSalaryNav" style="max-width:1040px;margin:28px auto 40px;padding:16px 18px 0;border-top:1px solid rgba(127,127,127,.35);font-size:.95rem;line-height:1.9">
 <div style="font-weight:700">其他薪資試算</div>
 <div><a href="https://keigo733-nn.github.io/salary/">公務人員</a>・<a href="https://keigo733-nn.github.io/salary/nurse-social-worker.html">護理師、社工師</a>・<b>公立中小學教師</b>・<a href="https://keigo733-nn.github.io/salary/military.html">志願役軍人</a></div>

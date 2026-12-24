@@ -325,7 +325,7 @@
     <h2 class="q">想看哪一年？</h2>
     <div class="ybtns" id="yBtns">
       <button type="button" class="bb" data-y="now">115 年<small>現在的薪水（已公告）</small></button>
-      <button type="button" class="bb" data-y="116">116 年<small>估算：加 4%，預算還在立法院審查</small></button>
+      <button type="button" class="bb" data-y="116">116 年<small>加 4%、加給表二併表三，等立法院審完預算</small></button>
       <button type="button" class="bb" data-y="117">117 年<small>假設：調多少由你設</small></button>
     </div>
     <div id="p117Box" class="hidden">
@@ -655,7 +655,7 @@
     <details>
       <summary>哪些是估算、哪些沒算</summary>
       <ul class="note">
-        <li>116 年：公職本俸與加給 +4%、聘用社工折合率 +4%、民間社工起薪 +4%，都是依行政院 116 年軍公教調薪 4% 的預算估算，要等立法院通過。院聘與私立醫院的月薪不會自動調，請自己改。</li>
+        <li>116 年：公職本俸與加給 +4%，一般行政的專業加給表（二）併入表（三）（公職社工師適用），行政院 115.12.24 通過、等立法院審完總預算；聘用社工折合率、民間社工起薪也用 +4% 估算。院聘與私立醫院的月薪不會自動調，請自己改。</li>
         <li>院聘、私立醫院的月薪、夜班費、年終是自填，預設值只是參考。</li>
         <li>民間社工年終 1.5 個月用每月薪資計算，各機構計算基礎可能不同。</li>
         <li>沒有算所得稅、職工福利金、工會會費、伙食費、加班費、三節獎金、留任獎金與各醫院的績效獎金。</li>
@@ -704,6 +704,7 @@ var GRADE_NAME = {'委1':'委任第一職等','委2':'委任第二職等','委3'
 // 專業加給（115.7.1 起）
 var PRO = {
   t2:{1:23500,2:23690,3:23750,4:24110,5:24730,6:27890,7:28830,8:31850,9:32930,10:38660,11:41190,12:45360,13:46660,14:49640},
+  t3:{1:23940,2:24220,3:24310,4:24550,5:25590,6:28460,7:29430,8:32760,9:33840,10:39280,11:42030,12:46160,13:47430,14:50180},   /* 表（三）：116 年起表（二）併入表（三） */
   t7:{1:23500,2:23690,3:25450,4:25900,5:27000,6:29750,7:30730,8:33130,9:34240,10:40640,11:43130,12:47260,13:48410,14:51590}
 };
 // 主管職務加給（115.7.1 起）
@@ -741,6 +742,12 @@ function payOfPoint(p){
   return ceil10(s);
 }
 function raise(x, r){ return r ? ceil10(x*(1+r)) : x; }
+/* 116 年本俸：俸額表是「俸點 × 每點單價，不足 10 元進到 10 元」。單價＝114 年的 83.6／54.1／76.6／327.7 各乘 1.04、進到小數 1 位，
+   算出來的起薪和行政院 115.12.24 公布的相同（初考 38,820、普考 47,370、高考三級 60,050）。 */
+var PAYUP=(function(){ var A=[83.6,54.1,76.6,327.7], B=[87,56.3,79.7,340.9], m={};
+  var f=function(p,u){ var x=Math.min(p,160)*u[0]; if(p>160) x+=(Math.min(p,220)-160)*u[1]; if(p>220) x+=(Math.min(p,790)-220)*u[2]; if(p>790) x+=(p-790)*u[3]; return ceil10(x); };
+  for(var p=100;p<=800;p+=5){ var a=f(p,A); if(!(a in m)) m[a]=f(p,B); } return m; })();
+function raisePay(x, r, year){ return is116(year)&&PAYUP[x] ? raise(PAYUP[x], Math.round(((1+r)/1.04-1)*1e9)/1e9) : raise(x, r); }
 
 var NHI_RATE=0.0517, NHI_AVG=1.56; // 115 年費率、平均眷口數 0.56（113.1.1 起）
 function nhiTable(year){
@@ -774,13 +781,13 @@ function calc(o){
   var r = (o.rOverride!==undefined) ? o.rOverride : yearRate(o);
   var n = SCALE[o.grade].n;
   var base0 = payOfPoint(o.point);
-  var pro0 = o.pro==='custom' ? (Number(o.proCustom)||0) : PRO[o.pro][n];
+  var pro0 = o.pro==='custom' ? (Number(o.proCustom)||0) : (is116(o.year)&&o.pro==='t2' ? PRO.t3 : PRO[o.pro])[n];
   var chief0 = 0;
   if(CHIEF[n]){
     if(o.chief) chief0 = CHIEF[n];
     else if(n>=10 && o.seniorHalf>0) chief0 = rnd(CHIEF[n]*o.seniorHalf);
   }
-  var base = raise(base0,r), pro = raise(pro0,r), chief = raise(chief0,r);
+  var base = raisePay(base0,r,o.year), pro = raise(pro0,r), chief = raise(chief0,r);
   var region = Number(o.region)||0;
   var gross = base+pro+chief+region;
   var deps = Math.min(Number(o.deps)||0,3);
@@ -963,15 +970,15 @@ function compute(role, o){
     if(role==='govNurse'){
       pro=P242[o.level==='士'?'士':(o.level==='師二'?'師二':'師三')];
     } else {
-      pro=(o.duty==='prot'?PRO.t7:PRO.t2)[6];
+      pro=(o.duty==='prot'?PRO.t7:is116(o.year)?PRO.t3:PRO.t2)[6];
       risk=n0(o.risk);
     }
     var c=govCalc(o, point, pro);
     R.kind='gov'; R.c=c;
-    R.items.push(['本俸', c.base, '俸點 '+point+(o.year==='116'?' 依俸額表，再 × 1.04（116 年估算）':o.year==='117'?' 依俸額表，再 × 1.04 × '+(1+Y117.p/100).toFixed(3)+'（117 年假設）':' 依俸額表（114.1.1，115 年未調）')]);
+    R.items.push(['本俸', c.base, '俸點 '+point+(o.year==='116'?' × 116 年每點單價（114 年單價 × 1.04）':o.year==='117'?' × 116 年每點單價，再 × '+(1+Y117.p/100).toFixed(3)+'（117 年假設）':' 依俸額表（114.1.1，115 年未調）')]);
     R.items.push(['專業加給', c.pro, role==='govNurse'
       ? '專業加給表（二十四）之二 '+(o.level==='士'?'士（生）級':(o.level==='師二'?'師（二）級':'師（三）級'))+'，115.7.1 起'+(o.year==='116'?'，再 × 1.04':o.year==='117'?'，再 × 1.04 × '+(1+Y117.p/100).toFixed(3):'')
-      : '專業加給表（'+(o.duty==='prot'?'七':'二')+'）薦任第六職等，115.7.1 起'+(o.year==='116'?'，再 × 1.04':o.year==='117'?'，再 × 1.04 × '+(1+Y117.p/100).toFixed(3):'')]);
+      : '專業加給表（'+(o.duty==='prot'?'七':is116(o.year)?'三，116 年起表二併入':'二')+'）薦任第六職等，115.7.1 起'+(o.year==='116'?'，再 × 1.04':o.year==='117'?'，再 × 1.04 × '+(1+Y117.p/100).toFixed(3):'')]);
     if(role==='govNurse'){
       np=nightPay(o);
       if(np.fee) R.items.push(['夜班費（醫院發）', np.fee, np.fFee]);
@@ -1217,7 +1224,7 @@ function setYear(y){
   document.querySelectorAll('#yearChips .chip').forEach(function(b){ b.classList.toggle('on', b.dataset.year===y); });
   $('yearNote').textContent = y==='117' ? '117 年是假設：116 年估算再加你在第 2 步填的調幅（'+Y117.p+'%），公職本俸與加給、聘用社工折合率、民間社工起薪都照這個比例；勞保、健保用 116 年。117 年還沒有任何調薪決定。'
     : y==='116'
-    ? '116 年是估算：公職本俸與加給、聘用社工折合率、民間社工起薪都 +4%（行政院 116 年度軍公教調薪 4% 的預算，等立法院通過），勞保費率 12%、最低投保 30,900。院聘與私立醫院月薪不會自動調，請自己改。'
+    ? '116 年：公職本俸與加給 +4%、公職社工師的加給表（二）併入表（三）（行政院 115.12.24 通過，等立法院審完總預算）；聘用社工折合率、民間社工起薪用 +4% 估算；勞保費率 12%、最低投保 30,900。院聘與私立醫院月薪不會自動調，請自己改。'
     : '115 年現行：本俸依 114.1.1 俸額表，專業加給依 115.7.1 新表，勞保普通事故費率 11.5%。';
   render();
 }
@@ -1676,7 +1683,7 @@ window.FLOWCFG={"auto": "[data-role]", "subs": [["aCond", "改成你的情況（
   var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(fold,30); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="./extra.js?v=20261222b" defer></script>
+<script src="./extra.js?v=20261224a" defer></script>
 <nav id="bzSalaryNav" style="max-width:1040px;margin:28px auto 40px;padding:16px 18px 0;border-top:1px solid rgba(127,127,127,.35);font-size:.95rem;line-height:1.9">
 <div style="font-weight:700">其他薪資試算</div>
 <div><a href="https://keigo733-nn.github.io/salary/">公務人員</a>・<b>護理師、社工師</b>・<a href="https://keigo733-nn.github.io/salary/teacher.html">公立中小學教師</a>・<a href="https://keigo733-nn.github.io/salary/military.html">志願役軍人</a></div>
