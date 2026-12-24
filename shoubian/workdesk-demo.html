@@ -902,6 +902,112 @@ html[data-pal="cny"] body::before { content: ""; position: fixed; top: 0; left: 
 .ob-duef { margin-top: 10px; max-width: 220px; }
 .hx-amt small { font-family: var(--sans); font-size: .74rem; color: var(--ink-3); }
 
+
+/* ==========================================================================
+   1.5.0：便利貼收合、設定頁排版、字和按鈕放大、復原提示、存檔失敗提醒、筆記範本、待辦小步驟
+   ========================================================================== */
+/* 便利貼：收合成右下角的小標籤、＋號顯示張數、一鍵收起／打開 */
+.st-h { height: 30px; }
+.st-c { width: 17px; height: 17px; }
+.st-b { font-size: .78rem; padding: 4px 7px; min-height: 24px; }
+.st-x { font-size: 1.15rem; padding: 2px 7px; }
+.st-b.st-mn { opacity: .75 !important; font-size: 1.05rem; line-height: 1; padding: 2px 7px; }
+#stickyDock { position: fixed; right: 0; bottom: 76px; z-index: 96; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; max-height: calc(100vh - 200px); overflow-y: auto; overflow-x: hidden; padding: 2px 0 2px 8px; }
+@media (min-width: 640px) { .main { padding-bottom: calc(60px + var(--stdock, 0px)); } }
+#stickyDock[hidden] { display: none; }
+.st-tab { border: none; cursor: pointer; max-width: 150px; padding: 7px 12px 7px 10px; border-radius: 10px 0 0 10px; color: #3a2f14; font: 600 .82rem/1.3 var(--sans); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: -2px 3px 10px -4px rgba(0,0,0,.35); transition: transform .15s var(--ease); }
+.st-tab:hover, .st-tab:focus-visible { transform: translateX(-4px); }
+body.hand .st-tab { font-family: "LXGW WenKai TC", "Kaiti TC", "BiauKai", "DFKai-SB", "STKaiti", "KaiTi", var(--sans); }
+.sticky-fab { overflow: visible; }
+.sticky-fab .st-n { position: absolute; top: -7px; right: -7px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: var(--accent); color: #fff; font-size: .7rem; font-weight: 700; line-height: 19px; text-align: center; box-shadow: 0 0 0 2px var(--surface); }
+.sticky-all { position: fixed; right: 68px; bottom: 24px; z-index: 96; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: .78rem; font-weight: 700; padding: 6px 12px; border-radius: 99px; cursor: pointer; box-shadow: var(--sh-sm); transition: transform .25s var(--ease), opacity .25s; }
+.sticky-all[hidden] { display: none; }
+.sticky-all:hover { color: var(--primary); border-color: var(--primary); }
+@media (max-width: 639px) {
+    #stickyDock { display: none !important; }   /* 手機不放右邊的小標籤，免得擋到內容；用「打開便利貼」按鈕 */
+    .sticky-fab { width: 40px; height: 40px; right: 12px; bottom: 80px; transition: transform .25s var(--ease), opacity .25s; }
+    .sticky-all { right: 60px; bottom: 86px; padding: 5px 10px; }
+    .sticky-fab.away, .sticky-all.away { transform: translateY(160%); opacity: 0; pointer-events: none; }
+    .main { padding-bottom: 150px; }
+    .toast { bottom: 134px; max-width: calc(100% - 24px); }
+}
+/* 設定頁：兩欄，按鈕的字不要擠成兩行 */
+.set { display: block; columns: 2 440px; column-gap: 16px; }
+.set > .card { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 16px; vertical-align: top; }
+.set-row > div:first-child { min-width: 0; }
+.seg button { white-space: nowrap; }
+.nv-row { flex-direction: column; align-items: stretch !important; }
+.nv-row .nv-chips { justify-content: flex-start; max-width: none; }
+.set kbd, .kbd-list kbd { display: inline-block; min-width: 22px; padding: 0 7px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 6px; background: var(--sunken); font: 600 .78rem/1.6 var(--sans); text-align: center; color: var(--ink); }
+.pill.ok-pill { color: var(--primary); }
+/* 字太小、按鈕太小的地方放大一點（小於 12px 的字不好讀、按鈕不好點） */
+.dcard .dw { font-size: .78rem; }
+.dcard.wk2 .dw { font-size: .74rem; }
+.dcard .dl { font-size: .74rem; }
+.dcard .dtags .pill { font-size: .68rem; }
+.todo .meta { font-size: .78rem; }
+.mini-g { font-size: .78rem; }
+.mini-g .w { font-size: .72rem; }
+.lnav button .n { font-size: .76rem; }
+.grp-h { font-size: .78rem; }
+.stat span { font-size: .76rem; }
+.tbl th { font-size: .76rem; }
+.chart text { font-size: 12px; }
+.sr-kind { font-size: .72rem; }
+.cc .ev { font-size: .76rem; }
+.cc .holi { font-size: .72rem; }
+.cc .lunar { font-size: .7rem; }
+.cc .more { font-size: .74rem; }
+.hx-src { font-size: .76rem; padding: 2px 9px; }
+.hx-date, .ob-dd small, .hx-amt small { font-size: .78rem; }
+.seg-lay button { padding: 7px 12px; }
+[data-untag] { padding: 2px 5px !important; }
+@media (max-width: 639px) { .cc .ev { font-size: .66rem; } }
+/* 「已刪除・復原」提示 */
+.toast-undo { display: flex; align-items: center; gap: 14px; padding: 8px 10px 8px 18px; }
+.toast-undo button { border: none; background: color-mix(in oklab, var(--paper) 20%, transparent); color: var(--paper); font: 700 .86rem var(--sans); padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+.toast-undo button:hover { background: color-mix(in oklab, var(--paper) 32%, transparent); }
+/* 存檔失敗提醒 */
+.save-alert { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 130; width: min(600px, calc(100% - 24px)); background: #fff4f2; color: #7a1f12; border: 1px solid #f0b4a8; border-radius: 14px; padding: 12px 14px; box-shadow: var(--sh-lg); font-size: .88rem; line-height: 1.6; display: flex; gap: 12px; align-items: center; }
+.save-alert small { color: #8f3a2b; }
+.save-alert .acts { display: flex; gap: 6px; flex: none; }
+html[data-theme="dark"] .save-alert { background: #3a1d18; color: #ffd9d0; border-color: #7a3a2e; }
+html[data-theme="dark"] .save-alert small { color: #f2b7aa; }
+@media (max-width: 639px) { .save-alert { flex-direction: column; align-items: stretch; } }
+/* 筆記工具列：常用的留著，其他收進「更多」 */
+.ntb { align-items: center; }
+.ntb-sep { width: 1px; align-self: stretch; background: var(--line); margin: 4px 4px; }
+.ntb-more { position: relative; display: inline-flex; }
+.ntb-pop { position: absolute; top: calc(100% + 4px); right: 0; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--sh-lg); padding: 6px; display: flex; flex-direction: column; min-width: 128px; }
+.ntb-pop[hidden] { display: none; }
+.ntb-pop button { text-align: left; }
+/* 筆記範本 */
+.nnew .nnew-tpl { grid-column: 1 / -1; }
+.tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.tpl-card { text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 14px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; font: inherit; }
+.tpl-card:hover, .tpl-card:focus-visible { border-color: var(--primary); box-shadow: var(--sh); }
+.tpl-card b { font-size: .95rem; }
+.tpl-card small { color: var(--ink-3); font-size: .8rem; line-height: 1.5; }
+.tpl-opt { display: flex; gap: 8px; align-items: center; margin-top: 14px; font-size: .88rem; color: var(--ink-2); }
+/* 待辦的小步驟 */
+.steps { margin: -4px 0 8px 36px; display: flex; flex-direction: column; gap: 1px; }
+.step { display: flex; gap: 8px; align-items: center; font-size: .86rem; color: var(--ink-2); cursor: pointer; padding: 3px 6px; border-radius: 8px; }
+.step:hover { background: var(--tint); }
+.step input { margin: 0; flex: none; }
+.step.ok span { text-decoration: line-through; color: var(--ink-3); }
+.todo .meta .ok { color: var(--primary); font-weight: 600; }
+.steps-ed { display: flex; flex-direction: column; gap: 6px; }
+.sp-row { display: flex; gap: 8px; align-items: center; }
+.sp-row .inp { flex: 1; }
+/* 快捷鍵一覽 */
+.kbd-list { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; align-items: center; margin: 0; }
+.kbd-list dt { white-space: nowrap; }
+.kbd-list dd { margin: 0; color: var(--ink-2); font-size: .9rem; }
+/* 新人報到：資料來源收起來 */
+.ob-src { margin: -6px 0 14px; font-size: .82rem; color: var(--ink-3); }
+.ob-src summary { cursor: pointer; width: fit-content; }
+.ob-src p { margin: 6px 0 0; line-height: 1.9; }
+
 /* ==BZ-BIG-START== */
 /* ===== 大字高對比（跟白紙打字同一套，給看字吃力的人）：字放大、對比拉到最高、焦點框很明顯；蓋過配色。
    記在這台裝置的 localStorage「bz-big」：dark 黑底黃字、light 白底黑字。同一個網域的白紙各站一起換。 ===== */
@@ -1005,53 +1111,79 @@ const IC = {
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 /* ---------- 資料庫（IndexedDB，打不開就退回 localStorage） ---------- */
-const WD_VERSION = '1.4.2・2026-12-19';
+const WD_VERSION = '1.5.0・2026-12-24';   // WD 1.5.0 PATCHED
 const REPORT_TO = 'keigo733@gmail.com';             // 回報信寄到哪裡
 const DB = (() => {
     const NAME = 'workdesk_demo', STORE = 'kv', PREFIX = 'workdesk_demo:';   // 示範版用自己的資料庫，不會動到正式版的資料
-    let dbp = null;
+    let dbp = null, cur = null, fb = false;
+    const bad = new Set();                        // 這次打開時讀取失敗的資料：不准寫回去，免得用空白蓋掉原本的資料
     function open() {
+        if (fb) return Promise.resolve(null);
         if (dbp) return dbp;
-        dbp = new Promise((res) => {
+        const p = dbp = new Promise(res => {
             try {
                 const r = indexedDB.open(NAME, 1);
                 r.onupgradeneeded = () => r.result.createObjectStore(STORE);
-                r.onsuccess = () => res(r.result);
+                r.onsuccess = () => {
+                    const db = r.result; cur = db;
+                    // 瀏覽器把連線關掉時（清網站資料、儲存空間出錯），下次要重新連線
+                    db.onclose = () => { if (cur === db) { cur = null; dbp = null; } };
+                    db.onversionchange = () => { try { db.close(); } catch (e) {} if (cur === db) { cur = null; dbp = null; } };
+                    res(db);
+                };
                 r.onerror = () => res(null);
             } catch (e) { res(null); }
         });
-        return dbp;
+        p.then(db => { if (!db) { fb = true; if (dbp === p) dbp = null; } });
+        return p;
     }
-    async function get(k, def) {
-        const db = await open();
-        if (!db) { try { const v = localStorage.getItem(PREFIX + k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } }
-        return new Promise(res => {
-            const t = db.transaction(STORE, 'readonly').objectStore(STORE).get(k);
-            t.onsuccess = () => res(t.result === undefined ? def : t.result);
-            t.onerror = () => res(def);
+    function drop(db) { if (db && cur === db) { cur = null; dbp = null; try { db.close(); } catch (e) {} } }
+    // 一次交易：真的寫完（oncomplete）才算成功；中止、出錯都回報，不再假裝存好了
+    function tx(db, mode, fn) {
+        return new Promise((res, rej) => {
+            let t, rq;
+            try { t = db.transaction(STORE, mode); rq = fn(t.objectStore(STORE)); } catch (e) { try { t && t.abort(); } catch (x) {} return rej(e); }
+            t.oncomplete = () => res(rq ? rq.result : undefined);
+            t.onabort = () => rej(t.error || new DOMException('交易中止了', 'AbortError'));
+            t.onerror = () => {};
         });
+    }
+    const lsMark = () => { try { localStorage.setItem(PREFIX + '_fallbackAt', String(Date.now())); } catch (e) {} };
+    async function get(k, def) {
+        for (let i = 0; i < 2; i++) {
+            const db = await open();
+            if (!db) { const v = localStorage.getItem(PREFIX + k); return v == null ? def : JSON.parse(v); }
+            try { const v = await tx(db, 'readonly', st => st.get(k)); return v === undefined ? def : v; }
+            catch (e) { if (i) throw e; drop(db); }                     // 讀不到：重新連線再讀一次
+        }
     }
     async function set(k, v) {
-        const db = await open();
-        if (!db) { try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); } catch (e) {} return; }
-        return new Promise(res => {
-            const tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).put(v, k);
-            tx.oncomplete = () => res(); tx.onerror = () => res();
-        });
+        if (bad.has(k)) throw Object.assign(new Error('這類資料這次打開時讀取失敗，先不存'), { name: 'ReadFailed', key: k });
+        for (let i = 0; i < 2; i++) {
+            const db = await open();
+            if (!db) { localStorage.setItem(PREFIX + k, JSON.stringify(v)); lsMark(); return; }
+            try { await tx(db, 'readwrite', st => st.put(v, k)); return; }
+            catch (e) { if (i || e.name === 'QuotaExceededError' || e.name === 'DataCloneError') throw e; drop(db); }
+        }
     }
     async function del(k) {
-        const db = await open();
-        if (!db) { try { localStorage.removeItem(PREFIX + k); } catch (e) {} return; }
-        return new Promise(res => { const tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).delete(k); tx.oncomplete = () => res(); tx.onerror = () => res(); });
+        try {
+            const db = await open();
+            if (!db) { localStorage.removeItem(PREFIX + k); return; }
+            await tx(db, 'readwrite', st => st.delete(k));
+        } catch (e) { console.warn('刪除失敗', k, e); }
     }
     async function clear() {
-        const db = await open();
         try { Object.keys(localStorage).filter(k => k.startsWith(PREFIX)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
-        if (!db) return;
-        return new Promise(res => { const tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).clear(); tx.oncomplete = () => res(); tx.onerror = () => res(); });
+        try { const db = await open(); if (db) await tx(db, 'readwrite', st => st.clear()); } catch (e) { console.warn('清除失敗', e); }
     }
-    return { get, set, del, clear };
+    return {
+        get, set, del, clear, prefix: PREFIX,
+        markBad: k => bad.add(k), clearBad: () => bad.clear(), isBad: k => bad.has(k),
+        get fallback() { return fb; }
+    };
 })();
+const PREFIX = DB.prefix;                         // 給其他地方存小設定用（例如筆記的預覽模式）
 
 /* ---------- 狀態 ---------- */
 const KEYS = ['todos', 'lists', 'events', 'notes', 'leaves', 'settings', 'vault', 'meta', 'sticky', 'laws', 'hx', 'onboard'];
@@ -1063,13 +1195,33 @@ const S = {
     todos: [], lists: [], events: [], notes: [], leaves: [], sticky: [], laws: [],
     settings: { ...DEFAULT_SETTINGS }, vault: null, meta: { lastBackup: 0 }, hx: {}, onboard: {}
 };
-const saveTimers = {};
+const saveTimers = {}, dirty = new Set(), saveErr = {}, loadFailed = [];
 function save(key) {
+    dirty.add(key);
     clearTimeout(saveTimers[key]);
-    saveTimers[key] = setTimeout(() => DB.set(key, S[key]), 250);
+    saveTimers[key] = setTimeout(() => flushKey(key), 250);
 }
-async function flushAll() { for (const k of KEYS) { clearTimeout(saveTimers[k]); await DB.set(k, S[k]); } }
-window.addEventListener('beforeunload', () => { KEYS.forEach(k => { if (saveTimers[k]) { clearTimeout(saveTimers[k]); DB.set(k, S[k]); } }); });
+// 存一類資料：失敗就留著「待存」，畫面上跳提醒，等一下再存
+async function flushKey(k) {
+    clearTimeout(saveTimers[k]); saveTimers[k] = null;
+    if (!dirty.has(k)) return true;
+    dirty.delete(k);
+    try {
+        await DB.set(k, S[k]);
+        if (saveErr[k]) { delete saveErr[k]; if (!Object.keys(saveErr).length) SaveAlert.clear(); }
+        return true;
+    } catch (e) {
+        dirty.add(k); saveErr[k] = e; console.error('儲存失敗', k, e);
+        SaveAlert.show(Object.keys(saveErr), e);
+        return false;
+    }
+}
+async function flushAll() { let ok = true; for (const k of KEYS) if (dirty.has(k)) ok = (await flushKey(k)) && ok; return ok; }
+function flushNow() { KEYS.forEach(k => { if (dirty.has(k)) flushKey(k); }); }
+// 關掉、切到別的分頁、手機切到背景時都立刻存（iPhone 的 Safari 不會觸發 beforeunload）
+window.addEventListener('beforeunload', e => { flushNow(); if (Object.keys(saveErr).length) { e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushNow(); });
+window.addEventListener('pagehide', flushNow);
 // ===== 示範資料：虛構的「雅婷」用了半年多的樣子。日期會自動往後挪，讓「今天」永遠落在資料的最後面 =====
 const DEMO = {"app": "workdesk", "version": 1, "laws": [{"id": "wdemo1", "name": "勞動基準法", "p": "N0030001", "art": "38", "note": "特休天數怎麼算", "created": 1795680000000}, {"id": "wdemo2", "name": "個人資料保護法", "p": "I0050021", "art": "20", "note": "行銷名單能不能拿來寄 EDM", "created": 1795680000000}, {"id": "wdemo3", "name": "公平交易法", "p": "J0150002", "art": "21", "note": "廣告文案不能誇大", "created": 1795680000000}], "sticky": [{"id": "sdemo1", "text": "王經理來電\n週四前回報 EDM 開信率\n分機 2231", "color": "#fef08a", "x": 1010, "y": 300, "w": 220, "h": 170, "created": 1795680000000}, {"id": "sdemo2", "text": "週五尾牙：確認摸彩品數量（30 份？）", "color": "#bbf7d0", "x": 1040, "y": 500, "w": 210, "h": 140, "created": 1795680000000}], "exported": "2026-11-23T09:40:00.000Z", "todos": [{"id": "tloyw3v28b60d", "title": "續約健身房", "note": "", "due": "2026-05-04", "list": "personal", "star": true, "repeat": "none", "done": true, "doneAt": 1777876620000, "spawned": false, "created": 1777858200000}, {"id": "tloyw4167cf12", "title": "練習 Excel 樞紐分析", "note": "", "due": "", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1777954020000, "spawned": false, "created": 1777599000000}, {"id": "tloyw47a6kdne", "title": "安排直播腳本", "note": "", "due": "2026-05-06", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1778211720000, "spawned": false, "created": 1777944600000}, {"id": "tloyw4de5d5fk", "title": "修改 EDM 版型", "note": "", "due": "2026-05-07", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1778119560000, "spawned": false, "created": 1777944600000}, {"id": "tloyw4ji4eolj", "title": "安排直播腳本", "note": "", "due": "", "list": "work", "star": true, "repeat": "none", "done": true, "doneAt": 1778130780000, "spawned": false, "created": 1777771800000}, {"id": "tloyw4pm3bvth", "title": "確認物流出貨時程", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1778234340000, "spawned": false, "created": 1778117400000}, {"id": "tloyw4vq29shk", "title": "寫讀書心得", "note": "", "due": "", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1778476500000, "spawned": false, "created": 1778463000000}, {"id": "tloyw51u13sme", "title": "整理客服常見問題", "note": "", "due": "2026-05-11", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1778483400000, "spawned": false, "created": 1778117400000}, {"id": "tloyw57y038y2", "title": "回覆經銷商詢問", "note": "", "due": "2026-05-12", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1778824740000, "spawned": false, "created": 1778549400000}, {"id": "tloyw5e1zgwg9", "title": "上架新品文案", "note": "", "due": "2026-05-13", "list": "work", "star": true, "repeat": "none", "done": true, "doneAt": 1778656260000, "spawned": false, "created": 1778463000000}, {"id": "tloyw5k5yixy0", "title": "提交月度預算", "note": "", "due": "2026-05-14", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1778733420000, "spawned": false, "created": 1778549400000}, {"id": "tloyw5q9xhvvl", "title": "整理會員問卷結果", "note": "", "due": "2026-05-14", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1778746860000, "spawned": false, "created": 1778376600000}, {"id": "tloyw5wdwb8xs", "title": "訂中秋烤肉食材", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1778909040000, "spawned": false, "created": 1778722200000}, {"id": "tloyw62hveuyo", "title": "讀完《原子習慣》第 3 章", "note": "", "due": "2026-05-21", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1779329700000, "spawned": false, "created": 1779154200000}, {"id": "tloyw68luacpv", "title": "確認贈品庫存", "note": "", "due": "2026-05-22", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1779425160000, "spawned": false, "created": 1779327000000}, {"id": "tloyw6eptciun", "title": "修改 EDM 版型", "note": "", "due": "2026-05-25", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1779677820000, "spawned": false, "created": 1779586200000}, {"id": "tloyw6kts3xpf", "title": "安排直播腳本", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1779778920000, "spawned": false, "created": 1779759000000}, {"id": "tloyw6qxri700", "title": "提交月度預算", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1780112580000, "spawned": false, "created": 1779759000000}, {"id": "tloyw6x1q424o", "title": "修改 EDM 版型", "note": "", "due": "2026-05-28", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1779945300000, "spawned": false, "created": 1779931800000}, {"id": "tloyw735p9d2h", "title": "提交月度預算", "note": "", "due": "2026-05-29", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1780045560000, "spawned": false, "created": 1779672600000}, {"id": "tloyw799okmju", "title": "回覆廠商報價信", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1780473780000, "spawned": false, "created": 1780104600000}, {"id": "tloyw7fdn6id1", "title": "預約洗牙", "note": "", "due": "2026-06-03", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1780475460000, "spawned": false, "created": 1780104600000}, {"id": "tloyw7lhmc6l0", "title": "訂中秋烤肉食材", "note": "", "due": "2026-06-04", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1780545000000, "spawned": false, "created": 1780450200000}, {"id": "tloyw7rll9mvk", "title": "整理會員問卷結果", "note": "", "due": "2026-06-04", "list": "work", "star": true, "repeat": "none", "done": true, "doneAt": 1780548060000, "spawned": false, "created": 1780536600000}, {"id": "tloyw7xpkq5", "title": "整理會員問卷結果", "note": "", "due": "2026-06-04", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1780552140000, "spawned": false, "created": 1780277400000}, {"id": "tloyw83tjff2a", "title": "整理 Canva 範本", "note": "", "due": "", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1780650000000, "spawned": false, "created": 1780623000000}, {"id": "tloyw89xidp1a", "title": "審稿：秋季型錄", "note": "", "due": "", "list": "work", "star": true, "repeat": "none", "done": true, "doneAt": 1780909620000, "spawned": false, "created": 1780623000000}, {"id": "tloyw8g1h11iu", "title": "更新產品規格表", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1780993740000, "spawned": false, "created": 1780709400000}, {"id": "tloyw8m5ga4em", "title": "寫讀書心得", "note": "", "due": "2026-06-08", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1781064540000, "spawned": false, "created": 1780623000000}, {"id": "tloyw8s9f6fvt", "title": "提交月度預算", "note": "", "due": "2026-06-10", "list": "work", "star": true, "repeat": "none", "done": true, "doneAt": 1781081940000, "spawned": false, "created": 1780709400000}, {"id": "tloyw8yde5qsc", "title": "準備週會簡報", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1781148900000, "spawned": false, "created": 1780795800000}, {"id": "tloyw94hdbe73", "title": "確認贈品庫存", "note": "", "due": "2026-06-11", "list": "work", "star": true, "repeat": "none", "done": true, "doneAt": 1781153520000, "spawned": false, "created": 1781141400000}, {"id": "tloyw9alccoa1", "title": "跟設計確認主視覺", "note": "", "due": "2026-06-12", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1781257740000, "spawned": false, "created": 1781055000000}, {"id": "tloyw9gpbf9xw", "title": "續約健身房", "note": "", "due": "2026-06-12", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1781230200000, "spawned": false, "created": 1780968600000}, {"id": "tloyw9mta53l1", "title": "回覆經銷商詢問", "note": "", "due": "2026-06-12", "list": "work", "star": true, "repeat": "none", "done": true, "doneAt": 1781232360000, "spawned": false, "created": 1781055000000}, {"id": "tloyw9sx92vrk", "title": "換機車機油", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1781430900000, "spawned": false, "created": 1781227800000}, {"id": "tloyw9z18hkh6", "title": "整理會員問卷結果", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1781592960000, "spawned": false, "created": 1781227800000}, {"id": "tloywa5579zva", "title": "寄樣品給合作部落客", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1781516640000, "spawned": false, "created": 1781400600000}, {"id": "tloywab96k3o9", "title": "練習 Excel 樞紐分析", "note": "", "due": "", "list": "learn", "star": true, "repeat": "none", "done": true, "doneAt": 1781936940000, "spawned": false, "created": 1781314200000}, {"id": "tloywahd5krt9", "title": "上架新品文案", "note": "", "due": "2026-06-18", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1782023280000, "spawned": false, "created": 1781487000000}, {"id": "tloywanh4ei7f", "title": "回覆廠商報價信", "note": "", "due": "2026-06-18", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1781773260000, "spawned": false, "created": 1781659800000}, {"id": "tloywatl34zq7", "title": "安排直播腳本", "note": "", "due": "2026-06-18", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1781765280000, "spawned": false, "created": 1781746200000}, {"id": "tloywazp27qmd", "title": "繳信用卡費", "note": "", "due": "2026-06-20", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1781931000000, "spawned": false, "created": 1781746200000}, {"id": "tloywb5t13ww4", "title": "繳電話費", "note": "", "due": "2026-06-21", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1782007680000, "spawned": false, "created": 1781659800000}, {"id": "tloywbbx0112r", "title": "續約健身房", "note": "", "due": "2026-06-22", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1782120000000, "spawned": false, "created": 1782005400000}, {"id": "tloywbi0z8vny", "title": "跟設計確認主視覺", "note": "", "due": "2026-06-22", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1782097980000, "spawned": false, "created": 1781919000000}, {"id": "tloywbo4yjmq1", "title": "看完 GA4 入門影片", "note": "", "due": "2026-06-24", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1782540120000, "spawned": false, "created": 1782264600000}, {"id": "tloywbu8xkq", "title": "回覆廠商報價信", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1782365640000, "spawned": false, "created": 1782091800000}, {"id": "tloywc0cw7vqk", "title": "上架新品文案", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1782380340000, "spawned": false, "created": 1782351000000}, {"id": "tloywc6gvjo1t", "title": "修改 EDM 版型", "note": "", "due": "2026-06-26", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1782456180000, "spawned": false, "created": 1782178200000}, {"id": "tloywcckugi7n", "title": "續約健身房", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1782624720000, "spawned": false, "created": 1782351000000}, {"id": "tloywcioteeux", "title": "準備週會簡報", "note": "", "due": "2026-06-29", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1782705960000, "spawned": false, "created": 1782351000000}, {"id": "tloywcosskgpj", "title": "回覆經銷商詢問", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1782894540000, "spawned": false, "created": 1782696600000}, {"id": "tloywcuwr5n3e", "title": "續約健身房", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1782882180000, "spawned": false, "created": 1782696600000}, {"id": "tloywd10qih8s", "title": "更新官網 Banner 文案", "note": "", "due": "2026-07-01", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1782882900000, "spawned": false, "created": 1782523800000}, {"id": "tloywd74p4z9t", "title": "確認物流出貨時程", "note": "", "due": "2026-07-01", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1782886860000, "spawned": false, "created": 1782869400000}, {"id": "tloywdd8ognxe", "title": "讀完《原子習慣》第 3 章", "note": "", "due": "2026-07-03", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1783063380000, "spawned": false, "created": 1783042200000}, {"id": "tloywdjcn5n8m", "title": "審稿：秋季型錄", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1783071840000, "spawned": false, "created": 1782869400000}, {"id": "tloywdpgm79wo", "title": "更新官網 Banner 文案", "note": "", "due": "2026-07-06", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1783499340000, "spawned": false, "created": 1783128600000}, {"id": "tloywdvkl9wzi", "title": "整理客服常見問題", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1783320600000, "spawned": false, "created": 1783215000000}, {"id": "tloywe1okef5y", "title": "跟設計確認主視覺", "note": "", "due": "", "list": "work", "star": true, "repeat": "none", "done": true, "doneAt": 1783327380000, "spawned": false, "created": 1783215000000}, {"id": "tloywe7sj6yff", "title": "整理上週社群成效", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1783394760000, "spawned": false, "created": 1783128600000}, {"id": "tloywedwiaj0r", "title": "確認物流出貨時程", "note": "", "due": "2026-07-09", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1783582740000, "spawned": false, "created": 1783560600000}, {"id": "tloywek0hcvnf", "title": "提交月度預算", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1783740120000, "spawned": false, "created": 1783474200000}, {"id": "tloyweq4gkucw", "title": "看完 GA4 入門影片", "note": "", "due": "", "list": "learn", "star": true, "repeat": "none", "done": true, "doneAt": 1783837020000, "spawned": false, "created": 1783647000000}, {"id": "tloywew8fd0gy", "title": "整理 KOL 名單", "note": "", "due": "2026-07-14", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1784005320000, "spawned": false, "created": 1783819800000}, {"id": "tloywf2cejmlh", "title": "整理會員問卷結果", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1784108220000, "spawned": false, "created": 1783733400000}, {"id": "tloywf8gdf1e2", "title": "審稿：秋季型錄", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1784180640000, "spawned": false, "created": 1783992600000}, {"id": "tloywfekc82aa", "title": "回覆廠商報價信", "note": "", "due": "2026-07-17", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1784263680000, "spawned": false, "created": 1784165400000}, {"id": "tloywfkobfj4n", "title": "報名英文課", "note": "", "due": "2026-07-21", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1784615520000, "spawned": false, "created": 1784511000000}, {"id": "tloywfqsafvv1", "title": "整理會員問卷結果", "note": "", "due": "2026-07-23", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1784784480000, "spawned": false, "created": 1784511000000}, {"id": "tloywfww9jugs", "title": "換機車機油", "note": "", "due": "2026-07-24", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1784860140000, "spawned": false, "created": 1784856600000}, {"id": "tloywg308ku98", "title": "確認攝影棚檔期", "note": "", "due": "2026-07-24", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1784866200000, "spawned": false, "created": 1784511000000}, {"id": "tloywg947cwu0", "title": "修改 EDM 版型", "note": "", "due": "2026-07-24", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1784887020000, "spawned": false, "created": 1784597400000}, {"id": "tloywgf862kh6", "title": "提交月度預算", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1785134460000, "spawned": false, "created": 1785115800000}, {"id": "tloywglc58y9b", "title": "安排直播腳本", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1785138720000, "spawned": false, "created": 1784943000000}, {"id": "tloywgrg4c33y", "title": "整理會員問卷結果", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1785290760000, "spawned": false, "created": 1784943000000}, {"id": "tloywgxk388u2", "title": "確認贈品庫存", "note": "", "due": "2026-07-28", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1785210060000, "spawned": false, "created": 1785115800000}, {"id": "tloywh3o2cnzr", "title": "修改 EDM 版型", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1785224100000, "spawned": false, "created": 1785115800000}, {"id": "tloywh9s157qy", "title": "確認攝影棚檔期", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1785469140000, "spawned": false, "created": 1785202200000}, {"id": "tloywhfw03b7e", "title": "更新產品規格表", "note": "", "due": "2026-07-29", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1785298080000, "spawned": false, "created": 1785288600000}, {"id": "tloywhlzzb61y", "title": "整理客服常見問題", "note": "", "due": "2026-07-29", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1785311160000, "spawned": false, "created": 1785288600000}, {"id": "tloywhs3ygex2", "title": "繳信用卡費", "note": "", "due": "2026-08-02", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1785649440000, "spawned": false, "created": 1785547800000}, {"id": "tloywhy7x3jv", "title": "整理衣櫃換季", "note": "", "due": "2026-08-04", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1785832680000, "spawned": false, "created": 1785547800000}, {"id": "tloywi4bw89mh", "title": "整理 KOL 名單", "note": "", "due": "2026-08-04", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1785824460000, "spawned": false, "created": 1785461400000}, {"id": "tloywiafv4155", "title": "更新官網 Banner 文案", "note": "", "due": "2026-08-05", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1786094820000, "spawned": false, "created": 1785893400000}, {"id": "tloywigju2vdm", "title": "確認攝影棚檔期", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1786089300000, "spawned": false, "created": 1785807000000}, {"id": "tloywimntak3b", "title": "讀完《原子習慣》第 3 章", "note": "", "due": "2026-08-06", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1786005120000, "spawned": false, "created": 1785979800000}, {"id": "tloywisrsiut1", "title": "整理上週社群成效", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1786070880000, "spawned": false, "created": 1786066200000}, {"id": "tloywiyvr98uk", "title": "整理衣櫃換季", "note": "", "due": "2026-08-08", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1786168020000, "spawned": false, "created": 1786066200000}, {"id": "tloywj4zq7kqm", "title": "預約洗牙", "note": "", "due": "2026-08-09", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1786266900000, "spawned": false, "created": 1786239000000}, {"id": "tloywjb3p9k4t", "title": "上架新品文案", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1786351140000, "spawned": false, "created": 1785979800000}, {"id": "tloywjh7oecpf", "title": "回覆經銷商詢問", "note": "", "due": "2026-08-11", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1786417560000, "spawned": false, "created": 1786152600000}, {"id": "tloywjnbncdfu", "title": "換機車機油", "note": "", "due": "2026-08-11", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1786437600000, "spawned": false, "created": 1786325400000}, {"id": "tloywjtfm67tg", "title": "練習 Excel 樞紐分析", "note": "", "due": "2026-08-11", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1786436520000, "spawned": false, "created": 1786239000000}, {"id": "tloywjzjl1sfo", "title": "整理上週社群成效", "note": "", "due": "2026-08-12", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1786528080000, "spawned": false, "created": 1786239000000}, {"id": "tloywk5nk4u2e", "title": "確認贈品庫存", "note": "", "due": "2026-08-12", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1786523940000, "spawned": false, "created": 1786498200000}, {"id": "tloywkbrjk41z", "title": "審稿：秋季型錄", "note": "", "due": "", "list": "work", "star": true, "repeat": "none", "done": true, "doneAt": 1786517160000, "spawned": false, "created": 1786239000000}, {"id": "tloywkhvia95n", "title": "回覆經銷商詢問", "note": "", "due": "2026-08-14", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1786848180000, "spawned": false, "created": 1786584600000}, {"id": "tloywknzhg875", "title": "報名英文課", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1786762920000, "spawned": false, "created": 1786757400000}, {"id": "tloywku3gb3x2", "title": "續約健身房", "note": "", "due": "2026-08-16", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1786861980000, "spawned": false, "created": 1786843800000}, {"id": "tloywl07f4m2t", "title": "整理客服常見問題", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1786958940000, "spawned": false, "created": 1786930200000}, {"id": "tloywl6be6z08", "title": "提交月度預算", "note": "", "due": "2026-08-18", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1787022420000, "spawned": false, "created": 1787016600000}, {"id": "tloywlcfd9h58", "title": "整理上週社群成效", "note": "", "due": "2026-08-18", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1787019660000, "spawned": false, "created": 1786671000000}, {"id": "tloywlijc1swy", "title": "回覆經銷商詢問", "note": "", "due": "2026-08-18", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1787030280000, "spawned": false, "created": 1786757400000}, {"id": "tloywlonbiina", "title": "更新產品規格表", "note": "", "due": "2026-08-19", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1787131440000, "spawned": false, "created": 1786757400000}, {"id": "tloywlurajsj", "title": "整理客服常見問題", "note": "", "due": "2026-08-20", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1787210460000, "spawned": false, "created": 1787189400000}, {"id": "tloywm0v91qsf", "title": "繳電話費", "note": "", "due": "2026-08-23", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1787474880000, "spawned": false, "created": 1787448600000}, {"id": "tloywm6z87k22", "title": "準備週會簡報", "note": "", "due": "2026-08-25", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1787642160000, "spawned": false, "created": 1787621400000}, {"id": "tloywmd377ogd", "title": "確認物流出貨時程", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1787734800000, "spawned": false, "created": 1787448600000}, {"id": "tloywmj769qnv", "title": "整理 KOL 名單", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1787725860000, "spawned": false, "created": 1787448600000}, {"id": "tloywmpb5dfs5", "title": "審稿：秋季型錄", "note": "", "due": "2026-08-28", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1787908980000, "spawned": false, "created": 1787707800000}, {"id": "tloywmvf4kuoa", "title": "更新產品規格表", "note": "", "due": "2026-08-28", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1787900400000, "spawned": false, "created": 1787621400000}, {"id": "tloywn1j3gcj3", "title": "報名英文課", "note": "", "due": "2026-08-29", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1787983260000, "spawned": false, "created": 1787621400000}, {"id": "tloywn7n2ijbz", "title": "回覆經銷商詢問", "note": "", "due": "2026-08-31", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1788156420000, "spawned": false, "created": 1788139800000}, {"id": "tloywndr1ae41", "title": "整理上週社群成效", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1788152040000, "spawned": false, "created": 1788053400000}, {"id": "tloywnjv0fh8s", "title": "整理客服常見問題", "note": "", "due": "2026-09-01", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1788254760000, "spawned": false, "created": 1788053400000}, {"id": "tloywnpyzkfes", "title": "確認物流出貨時程", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1788340020000, "spawned": false, "created": 1788053400000}, {"id": "tloywnw2yesyl", "title": "審稿：秋季型錄", "note": "", "due": "2026-09-02", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1788336000000, "spawned": false, "created": 1788312600000}, {"id": "tloywo26xjulo", "title": "修改 EDM 版型", "note": "", "due": "2026-09-03", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1788409980000, "spawned": false, "created": 1788312600000}, {"id": "tloywo8awjza7", "title": "整理衣櫃換季", "note": "", "due": "", "list": "personal", "star": true, "repeat": "none", "done": true, "doneAt": 1788422760000, "spawned": false, "created": 1788312600000}, {"id": "tloywoeevb843", "title": "整理 KOL 名單", "note": "", "due": "2026-09-04", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1788490800000, "spawned": false, "created": 1788312600000}, {"id": "tloywokiukh5v", "title": "更新產品規格表", "note": "", "due": "2026-09-04", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1788762420000, "spawned": false, "created": 1788485400000}, {"id": "tloywoqmta65k", "title": "安排直播腳本", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1788503340000, "spawned": false, "created": 1788139800000}, {"id": "tloywowqs2ks", "title": "確認攝影棚檔期", "note": "", "due": "2026-09-07", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1788770700000, "spawned": false, "created": 1788658200000}, {"id": "tloywp2urci0y", "title": "跟設計確認主視覺", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1789103820000, "spawned": false, "created": 1788744600000}, {"id": "tloywp8yqjc9e", "title": "整理上週社群成效", "note": "", "due": "2026-09-08", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1788834420000, "spawned": false, "created": 1788571800000}, {"id": "tloywpf2p9y6l", "title": "確認攝影棚檔期", "note": "", "due": "2026-09-09", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1789101660000, "spawned": false, "created": 1788658200000}, {"id": "tloywpl6oc3n2", "title": "整理 KOL 名單", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1788936300000, "spawned": false, "created": 1788571800000}, {"id": "tloywpranczij", "title": "更新產品規格表", "note": "", "due": "2026-09-09", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1789120500000, "spawned": false, "created": 1788917400000}, {"id": "tloywpxem49i0", "title": "換機車機油", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1789032840000, "spawned": false, "created": 1788658200000}, {"id": "tloywq3il72dy", "title": "回覆廠商報價信", "note": "", "due": "2026-09-10", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1789105560000, "spawned": false, "created": 1788831000000}, {"id": "tloywq9mkaj39", "title": "確認贈品庫存", "note": "", "due": "2026-09-10", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1789029780000, "spawned": false, "created": 1788658200000}, {"id": "tloywqfqjgqp5", "title": "跟設計確認主視覺", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1789098180000, "spawned": false, "created": 1788831000000}, {"id": "tloywqluiwxv", "title": "核對發票與報帳單", "note": "", "due": "2026-09-11", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1789355040000, "spawned": false, "created": 1788744600000}, {"id": "tloywqryh26mx", "title": "買媽媽的生日禮物", "note": "", "due": "2026-09-11", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1789198620000, "spawned": false, "created": 1789003800000}, {"id": "tloywqy2gi02h", "title": "續約健身房", "note": "", "due": "2026-09-12", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1789180380000, "spawned": false, "created": 1788831000000}, {"id": "tloywr46fkhph", "title": "確認物流出貨時程", "note": "", "due": "", "list": "work", "star": true, "repeat": "none", "done": true, "doneAt": 1789359660000, "spawned": false, "created": 1789263000000}, {"id": "tloywraaefj8t", "title": "練習 Excel 樞紐分析", "note": "", "due": "2026-09-14", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1789379280000, "spawned": false, "created": 1789176600000}, {"id": "tloywrgeddthj", "title": "寄回網購退貨", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1789447500000, "spawned": false, "created": 1789263000000}, {"id": "tloywrmic86bw", "title": "買媽媽的生日禮物", "note": "", "due": "2026-09-15", "list": "personal", "star": true, "repeat": "none", "done": true, "doneAt": 1789455480000, "spawned": false, "created": 1789263000000}, {"id": "tloywrsmbixvo", "title": "回覆經銷商詢問", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1789537500000, "spawned": false, "created": 1789176600000}, {"id": "tloywryqaduia", "title": "回覆廠商報價信", "note": "", "due": "2026-09-16", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1789698420000, "spawned": false, "created": 1789349400000}, {"id": "tloyws4u9erhj", "title": "寄回網購退貨", "note": "", "due": "2026-09-16", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1789547100000, "spawned": false, "created": 1789176600000}, {"id": "tloywsay8d8sa", "title": "整理 Canva 範本", "note": "", "due": "2026-09-17", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1789619760000, "spawned": false, "created": 1789608600000}, {"id": "tloywsh279r9y", "title": "審稿：秋季型錄", "note": "", "due": "2026-09-18", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1789714560000, "spawned": false, "created": 1789695000000}, {"id": "tloywsn66g5hj", "title": "續約健身房", "note": "", "due": "2026-09-20", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1789883760000, "spawned": false, "created": 1789522200000}, {"id": "tloywsta5ar40", "title": "提交月度預算", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1790055240000, "spawned": false, "created": 1790040600000}, {"id": "tloywsze4315o", "title": "更新產品規格表", "note": "", "due": "2026-09-23", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1790146500000, "spawned": false, "created": 1789954200000}, {"id": "tloywt5i32u6v", "title": "準備週會簡報", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1790154720000, "spawned": false, "created": 1789867800000}, {"id": "tloywtbm2gl97", "title": "更新產品規格表", "note": "", "due": "2026-09-24", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1790228400000, "spawned": false, "created": 1790040600000}, {"id": "tloywthq1eefq", "title": "整理會員問卷結果", "note": "", "due": "2026-09-24", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1790494860000, "spawned": false, "created": 1790127000000}, {"id": "tloywtnu06uqs", "title": "練習 Excel 樞紐分析", "note": "", "due": "2026-09-24", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1790233800000, "spawned": false, "created": 1790213400000}, {"id": "tloywttxz5in", "title": "整理 KOL 名單", "note": "", "due": "2026-09-25", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1790314560000, "spawned": false, "created": 1789954200000}, {"id": "tloywu01yi2cl", "title": "讀完《原子習慣》第 3 章", "note": "", "due": "", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1790324700000, "spawned": false, "created": 1790213400000}, {"id": "tloywu65x6x56", "title": "回覆廠商報價信", "note": "", "due": "2026-09-25", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1790319060000, "spawned": false, "created": 1790299800000}, {"id": "tloywuc9w1jo7", "title": "繳信用卡費", "note": "", "due": "2026-09-26", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1790413320000, "spawned": false, "created": 1790040600000}, {"id": "tloywuidv2vlq", "title": "準備週會簡報", "note": "", "due": "2026-09-29", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1790651820000, "spawned": false, "created": 1790559000000}, {"id": "tloywuohu7pb9", "title": "讀完《原子習慣》第 3 章", "note": "", "due": "", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1790655240000, "spawned": false, "created": 1790559000000}, {"id": "tloywuultelpe", "title": "整理 KOL 名單", "note": "", "due": "2026-09-29", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1790839740000, "spawned": false, "created": 1790386200000}, {"id": "tloywv0psglrt", "title": "安排直播腳本", "note": "", "due": "2026-09-30", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1790761500000, "spawned": false, "created": 1790645400000}, {"id": "tloywv6trf5re", "title": "準備週會簡報", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1790749260000, "spawned": false, "created": 1790645400000}, {"id": "tloywvcxqbnte", "title": "提交月度預算", "note": "", "due": "2026-09-30", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1790741280000, "spawned": false, "created": 1790472600000}, {"id": "tloywvj1p552", "title": "整理客服常見問題", "note": "", "due": "2026-10-02", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1790912220000, "spawned": false, "created": 1790559000000}, {"id": "tloywvp5o3j02", "title": "整理上週社群成效", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1791188460000, "spawned": false, "created": 1790818200000}, {"id": "tloywvv9nh68", "title": "提交月度預算", "note": "", "due": "2026-10-02", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1790931960000, "spawned": false, "created": 1790559000000}, {"id": "tloyww1dmirxz", "title": "報名英文課", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1791095280000, "spawned": false, "created": 1790731800000}, {"id": "tloyww7hlktyy", "title": "繳信用卡費", "note": "", "due": "2026-10-05", "list": "personal", "star": true, "repeat": "none", "done": true, "doneAt": 1791169920000, "spawned": false, "created": 1791077400000}, {"id": "tloywwdlk2gd", "title": "更新產品規格表", "note": "", "due": "2026-10-05", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1791268200000, "spawned": false, "created": 1791077400000}, {"id": "tloywwjpjfo2c", "title": "報名英文課", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1791180420000, "spawned": false, "created": 1791077400000}, {"id": "tloywwpti7l5m", "title": "確認攝影棚檔期", "note": "", "due": "2026-10-06", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1791252840000, "spawned": false, "created": 1791077400000}, {"id": "tloywwvxhxlt", "title": "繳電話費", "note": "", "due": "", "list": "personal", "star": true, "repeat": "none", "done": true, "doneAt": 1791530220000, "spawned": false, "created": 1791077400000}, {"id": "tloywx21ghzbi", "title": "整理會員問卷結果", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1791432900000, "spawned": false, "created": 1791336600000}, {"id": "tloywx85f8mij", "title": "整理客服常見問題", "note": "", "due": "2026-10-08", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1791429000000, "spawned": false, "created": 1791077400000}, {"id": "tloywxe9ejujc", "title": "整理上週社群成效", "note": "", "due": "2026-10-09", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1791534720000, "spawned": false, "created": 1791336600000}, {"id": "tloywxkddg181", "title": "回覆經銷商詢問", "note": "", "due": "2026-10-09", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1791536520000, "spawned": false, "created": 1791250200000}, {"id": "tloywxqhcj1ax", "title": "看完 GA4 入門影片", "note": "", "due": "2026-10-09", "list": "learn", "star": false, "repeat": "none", "done": true, "doneAt": 1791537780000, "spawned": false, "created": 1791509400000}, {"id": "tloywxwlb8wd3", "title": "報名英文課", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1791625800000, "spawned": false, "created": 1791595800000}, {"id": "tloywy2pa5o3s", "title": "回覆廠商報價信", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1791780780000, "spawned": false, "created": 1791768600000}, {"id": "tloywy8t9ho8t", "title": "整理客服常見問題", "note": "", "due": "2026-10-12", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1791788580000, "spawned": false, "created": 1791509400000}, {"id": "tloywyex8c0rq", "title": "上架新品文案", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1791772200000, "spawned": false, "created": 1791595800000}, {"id": "tloywyl178kt2", "title": "跟設計確認主視覺", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1791862320000, "spawned": false, "created": 1791855000000}, {"id": "tloywyr56cnr2", "title": "回覆經銷商詢問", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1791880560000, "spawned": false, "created": 1791768600000}, {"id": "tloywyx9592n6", "title": "更新官網 Banner 文案", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1792051260000, "spawned": false, "created": 1791941400000}, {"id": "tloywz3d48cgi", "title": "提交月度預算", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1792049940000, "spawned": false, "created": 1792027800000}, {"id": "tloywz9h3c6gi", "title": "回覆廠商報價信", "note": "", "due": "2026-10-15", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1792043760000, "spawned": false, "created": 1792027800000}, {"id": "tloywzfl26pla", "title": "安排直播腳本", "note": "", "due": "2026-10-16", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1792123620000, "spawned": false, "created": 1791855000000}, {"id": "tloywzlp18ike", "title": "提交月度預算", "note": "", "due": "2026-10-16", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1792135860000, "spawned": false, "created": 1791941400000}, {"id": "tloywzrt0i1e4", "title": "準備週會簡報", "note": "", "due": "2026-10-19", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1792390320000, "spawned": false, "created": 1792114200000}, {"id": "tloywzxwz7mz4", "title": "上架新品文案", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1792400760000, "spawned": false, "created": 1792200600000}, {"id": "tloyx040y7kel", "title": "上架新品文案", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1792475220000, "spawned": false, "created": 1792200600000}, {"id": "tloyx0a4xldjm", "title": "更新產品規格表", "note": "", "due": "2026-10-20", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1792646340000, "spawned": false, "created": 1792459800000}, {"id": "tloyx0g8wl2u3", "title": "回覆廠商報價信", "note": "", "due": "2026-10-22", "list": "work", "star": true, "repeat": "none", "done": true, "doneAt": 1792644720000, "spawned": false, "created": 1792373400000}, {"id": "tloyx0mcv5luo", "title": "審稿：秋季型錄", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1792734900000, "spawned": false, "created": 1792719000000}, {"id": "tloyx0sgu6xrd", "title": "確認贈品庫存", "note": "", "due": "2026-10-23", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1792721640000, "spawned": false, "created": 1792459800000}, {"id": "tloyx0ykt8el", "title": "訂中秋烤肉食材", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1792905420000, "spawned": false, "created": 1792719000000}, {"id": "tloyx14ose6wd", "title": "修改 EDM 版型", "note": "", "due": "2026-10-26", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1792994100000, "spawned": false, "created": 1792891800000}, {"id": "tloyx1asraaba", "title": "讀完《原子習慣》第 3 章", "note": "", "due": "2026-10-27", "list": "learn", "star": true, "repeat": "none", "done": true, "doneAt": 1793243760000, "spawned": false, "created": 1792978200000}, {"id": "tloyx1gwq74pz", "title": "整理衣櫃換季", "note": "", "due": "2026-10-27", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1793078040000, "spawned": false, "created": 1793064600000}, {"id": "tloyx1n0p9qpa", "title": "提交月度預算", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1793176560000, "spawned": false, "created": 1792891800000}, {"id": "tloyx1t4ov55", "title": "確認攝影棚檔期", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1793174040000, "spawned": false, "created": 1792891800000}, {"id": "tloyx1z8ns5y", "title": "回覆廠商報價信", "note": "", "due": "2026-10-28", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1793429820000, "spawned": false, "created": 1793151000000}, {"id": "tloyx25cm3u2c", "title": "安排直播腳本", "note": "", "due": "2026-10-29", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1793508240000, "spawned": false, "created": 1792891800000}, {"id": "tloyx2bgldpdu", "title": "確認物流出貨時程", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1793436780000, "spawned": false, "created": 1792891800000}, {"id": "tloyx2hkk2nx5", "title": "換機車機油", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1793339220000, "spawned": false, "created": 1793323800000}, {"id": "tloyx2noj6p8", "title": "上架新品文案", "note": "", "due": "2026-10-30", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1793347260000, "spawned": false, "created": 1793151000000}, {"id": "tloyx2tsihm2g", "title": "寄回網購退貨", "note": "", "due": "2026-10-30", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1793502900000, "spawned": false, "created": 1793151000000}, {"id": "tloyx2zwheofy", "title": "繳信用卡費", "note": "", "due": "2026-10-31", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1793420820000, "spawned": false, "created": 1793237400000}, {"id": "tloyx360g45n9", "title": "寄樣品給合作部落客", "note": "", "due": "2026-11-02", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1793599440000, "spawned": false, "created": 1793323800000}, {"id": "tloyx3c4f1r2l", "title": "確認物流出貨時程", "note": "", "due": "2026-11-02", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1793612100000, "spawned": false, "created": 1793496600000}, {"id": "tloyx3i8edwup", "title": "更新官網 Banner 文案", "note": "", "due": "2026-11-02", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1793599920000, "spawned": false, "created": 1793583000000}, {"id": "tloyx3ocd503i", "title": "更新官網 Banner 文案", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1793871360000, "spawned": false, "created": 1793842200000}, {"id": "tloyx3ugck5j9", "title": "回覆經銷商詢問", "note": "", "due": "2026-11-09", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1794191280000, "spawned": false, "created": 1793842200000}, {"id": "tloyx40kbhegz", "title": "跟設計確認主視覺", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1794213000000, "spawned": false, "created": 1794015000000}, {"id": "tloyx46oaj19o", "title": "確認物流出貨時程", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1794372120000, "spawned": false, "created": 1794360600000}, {"id": "tloyx4cs9jmv4", "title": "整理衣櫃換季", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1794723180000, "spawned": false, "created": 1794447000000}, {"id": "tloyx4iw8b2wn", "title": "整理上週社群成效", "note": "", "due": "2026-11-16", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1794817260000, "spawned": false, "created": 1794706200000}, {"id": "tloyx4p07d5cl", "title": "確認攝影棚檔期", "note": "", "due": "2026-11-16", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1794795780000, "spawned": false, "created": 1794706200000}, {"id": "tloyx4v465eyv", "title": "買媽媽的生日禮物", "note": "", "due": "2026-11-16", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1794795360000, "spawned": false, "created": 1794619800000}, {"id": "tloyx5185i7p0", "title": "整理 KOL 名單", "note": "", "due": "2026-11-17", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1794902940000, "spawned": false, "created": 1794619800000}, {"id": "tloyx57c4rqc", "title": "跟設計確認主視覺", "note": "", "due": "2026-11-17", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1794901980000, "spawned": false, "created": 1794533400000}, {"id": "tloyx5dg32t3z", "title": "確認物流出貨時程", "note": "", "due": "2026-11-17", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1794884520000, "spawned": false, "created": 1794792600000}, {"id": "tloyx5jk2kqru", "title": "換機車機油", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1795076760000, "spawned": false, "created": 1794965400000}, {"id": "tloyx5po17l4z", "title": "更新官網 Banner 文案", "note": "", "due": "", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1795059720000, "spawned": false, "created": 1794792600000}, {"id": "tloyx5vs0dpub", "title": "整理 KOL 名單", "note": "", "due": "2026-11-19", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1795056900000, "spawned": false, "created": 1794965400000}, {"id": "tloyx61vz9qkk", "title": "整理衣櫃換季", "note": "", "due": "2026-11-21", "list": "personal", "star": true, "repeat": "none", "done": true, "doneAt": 1795242360000, "spawned": false, "created": 1794879000000}, {"id": "tloyx67zy2c8b", "title": "報名英文課", "note": "", "due": "2026-11-22", "list": "personal", "star": false, "repeat": "none", "done": true, "doneAt": 1795323000000, "spawned": false, "created": 1794965400000}, {"id": "tloyx6e3xg1ii", "title": "整理 KOL 名單", "note": "", "due": "2026-11-23", "list": "work", "star": false, "repeat": "none", "done": true, "doneAt": 1795408740000, "spawned": false, "created": 1795397400000}, {"id": "tloyx6k7w6hpq", "title": "確定主題與檔期", "note": "", "due": "2026-10-06", "list": "yearend", "star": false, "repeat": "none", "done": true, "doneAt": 1791188400000, "spawned": false, "created": 1790818200000}, {"id": "tloyx6qbvgdib", "title": "提案簡報給主管", "note": "", "due": "2026-10-14", "list": "yearend", "star": true, "repeat": "none", "done": true, "doneAt": 1791879600000, "spawned": false, "created": 1790818200000}, {"id": "tloyx6wfug6zu", "title": "廠商報價比較", "note": "", "due": "2026-10-21", "list": "yearend", "star": false, "repeat": "none", "done": true, "doneAt": 1792484400000, "spawned": false, "created": 1790818200000}, {"id": "tloyx72jt7ofi", "title": "主視覺定稿", "note": "", "due": "2026-11-04", "list": "yearend", "star": false, "repeat": "none", "done": true, "doneAt": 1793694000000, "spawned": false, "created": 1790818200000}, {"id": "tloyx78ns8lr9", "title": "KOL 合作合約", "note": "", "due": "2026-11-12", "list": "yearend", "star": false, "repeat": "none", "done": true, "doneAt": 1794385200000, "spawned": false, "created": 1790818200000}, {"id": "tloyx7err2jbc", "title": "EDM 第一波", "note": "", "due": "2026-11-20", "list": "yearend", "star": false, "repeat": "none", "done": true, "doneAt": 1795076400000, "spawned": false, "created": 1790818200000}, {"id": "tloyx7kvqdae6", "title": "活動頁上線前測試", "note": "", "due": "2026-11-24", "list": "yearend", "star": true, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1790818200000}, {"id": "tloyx7qzp5ldz", "title": "直播腳本定稿", "note": "", "due": "2026-11-27", "list": "yearend", "star": true, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1790818200000}, {"id": "tloyx7x3o7asc", "title": "贈品包裝確認", "note": "", "due": "2026-12-01", "list": "yearend", "star": false, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1790818200000}, {"id": "tloyx837n3o44", "title": "EDM 第二波", "note": "", "due": "2026-12-04", "list": "yearend", "star": false, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1790818200000}, {"id": "tloyx89bm7hqy", "title": "結案報告", "note": "", "due": "2026-12-28", "list": "yearend", "star": false, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1790818200000}, {"id": "tloyx8ffler61", "title": "寫週報給主管", "note": "本週完成、下週計畫、需要協助的事", "due": "2026-11-28", "list": "work", "star": false, "repeat": "weekly", "done": false, "doneAt": null, "spawned": false, "created": 1777858200000}, {"id": "tloyx8ljkjb72", "title": "整理發票、送報帳", "note": "報帳系統每月最後一個工作天關帳", "due": "2026-11-30", "list": "work", "star": true, "repeat": "monthly", "done": false, "doneAt": null, "spawned": false, "created": 1777858200000}, {"id": "tloyx8rnjhdy6", "title": "繳房租", "note": "", "due": "2026-12-05", "list": "personal", "star": false, "repeat": "monthly", "done": false, "doneAt": null, "spawned": false, "created": 1777858200000}, {"id": "tloyx8xri4ffa", "title": "備份工作台", "note": "設定 → 下載完整備份，存到雲端硬碟", "due": "2026-11-29", "list": "personal", "star": false, "repeat": "weekly", "done": false, "doneAt": null, "spawned": false, "created": 1778376600000}, {"id": "tloyx93vhgly3", "title": "回覆經銷商：春節出貨量預估", "note": "", "due": "2026-11-21", "list": "work", "star": false, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1794965400000}, {"id": "tloyx99zgdbbx", "title": "確認尾牙抽獎禮品清單", "note": "", "due": "2026-11-24", "list": "work", "star": false, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1794879000000}, {"id": "tloyx9g3f1f0u", "title": "跟設計確認活動頁手機版", "note": "", "due": "2026-11-25", "list": "work", "star": true, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1795397400000}, {"id": "tloyx9m7e9t3x", "title": "整理 11 月社群成效", "note": "", "due": "2026-11-25", "list": "work", "star": false, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1795138200000}, {"id": "tloyx9sbdjzfk", "title": "明年度行銷預算初稿", "note": "參考今年各月實際花費，先抓三個方案", "due": "2026-12-10", "list": "work", "star": true, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1794274200000}, {"id": "tloyx9yfc76yx", "title": "約攝影師拍春季新品", "note": "", "due": "2026-12-15", "list": "work", "star": false, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1795051800000}, {"id": "tloyxa4jb60de", "title": "更新個人履歷作品集", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1788312600000}, {"id": "tloyxaanaf54j", "title": "訂花蓮住宿", "note": "", "due": "2026-12-02", "list": "personal", "star": false, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1794706200000}, {"id": "tloyxagr981mc", "title": "看完 GA4 進階課第 4 單元", "note": "", "due": "2026-11-30", "list": "learn", "star": false, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1793496600000}, {"id": "tloyxamv8ae7h", "title": "研究 Threads 廣告投放", "note": "", "due": "", "list": "learn", "star": false, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1792459800000}, {"id": "tloyxasz7a7hn", "title": "買新的筆電包", "note": "", "due": "", "list": "personal", "star": false, "repeat": "none", "done": false, "doneAt": null, "spawned": false, "created": 1793583000000}], "lists": [{"id": "work", "name": "工作", "color": "#2f6f5e"}, {"id": "personal", "name": "個人", "color": "#c08a3e"}, {"id": "yearend", "name": "年終檔期", "color": "#b0583f"}, {"id": "learn", "name": "學習", "color": "#2d5577"}], "events": [{"id": "eloyxaz36auir", "title": "部門週會", "date": "2026-05-04", "allDay": false, "start": "10:00", "end": "11:00", "place": "3F 會議室", "note": "", "color": "#2d5577", "repeat": "weekly", "until": "", "remind": ""}, {"id": "eloyxb5756ue0", "title": "月結檢討會", "date": "2026-05-29", "allDay": false, "start": "14:00", "end": "15:30", "place": "3F 會議室", "note": "帶當月成效數字", "color": "#2d5577", "repeat": "monthly", "until": "", "remind": ""}, {"id": "eloyxbbb47kqj", "title": "瑜伽課", "date": "2026-05-06", "allDay": false, "start": "19:30", "end": "20:30", "place": "社區活動中心", "note": "", "color": "#c08a3e", "repeat": "weekly", "until": "", "remind": ""}, {"id": "eloyxbhf3l0xk", "title": "媽媽生日", "date": "2026-08-17", "allDay": true, "start": "09:00", "end": "10:00", "place": "", "note": "", "color": "#b0583f", "repeat": "yearly", "until": "", "remind": ""}, {"id": "eloyxbnj2jr2m", "title": "設計提案", "date": "2026-05-06", "allDay": false, "start": "11:00", "end": "12:00", "place": "3F 會議室", "note": "", "color": "#2f6f5e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxbtn13kew", "title": "廠商來訪：包材報價", "date": "2026-05-08", "allDay": false, "start": "10:30", "end": "11:30", "place": "1F 會客室", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxbzr050yo", "title": "電商平台教育訓練", "date": "2026-05-11", "allDay": false, "start": "14:00", "end": "17:00", "place": "線上", "note": "", "color": "#5f6b72", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxc5uzaihz", "title": "客戶會議：晨曦咖啡", "date": "2026-05-15", "allDay": false, "start": "14:00", "end": "15:00", "place": "對方公司", "note": "", "color": "#5f6b72", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxcbyy9f9j", "title": "客戶會議：晨曦咖啡", "date": "2026-05-28", "allDay": false, "start": "14:00", "end": "15:00", "place": "對方公司", "note": "", "color": "#5f6b72", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxci2xbq43", "title": "攝影棚拍攝", "date": "2026-06-02", "allDay": false, "start": "13:00", "end": "18:00", "place": "內湖攝影棚", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxco6w3mj", "title": "電商平台教育訓練", "date": "2026-06-04", "allDay": false, "start": "14:00", "end": "17:00", "place": "線上", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxcuavcrok", "title": "KOL 視訊會議", "date": "2026-06-09", "allDay": false, "start": "16:00", "end": "16:45", "place": "線上", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxd0eukla7", "title": "跨部門協調會", "date": "2026-06-10", "allDay": false, "start": "15:00", "end": "16:00", "place": "5F 大會議室", "note": "", "color": "#2f6f5e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxd6it13er", "title": "電商平台教育訓練", "date": "2026-06-15", "allDay": false, "start": "14:00", "end": "17:00", "place": "線上", "note": "", "color": "#5f6b72", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxdcms7vzw", "title": "設計提案", "date": "2026-06-25", "allDay": false, "start": "11:00", "end": "12:00", "place": "3F 會議室", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxdiqru9d", "title": "客戶會議：晨曦咖啡", "date": "2026-07-02", "allDay": false, "start": "14:00", "end": "15:00", "place": "對方公司", "note": "", "color": "#5f6b72", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxdouq2rck", "title": "客戶會議：晨曦咖啡", "date": "2026-07-08", "allDay": false, "start": "14:00", "end": "15:00", "place": "對方公司", "note": "", "color": "#5f6b72", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxduypar1h", "title": "廠商來訪：包材報價", "date": "2026-07-09", "allDay": false, "start": "10:30", "end": "11:30", "place": "1F 會客室", "note": "", "color": "#2f6f5e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxe12ojkf", "title": "攝影棚拍攝", "date": "2026-07-21", "allDay": false, "start": "13:00", "end": "18:00", "place": "內湖攝影棚", "note": "", "color": "#5f6b72", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxe76n2sf", "title": "KOL 視訊會議", "date": "2026-07-28", "allDay": false, "start": "16:00", "end": "16:45", "place": "線上", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxedame2j2", "title": "電商平台教育訓練", "date": "2026-07-31", "allDay": false, "start": "14:00", "end": "17:00", "place": "線上", "note": "", "color": "#5f6b72", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxejelgqaq", "title": "KOL 視訊會議", "date": "2026-08-04", "allDay": false, "start": "16:00", "end": "16:45", "place": "線上", "note": "", "color": "#2f6f5e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxepik3woz", "title": "KOL 視訊會議", "date": "2026-08-05", "allDay": false, "start": "16:00", "end": "16:45", "place": "線上", "note": "", "color": "#2f6f5e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxevmj2aju", "title": "設計提案", "date": "2026-08-06", "allDay": false, "start": "11:00", "end": "12:00", "place": "3F 會議室", "note": "", "color": "#2f6f5e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxf1qi46mt", "title": "攝影棚拍攝", "date": "2026-08-10", "allDay": false, "start": "13:00", "end": "18:00", "place": "內湖攝影棚", "note": "", "color": "#5f6b72", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxf7uhgmd6", "title": "電商平台教育訓練", "date": "2026-08-11", "allDay": false, "start": "14:00", "end": "17:00", "place": "線上", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxfdyg7pgd", "title": "攝影棚拍攝", "date": "2026-08-14", "allDay": false, "start": "13:00", "end": "18:00", "place": "內湖攝影棚", "note": "", "color": "#5f6b72", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxfk2f7xp6", "title": "跨部門協調會", "date": "2026-08-18", "allDay": false, "start": "15:00", "end": "16:00", "place": "5F 大會議室", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxfq6ejw2i", "title": "設計提案", "date": "2026-08-21", "allDay": false, "start": "11:00", "end": "12:00", "place": "3F 會議室", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxfwadl37x", "title": "客戶會議：晨曦咖啡", "date": "2026-09-01", "allDay": false, "start": "14:00", "end": "15:00", "place": "對方公司", "note": "", "color": "#5f6b72", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxg2ecahb8", "title": "攝影棚拍攝", "date": "2026-09-18", "allDay": false, "start": "13:00", "end": "18:00", "place": "內湖攝影棚", "note": "", "color": "#5f6b72", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxg8ibcvht", "title": "客戶會議：晨曦咖啡", "date": "2026-10-06", "allDay": false, "start": "14:00", "end": "15:00", "place": "對方公司", "note": "", "color": "#5f6b72", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxgemacy41", "title": "廠商來訪：包材報價", "date": "2026-10-12", "allDay": false, "start": "10:30", "end": "11:30", "place": "1F 會客室", "note": "", "color": "#2f6f5e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxgkq9d21", "title": "廠商來訪：包材報價", "date": "2026-10-19", "allDay": false, "start": "10:30", "end": "11:30", "place": "1F 會客室", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxgqu8bh5o", "title": "攝影棚拍攝", "date": "2026-11-05", "allDay": false, "start": "13:00", "end": "18:00", "place": "內湖攝影棚", "note": "", "color": "#2f6f5e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxgwy7izg8", "title": "攝影棚拍攝", "date": "2026-11-09", "allDay": false, "start": "13:00", "end": "18:00", "place": "內湖攝影棚", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxh3263woj", "title": "客戶會議：晨曦咖啡", "date": "2026-11-12", "allDay": false, "start": "14:00", "end": "15:00", "place": "對方公司", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxh9651qcx", "title": "KOL 視訊會議", "date": "2026-11-16", "allDay": false, "start": "16:00", "end": "16:45", "place": "線上", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxhfa47oss", "title": "跨部門協調會", "date": "2026-11-17", "allDay": false, "start": "15:00", "end": "16:00", "place": "5F 大會議室", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxhle3hro3", "title": "設計提案", "date": "2026-11-19", "allDay": false, "start": "11:00", "end": "12:00", "place": "3F 會議室", "note": "", "color": "#2f6f5e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxhri24mvg", "title": "廠商來訪：包材報價", "date": "2026-11-20", "allDay": false, "start": "10:30", "end": "11:30", "place": "1F 會客室", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxhxm1hmbd", "title": "牙醫回診", "date": "2026-06-12", "allDay": false, "start": "18:30", "end": "19:00", "place": "巷口牙醫", "note": "", "color": "#c08a3e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxi3q06j97", "title": "大學同學聚餐", "date": "2026-07-18", "allDay": false, "start": "18:30", "end": "21:00", "place": "信義區", "note": "", "color": "#c08a3e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxi9tz9utj", "title": "健康檢查", "date": "2026-08-26", "allDay": false, "start": "08:00", "end": "11:00", "place": "健檢中心", "note": "", "color": "#c08a3e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxifxydkzj", "title": "中秋家庭烤肉", "date": "2026-09-25", "allDay": false, "start": "17:00", "end": "21:00", "place": "老家", "note": "", "color": "#c08a3e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxim1x5jwh", "title": "看展：設計週", "date": "2026-10-24", "allDay": false, "start": "13:00", "end": "17:00", "place": "松山文創園區", "note": "", "color": "#c08a3e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxis5w9uh9", "title": "剪頭髮", "date": "2026-11-15", "allDay": false, "start": "15:00", "end": "16:30", "place": "", "note": "", "color": "#c08a3e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxiy9v32vs", "title": "台中出差：門市巡店", "date": "2026-07-09", "allDay": true, "start": "09:00", "end": "10:00", "place": "", "note": "高鐵 08:01 出發", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxj4dujxl8", "title": "年終檔期：活動頁上線", "date": "2026-11-26", "allDay": true, "start": "09:00", "end": "10:00", "place": "", "note": "上線前再測一次手機版結帳流程", "color": "#b0583f", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxjahthr51", "title": "年終檔期：直播", "date": "2026-12-03", "allDay": false, "start": "20:00", "end": "21:30", "place": "公司直播間", "note": "", "color": "#b0583f", "repeat": "none", "until": "", "remind": "30"}, {"id": "eloyxjglscjyw", "title": "尾牙", "date": "2026-12-19", "allDay": false, "start": "18:00", "end": "21:30", "place": "飯店宴會廳", "note": "", "color": "#7a4f9a", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxjmprg6h1", "title": "花蓮小旅行", "date": "2026-12-26", "allDay": true, "start": "09:00", "end": "10:00", "place": "", "note": "12/26–12/28", "color": "#c08a3e", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxjstqb0k5", "title": "明年度預算會議", "date": "2026-12-11", "allDay": false, "start": "10:00", "end": "12:00", "place": "5F 大會議室", "note": "", "color": "#2d5577", "repeat": "none", "until": "", "remind": ""}, {"id": "eloyxjyxpiznh", "title": "客戶會議：晨曦咖啡", "date": "2026-11-27", "allDay": false, "start": "14:00", "end": "15:00", "place": "對方公司", "note": "", "color": "#2f6f5e", "repeat": "none", "until": "", "remind": ""}], "notes": [{"id": "nloyxm6dcikpc", "kind": "text", "title": "工作", "pages": [{"id": "ployxm09djh5k", "name": "總覽", "html": "<h2>工作筆記總覽<\/h2><p>會議紀錄、SOP、專案企劃都放在這一則底下。<\/p><ul><li>每週一早上：看待辦、排這週行程<\/li><li>每週五下午：寫週報、備份工作台<\/li><\/ul>"}], "activePage": "ployxm09djh5k", "links": [], "files": [], "tags": ["索引"], "parent": "", "pinned": true, "created": 1777860000000, "updated": 1793696400000}, {"id": "nloyxmut85zok", "kind": "text", "title": "會議紀錄", "pages": [{"id": "ployxmchb86hc", "name": "11/24 週會", "html": "<h2>11/24 部門週會<\/h2><p><b>出席：<\/b>主管、我、設計小陳、電商阿凱<\/p><h3>決議<\/h3><ul><li>活動頁 11/26 上線，前一天晚上全員測手機版結帳<\/li><li>直播改到 12/3 晚上 8 點<\/li><\/ul><h3>我要做的<\/h3><ul class=\"chk\"><li class=\"ok\">把直播腳本初稿寄給主管<\/li><li>確認贈品包裝打樣<\/li><li>更新 EDM 第二波名單<\/li><\/ul>"}, {"id": "ployxmilac950", "name": "11/17 週會", "html": "<h2>11/17 部門週會<\/h2><ul><li>EDM 第一波開信率 21%，比上次高 3%<\/li><li>KOL 合約法務已看過，可以簽<\/li><\/ul><blockquote>主管：預算抓緊一點，留 10% 給臨時加碼。<\/blockquote>"}, {"id": "ployxmop99kt2", "name": "10/27 月結", "html": "<h2>10 月月結檢討<\/h2><p>社群觸及成長 12%，但轉換率持平。下個月試試看限時優惠券。<\/p><ul class=\"chk\"><li class=\"ok\">整理優惠券方案給電商組<\/li><li class=\"ok\">10 月報帳<\/li><\/ul>"}], "activePage": "ployxmchb86hc", "links": [], "files": [], "tags": ["會議"], "parent": "nloyxm6dcikpc", "pinned": false, "created": 1777860000000, "updated": 1795510800000}, {"id": "nloyxnj94a6qx", "kind": "text", "title": "年終檔期企劃", "pages": [{"id": "ployxn0x77h6s", "name": "時程", "html": "<h2>年終檔期時程<\/h2><ul class=\"chk\"><li class=\"ok\">10/06 確定主題：「把好日子帶回家」<\/li><li class=\"ok\">10/14 提案通過<\/li><li class=\"ok\">11/04 主視覺定稿<\/li><li class=\"ok\">11/20 EDM 第一波<\/li><li>11/26 活動頁上線<\/li><li>12/03 直播<\/li><li>12/04 EDM 第二波<\/li><li>12/28 結案報告<\/li><\/ul>"}, {"id": "ployxn716kfyo", "name": "預算", "html": "<h2>預算分配（示範數字）<\/h2><ul><li>KOL 合作：45%<\/li><li>廣告投放：30%<\/li><li>贈品與包裝：15%<\/li><li>預備金：10%<\/li><\/ul><p>實際花費每週五更新一次。<\/p>"}, {"id": "ployxnd554921", "name": "素材清單", "html": "<h2>素材清單<\/h2><ul class=\"chk\"><li class=\"ok\">主視覺（橫、直、方）<\/li><li class=\"ok\">EDM 版頭<\/li><li>直播背景板<\/li><li>活動頁手機版 Banner<\/li><\/ul>"}], "activePage": "ployxn0x77h6s", "links": [], "files": [], "tags": ["專案", "年終"], "parent": "nloyxm6dcikpc", "pinned": true, "created": 1790820000000, "updated": 1795510800000}, {"id": "nloyxnvh2k4ox", "kind": "text", "title": "報帳流程 SOP", "pages": [{"id": "ployxnpd39jrw", "name": "步驟", "html": "<h2>報帳流程<\/h2><ol><li>發票拍照，檔名寫「日期_廠商_金額」<\/li><li>報帳系統新增單據，選對成本中心<\/li><li>紙本發票貼在 A4 上，交給會計<\/li><li>每月最後一個工作天關帳<\/li><\/ol><p><b>常錯：<\/b>統編忘記打、計程車收據沒寫事由。<\/p>"}], "activePage": "ployxnpd39jrw", "links": [], "files": [], "tags": ["SOP"], "parent": "nloyxm6dcikpc", "pinned": false, "created": 1778551200000, "updated": 1790758800000}, {"id": "nloyxo7p06z81", "kind": "text", "title": "社群貼文點子", "pages": [{"id": "ployxo1l1j6hq", "name": "點子庫", "html": "<h2>貼文點子<\/h2><ul><li>開箱：員工私心推薦<\/li><li>幕後：攝影棚花絮<\/li><li>互動：留言抽贈品（記得寫活動辦法）<\/li><li>節日：冬至湯圓食譜搭配商品<\/li><\/ul>"}], "activePage": "ployxo1l1j6hq", "links": [], "files": [], "tags": ["社群", "點子"], "parent": "nloyxm6dcikpc", "pinned": false, "created": 1780452000000, "updated": 1794474000000}, {"id": "nloyxojwyhnwh", "kind": "text", "title": "讀書筆記：原子習慣", "pages": [{"id": "ployxodszf1ed", "name": "重點", "html": "<h2>《原子習慣》重點<\/h2><ul><li>每天進步 1%，一年後差很多<\/li><li>讓好習慣顯而易見、有吸引力、簡便、令人滿足<\/li><li>習慣堆疊：「做完 A 之後，我就做 B」<\/li><\/ul><p>我的應用：每天到公司先看工作台的「今天」，再開信箱。<\/p>"}], "activePage": "ployxodszf1ed", "links": [], "files": [], "tags": ["讀書"], "parent": "", "pinned": false, "created": 1781920800000, "updated": 1784106000000}, {"id": "nloyxp28vh6am", "kind": "text", "title": "GA4 學習筆記", "pages": [{"id": "ployxoq0x79t7", "name": "基本", "html": "<h2>GA4 基本概念<\/h2><ul><li>事件為主，不再分工作階段型態<\/li><li>轉換＝把重要事件標記起來<\/li><li>探索報表可以自己拉漏斗<\/li><\/ul>"}, {"id": "ployxow4wiyk8", "name": "常用報表", "html": "<h2>常用報表<\/h2><ul class=\"chk\"><li class=\"ok\">流量來源<\/li><li class=\"ok\">到達網頁<\/li><li>漏斗探索（還在練）<\/li><\/ul>"}], "activePage": "ployxoq0x79t7", "links": [], "files": [], "tags": ["學習", "GA4"], "parent": "", "pinned": false, "created": 1788228000000, "updated": 1795165200000}, {"id": "nloyxpegtk01p", "kind": "text", "title": "花蓮小旅行", "pages": [{"id": "ployxp8cu8c2p", "name": "行程", "html": "<h2>花蓮 12/26–12/28<\/h2><ul class=\"chk\"><li class=\"ok\">火車票<\/li><li>訂住宿<\/li><li>租機車<\/li><\/ul><p>想去：七星潭、清水斷崖、東大門夜市。<\/p>"}], "activePage": "ployxp8cu8c2p", "links": [], "files": [], "tags": ["旅行"], "parent": "", "pinned": false, "created": 1794708000000, "updated": 1795338000000}, {"id": "nloyxpqor6c7x", "kind": "text", "title": "沖繩旅行紀錄", "pages": [{"id": "ployxpkksi21e", "name": "紀錄", "html": "<h2>沖繩 9/28–9/30<\/h2><p>美麗海水族館很值得，國際通人很多。下次想自駕去北部。<\/p>"}], "activePage": "ployxpkksi21e", "links": [], "files": [], "tags": ["旅行"], "parent": "", "pinned": false, "created": 1789869600000, "updated": 1790931600000}, {"id": "nloyxpwsqa43v", "kind": "links", "title": "常用網站", "pages": [{"id": "ployxq2wphcug", "name": "第 1 頁", "html": ""}], "links": [{"id": "kloyxq90oa9jb", "title": "公司信箱（示範）", "url": "https://mail.example.com", "note": "公司 Webmail", "added": 1777860000000}, {"id": "kloyxqf4n991k", "title": "報帳系統（示範）", "url": "https://erp.example.com/expense", "note": "每月最後一個工作天關帳", "added": 1777860000000}, {"id": "kloyxql8mf0j7", "title": "共用雲端資料夾（示範）", "url": "https://drive.example.com/marketing", "note": "", "added": 1777860000000}, {"id": "kloyxqrcl2d3a", "title": "Canva", "url": "https://www.canva.com", "note": "做社群圖", "added": 1777860000000}, {"id": "kloyxqxgkju0b", "title": "Google Analytics", "url": "https://analytics.google.com", "note": "", "added": 1777860000000}, {"id": "kloyxr3kj3htu", "title": "Meta 廣告管理員", "url": "https://adsmanager.facebook.com", "note": "", "added": 1777860000000}, {"id": "kloyxr9oibprl", "title": "財政部電子發票整合服務平台", "url": "https://www.einvoice.nat.gov.tw", "note": "查發票", "added": 1777860000000}], "files": [], "tags": [], "parent": "", "pinned": true, "created": 1777860000000, "updated": 1791424800000, "activePage": "ployxq2wphcug"}, {"id": "nloyxrfshjsum", "kind": "links", "title": "學習資源", "pages": [{"id": "ployxrlwgl5lv", "name": "第 1 頁", "html": ""}], "links": [{"id": "kloyxrs0fc8ck", "title": "Google 數位人才探索計畫", "url": "https://www.digitalgarage.com.tw", "note": "", "added": 1788228000000}, {"id": "kloyxry4e4ypr", "title": "Think with Google", "url": "https://www.thinkwithgoogle.com", "note": "", "added": 1788228000000}], "files": [], "tags": ["學習"], "parent": "", "pinned": false, "created": 1788228000000, "updated": 1788228000000, "activePage": "ployxrlwgl5lv"}, {"id": "nloyxsacc21pa", "kind": "text", "title": "舊的待辦草稿", "pages": [{"id": "ployxs48d1rv5", "name": "第 1 頁", "html": "<p>這則已經用不到了。<\/p>"}], "activePage": "ployxs48d1rv5", "links": [], "files": [], "tags": [], "parent": "", "pinned": false, "created": 1777946400000, "updated": 1779267600000, "deleted": 1780279200000}], "leaves": [{"id": "lvloyxk51obf6p", "kind": "use", "type": "特休", "date": "2026-05-22", "end": "", "amount": 1, "unit": "d", "note": "連假前一天"}, {"id": "lvloyxkb5n7don", "kind": "use", "type": "病假", "date": "2026-06-17", "end": "", "amount": 1, "unit": "d", "note": "感冒發燒"}, {"id": "lvloyxkh9ma7zi", "kind": "earn", "type": "加班", "date": "2026-06-28", "end": "", "amount": 4, "unit": "h", "note": "618 檔期"}, {"id": "lvloyxkndl3gc2", "kind": "use", "type": "事假", "date": "2026-07-03", "end": "", "amount": 4, "unit": "h", "note": "辦護照"}, {"id": "lvloyxkthkkycg", "kind": "use", "type": "特休", "date": "2026-08-17", "end": "", "amount": 1, "unit": "d", "note": "媽媽生日"}, {"id": "lvloyxkzljjo2x", "kind": "earn", "type": "加班", "date": "2026-09-06", "end": "", "amount": 3, "unit": "h", "note": "中秋檔期上架"}, {"id": "lvloyxl5pi1i3z", "kind": "use", "type": "特休", "date": "2026-09-28", "end": "2026-09-30", "amount": 3, "unit": "d", "note": "沖繩旅行"}, {"id": "lvloyxlbth8i1r", "kind": "use", "type": "補休", "date": "2026-10-17", "end": "", "amount": 4, "unit": "h", "note": ""}, {"id": "lvloyxlhxg3a1u", "kind": "earn", "type": "加班", "date": "2026-11-08", "end": "", "amount": 5, "unit": "h", "note": "年終檔期提案"}, {"id": "lvloyxlo1fiiz9", "kind": "earn", "type": "加班", "date": "2026-11-21", "end": "", "amount": 2.5, "unit": "h", "note": "EDM 測試"}, {"id": "lvloyxlu5ek3nj", "kind": "use", "type": "特休", "date": "2026-12-26", "end": "", "amount": 1, "unit": "d", "note": "花蓮小旅行（還沒到）"}], "settings": {"appName": "雅婷的工作台", "subtitle": "2026 穩穩前進", "theme": "auto", "palette": "dawn", "layout": "b", "stripDays": 7, "homeW": 920, "homeWA": 1160, "navLabels": true, "hoursPerDay": 8, "annualLeaveDays": 14, "leaveYearStart": "01-01", "weekStart": 0}, "vault": {"v": 1, "salt": "Wo9z9SBsg892827tPvGUHw==", "iv": "Asib6mndIwB6ENTw", "data": "VEP64P1/kFrr+4m3ALbtmHR84EmLB+V+PhTpdrn21Gac1nkfm3MhhuOf6YRQaSoPhwYM6zRFZYA6GN7YPgYZjRSOA5d3SAfAhdCxQ/ymrDlHPt38aLus3any32TnTzIpZHWx5JpJJ1B0neEC6MzM/Xg83rjS1Aqy9l3z0gNz6QQc8Hxfm5XMWDcVELpmTHl49x0Ns+C7V+6c+c6ifmURDuqtiIgZuUZ45CwfXVXHqvfeQQrdAqMgu0qs+7mTDVoUDXhu6Xbk0xxlUa0z+f/3e8N8bgkf+lUL/kurkl24WDmpMVYTmnteyWNdS6My2ssN9KXdEYX/DFjndlfYK5sFZqPthmBdrjMI7jJM48uTRzi/IhmGMyVVdh7qNqsdHYsLNd5umtgqFy2szpGMVD4KMuHaAlHdgZ25/4wfwCdU6D81VkCLCGYhCrkZqx9KbZxIVonmJs7pXUQMkHh9gOMsI20hF5xEUBAOC1tItvElhZSvXBgDMKP0D1b/JzEllBmV8qRouQz1V0c2XXrIvB8zEithFPLIUqt07jrOuk/segjzm72pYRVigHoAGfB6zE3xB6Etrhiaw3Q0GnAOX3gM8hrFAvIRu6ceis2raO5q5Lr+hWXltE2avcTHZOuBDPrxR8bVJ8jLkkAp1KinFDmYDIDIYxaN0TFlvXlR6Q5wF0InY1eMipphY32PWwiiy9jv8NqmQjNvhakH/PMwkIi6iugm9c48vkjx285zWE3fuqGuuQBZE3Ly6qm9aQZYc3ReClpM8TDzo3DZirsVnpl1QjIVtIBGWXfuKQQSx/iNyptTnTy2DIMZWRDi5lYJzoJZOfZsIUlTfzKjNftz+Wrl7ZO7HR7HmlO1qmklAYLhKpOrSyeXIRbh3j5OS+oe+FsIRgdNDHMBKTJDb7SMVkUU4MXUhMMTrJv+NcMyZoTD4YDmbQ8i/Gc3D9m4SZtjrBpMT6SW5Xih/yJLO8Elgm6j7BMFgBdV8Oa2vJZ0Wvk="}, "meta": {"lastBackup": 1795426800000, "welcomed": false}, "files": {}};
 const DEMO_DAY = '2026-11-25';
@@ -1095,10 +1247,10 @@ async function loadDemo() { const d = demoData(); for (const k of KEYS) { S[k] =
 async function loadAll() {
     let any = false;
     for (const k of KEYS) {
-        const v = await DB.get(k, undefined);
+        let v; try { v = await DB.get(k, undefined); } catch (e) { console.error('讀取失敗', k, e); loadFailed.push(k); DB.markBad(k); continue; }
         if (v !== undefined && v !== null) { S[k] = v; any = true; }
     }
-    if (!any) await loadDemo();
+    if (!any && !loadFailed.length) await loadDemo();
     else if (!S.onboard || !Object.keys(S.onboard).length) S.onboard = demoData().onboard;   // 以前逛過示範版的人也看得到新人報到的示範資料
     S.settings = { ...DEFAULT_SETTINGS, ...(S.settings || {}) };
     if (!Array.isArray(S.lists) || !S.lists.length) {
@@ -1234,7 +1386,7 @@ setInterval(() => { if (S.settings) applyTheme(); }, 5 * 60 * 1000);   // 節日
 /* ---------- 對話框、提示 ---------- */
 function toast(msg, ms = 2200) {
     const old = $('.toast'); if (old) old.remove();
-    const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+    const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t);
     setTimeout(() => t.remove(), ms);
 }
 function dialog({ title, body = '', ok = '確定', cancel = '取消', danger = false, left = '', onOk, onLeft, onOpen, wide = false }) {
@@ -1314,7 +1466,7 @@ function renderTop() {
     const st = S.settings, v = VIEWS.find(x => x.id === current);
     const days = S.meta.lastBackup ? Math.floor((Date.now() - S.meta.lastBackup) / 86400000) : null;
     const hasData = S.todos.length + S.events.length + S.notes.length + S.leaves.length > 0;
-    const bk = !hasData ? '' : days === null ? `<button class="chip warn" data-go="settings" title="資料只存在這台電腦的瀏覽器裡，記得定期備份">${ic('download')} 還沒備份</button>`
+    const bk = AutoBk.tap ? `<button class="chip warn" data-abk title="瀏覽器重開後，自動備份需要你允許一次">${ic('download')} 按一下繼續自動備份</button>` : !hasData ? '' : days === null ? `<button class="chip warn" data-go="settings" title="資料只存在這台電腦的瀏覽器裡，記得定期備份">${ic('download')} 還沒備份</button>`
         : days >= 7 ? `<button class="chip warn" data-go="settings">${ic('download')} ${days} 天沒備份</button>` : `<button class="chip" data-go="settings" title="上次備份：${new Date(S.meta.lastBackup).toLocaleString()}">${ic('check')} ${days === 0 ? '今天已備份' : days + ' 天前備份'}</button>`;
     $('#top').innerHTML = `<h1>${esc(current === 'today' ? st.appName : v.name)}${current === 'today' && st.subtitle ? `<small>${esc(st.subtitle)}</small>` : current !== 'today' ? `<small>${esc(st.appName)}</small>` : ''}</h1>
         ${current === 'today' ? `<div class="seg seg-lay" role="group" aria-label="版面">
@@ -1442,11 +1594,11 @@ function sanitizeState() {
     if (!Array.isArray(S.laws)) S.laws = [];
     S.laws = S.laws.filter(o => o && typeof o === 'object' && o.name).map(o => ({ id: safeId(o.id) || uid('w'), name: String(o.name).slice(0, 120), p: /^[A-Z]\d{7}$/.test(o.p || '') ? o.p : '', art: /^\d{1,4}(-\d{1,3})?$/.test(o.art || '') ? o.art : '', url: o.url ? normUrl(o.url) : '', note: String(o.note || '').slice(0, 300), created: +o.created || Date.now() })).filter(o => o.p || o.url);
     if (!Array.isArray(S.sticky)) S.sticky = [];
-    S.sticky = S.sticky.filter(o => o && typeof o === 'object').map(o => ({ id: safeId(o.id) || uid('s'), text: String(o.text || ''), color: STICKY_COLORS.includes(o.color) ? o.color : STICKY_COLORS[0], x: +o.x || 40, y: +o.y || 90, w: +o.w || 220, h: +o.h || 190, created: +o.created || Date.now() }));
+    S.sticky = S.sticky.filter(o => o && typeof o === 'object').map(o => ({ id: safeId(o.id) || uid('s'), text: String(o.text || ''), color: STICKY_COLORS.includes(o.color) ? o.color : STICKY_COLORS[0], x: +o.x || 40, y: +o.y || 90, w: +o.w || 220, h: +o.h || 190, min: !!o.min, created: +o.created || Date.now() }));
     if (S.settings && typeof S.settings === 'object') ['homeW', 'homeWA', 'stripDays', 'hoursPerDay', 'annualLeaveDays', 'weekStart', 'priorYears', 'compMonths'].forEach(k => { const v = +S.settings[k]; S.settings[k] = isFinite(v) ? v : DEFAULT_SETTINGS[k]; });
     if (S.meta && typeof S.meta === 'object') S.meta.lastBackup = +S.meta.lastBackup || 0;
     S.events.forEach(e => { if ('color' in e) e.color = e.color ? safeColor(e.color) : e.color; });
-    S.todos.forEach(t => { if (t.list && !safeId(t.list)) t.list = ''; });
+    S.todos.forEach(t => { if (t.list && !safeId(t.list)) t.list = ''; if ('steps' in t) t.steps = Array.isArray(t.steps) ? t.steps.filter(x => x && typeof x === 'object').map(x => ({ id: safeId(x.id) || uid('st'), text: String(x.text || '').slice(0, 200), done: !!x.done })) : []; });
     S.notes.forEach(n => {
         if (n.parent && !safeId(n.parent)) n.parent = '';
         if (Array.isArray(n.pages)) n.pages = n.pages.filter(p => p && typeof p === 'object').map(p => ({ ...p, id: safeId(p.id) || uid('p'), html: cleanHtml(p.html) }));
@@ -1463,7 +1615,7 @@ function globalSearch(q) {
     const pop = $('#gpop'); q = q.trim().toLowerCase();
     if (!q) { pop.classList.add('hide'); return; }
     const res = [];
-    S.todos.forEach(t => { const s = (t.title + ' ' + (t.note || '')).toLowerCase(); if (s.includes(q)) res.push({ k: '待辦', t: t.title, s: (t.done ? '已完成・' : '') + (t.due ? fmtMD(t.due) : '沒有期限'), go: () => go('todo', 'id:' + t.id) }); });
+    S.todos.forEach(t => { const s = (t.title + ' ' + (t.note || '') + ' ' + (t.steps || []).map(x => x.text).join(' ')).toLowerCase(); if (s.includes(q)) res.push({ k: '待辦', t: t.title, s: (t.done ? '已完成・' : '') + (t.due ? fmtMD(t.due) : '沒有期限'), go: () => go('todo', 'id:' + t.id) }); });
     S.events.forEach(ev => { const s = (ev.title + ' ' + (ev.note || '') + ' ' + (ev.place || '')).toLowerCase(); if (s.includes(q)) res.push({ k: '行程', t: ev.title, s: ev.date + (ev.start ? ' ' + ev.start : ''), go: () => go('calendar', ev.date) }); });
     S.notes.forEach(n => {
         const body = n.kind === 'links' ? (n.links || []).map(l => l.title + ' ' + l.url + ' ' + (l.note || '')).join(' ') : stripHtml(noteHtmlAll(n)) + ' ' + (n.files || []).map(f => f.name).join(' ');
@@ -1471,7 +1623,7 @@ function globalSearch(q) {
         if (i >= 0) res.push({ k: n.kind === 'links' ? '連結' : '筆記', t: n.title || (n.kind === 'links' ? '連結清單' : '未命名筆記'), s: s.slice(Math.max(0, i - 12), i + 40), go: () => go('notes', n.id) });
     });
     (S.laws || []).forEach(x => { const t = (x.name + ' ' + (x.art || '') + ' ' + (x.note || '')).toLowerCase(); if (t.includes(q)) res.push({ k: '法規', t: x.url ? x.name : lawShort(x.name) + ' ' + artLabel(x.art), s: x.note || '', go: () => go('laws') }); });
-    (S.sticky || []).forEach(st => { const s = (st.text || '').toLowerCase(); const i = s.indexOf(q); if (i >= 0) res.push({ k: '便利貼', t: (st.text || '').trim().split('\n')[0].slice(0, 40), s: s.slice(Math.max(0, i - 12), i + 40), go: () => { const d = document.querySelector(`.sticky[data-sid="${st.id}"]`); if (d) { d.style.zIndex = 9999; const t = d.querySelector('textarea'); t.focus(); } } }); });
+    (S.sticky || []).forEach(st => { const s = (st.text || '').toLowerCase(); const i = s.indexOf(q); if (i >= 0) res.push({ k: '便利貼', t: (st.text || '').trim().split('\n')[0].slice(0, 40), s: s.slice(Math.max(0, i - 12), i + 40), go: () => Sticky.open(st.id) }); });
     S.leaves.forEach(l => { const s = (l.type + ' ' + (l.note || '')).toLowerCase(); if (s.includes(q)) res.push({ k: '休假', t: l.type + ' ' + l.amount + (l.unit === 'h' ? ' 小時' : ' 天'), s: l.date + (l.note ? '・' + l.note : ''), go: () => go('leave') }); });
     pop.innerHTML = res.length ? res.slice(0, 30).map((r, i) => `<div class="sr-item${i === 0 ? ' on' : ''}" data-i="${i}"><span class="sr-kind">${r.k}</span><div><div class="sr-t">${esc(r.t)}</div><div class="sr-s">${esc(r.s)}</div></div></div>`).join('') : '<div class="hint" style="padding:12px">找不到符合的內容</div>';
     pop.classList.remove('hide');
@@ -1515,7 +1667,7 @@ function toggleTodo(id, on) {
     t.done = on; t.doneAt = on ? Date.now() : null;
     if (on && t.repeat && t.repeat !== 'none' && t.due && !t.spawned) {
         t.spawned = true;
-        S.todos.push({ ...t, id: uid('t'), done: false, doneAt: null, spawned: false, created: Date.now(), due: nextDue(t.due, t.repeat) });
+        S.todos.push({ ...t, id: uid('t'), done: false, doneAt: null, spawned: false, created: Date.now(), due: nextDue(t.due, t.repeat), steps: (t.steps || []).map(x => ({ ...x, id: uid('st'), done: false })) });
         toast('已完成，下一次排在 ' + fmtMD(nextDue(t.due, t.repeat)));
     }
     save('todos');
@@ -1533,17 +1685,20 @@ function todoRow(t, opt = {}) {
     else if (t.time) meta.push(`<span>🕘 ${esc(t.time)}</span>`);
     if (t.repeat && t.repeat !== 'none') meta.push(`<span>${ic('repeat', 'i').replace('class="i"', 'class="i" style="width:12px;height:12px;display:inline;vertical-align:-2px"')} ${REPEAT_NAME[t.repeat]}</span>`);
     if (L && opt.showList !== false) meta.push(`<span><span class="dot" style="--c:${L.color};display:inline-block;width:7px;height:7px;margin-right:3px"></span>${esc(L.name)}</span>`);
+    if (Array.isArray(t.steps) && t.steps.length) { const sd = t.steps.filter(x => x.done).length; meta.push(`<span class="${sd === t.steps.length ? 'ok' : ''}" title="小步驟">☑ ${sd}/${t.steps.length}</span>`); }
     if (t.note) meta.push(`<span>・${esc(t.note.slice(0, 40))}</span>`);
     return `<div class="todo${t.done ? ' done' : ''}" data-tid="${t.id}">
         <input type="checkbox" class="ck" ${t.done ? 'checked' : ''} aria-label="完成">
         <div class="tx"><b>${t.star ? '<span class="star">★</span> ' : ''}${esc(t.title)}</b>${meta.length ? `<div class="meta">${meta.join('')}</div>` : ''}</div></div>`;
 }
 function wireTodos(root, after) {
-    root.addEventListener('change', e => {
+    if (root._wtd) root.removeEventListener('change', root._wtd);      // 畫面重畫時不要重複掛
+    root._wtd = e => {
         const ck = e.target.closest('.todo .ck'); if (!ck) return;
         toggleTodo(ck.closest('.todo').dataset.tid, ck.checked);
         setTimeout(after, ck.checked ? 260 : 0);
-    });
+    };
+    root.addEventListener('change', root._wtd);
 }
 
 /* ---------- 行程對話框（共用） ---------- */
@@ -1575,11 +1730,11 @@ function eventDialog(ev, presetDate, after) {
             save('events'); toast(isNew ? '已新增行程' : '已儲存'); after && after();
         },
         onLeft: w => {
-            if (!rep) { confirmDlg('刪除行程', `確定要刪除「${e.title}」嗎？`, () => { S.events = S.events.filter(x => x.id !== e.id); save('events'); after && after(); }, '刪除'); return; }
+            if (!rep) { delUndo(S, 'events', S.events.find(x => x.id === e.id), 'events', `已刪除「${e.title}」`, after); return; }
             const occ = presetDate || e.date;
             dialog({ title: '刪除重複行程', body: `<p style="margin:0;color:var(--ink-2)">「${esc(e.title)}」是${REPEAT_NAME[e.repeat]}重複的行程。</p>`, ok: '整個系列都刪除', left: `只刪 ${esc(fmtMD(occ))} 這一次`,
-                onOk: () => { S.events = S.events.filter(x => x.id !== e.id); save('events'); after && after(); },
-                onLeft: () => { e.skip = (e.skip || []).concat(occ); save('events'); after && after(); } });
+                onOk: () => { delUndo(S, 'events', S.events.find(x => x.id === e.id), 'events', `已刪除「${e.title}」整個系列`, after); },
+                onLeft: () => { e.skip = (e.skip || []).concat(occ); save('events'); after && after(); undoToast(`已刪除 ${fmtMD(occ)} 這一次`, () => { e.skip = (e.skip || []).filter(x => x !== occ); save('events'); render(); }); } });
         }
     });
 }
@@ -1783,11 +1938,13 @@ RENDER.todo = function (v, arg) {
     }
     function row(x) {
         let h = todoRow(x);
+        if (todoOpen !== x.id) h += stepsHtml(x);
         if (todoOpen === x.id) h += `<div class="todo-edit" data-edit="${x.id}">
             <label class="field full">內容<input data-k="title" value="${esc(x.title)}"></label>
             <label class="field">期限<span class="row" style="flex-wrap:nowrap;gap:6px"><input type="date" data-k="due" value="${esc(x.due || '')}" class="inp"><input type="time" data-k="time" value="${esc(x.time || '')}" class="inp" style="width:110px" title="時間（可留空，有時間才會提前提醒）"></span></label>
             <label class="field">清單<select data-k="list"><option value="">（不分類）</option>${S.lists.map(L => `<option value="${L.id}" ${x.list === L.id ? 'selected' : ''}>${esc(L.name)}</option>`).join('')}</select></label>
             <label class="field">重複<select data-k="repeat">${Object.entries(REPEAT_NAME).map(([k, n]) => `<option value="${k}" ${x.repeat === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+            ${stepsEditHtml(x)}
             <label class="field full">備註<textarea data-k="note" rows="2" placeholder="可留空">${esc(x.note || '')}</textarea></label>
             <div class="acts"><label style="display:flex;gap:6px;align-items:center;margin-right:auto;font-size:.85rem;color:var(--ink-2)"><input type="checkbox" data-k="star" ${x.star ? 'checked' : ''}> 標為重要</label>
             <button class="btn danger sm" data-del="${x.id}">${ic('del')}刪除</button><button class="btn primary sm" data-close>完成編輯</button></div></div>`;
@@ -1801,13 +1958,15 @@ RENDER.todo = function (v, arg) {
         <div class="card" style="padding:12px 14px">${body || `<div class="empty"><div class="ei">${ic('check')}</div>${todoFilter === 'today' ? '今天沒有要做的事。' : todoFilter === 'done' ? '還沒有完成的待辦。' : '這裡沒有待辦。'}</div>`}</div></div></div>`;
     const rr = () => RENDER.todo(v);
     v.onclick = e => {
+        const spd = e.target.closest('[data-sp-del]'); if (spd) { stepDel(spd); return rr(); }
         const f = e.target.closest('[data-f]'); if (f) { todoFilter = f.dataset.f; todoOpen = null; return rr(); }
         if (e.target.closest('[data-lists]')) return manageLists(rr);
         const tx = e.target.closest('.todo .tx'); if (tx) { const id = tx.closest('.todo').dataset.tid; todoOpen = todoOpen === id ? null : id; rr(); const i = $(`[data-edit="${id}"] [data-k=title]`, v); if (i) i.focus(); return; }
         if (e.target.closest('[data-close]')) { todoOpen = null; return rr(); }
-        const d = e.target.closest('[data-del]'); if (d) { const x = S.todos.find(y => y.id === d.dataset.del); confirmDlg('刪除待辦', `確定要刪除「${x.title}」嗎？`, () => { S.todos = S.todos.filter(y => y.id !== x.id); todoOpen = null; save('todos'); rr(); updateBadges(); }, '刪除'); }
+        const d = e.target.closest('[data-del]'); if (d) { const x = S.todos.find(y => y.id === d.dataset.del); todoOpen = null; delUndo(S, 'todos', x, 'todos', `已刪除「${x.title}」`, rr); }
     };
     v.oninput = v.onchange = e => {
+        if (stepEvent(e, rr)) return;
         const k = e.target.dataset && e.target.dataset.k; if (!k) return;
         const x = S.todos.find(y => y.id === e.target.closest('[data-edit]').dataset.edit); if (!x) return;
         x[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
@@ -1815,6 +1974,7 @@ RENDER.todo = function (v, arg) {
         save('todos');
         if (e.type === 'change' && k !== 'title' && k !== 'note') { rr(); updateBadges(); }
     };
+    v.onkeydown = e => stepKey(e, rr);
     wireTodos(v, () => { rr(); updateBadges(); });
     const n = $('#tdNew', v);
     n.onkeydown = e => {
@@ -1957,10 +2117,10 @@ RENDER.notes = function (v, arg) {
     const n = noteTrash ? null : S.notes.find(x => x.id === noteSel);
     v.innerHTML = `<div class="notes"><aside class="card ntree">
         <div class="ntree-tools"><input class="inp" id="nq" placeholder="找筆記…" value="${esc(noteQ)}" autocomplete="off"></div>
-        <div class="nnew"><button class="btn sm primary" data-new="text">${ic('plus')}新增筆記</button><button class="btn sm" data-new="links">${ic('link')}新增連結</button></div>
+        <div class="nnew"><button class="btn sm primary" data-new="text">${ic('plus')}新增筆記</button><button class="btn sm" data-new="links">${ic('link')}新增連結</button><button class="btn sm nnew-tpl" data-tpl>📋 用範本新增（會議、電話紀錄…）</button></div>
         ${tree}
         <div style="border-top:1px solid var(--line);margin-top:10px;padding-top:6px"><button class="linkbtn" data-trash>${noteTrash ? '← 回到筆記' : ic('del').replace('class="i"', 'class="i" style="display:inline;width:13px;height:13px;vertical-align:-2px"') + ' 回收桶'}</button></div></aside>
-        <section class="card neditor${n && n.kind !== 'links' && notePreview ? ' reading' : ''}">${n ? editorHtml(n) : `<div class="empty" style="margin-top:8vh"><div class="ei">${ic('note')}</div>${noteTrash ? '刪掉的筆記會先放在回收桶，可以還原。' : `<b style="display:block;margin-bottom:12px">點左邊的筆記打開，或新增一則</b><div class="nnew-big"><button class="btn primary" data-new="text">${ic('plus')}新增筆記</button><button class="btn" data-new="links">${ic('link')}新增連結清單</button></div><div class="hint" style="margin-top:10px">連結清單：把常用的網站、系統網址收在一起，點一下就打開。</div>`}</div>`}</section></div>`;
+        <section class="card neditor${n && n.kind !== 'links' && notePreview ? ' reading' : ''}">${n ? editorHtml(n) : `<div class="empty" style="margin-top:8vh"><div class="ei">${ic('note')}</div>${noteTrash ? '刪掉的筆記會先放在回收桶，可以還原。' : `<b style="display:block;margin-bottom:12px">點左邊的筆記打開，或新增一則</b><div class="nnew-big"><button class="btn primary" data-new="text">${ic('plus')}新增筆記</button><button class="btn" data-new="links">${ic('link')}新增連結清單</button><button class="btn" data-tpl>📋 用範本新增</button></div><div class="hint" style="margin-top:10px">連結清單：把常用的網站、系統網址收在一起，點一下就打開。</div>`}</div>`}</section></div>`;
     wireNotes(v, n);
     const nq = $('#nq', v); nq.oninput = () => { noteQ = nq.value; RENDER.notes(v); const x = $('#nq'); x.focus(); x.setSelectionRange(x.value.length, x.value.length); };
 };
@@ -1977,10 +2137,11 @@ function editorHtml(n) {
     const pages = notePages(n), pg = pages.find(p => p.id === n.activePage);
     const tabs = `<div class="ptabs">${pages.map(p => `<button class="ptab${p.id === pg.id ? ' on' : ''}" data-pg="${p.id}" title="點兩下改名稱">${esc(p.name)}${pages.length > 1 && p.id === pg.id ? `<span class="px" data-pgdel="${p.id}" title="刪除這一頁">×</span>` : ''}</button>`).join('')}<button class="ptab add" data-pgadd title="新增一頁">${ic('plus')}</button>`
         + `<span class="nview" role="group" aria-label="編輯或預覽"><button type="button" data-nview="edit" class="${notePreview ? '' : 'on'}" aria-pressed="${!notePreview}" title="編輯內容">✏️ 編輯</button><button type="button" data-nview="read" class="${notePreview ? 'on' : ''}" aria-pressed="${notePreview}" title="只看內容，不顯示工具列">👁 預覽</button></span></div>`;
-    return title + meta + tabs + `<div class="ntb">
-        <button data-cmd="formatBlock" data-arg="h2">標題</button><button data-cmd="formatBlock" data-arg="h3">小標</button><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button>
-        <button data-cmd="insertUnorderedList">• 清單</button><button data-cmd="insertOrderedList">1. 清單</button><button data-chk>☐ 勾選</button><button data-cmd="formatBlock" data-arg="blockquote">引言</button>
-        <button data-cmd="insertHorizontalRule">分隔線</button><button data-link>連結</button>${isOn('laws') ? '<button data-lawlink title="插入條文連結">§ 法條</button>' : ''}<button data-img title="插入圖片（也可以直接貼上截圖）">🖼 圖片</button><button data-attach>📎 附件</button><button data-cmd="removeFormat">清除格式</button></div>
+    return title + meta + tabs + `<div class="ntb" role="toolbar" aria-label="文字格式">
+        <button data-cmd="formatBlock" data-arg="h2" title="大標題">標題</button><button data-cmd="bold" title="粗體（Ctrl／⌘ + B）" aria-label="粗體"><b>B</b></button><button data-cmd="italic" title="斜體（Ctrl／⌘ + I）" aria-label="斜體"><i>I</i></button><span class="ntb-sep"></span>
+        <button data-cmd="insertUnorderedList" title="項目清單">• 清單</button><button data-cmd="insertOrderedList" title="編號清單">1. 清單</button><button data-chk title="可以打勾的清單">☐ 勾選</button><span class="ntb-sep"></span>
+        <button data-link title="插入網址連結">🔗 連結</button>${isOn('laws') ? '<button data-lawlink title="插入條文連結">§ 法條</button>' : ''}<button data-img title="插入圖片（也可以直接貼上截圖）">🖼 圖片</button><button data-attach title="附加檔案">📎 附件</button>
+        <span class="ntb-more"><button type="button" data-ntbmore aria-haspopup="true" aria-expanded="false" title="小標、引言、分隔線、清除格式">⋯ 更多</button><span class="ntb-pop" hidden role="menu"><button data-cmd="formatBlock" data-arg="h3" role="menuitem">小標</button><button data-cmd="formatBlock" data-arg="blockquote" role="menuitem">引言</button><button data-cmd="insertHorizontalRule" role="menuitem">分隔線</button><button data-cmd="removeFormat" role="menuitem">清除格式</button></span></span></div>
         <div class="nbody" id="nbody" contenteditable="${notePreview ? 'false' : 'true'}" data-ph="${notePreview ? '這一頁還沒有內容，按右上的「編輯」開始寫。' : '開始寫…（截圖可以直接貼上，圖片、檔案可以拖進來）'}">${cleanHtml(pg.html)}</div>` + (notePreview && !(n.files || []).some(f => !f.inline) ? '' : filesHtml(n));
 }
 const fmtSize = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(0) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
@@ -1998,21 +2159,22 @@ function filesHtml(n) {
 const blobUrls = {}, blobTypes = {};   // blobTypes：檔案「實際」的類型，打開前再核對一次
 // 可以直接在瀏覽器打開的安全檔案（圖片、PDF、純文字、影音）；其他像 .html、.svg 一律只下載
 function safeOpen(f) { const t = String(f.type || '').toLowerCase(), n = String(f.name || '').toLowerCase(); if (/\.(html?|svg|xml|xhtml|js|mht)$/.test(n) || /html|svg|xml|javascript/.test(t)) return false; return /^image\/(png|jpe?g|gif|webp|bmp|avif)$/.test(t) || t === 'application/pdf' || t === 'text/plain' || /^(video|audio)\//.test(t); }
-async function fileUrl(id) { if (blobUrls[id]) return blobUrls[id]; const b = await DB.get('file:' + id, null); if (!b) return null; blobTypes[id] = String(b.type || '').toLowerCase(); return (blobUrls[id] = URL.createObjectURL(b)); }
+async function fileUrl(id) { if (blobUrls[id]) return blobUrls[id]; let b = null; try { b = await DB.get('file:' + id, null); } catch (e) {} if (!b) return null; blobTypes[id] = String(b.type || '').toLowerCase(); return (blobUrls[id] = URL.createObjectURL(b)); }
 // 標示的類型和實際內容都安全才在新分頁打開（防止備份檔把網頁偽裝成圖片）；否則一律改成下載
 const canOpen = f => safeOpen(f) && safeOpen({ type: blobTypes[f.id] || '', name: f.name });
 async function addFiles(n, list) {
     const arr = Array.from(list || []); if (!arr.length) return;
-    n.files = n.files || [];
-    for (const f of arr) { const id = uid('f'); await DB.set('file:' + id, f); n.files.push({ id, name: f.name || ('圖片_' + ds(new Date()) + '.png'), type: f.type || '', size: f.size, added: Date.now() }); }
-    n.updated = Date.now(); save('notes'); toast(arr.length > 1 ? `上傳了 ${arr.length} 個檔案` : '已上傳附件');
+    n.files = n.files || []; let ok = 0;
+    for (const f of arr) { const id = uid('f'); try { await DB.set('file:' + id, f); } catch (e) { fileSaveErr(e); break; } ok++; n.files.push({ id, name: f.name || ('圖片_' + ds(new Date()) + '.png'), type: f.type || '', size: f.size, added: Date.now() }); }
+    if (!ok) return;
+    n.updated = Date.now(); save('notes'); if (ok === arr.length) toast(ok > 1 ? `上傳了 ${ok} 個檔案` : '已上傳附件');
 }
 /* 筆記內文的圖片：檔案存在這台電腦（跟附件一樣），內文只放 <img data-fid width>；點圖片可以拖拉、選大小、輸入像素 */
 async function addInlineImages(n, list) {
     const arr = Array.from(list || []).filter(f => /^image\//.test(f.type)); if (!arr.length) return [];
     n.files = n.files || []; const out = [];
     for (const f of arr) {
-        const id = uid('f'); await DB.set('file:' + id, f);
+        const id = uid('f'); try { await DB.set('file:' + id, f); } catch (e) { fileSaveErr(e); break; }
         let w = 0; try { const bm = await createImageBitmap(f); w = Math.round(bm.width / Math.max(1, devicePixelRatio || 1)); bm.close?.(); } catch (e) {}
         n.files.push({ id, name: f.name && f.name !== 'image.png' ? f.name : '截圖_' + ds(new Date()) + '.png', type: f.type || 'image/png', size: f.size, added: Date.now(), inline: true });
         out.push({ id, w });
@@ -2059,6 +2221,7 @@ function wireNotes(v, n) {
         const tw = e.target.closest('[data-tw]'); if (tw) { noteOpen[tw.dataset.tw] = !noteOpen[tw.dataset.tw]; return rr(); }
         const ni = e.target.closest('[data-nid]'); if (ni) { noteSel = ni.dataset.nid; lkEdit = null; lkQ = ''; return rr(); }
         const nw = e.target.closest('[data-new]'); if (nw) { newNote(nw.dataset.new); noteTrash = false; noteQ = ''; rr(); const t = $('#ntitle'); if (t) t.focus(); return; }
+        if (e.target.closest('[data-tpl]')) return noteTplDialog(n);
         if (e.target.closest('[data-trash]')) { noteTrash = !noteTrash; return rr(); }
         const rs = e.target.closest('[data-restore]'); if (rs) { const x = S.notes.find(y => y.id === rs.dataset.restore); delete x.deleted; if (x.parent && !liveNotes().some(y => y.id === x.parent)) x.parent = ''; save('notes'); toast('已還原'); return rr(); }
         if (e.target.closest('[data-emptytrash]')) return confirmDlg('清空回收桶', '回收桶裡的筆記會永久刪除，不能復原。', async () => { for (const x of S.notes.filter(y => y.deleted)) await purgeFiles(x); S.notes = S.notes.filter(x => !x.deleted); save('notes'); rr(); }, '清空');
@@ -2069,7 +2232,8 @@ function wireNotes(v, n) {
         if (e.target.closest('[data-sub]')) { newNote('text', n.id); rr(); $('#ntitle').focus(); return; }
         if (e.target.closest('[data-delnote]')) {
             const ch = liveNotes().filter(x => x.parent === n.id);
-            return confirmDlg('刪除筆記', `「${noteTitle(n)}」會放到回收桶，之後可以還原。${ch.length ? `底下的 ${ch.length} 則子筆記會移到上一層。` : ''}`, () => { ch.forEach(c => c.parent = n.parent || ''); n.deleted = Date.now(); save('notes'); noteSel = null; rr(); }, '刪除');
+            const was = ch.map(c => [c, c.parent]); ch.forEach(c => c.parent = n.parent || ''); n.deleted = Date.now(); save('notes'); noteSel = null; rr();
+            return undoToast(`「${noteTitle(n)}」已移到回收桶${ch.length ? `，底下 ${ch.length} 則子筆記移到上一層` : ''}`, () => { delete n.deleted; was.forEach(([c, p]) => { c.parent = p; }); noteSel = n.id; save('notes'); render(); });
         }
         const ut = e.target.closest('[data-untag]'); if (ut) { n.tags = n.tags.filter(t => t !== ut.dataset.untag); touch(); return rr(); }
         const cmd = e.target.closest('[data-cmd]'); if (cmd) { e.preventDefault(); if (document.activeElement !== $('#nbody')) $('#nbody').focus(); document.execCommand(cmd.dataset.cmd, false, cmd.dataset.arg || null); return saveBody(); }
@@ -2078,7 +2242,7 @@ function wireNotes(v, n) {
         if (e.target.closest('[data-lawlink]')) { const sel = getSelection().rangeCount && $('#nbody').contains(getSelection().anchorNode) ? getSelection().getRangeAt(0).cloneRange() : null; return lawInsertDialog((label, url) => { const b = $('#nbody'); b.focus(); if (sel) { getSelection().removeAllRanges(); getSelection().addRange(sel); } document.execCommand('insertHTML', false, `<a href="${esc(url)}" target="_blank" class="lawlink">${esc(label)}</a>&nbsp;`); saveBody(); }); }
         const li = e.target.closest('.nbody .chk li'); if (li && e.offsetX < 22) { li.classList.toggle('ok'); return saveBody(); }
         const a = e.target.closest('.nbody a'); if (a && (e.metaKey || e.ctrlKey)) { window.open(a.href, '_blank', 'noopener'); return; }   // noopener：外部網站不能反過來改這個分頁
-        const pgd = e.target.closest('[data-pgdel]'); if (pgd) { const pages = notePages(n), p = pages.find(x => x.id === pgd.dataset.pgdel); return confirmDlg('刪除這一頁', `「${p.name}」的內容會一起刪掉，不能復原。`, () => { n.pages = pages.filter(x => x.id !== p.id); n.activePage = n.pages[0].id; touch(); rr(); }, '刪除'); }
+        const pgd = e.target.closest('[data-pgdel]'); if (pgd) { const pages = notePages(n), p = pages.find(x => x.id === pgd.dataset.pgdel); const pi = pages.indexOf(p); n.pages = pages.filter(x => x.id !== p.id); n.activePage = n.pages[0].id; touch(); rr(); return undoToast(`已刪除「${p.name}」這一頁`, () => { const ps = notePages(n); if (!ps.includes(p)) ps.splice(Math.min(pi, ps.length), 0, p); n.activePage = p.id; n.updated = Date.now(); save('notes'); render(); }); }
         const pgb = e.target.closest('[data-pg]'); if (pgb) { if (n.activePage === pgb.dataset.pg) return; n.activePage = pgb.dataset.pg; save('notes'); return rr(); }
         if (e.target.closest('[data-pgadd]')) { notePreview = false; const pages = notePages(n), p = { id: uid('p'), name: '第 ' + (pages.length + 1) + ' 頁', html: '' }; pages.push(p); n.activePage = p.id; touch(); rr(); $('#nbody').focus(); return; }
         if (e.target.closest('[data-attach]')) return $('#fpick').click();
@@ -2203,7 +2367,7 @@ function linkAct(act, row, n, rr) {
     if (act === 'cancel') { lkEdit = null; return rr(); }
     if (act === 'save') { const nu = normUrl($('[data-e=url]', row).value); if (!nu) return toast('網址看起來不對'); L.url = nu; L.title = $('[data-e=title]', row).value.trim(); L.note = $('[data-e=note]', row).value.trim(); lkEdit = null; return done(); }
     if (act === 'up' || act === 'down') { const j = act === 'up' ? i - 1 : i + 1; if (j < 0 || j >= ls.length) return; ls.splice(i, 1); ls.splice(j, 0, L); return done(); }
-    if (act === 'del') return confirmDlg('刪除連結', `確定要刪除「${L.title || autoTitle(L.url)}」嗎？`, () => { ls.splice(ls.indexOf(L), 1); done(); }, '刪除');
+    if (act === 'del') { ls.splice(i, 1); done(); return undoToast(`已刪除「${L.title || autoTitle(L.url)}」`, () => { if (!ls.includes(L)) ls.splice(Math.min(i, ls.length), 0, L); save('notes'); render(); }); }
 }
 
 /* ============ 常用法規：工作上常翻的法規、條文，點了就看最新版 ============
@@ -2339,7 +2503,7 @@ RENDER.laws = function (v) {
             if (x.url) { const n = $('[data-le="name"]', r).value.trim(), u = normUrl($('[data-le="url"]', r).value); if (!n || !u) return toast(!n ? '請填名稱' : '網址看起來不對'); x.name = n; x.url = u; }
             lawEdit = null; save('laws'); return rr();
         }
-        if (act === 'del') return confirmDlg('刪除', `從清單拿掉「${x.url ? x.name : lawShort(x.name) + ' ' + artLabel(x.art)}」？`, () => { S.laws = S.laws.filter(y => y.id !== x.id); lawEdit = null; save('laws'); rr(); }, '刪除');
+        if (act === 'del') { lawEdit = null; return delUndo(S, 'laws', x, 'laws', `已拿掉「${x.url ? x.name : lawShort(x.name) + ' ' + artLabel(x.art)}」`, rr); }
     };
     v.onkeydown = e => { const ed = e.target.closest('.lw-row.editing'); if (!ed) return; if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); ed.querySelector('[data-la="save"]').click(); } if (e.key === 'Escape') { lawEdit = null; rr(); } };
 };
@@ -2521,7 +2685,7 @@ RENDER.leave = function (v) {
     const b = leaveBalance(leaveYear), pct = b.annual ? Math.min(100, b.annualUsed / b.annual * 100) : 0;
     const rows = S.leaves.filter(l => l.date.slice(0, 4) === String(leaveYear)).sort((a, c) => a.date < c.date ? 1 : -1);
     v.innerHTML = `<div style="max-width:980px;margin:0 auto">
-        <div class="row" style="margin-bottom:14px"><button class="icon-btn" data-y="-1">${ic('left')}</button><b class="serif" style="font-size:1.2rem">${leaveYear} 年</b><button class="icon-btn" data-y="1">${ic('right')}</button>
+        <div class="row" style="margin-bottom:14px"><button class="icon-btn" data-y="-1" title="前一年" aria-label="前一年">${ic('left')}</button><b class="serif" style="font-size:1.2rem">${leaveYear} 年</b><button class="icon-btn" data-y="1" title="下一年" aria-label="下一年">${ic('right')}</button>
             <span class="top-sp"></span><button class="btn" data-add="earn">${ic('plus')}記一筆加班</button><button class="btn primary" data-add="use">${ic('plus')}請假</button></div>
         <div class="kpis">
             <div class="card kpi"><span>${b.label}剩餘</span><b>${fmtAmt(b.annualLeft)}<small>／${fmtAmt(b.annual)} 天</small></b><div class="bar"><i style="width:${pct}%"></i></div>${b.period ? `<div class="hint" style="margin-top:6px">${b.period[0].replace(/-/g, '/')}～${b.period[1].replace(/-/g, '/')}</div>` : ''}</div>
@@ -2540,7 +2704,7 @@ RENDER.leave = function (v) {
         ${rows.length ? `<table class="tbl"><thead><tr><th>日期</th><th>類別</th><th>時數</th><th>備註</th><th></th></tr></thead><tbody>${rows.map(l => `<tr>
             <td>${esc(l.date)}${l.end && l.end !== l.date ? ' ～ ' + esc(l.end) : ''}</td><td>${l.kind === 'earn' ? `<span class="pill">加班${l.comp === 'pay' ? '・領加班費' : '・換補休'}</span>` : `<span class="pill acc">${esc(l.type)}</span>`}</td>
             <td>${l.kind === 'earn' ? '＋' : ''}${fmtAmt(l.amount)} ${l.unit === 'h' ? '小時' : '天'}</td><td class="muted">${esc(l.note || '')}</td>
-            <td style="text-align:right"><button class="icon-btn" data-ed="${l.id}">${ic('edit')}</button></td></tr>`).join('')}</tbody></table>`
+            <td style="text-align:right"><button class="icon-btn" data-ed="${l.id}" title="編輯這筆紀錄" aria-label="編輯這筆紀錄">${ic('edit')}</button></td></tr>`).join('')}</tbody></table>`
         : `<div class="empty"><div class="ei">${ic('leave')}</div>這一年還沒有休假紀錄。</div>`}</div></div>`;
     const setLv = (k, val) => { S.settings[k] = val; save('settings'); RENDER.leave(v); };
     $('#lvT', v).onchange = e => setLv('empType', e.target.value);
@@ -2573,7 +2737,7 @@ function leaveDialog(l, kind, after) {
             if (l.end && l.end < l.date) l.end = '';
             if (isNew) S.leaves.push(l); save('leaves'); after && after();
         },
-        onLeft: () => confirmDlg('刪除紀錄', '確定要刪除這筆紀錄嗎？', () => { S.leaves = S.leaves.filter(x => x.id !== l.id); save('leaves'); after && after(); }, '刪除')
+        onLeft: () => { delUndo(S, 'leaves', S.leaves.find(x => x.id === l.id), 'leaves', '已刪除這筆休假紀錄', after); }
     });
 }
 
@@ -3042,7 +3206,7 @@ function hxPadDialog(p) {
             Object.assign(p, { date: $('#hxd', w).value || today(), amt, item: $('#hxi', w).value.trim().slice(0, 120), shop: $('#hxs', w).value.trim().slice(0, 80), doc: $('#hxo', w).value, st: $('#hxt', w).value, title: $('#hxl', w).checked, note: $('#hxn', w).value.trim().slice(0, 200) });
             if (isNew) d.pads.push(p); save('hx'); render();
         },
-        onLeft: () => confirmDlg('刪除紀錄', '確定要刪除這筆墊付紀錄嗎？', () => { d.pads = d.pads.filter(x => x.id !== p.id); save('hx'); render(); }, '刪除')
+        onLeft: () => { delUndo(d, 'pads', d.pads.find(x => x.id === p.id), 'hx', '已刪除這筆墊付紀錄', () => render()); }
     });
 }
 function hxSanitize() {
@@ -3137,7 +3301,7 @@ RENDER.onboard = function (v) {
     if (!obTab) obTab = d.day && diffDays(d.day, td) > 180 ? 'learn' : 'chk';
     if (!obYear) obYear = +td.slice(0, 4);
     const tabs = `<div class="seg hx-tabs">${[['chk', '報到清單'], ['learn', '終身學習時數']].map(([k, n]) => `<button data-obt="${k}" class="${obTab === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
-    const src = `<p class="hint hx-srcline">出處：${OB_SRC.map(s => `<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join('、')}。清單是各機關常見的項目，實際要帶、要填的東西以人事室通知為準。</p>`;
+    const src = `<p class="hint hx-srcline">清單是各機關常見的項目，實際要帶、要填的東西以人事室通知為準。</p><details class="ob-src"><summary>資料來源（${OB_SRC.length}）</summary><p>${OB_SRC.map(s => `<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join('<br>')}</p></details>`;
     let body = '';
     if (obTab === 'chk') {
         const groups = obGroups(), all = groups.flatMap(x => x[1]), done = all.filter(it => d.ck[it[0]]).length, dates = obDates(d);
@@ -3240,7 +3404,7 @@ function obRecDialog(r) {
             if (isNew) d.recs.push(r);
             obYear = +r.date.slice(0, 4); save('onboard'); render();
         },
-        onLeft: () => confirmDlg('刪除紀錄', '確定要刪除這筆學習紀錄嗎？', () => { d.recs = d.recs.filter(x => x.id !== r.id); save('onboard'); render(); }, '刪除')
+        onLeft: () => { delUndo(d, 'recs', d.recs.find(x => x.id === r.id), 'onboard', '已刪除這筆學習紀錄', () => render()); }
     });
 }
 function obSanitize() {
@@ -3264,7 +3428,7 @@ RENDER.reports = function (v) {
     const words = liveNotes().reduce((s, n) => s + stripHtml(noteHtmlAll(n)).replace(/\s/g, '').length, 0);
     const pri = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#2f5d4e', acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#c08a3e';
     v.innerHTML = `<div style="max-width:1000px;margin:0 auto">
-        <div class="row" style="margin-bottom:14px"><button class="icon-btn" data-y="-1">${ic('left')}</button><b class="serif" style="font-size:1.2rem">${y} 年</b><button class="icon-btn" data-y="1">${ic('right')}</button></div>
+        <div class="row" style="margin-bottom:14px"><button class="icon-btn" data-y="-1" title="前一年" aria-label="前一年">${ic('left')}</button><b class="serif" style="font-size:1.2rem">${y} 年</b><button class="icon-btn" data-y="1" title="下一年" aria-label="下一年">${ic('right')}</button></div>
         <div class="kpis"><div class="card kpi"><span>今年完成的待辦</span><b>${sum(doneM)}<small>件</small></b></div><div class="card kpi"><span>今年的行程</span><b>${sum(evM)}<small>個</small></b></div>
             <div class="card kpi"><span>目前未完成</span><b>${open.length}<small>件${od ? `・<span style="color:var(--danger)">逾期 ${od}</span>` : ''}</small></b></div><div class="card kpi"><span>筆記</span><b>${liveNotes().length}<small>則・${words.toLocaleString()} 字</small></b></div></div>
         <div class="card" style="margin-bottom:16px"><div class="card-h"><span class="ic">${ic('todo')}</span><h3>每月待辦</h3></div>${barChart([doneM], M, [pri])}
@@ -3361,18 +3525,6 @@ RENDER.settings = function (v) {
     $('#demoReset').onclick = () => confirmDlg('重設示範資料', '你在示範版裡改過的東西都會恢復成原本的樣子。', async () => { Vault.key = null; Vault.items = null; await DB.clear(); await loadDemo(); S.meta.welcomed = true; await DB.set('meta', S.meta); location.reload(); }, '重設');
     $('#rsf').onchange = e => { const f = e.target.files[0]; if (f) importBackup(f); e.target.value = ''; };
 };
-async function exportBackup() {
-    await flushAll();
-    const data = { app: 'workdesk', version: 1, exported: new Date().toISOString() };
-    KEYS.forEach(k => data[k] = S[k]);
-    data.files = {}; let miss = 0;
-    for (const n of S.notes) for (const f of n.files || []) {
-        const b = await DB.get('file:' + f.id, null); if (!b) { miss++; continue; }
-        data.files[f.id] = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(b); });
-    }
-    const d = new Date(); download(`白紙手邊備份_${ds(d)}_${pad(d.getHours())}${pad(d.getMinutes())}.json`, JSON.stringify(data), 'application/json');
-    S.meta.lastBackup = Date.now(); save('meta'); toast('備份已下載');
-}
 function importBackup(file) {
     const r = new FileReader();
     r.onload = () => {
@@ -3384,7 +3536,8 @@ function importBackup(file) {
                 for (const k of KEYS) if (data[k] !== undefined) S[k] = data[k];
                 S.settings = { ...DEFAULT_SETTINGS, ...(S.settings && typeof S.settings === 'object' ? S.settings : {}) };
                 sanitizeState();
-                for (const k of KEYS) await DB.set(k, S[k]);
+                DB.clearBad(); loadFailed.length = 0;
+                try { for (const k of KEYS) await DB.set(k, S[k]); } catch (e) { SaveAlert.show(KEYS, e); return; }
                 const fmeta = {}; S.notes.forEach(n => (n.files || []).forEach(f => { fmeta[f.id] = String(f.type || '').toLowerCase(); }));
                 // 附件實際的類型要和筆記上標示的一樣；對不上（可能是偽裝的網頁）就存成只能下載的檔案
                 for (const [id, url] of Object.entries(data.files || {})) { if (!safeId(id) || typeof url !== 'string' || !/^data:/.test(url)) continue; try { const raw = await (await fetch(url)).blob(); const blob = raw.type && raw.type.toLowerCase() === fmeta[id] ? raw : new Blob([raw], { type: 'application/octet-stream' }); await DB.set('file:' + id, blob); } catch (e) {} }
@@ -3596,8 +3749,11 @@ function icsDialog() {
    內容、位置、大小、顏色都存在 S.sticky，會跟著完整備份一起備份。 */
 const STICKY_COLORS = ['#fef08a', '#fbcfe8', '#bfdbfe', '#bbf7d0', '#fed7aa', '#e9d5ff'];
 const Sticky = (() => {
-    let layer, saveT = null, topZ = 1;
+    let layer, dock, fab, allBtn, saveT = null, topZ = 1, wasNarrow = false;
     const W = 220, H = 190;
+    const narrow = () => innerWidth < 640;
+    const opened = new Set();                     // 手機上這次打開來看的便利貼（手機預設全部收起，不會改到電腦上的狀態）
+    const isMin = s => narrow() ? !opened.has(s.id) : !!s.min;
     const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(() => save('sticky'), 300); };
     const clamp = s => {
         const w = Math.min(s.w || W, innerWidth - 16), h = Math.min(s.h || H, innerHeight - 16);
@@ -3607,27 +3763,58 @@ const Sticky = (() => {
     function el(s) {
         const d = document.createElement('div'); d.className = 'sticky'; d.dataset.sid = s.id;
         d.innerHTML = `<div class="st-h" title="拖這裡可以移動"><span class="st-cols">${STICKY_COLORS.map(c => `<button type="button" class="st-c" data-c="${c}" style="background:${c}" title="換顏色" aria-label="換顏色"></button>`).join('')}</span>
-            <span class="st-sp"></span><button type="button" class="st-b" data-st="todo" title="轉成今天的待辦">→待辦</button><button type="button" class="st-b" data-st="note" title="轉成一則筆記">→筆記</button><button type="button" class="st-b st-x" data-st="del" title="撕掉" aria-label="撕掉">×</button></div>
+            <span class="st-sp"></span><button type="button" class="st-b" data-st="todo" title="轉成今天的待辦">→待辦</button><button type="button" class="st-b" data-st="note" title="轉成一則筆記">→筆記</button><button type="button" class="st-b st-mn" data-st="min" title="收起來（變成右下角的小標籤，不會擋到畫面）" aria-label="收起來">－</button><button type="button" class="st-b st-x" data-st="del" title="撕掉" aria-label="撕掉">×</button></div>
             <textarea class="st-t" placeholder="隨手記一下…" aria-label="便利貼內容"></textarea>`;
         $('.st-t', d).value = s.text || '';
         paint(d, s); return d;
     }
     function paint(d, s) { const { w, h } = clamp(s); d.style.cssText = `left:${s.x}px;top:${s.y}px;width:${w}px;height:${h}px;background:${s.color}`; }
-    function render() { layer.innerHTML = ''; S.sticky.forEach(s => layer.appendChild(el(s))); }
+    const firstLine = s => String(s.text || '').trim().split('\n')[0].trim();
+    function tab(s) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'st-tab'; b.dataset.open = s.id; b.style.background = s.color;
+        const t = firstLine(s); b.textContent = t ? (t.length > 12 ? t.slice(0, 12) + '…' : t) : '（空白便利貼）';
+        b.title = '打開便利貼' + (t ? '：' + t.slice(0, 40) : ''); return b;
+    }
+    function ui() {                               // ＋號上的張數、「收起／打開便利貼」按鈕
+        const n = S.sticky.length, open = S.sticky.filter(s => !isMin(s)).length;
+        fab.innerHTML = `<span>＋</span>${n ? `<span class="st-n" aria-hidden="true">${n}</span>` : ''}`;
+        fab.setAttribute('aria-label', n ? `貼一張便利貼（目前有 ${n} 張）` : '貼一張便利貼');
+        allBtn.hidden = !n;
+        allBtn.textContent = open ? '收起便利貼' : `打開便利貼（${n}）`;
+        allBtn.title = open ? '把便利貼都收成右下角的小標籤，不會擋到畫面' : '把收起來的便利貼都打開';
+        dock.hidden = !dock.children.length;
+        document.documentElement.style.setProperty('--stdock', dock.hidden || narrow() ? '0px' : (dock.offsetHeight + 16) + 'px');
+    }
+    function render() { layer.innerHTML = ''; dock.innerHTML = ''; S.sticky.forEach(s => { if (isMin(s)) dock.appendChild(tab(s)); else layer.appendChild(el(s)); }); ui(); }
+    function setMin(s, v) { if (narrow()) { if (v) opened.delete(s.id); else opened.add(s.id); } else if (!!s.min !== v) { s.min = v; saveSoon(); } }
+    function toggleAll() {
+        const anyOpen = S.sticky.some(s => !isMin(s)); S.sticky.forEach(s => setMin(s, anyOpen)); render();
+        toast(anyOpen ? (narrow() ? '便利貼收起來了' : '便利貼收到右下角了，點小標籤就能打開') : '便利貼都打開了');
+    }
+    function open(id) {
+        const s = S.sticky.find(x => x.id === id); if (!s) return;
+        if (isMin(s)) { setMin(s, false); render(); }
+        const d = $(`.sticky[data-sid="${id}"]`, layer); if (d) { d.style.zIndex = ++topZ; const t = $('.st-t', d); if (t) t.focus(); }
+    }
     function add(text = '') {
         const n = S.sticky.length % 6;
-        const s = { id: uid('s'), text, color: STICKY_COLORS[S.sticky.length % STICKY_COLORS.length], x: innerWidth - W - 40 - n * 26, y: 90 + n * 26, w: W, h: H, created: Date.now() };
-        S.sticky.push(s); save('sticky');
-        const d = el(s); layer.appendChild(d); $('.st-t', d).focus();
+        const s = { id: uid('s'), text, color: STICKY_COLORS[S.sticky.length % STICKY_COLORS.length], x: innerWidth - W - 40 - n * 26, y: 90 + n * 26, w: W, h: H, min: false, created: Date.now() };
+        S.sticky.push(s); save('sticky'); if (narrow()) opened.add(s.id);
+        const d = el(s); layer.appendChild(d); ui(); $('.st-t', d).focus();
         return s;
     }
     const find = d => S.sticky.find(x => x.id === d.dataset.sid);
-    function remove(s) { S.sticky = S.sticky.filter(x => x.id !== s.id); save('sticky'); const d = $(`.sticky[data-sid="${s.id}"]`); if (d) d.remove(); }
+    function remove(s) { S.sticky = S.sticky.filter(x => x.id !== s.id); save('sticky'); const d = $(`.sticky[data-sid="${s.id}"]`); if (d) d.remove(); ui(); }
     function split(text) { const lines = String(text || '').trim().split('\n'); return { first: lines[0].trim().slice(0, 80) || '便利貼', rest: lines.slice(1).join('\n').trim() }; }
     function act(kind, d) {
         const s = find(d); if (!s) return;
         s.text = $('.st-t', d).value;
-        if (kind === 'del') { if (!s.text.trim()) return remove(s); return confirmDlg('撕掉便利貼', '這張便利貼上的字會一起刪掉，不能復原。', () => remove(s), '刪除'); }
+        if (kind === 'min') { setMin(s, true); return render(); }
+        if (kind === 'del') {
+            if (!s.text.trim()) return remove(s);
+            const i = S.sticky.indexOf(s); remove(s);
+            return undoToast('便利貼撕掉了', () => { if (!S.sticky.includes(s)) S.sticky.splice(Math.min(i, S.sticky.length), 0, s); save('sticky'); render(); });
+        }
         if (!s.text.trim()) { toast('便利貼上還沒有寫字'); return; }
         const { first, rest } = split(s.text);
         if (kind === 'todo') { addTodo(first, { due: today(), note: rest }); remove(s); updateBadges(); if (current === 'today' || current === 'todo') window.__rerender(); toast('已轉成今天的待辦'); }
@@ -3640,10 +3827,13 @@ const Sticky = (() => {
     function init() {
         if (!Array.isArray(S.sticky)) S.sticky = [];
         layer = document.createElement('div'); layer.id = 'stickyLayer'; document.body.appendChild(layer);
-        const fab = document.createElement('button'); fab.type = 'button'; fab.id = 'stickyFab'; fab.className = 'sticky-fab';
-        fab.title = '貼一張便利貼（Alt＋S）'; fab.setAttribute('aria-label', '貼一張便利貼'); fab.innerHTML = '<span>＋</span>';
-        fab.onclick = () => add(); document.body.appendChild(fab);
+        dock = document.createElement('div'); dock.id = 'stickyDock'; dock.setAttribute('aria-label', '收起來的便利貼'); document.body.appendChild(dock);
+        fab = document.createElement('button'); fab.type = 'button'; fab.id = 'stickyFab'; fab.className = 'sticky-fab';
+        fab.title = '貼一張便利貼（Alt＋S）'; fab.onclick = () => add(); document.body.appendChild(fab);
+        allBtn = document.createElement('button'); allBtn.type = 'button'; allBtn.className = 'sticky-all'; allBtn.onclick = toggleAll; document.body.appendChild(allBtn);
+        wasNarrow = narrow();
         render();
+        dock.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) open(b.dataset.open); });
         layer.addEventListener('input', e => { const d = e.target.closest('.sticky'); const s = d && find(d); if (!s) return; s.text = e.target.value; saveSoon(); });
         layer.addEventListener('click', e => {
             const d = e.target.closest('.sticky'); if (!d) return;
@@ -3669,10 +3859,263 @@ const Sticky = (() => {
         // 右下角拉大小：放開滑鼠時記下新的大小
         layer.addEventListener('pointerup', e => { const d = e.target.closest('.sticky'); const s = d && find(d); if (!s) return; const w = d.offsetWidth, h = d.offsetHeight; if (Math.abs(w - s.w) > 2 || Math.abs(h - s.h) > 2) { s.w = w; s.h = h; saveSoon(); } });
         document.addEventListener('keydown', e => { if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyS') { e.preventDefault(); add(); } });
-        addEventListener('resize', () => $$('.sticky', layer).forEach(d => { const s = find(d); if (s) { paint(d, s); d.style.background = s.color; } }));
+        addEventListener('resize', () => {
+            if (narrow() !== wasNarrow) { wasNarrow = narrow(); return render(); }   // 電腦和手機寬度切換時，收合的方式不同
+            $$('.sticky', layer).forEach(d => { const s = find(d); if (s) { paint(d, s); d.style.background = s.color; } });
+        });
+        // 手機：往下捲時先把＋號藏起來，往上捲再出現，才不會一直擋住內容
+        let lastY = scrollY;
+        addEventListener('scroll', () => {
+            const y = scrollY; if (!narrow()) { lastY = y; return; }
+            if (y > lastY + 12) { fab.classList.add('away'); allBtn.classList.add('away'); }
+            else if (y < lastY - 12) { fab.classList.remove('away'); allBtn.classList.remove('away'); }
+            lastY = y;
+        }, { passive: true });
     }
-    return { init, add, render: () => layer && render() };
+    return { init, add, open, render: () => layer && render() };
 })();
+
+/* ============ 1.5.0：復原、存檔失敗提醒、保留資料、自動備份、快捷鍵、筆記範本、待辦小步驟 ============ */
+/* ---------- 刪掉之後 6 秒內可以「復原」，不用每次都跳「確定要刪除嗎？」 ---------- */
+function undoToast(msg, undo, ms = 6000) {
+    const old = $('.toast'); if (old) old.remove();
+    const t = document.createElement('div'); t.className = 'toast toast-undo'; t.setAttribute('role', 'status');
+    t.innerHTML = `<span>${esc(msg)}</span><button type="button">復原</button>`;
+    let used = false;
+    t.querySelector('button').onclick = () => { if (used) return; used = true; t.remove(); try { undo(); } catch (e) { console.error(e); } toast('已復原'); };
+    document.body.appendChild(t);
+    setTimeout(() => { used = true; t.remove(); }, ms);
+}
+// 從清單拿掉一筆，6 秒內可以放回原來的位置
+function delUndo(obj, prop, item, key, msg, after) {
+    if (!item) return;
+    const arr = obj[prop], i = arr.indexOf(item); if (i < 0) return;
+    arr.splice(i, 1); save(key); if (after) after(); updateBadges();
+    undoToast(msg, () => { const a = obj[prop]; if (!a.includes(item)) a.splice(Math.min(i, a.length), 0, item); save(key); render(); });
+}
+/* ---------- 存檔失敗提醒：不再假裝存好了 ---------- */
+const SaveAlert = (() => {
+    let el = null, timer = null;
+    const NAMES = { todos: '待辦', lists: '待辦清單', events: '行程', notes: '筆記', leaves: '休假', settings: '設定', vault: '密碼庫', meta: '使用紀錄', sticky: '便利貼', laws: '常用法規', hx: '核銷', onboard: '新人報到' };
+    const name = k => NAMES[k] || k;
+    const why = e => !e ? '' : e.name === 'QuotaExceededError' ? '電腦或瀏覽器的儲存空間不夠了（附件、圖片太多太大時會這樣）'
+        : e.name === 'ReadFailed' ? '這類資料打開時讀取失敗；為了不用空白蓋掉原本的資料，這次先不存。請關掉瀏覽器重開'
+        : '瀏覽器的資料庫出了問題（' + (e.name || '錯誤') + '）';
+    function show(keys, err) {
+        if (!el) {
+            el = document.createElement('div'); el.className = 'save-alert'; el.setAttribute('role', 'alert'); document.body.appendChild(el);
+            el.addEventListener('click', e => { if (e.target.closest('[data-sa="retry"]')) flushAll(); if (e.target.closest('[data-sa="bk"]')) exportBackup(); });
+        }
+        el.innerHTML = `<div>⚠️ <b>有資料沒存到：${esc([...new Set(keys)].map(name).join('、'))}</b><br><small>${esc(why(err))}。改的內容還在畫面上，先不要關掉這個分頁，可以先下載備份。</small></div>
+            <div class="acts"><button class="btn sm" data-sa="retry">再試一次</button><button class="btn sm primary" data-sa="bk">下載備份</button></div>`;
+        clearTimeout(timer); if (err && err.name !== 'ReadFailed') timer = setTimeout(() => flushAll(), 30000);   // 30 秒後自動再試
+    }
+    function clear() { clearTimeout(timer); if (el) { el.remove(); el = null; toast('剛剛沒存到的資料，已經補存好了'); } }
+    return { show, clear, name, get on() { return !!el; } };
+})();
+function fileSaveErr(e) { toast(e && e.name === 'QuotaExceededError' ? '儲存空間不夠，圖片或附件存不進去。可以先刪掉一些大的附件' : '圖片或附件存不進去（' + ((e && e.name) || '錯誤') + '）', 4500); }
+/* ---------- 請瀏覽器保留資料：空間吃緊時不要自動清掉 ---------- */
+const Persist = {
+    state: 'na',
+    async init() {
+        const s = navigator.storage; if (!s || !s.persist || !s.persisted) { this.state = 'na'; return; }
+        try { let p = await s.persisted(); if (!p) p = await s.persist(); this.state = p ? 'yes' : 'no'; } catch (e) { this.state = 'na'; }
+    },
+    async ask() {
+        try { const p = await navigator.storage.persist(); this.state = p ? 'yes' : 'no'; toast(p ? '瀏覽器答應保留資料了' : '瀏覽器這次沒有答應，請記得定期備份'); } catch (e) { toast('這個瀏覽器不支援'); }
+    }
+};
+/* ---------- 備份：下載和自動備份共用 ---------- */
+async function buildBackup() {
+    await flushAll();
+    const data = { app: 'workdesk', version: 1, exported: new Date().toISOString() };
+    KEYS.forEach(k => data[k] = S[k]);
+    data.files = {}; let miss = 0;
+    for (const n of S.notes) for (const f of n.files || []) {
+        let b = null; try { b = await DB.get('file:' + f.id, null); } catch (e) {}
+        if (!b) { miss++; continue; }
+        data.files[f.id] = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(b); });
+    }
+    const d = new Date();
+    return { name: `白紙手邊備份_${ds(d)}_${pad(d.getHours())}${pad(d.getMinutes())}.json`, text: JSON.stringify(data), miss };
+}
+async function exportBackup(sure) {
+    if (loadFailed.length && !sure) {
+        const names = [...new Set(loadFailed)].map(k => SaveAlert.name(k)).join('、');
+        return confirmDlg('這次有資料沒讀到', `「${names}」打開時讀取失敗，現在下載的備份裡，這幾類會是空的。之前下載的備份檔請先留著、不要刪。還是要下載嗎？`, () => exportBackup(true), '還是下載');
+    }
+    const b = await buildBackup();
+    download(b.name, b.text, 'application/json');
+    S.meta.lastBackup = Date.now(); save('meta'); toast(b.miss ? `備份已下載（有 ${b.miss} 個附件讀不到）` : '備份已下載');
+}
+/* ---------- 自動備份到資料夾（電腦版 Chrome、Edge）：每天打開時存一份，保留最近 14 份 ---------- */
+const AutoBk = (() => {
+    const ok = typeof window.showDirectoryPicker === 'function';
+    const KEEP = 14, PFX = '白紙手邊自動備份_';
+    let dir = null, state = 'off', busy = false;
+    async function init() {
+        if (!ok) return;
+        try { dir = await DB.get('backupDir', null); } catch (e) { dir = null; }
+        if (!dir || typeof dir.queryPermission !== 'function') { dir = null; return; }
+        state = 'on'; run(false);
+        setInterval(() => run(false), 3 * 3600 * 1000);
+    }
+    async function perm(ask) {
+        const o = { mode: 'readwrite' };
+        try { if ((await dir.queryPermission(o)) === 'granted') return true; return ask ? (await dir.requestPermission(o)) === 'granted' : false; } catch (e) { return false; }
+    }
+    async function run(force, ask) {
+        if (!dir || busy) return;
+        if (!force && Date.now() - (S.meta.autoBackupAt || 0) < 20 * 3600 * 1000) return;
+        busy = true;
+        try {
+            if (loadFailed.length) { state = 'err'; if (force) toast('這次有資料沒讀到，先暫停自動備份，免得蓋掉之前好的備份', 5000); return; }
+            if (!(await perm(ask))) { state = 'tap'; renderTop(); if (current === 'settings') render(); return; }
+            const b = await buildBackup();
+            const fh = await dir.getFileHandle(PFX + ds(new Date()) + '.json', { create: true });
+            const w = await fh.createWritable(); await w.write(b.text); await w.close();
+            S.meta.autoBackupAt = S.meta.lastBackup = Date.now(); save('meta'); state = 'on';
+            try { const names = []; for await (const [n, h] of dir.entries()) if (h.kind === 'file' && n.startsWith(PFX) && n.endsWith('.json')) names.push(n); names.sort(); for (const n of names.slice(0, Math.max(0, names.length - KEEP))) await dir.removeEntry(n); } catch (e) {}
+            renderTop(); if (current === 'settings') render();
+            if (force) toast(dir.name ? `已備份到「${dir.name}」資料夾` : '已備份到你選的資料夾');
+        } catch (e) { console.error(e); state = 'err'; if (force) toast('自動備份失敗：' + (e.message || e.name), 4500); }
+        finally { busy = false; }
+    }
+    async function pick() {
+        try {
+            const d = await window.showDirectoryPicker({ id: 'wd-backup', mode: 'readwrite', startIn: 'documents' });
+            await DB.set('backupDir', d); dir = d; state = 'on'; await run(true, true);
+        } catch (e) { if (e.name !== 'AbortError') toast('沒辦法用這個資料夾：' + (e.message || e.name), 4500); }
+    }
+    async function stop() { dir = null; state = 'off'; await DB.del('backupDir'); renderTop(); if (current === 'settings') render(); toast('已停止自動備份，存好的備份檔都還在'); }
+    return { ok, init, pick, stop, run, get tap() { return state === 'tap'; }, get on() { return !!dir; }, get name() { return dir ? dir.name : ''; }, get state() { return state; } };
+})();
+function backupExtrasHtml() {
+    const ps = Persist.state;
+    let h = `<div class="set-row"><div><b>請瀏覽器保留資料</b><small>${ps === 'yes' ? '已開啟：瀏覽器答應不會在空間不夠時自動清掉這裡的資料' : ps === 'no' ? '還沒開啟：空間不夠時，瀏覽器可能會清掉資料，所以備份更重要' : '這個瀏覽器不支援，請定期備份'}</small></div>${ps === 'no' ? '<button class="btn sm" id="psAsk">再請求一次</button>' : ps === 'yes' ? '<span class="pill ok-pill">✓ 已開啟</span>' : ''}</div>`;
+    if (!AutoBk.ok) h += `<div class="set-row"><div><b>自動備份到資料夾</b><small>每天自動存一份備份到你選的資料夾。這個功能要用電腦版的 Chrome 或 Edge</small></div></div>`;
+    else if (!AutoBk.on) h += `<div class="set-row"><div><b>自動備份到資料夾</b><small>選一個資料夾（例如 Google 雲端硬碟、OneDrive 同步的資料夾），之後每天打開時會自動存一份，保留最近 14 份</small></div><button class="btn sm primary" id="abkPick">選擇資料夾</button></div>`;
+    else h += `<div class="set-row"><div><b>自動備份到資料夾</b><small>${AutoBk.tap ? '瀏覽器重開後，要你允許一次才能繼續寫入，按「繼續」就好' : `存到${AutoBk.name ? `「${esc(AutoBk.name)}」` : '你選的資料夾'}・上次：${S.meta.autoBackupAt ? new Date(S.meta.autoBackupAt).toLocaleString() : '還沒有'}${AutoBk.state === 'err' ? '・上次失敗了' : ''}`}</small></div><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm${AutoBk.tap ? ' primary' : ''}" id="abkNow">${AutoBk.tap ? '繼續' : '現在備份'}</button><button class="btn sm" id="abkStop">停止</button></div></div>`;
+    return h;
+}
+// 設定頁：備份那一張移到「基本」下面，加上保留資料、自動備份、快捷鍵
+(() => {
+    const base = RENDER.settings;
+    RENDER.settings = function (v, arg) {
+        base(v, arg);
+        const set = $('.set', v); if (!set) return;
+        const basic = $$('.card', set).find(c => ($('h3', c) || {}).textContent === '基本');
+        const bk = $('#bk', v), bkCard = bk && bk.closest('.card');
+        if (bkCard) { bk.closest('.row').insertAdjacentHTML('afterend', backupExtrasHtml()); if (basic && basic !== bkCard) basic.after(bkCard); }
+        if (basic) basic.insertAdjacentHTML('beforeend', '<div class="set-row"><div><b>快捷鍵</b><small>沒有在打字的時候，按 <kbd>?</kbd> 也能打開</small></div><button class="btn sm" id="kbdShow">看快捷鍵</button></div>');
+        const on = (id, fn) => { const b = $('#' + id, v); if (b) b.onclick = fn; };
+        on('kbdShow', shortcutsDialog);
+        on('psAsk', () => Persist.ask().then(() => render()));
+        on('abkPick', () => AutoBk.pick());
+        on('abkNow', () => AutoBk.run(true, true));
+        on('abkStop', () => confirmDlg('停止自動備份', '之後不會再自動存到這個資料夾，已經存好的備份檔不會刪掉。', () => AutoBk.stop(), '停止'));
+    };
+})();
+/* ---------- 快捷鍵一覽：按 ? 打開 ---------- */
+function shortcutsDialog() {
+    const mac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent), C = mac ? '⌘' : 'Ctrl', A = mac ? 'Option' : 'Alt';
+    const rows = [
+        [`<kbd>${C}</kbd> + <kbd>K</kbd>`, '搜尋全部內容（<kbd>↑</kbd> <kbd>↓</kbd> 選擇、<kbd>Enter</kbd> 打開）'],
+        [`<kbd>${A}</kbd> + <kbd>S</kbd>`, '貼一張新的便利貼'],
+        ['<kbd>?</kbd>', '打開這個快捷鍵一覽'],
+        ['<kbd>Esc</kbd>', '關掉視窗、搜尋結果、選單'],
+        ['<kbd>Enter</kbd>', '在「新增待辦」框裡直接加好；小步驟也一樣'],
+        [`<kbd>${C}</kbd> + <kbd>B</kbd>／<kbd>I</kbd>`, '筆記裡：粗體／斜體'],
+        [`<kbd>${C}</kbd> + <kbd>Z</kbd>`, '筆記裡：復原剛剛打的字'],
+        [`<kbd>${C}</kbd> + <kbd>V</kbd>`, '筆記裡：直接貼上截圖']
+    ];
+    dialog({ title: '快捷鍵', cancel: '', ok: '知道了', body: `<dl class="kbd-list">${rows.map(([k, d]) => `<dt>${k}</dt><dd>${d}</dd>`).join('')}</dl>` });
+}
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') $$('.ntb-pop').forEach(p => { p.hidden = true; });
+    if (e.key !== '?' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (document.querySelector('.dlg-wrap')) return;
+    e.preventDefault(); shortcutsDialog();
+});
+// 筆記工具列的「更多」、標題列的「繼續自動備份」
+document.addEventListener('click', e => {
+    const mb = e.target.closest('[data-ntbmore]');
+    $$('.ntb-pop').forEach(p => { if (!mb || !p.parentElement.contains(mb)) { p.hidden = true; const b = p.parentElement.querySelector('[data-ntbmore]'); if (b) b.setAttribute('aria-expanded', 'false'); } });
+    if (mb) { const p = mb.nextElementSibling; p.hidden = !p.hidden; mb.setAttribute('aria-expanded', String(!p.hidden)); }
+    if (e.target.closest('[data-abk]')) AutoBk.run(true, true);
+});
+/* ---------- 筆記範本：上班最常寫的幾種，按一下就套好格式 ---------- */
+const NOTE_TPLS = [
+    { id: 'meet', icon: '🗓', name: '會議紀錄', desc: '時間地點、討論事項、決議、我要做的事', title: () => '會議紀錄', page: d => `${d.m}/${d.d} 會議`,
+        html: d => `<p><b>時間：</b>${d.y}/${d.m}/${d.d}　<b>地點：</b></p><p><b>主席：</b>　<b>紀錄：</b>　<b>出席：</b></p><h3>討論事項</h3><ol><li><br></li></ol><h3>決議</h3><ul><li><br></li></ul><h3>我要做的事</h3><ul class="chk"><li>&#8203;</li></ul>` },
+    { id: 'call', icon: '📞', name: '電話紀錄', desc: '誰打來、什麼事、我答應了什麼', title: d => `電話紀錄 ${d.m}/${d.d}`, page: () => '第 1 頁',
+        html: d => `<p><b>時間：</b>${d.y}/${d.m}/${d.d} ${d.t}　<b>來電／去電：</b></p><p><b>對方：</b>（單位、姓名）　<b>電話：</b></p><h3>事由</h3><p><br></p><h3>我答應的事</h3><ul class="chk"><li>&#8203;</li></ul><h3>後續</h3><p>（要回電的時間、要轉給誰）</p>` },
+    { id: 'hand', icon: '🤝', name: '業務交接清單', desc: '負責的業務、進行中的案件、檔案放哪、窗口', title: () => '業務交接清單', page: () => '第 1 頁',
+        html: d => `<p><b>交接日期：</b>${d.y}/${d.m}/${d.d}　<b>交接人：</b>　<b>接手人：</b></p><h3>負責的業務</h3><ul><li><br></li></ul><h3>進行中的案件</h3><ul class="chk"><li>&#8203;</li></ul><h3>檔案、資料放在哪裡</h3><ul><li>共用資料夾：</li><li>紙本：</li></ul><h3>常聯絡的窗口</h3><ul><li><br></li></ul><h3>例行工作與期限</h3><ul><li>每月：</li><li>每年：</li></ul><h3>系統與帳號</h3><p>（帳號密碼請放在「密碼庫」，不要寫在這裡）</p>` },
+    { id: 'trip', icon: '🧳', name: '出差紀錄', desc: '行程、花費單據、回來要做的事', title: d => `出差 ${d.m}/${d.d}`, page: () => '第 1 頁',
+        html: d => `<p><b>日期：</b>${d.y}/${d.m}/${d.d}～　<b>地點：</b>　<b>事由：</b></p><h3>行程</h3><ul><li><br></li></ul><h3>花費與單據</h3><ul class="chk"><li>交通：</li><li>住宿：</li><li>其他：</li></ul><p>回來後記得把單據整理好送核銷。</p><h3>重點與要做的事</h3><ul class="chk"><li>&#8203;</li></ul>` },
+    { id: 'week', icon: '📋', name: '週報', desc: '這週做完的、進行中的、下週要做的', title: d => `週報 ${d.m}/${d.d}`, page: () => '第 1 頁',
+        html: () => `<h3>這週完成</h3><ul><li><br></li></ul><h3>進行中</h3><ul><li><br></li></ul><h3>下週要做</h3><ul class="chk"><li>&#8203;</li></ul><h3>需要協助、卡住的地方</h3><ul><li><br></li></ul>` }
+];
+function noteTplDialog(cur) {
+    const canPage = cur && cur.kind !== 'links' && !cur.deleted;
+    dialog({ title: '用範本新增', cancel: '', ok: '關閉', wide: true,
+        body: `<div class="tpl-grid">${NOTE_TPLS.map(T => `<button type="button" class="tpl-card" data-tplpick="${T.id}"><b>${T.icon} ${T.name}</b><small>${T.desc}</small></button>`).join('')}</div>
+            ${canPage ? `<label class="tpl-opt"><input type="checkbox" id="tplAsPage"> 加到目前這則「${esc(noteTitle(cur))}」的新一頁（例如同一則會議紀錄，每次開會一頁）</label>` : ''}`,
+        onOpen: w => w.addEventListener('click', e => {
+            const b = e.target.closest('[data-tplpick]'); if (!b) return;
+            const T = NOTE_TPLS.find(x => x.id === b.dataset.tplpick), into = canPage && $('#tplAsPage', w) && $('#tplAsPage', w).checked ? cur : null;
+            $('[data-a="ok"]', w).click(); useTpl(T, into);
+        }) });
+}
+function useTpl(T, into) {
+    const now = new Date(), d = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate(), t: pad(now.getHours()) + ':' + pad(now.getMinutes()) };
+    const html = cleanHtml(T.html(d)); let n;
+    if (into) { const ps = notePages(into), p = { id: uid('p'), name: T.page(d), html }; ps.push(p); into.activePage = p.id; into.updated = Date.now(); n = into; noteSel = into.id; save('notes'); }
+    else { n = newNote('text'); n.title = T.title(d); const p = notePages(n)[0]; p.name = T.page(d); p.html = html; n.updated = Date.now(); save('notes'); }
+    noteTrash = false; noteQ = ''; notePreview = false;
+    if (current === 'notes') render(); else go('notes', n.id);
+    setTimeout(() => { const b = $('#nbody'); if (b) b.focus(); }, 80);
+    toast(`已套用「${T.name}」範本`);
+}
+/* ---------- 待辦的小步驟：一件事拆成幾步，做完一步勾一步 ---------- */
+function stepsHtml(t) {
+    const st = Array.isArray(t.steps) ? t.steps : []; if (!st.length) return '';
+    return `<div class="steps" data-steps="${t.id}">${st.map(s => `<label class="step${s.done ? ' ok' : ''}"><input type="checkbox" data-step="${s.id}" ${s.done ? 'checked' : ''}><span>${esc(s.text)}</span></label>`).join('')}</div>`;
+}
+function stepsEditHtml(t) {
+    const st = Array.isArray(t.steps) ? t.steps : [];
+    return `<div class="field full"><span>小步驟（一件事拆成幾步，做完一步勾一步）</span><div class="steps-ed">${st.map(s => `<div class="sp-row" data-spid="${s.id}"><input type="checkbox" data-sp-ck ${s.done ? 'checked' : ''} aria-label="這一步做完了"><input class="inp" data-sp-tx value="${esc(s.text)}" aria-label="步驟內容"><button type="button" class="icon-btn" data-sp-del title="刪除這一步" aria-label="刪除這一步">×</button></div>`).join('')}<input class="inp" data-sp-new placeholder="＋ 加一個小步驟，按 Enter" aria-label="加一個小步驟"></div></div>`;
+}
+const stepTodo = el => { const w = el.closest('[data-edit]') || el.closest('[data-steps]'); return w && S.todos.find(y => y.id === (w.dataset.edit || w.dataset.steps)); };
+function stepEvent(e, rr) {
+    const t = e.target; if (!t || !t.closest) return false;
+    const sc = t.closest('[data-step]');                           // 清單上直接勾小步驟
+    if (sc) { if (e.type === 'change') { const x = stepTodo(sc), s = x && (x.steps || []).find(z => z.id === sc.dataset.step); if (s) { s.done = sc.checked; save('todos'); rr(); } } return true; }
+    const row = t.closest('[data-spid]'); if (!row) return false;
+    const x = stepTodo(row), s = x && (x.steps || []).find(z => z.id === row.dataset.spid); if (!s) return true;
+    if (t.matches('[data-sp-tx]')) { s.text = t.value.slice(0, 200); save('todos'); }
+    if (t.matches('[data-sp-ck]') && e.type === 'change') { s.done = t.checked; save('todos'); }
+    return true;
+}
+function stepDel(btn) { const x = stepTodo(btn), row = btn.closest('[data-spid]'); if (!x || !row) return; x.steps = (x.steps || []).filter(s => s.id !== row.dataset.spid); save('todos'); }
+function stepKey(e, rr) {
+    const ni = e.target.closest && e.target.closest('[data-sp-new]'); if (!ni || e.key !== 'Enter' || e.isComposing || !ni.value.trim()) return;
+    e.preventDefault(); const x = stepTodo(ni); if (!x) return;
+    (x.steps = Array.isArray(x.steps) ? x.steps : []).push({ id: uid('st'), text: ni.value.trim().slice(0, 200), done: false }); save('todos'); rr();
+    const nn = $(`[data-edit="${x.id}"] [data-sp-new]`); if (nn) nn.focus();
+}
+/* ---------- 打開之後：讀取失敗、改用備用儲存的提醒；保留資料；自動備份 ---------- */
+function postBoot() {
+    Persist.init().then(() => { if (current === 'settings') render(); });
+    AutoBk.init();
+    const P = '<p style="margin:0;line-height:1.85;color:var(--ink-2)">';
+    if (loadFailed.length) dialog({ title: '有資料讀不到', cancel: '', ok: '知道了', body: `${P}這次打開時，<b>${esc(loadFailed.map(SaveAlert.name).join('、'))}</b>讀取失敗，所以畫面上可能是空的。<br>為了不用空白蓋掉原本的資料，<b>這次打開不會存這幾類的修改</b>。<br>請先<b>關掉瀏覽器再重開</b>；如果還是一樣，到「設定」用備份還原。</p>` });
+    else if (DB.fallback) dialog({ title: '瀏覽器的資料庫打不開', cancel: '', ok: '知道了', body: `${P}這次改用備用的地方存資料。<b>現在看到的可能不是你平常的資料</b>；這段時間的修改，之後資料庫恢復時可能會看不到。<br>建議先<b>關掉瀏覽器重開</b>。如果每次都出現這個提示，代表這個瀏覽器不讓網頁使用資料庫，建議改用 Chrome 或 Edge。</p>` });
+    else { let at = 0; try { at = +localStorage.getItem(PREFIX + '_fallbackAt') || 0; localStorage.removeItem(PREFIX + '_fallbackAt'); } catch (e) {}
+        if (at) dialog({ title: '提醒：上次曾改用備用儲存', cancel: '', ok: '知道了', body: `${P}${esc(new Date(at).toLocaleString())} 左右，瀏覽器的資料庫打不開，那段時間的修改存在備用的地方，所以現在可能看不到。<br>如果那段時間有下載備份，可以到「設定」用備份還原。</p>` }); }
+}
 
 /* ============ 啟動 ============ */
 (async function boot() {
@@ -3691,7 +4134,7 @@ const Sticky = (() => {
     if (isPhone && !S.meta.mobileOk) {
         const bn = document.createElement('div'); bn.className = 'mobile-note';
         bn.innerHTML = `<div><b>📱 建議用電腦打開</b><span>這個工作台是為電腦設計的，手機上畫面會比較擠；而且手機和電腦的資料<b>不會同步</b>，在手機上記的東西，電腦上看不到。</span></div><div class="mn-acts"><button class="btn sm" data-mn="later">知道了</button><button class="btn sm" data-mn="never">不再提醒</button></div>`;
-        bn.onclick = e => { const b = e.target.closest('[data-mn]'); if (!b) return; if (b.dataset.mn === 'never') { S.meta.mobileOk = true; DB.set('meta', S.meta); } bn.remove(); };
+        bn.onclick = e => { const b = e.target.closest('[data-mn]'); if (!b) return; if (b.dataset.mn === 'never') { S.meta.mobileOk = true; save('meta'); } bn.remove(); };
         document.body.appendChild(bn);
     }
     if (!S.meta.welcomed) {
@@ -3700,6 +4143,7 @@ const Sticky = (() => {
     }
     setInterval(() => { if (current === 'today' && !document.querySelector('.dlg-wrap') && !document.activeElement.matches('input,textarea')) { const t = today(); if (t !== boot.day) { boot.day = t; selDay = t; render(); } } }, 60000);
     boot.day = today();
+    postBoot();
 })();
 
 </script>
