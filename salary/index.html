@@ -3404,7 +3404,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(fold,30); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="./extra.js?v=20261224b" defer></script>
+<script src="./extra.js?v=20261224c" defer></script>
 <script id="qtjs">
 /* ===== 一張表比完：沿用上面的 calc、calcLabor、civilCareer、laborCareer，不另寫算法 ===== */
 (function(){
@@ -3630,7 +3630,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
              ['co_eva','長榮航空',1564000],['co_fb','富邦金',1372000],['co_cat','國泰金',1346000],['co_all','上市櫃公司全體',734000]];
   function coRow(x){ var r=labCalc({key:x[0], kind:'lab', name:x[1], sub:x[0]==='co_all'?'1,823 家公司的年薪中位數÷12':'非主管全時員工年薪中位數÷12（含獎金，不分年資）', w:Math.round(x[2]/12), fresh:false, a:x[2],
       src:'公開資訊觀測站 114 年度「非擔任主管職務之全時員工薪資資訊」年薪中位數（含獎金）；全體員工不分年資，不是起薪。'}, laborModel()); r.co=1; return r; }
-  function soeRow(s){ return labCalc({key:s.k, kind:'soe', name:s.n, sub:(s.unoff?'起薪（補習班整理，非官方）':'起薪（官方公告）')+(s.b?'，獎金算 '+s.b+' 個月':''), w:s.m, b:s.b, tag:s.tag, fresh:true, soe:true, src:s.src}, s.b?ext(laborModel(),{bonus:s.b}):laborModel()); }
+  function soeRow(s){ return labCalc({key:s.k, kind:'soe', name:s.n, sub:(s.unoff?'起薪（補習班整理，非官方）':'起薪（官方公告）')+'，獎金'+(s.b?'算 '+s.b:'先算 '+laborModel().bonus)+' 個月', w:s.m, b:s.b, tag:s.tag, fresh:true, soe:true, src:s.src}, s.b?ext(laborModel(),{bonus:s.b}):laborModel()); }
   function labCalc(r, lm){
     var L=calcLabor(r.w, 0, 0, yk(), D.labor.occ);
     r.L=L; r.month=r.w; r.net=L.net; r.bonus=lm.bonus; r.growth=lm.growth;
