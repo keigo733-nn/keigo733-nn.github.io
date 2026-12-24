@@ -8,198 +8,197 @@
 <link rel="canonical" href="https://keigo733-nn.github.io/works/">
 <meta property="og:title" content="Yellow 思考路徑・作品集">
 <meta property="og:description" content="一個不會寫程式的人，和 AI 一起做出來的遊戲與工具。全部免費，點開就能用。">
-<meta property="og:image" content="https://keigo733-nn.github.io/works/images/baizhi-home.jpg">
+<meta property="og:image" content="https://keigo733-nn.github.io/works/images/street.jpg">
 <meta property="og:url" content="https://keigo733-nn.github.io/works/">
+<meta name="theme-color" content="#F6C300">
 <script data-goatcounter="https://keigo733.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --yellow:#F6C300;   /* 路標黃 */
-    --ink:#14253A;      /* 指示牌深藍 */
-    --bg:#F2F3F0;       /* 頁面底色 */
-    --paper:#FFFFFF;
-    --line:#D6DAD8;
-    --muted:#55606B;
-    --font:"Chiron Hei HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
-  }
+  /* 作品商店街：每個分類是一條街，每個作品是一間店 */
+  :root{--ink:#14253A;--yellow:#F6C300;color-scheme:light}
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body{margin:0;color:var(--ink);background-color:var(--bg);
-    background-image:linear-gradient(rgba(20,37,58,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(20,37,58,.035) 1px,transparent 1px);
-    background-size:44px 44px;font-family:var(--font);line-height:1.75;
-    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.7 "Chiron Hei HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    overflow-x:clip;-webkit-text-size-adjust:100%}
   a{color:inherit}
-  :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+  a:focus-visible,button:focus-visible,.strip:focus-visible{outline:4px solid #1F5FAD;outline-offset:3px;border-radius:6px}
+  .night a:focus-visible,.night button:focus-visible,footer a:focus-visible{outline-color:#fff}
+  .wrap{max-width:1288px;margin:0 auto;padding-left:24px;padding-right:24px}
 
-  /* ---------- 頁首：黃色路標帶 ---------- */
-  .topbar{background:var(--yellow)}
-  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;font-size:19px;letter-spacing:.04em}
-  .sign{width:40px;height:40px;border-radius:7px;background:var(--ink);display:grid;place-items:center;flex:none}
-  .sign svg{width:26px;height:26px}
-  .yt{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;
-    background:var(--ink);color:#fff;padding:9px 16px;border-radius:6px}
-  .yt svg{width:18px;height:18px}
-  .yt:hover{background:#000}
+  /* ---- 開場：街景 ---- */
+  .hero{background:var(--yellow);position:relative;overflow:hidden}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+  .brand{display:inline-flex;align-items:center;min-height:44px;font-size:20px;font-weight:900;text-decoration:none}
+  .top nav{display:flex;gap:24px;font-size:16px;font-weight:700}
+  .top nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+  .top nav a:hover,.brand:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+  .lead{padding-top:28px;position:relative;z-index:1;pointer-events:none}
+  .lead h1{margin:0 0 18px;font-size:clamp(34px,4vw,56px);line-height:1.22;font-weight:900}
+  .lead p{margin:0;max-width:34em;font-weight:500;line-height:1.75}
+  .lead .hint{font-weight:900}
+  .hint .swipe{display:none}
+  .sky{position:absolute;right:0;top:64px;width:46%;max-width:760px;height:auto;pointer-events:none}
+  .scene{position:relative;margin-top:max(-12vw,-192px)}
+  .scene svg{display:block;width:min(100%,1600px);height:auto;margin:0 auto;overflow:visible;font-family:inherit}
+  .scene a{cursor:pointer}
+  .scene a:hover{filter:brightness(1.14)}
+  .scene a:focus-visible{outline:none}
+  .scene a:focus-visible path:first-child{stroke:#14253A;stroke-width:7}
+  #heroPair{animation:stroll 70s linear -29.6s infinite}
+  @keyframes stroll{from{transform:translateX(-120px)}to{transform:translateX(1560px)}}
+  .legB{opacity:0}
+  #heroPair .legA{animation:step .72s steps(1) infinite}
+  #heroPair .legB{animation:step .72s steps(1) -.36s infinite}
+  @keyframes step{0%{opacity:1}50%,100%{opacity:0}}
 
-  /* ---------- 開場 ---------- */
-  .hero{padding:72px 0 0;position:relative;overflow:hidden;
-    background:linear-gradient(180deg,#E4ECF2 0%,#EEF1EE 62%,#F2F3F0 100%)}
-  .hero .scene{position:absolute;left:0;right:0;bottom:22px;height:230px;width:100%;pointer-events:none}
-  .hero .wrap{position:relative;z-index:1}
-  .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:end}
-  .hero-text{padding-bottom:110px}
-  h1{font-size:clamp(30px,3.9vw,46px);line-height:1.3;text-wrap:balance;font-weight:900;letter-spacing:.01em;margin:0 0 24px}
-  .intro{font-size:17px;color:var(--muted);max-width:34em;margin:0}
-  .facts{display:flex;gap:36px;flex-wrap:wrap;margin:0;padding:24px 0 0;border-top:2px solid var(--ink);max-width:34em}
-  .facts div{display:flex;flex-direction:column}
-  .facts dt{font-size:14px;color:var(--muted);order:2}
-  .facts dd{margin:0;font-size:30px;font-weight:900;line-height:1.2;order:1}
+  /* ---- 分類招牌列（捲動時留在上面） ---- */
+  .signs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:3px solid var(--ink)}
+  .signs .wrap{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-top:9px;padding-bottom:9px}
+  .signs .wrap::-webkit-scrollbar{display:none}
+  .signs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:5px;font-size:16px;font-weight:900;
+    text-decoration:none;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+  .signs a.on,.signs a:hover{background:var(--c);color:#fff}
 
-  /* 作品目錄指示牌（整頁唯一的重點）：立在路邊的路標 */
-  .post{position:relative;z-index:2;padding-bottom:64px}
+  /* ---- 街 ---- */
+  .street{position:relative;padding-top:64px;overflow-x:clip}
+  .street.sun{background:#FFE27A}
+  .street.night{background:#101D38;color:#fff}
+  .stars{position:absolute;left:0;top:0;width:100%;height:460px;pointer-events:none}
+  .block{scroll-margin-top:92px;position:relative;min-width:0}
+  .plate{display:flex;align-items:center;flex-wrap:wrap;gap:14px 26px;margin-bottom:34px;padding-right:30px}
+  .plate h2{margin:0;padding:0 30px;background:var(--c);color:#fff;font-size:34px;line-height:72px;font-weight:900;white-space:nowrap;
+    border-radius:7px;outline:2px solid #fff;outline-offset:-8px}
+  .plate p{margin:0;flex:1 1 110px;font-weight:500;line-height:1.6;text-wrap:pretty}
+  .serif h2,.serif .name{font-family:"Noto Serif TC","Songti TC",serif}
+  .row{display:flex;align-items:flex-end;position:relative}
+  .gap{height:56px}
+  /* 兩個分類併在同一條街：標題上緣對齊，店面都站在同一條人行道上 */
+  .shared{display:flex;align-items:stretch}
+  .shared .block{display:flex;flex-direction:column}
+  .shared .block>.row{margin-top:auto}
+  .shared .plate p{flex-basis:100%}
 
-  /* 在路上散步的小人（整頁唯一會自己動的東西） */
-  .walker{position:absolute;left:0;bottom:22px;width:32px;height:45px;z-index:1;pointer-events:none;
-    animation:walk 36s linear infinite}
-  .walker svg{display:block;width:100%;height:100%;overflow:visible}
-  .walker .limb{transform-box:view-box;animation:swing .5s ease-in-out infinite alternate}
-  .walker .arm{transform-origin:12px 11px}
-  .walker .leg{transform-origin:12px 20px}
-  .walker .b{animation-direction:alternate-reverse}
-  .walker .body{animation:bob .25s ease-in-out infinite alternate}
-  @keyframes walk{from{transform:translateX(-60px)}to{transform:translateX(calc(100vw + 60px))}}
-  @keyframes swing{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
-  @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-1px)}}
+  /* ---- 店 ---- */
+  .shop{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;container-type:inline-size}
+  .shop.big{flex-grow:2.05}
+  .two .shop.big{flex-grow:1.62}
+  .roof{display:block;width:100%;height:44px;overflow:visible}
+  .roof path{vector-effect:non-scaling-stroke}
+  .side{position:absolute;right:0;width:14px;background:var(--sh)}
+  .wall{flex:1;display:flex;flex-direction:column;background:var(--w);box-shadow:inset -14px 0 0 var(--sh)}
+  .name{margin:8px 30px 16px 16px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--c);color:#fff;
+    font-size:min(28px,calc((100cqw - 80px)/var(--len)));line-height:1.2;font-weight:900;white-space:nowrap;border-radius:5px;outline:2px solid rgba(255,255,255,.9);outline-offset:-7px}
+  .big .name{font-size:36px}
+  .name small{font-size:14px;font-weight:700;line-height:1.15}
+  .name.duo{font-size:min(24px,calc((100cqw - 80px)/var(--len)));line-height:1.12}
+  .awn{display:block;width:calc(100% + 14px);height:42px;margin:0 -7px -16px;position:relative;z-index:2}
+  .bulbs{height:30px;margin:0 -7px -4px;position:relative;z-index:2;border-radius:4px;background:var(--c) radial-gradient(circle,#FFEFB0 3px,transparent 3.6px) 0 0/16px 15px;box-shadow:0 5px 0 rgba(0,0,0,.28)}
+  .win{display:block;margin:0 30px 0 16px;border:7px solid var(--frame);background:var(--frame);position:relative;overflow:hidden}
+  .win img,.win .fill{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0}
+  .three .big .win img{aspect-ratio:2/1}
+  .win::after{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:rgba(20,37,58,.24);pointer-events:none}
+  .win .fill{display:grid;place-items:center;background:var(--c);font-size:72px;line-height:1}
+  .shut{background:#0E1A2B}
+  .shut b{position:absolute;left:0;right:0;top:0;height:66%;background:repeating-linear-gradient(180deg,#C5CED3 0 10px,#9FABB2 10px 13px);border-bottom:9px solid #7D8B94}
+  .shut em{position:absolute;left:50%;top:20%;transform:translateX(-50%) rotate(-4deg);background:var(--yellow);color:var(--ink);font-size:24px;line-height:1;font-weight:900;font-style:normal;padding:12px 20px;border:4px solid var(--ink);white-space:nowrap}
+  .shut .fill{background:#0E1A2B}
+  .shut svg{position:absolute;left:12%;bottom:4%;width:76%}
+  .shut span:not(.fill){position:absolute;left:0;right:0;bottom:2%;text-align:center;font-size:44px;line-height:1}
+  .shop p{margin:14px 34px 18px 20px;font-size:15.5px;line-height:1.72;text-wrap:pretty}
+  .shop p.also{margin-top:-10px}
+  .shop p.also span{display:inline-block;white-space:nowrap}
+  .shop p.also span:not(:last-child)::after{content:"、"}
+  .shop p.also a{font-weight:700;text-underline-offset:3px;padding:6px 0}
+  .door{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding:11px 30px 11px 16px;background:var(--c);color:#fff;font-size:16px;font-weight:700;
+    box-shadow:inset -14px 0 0 rgba(20,37,58,.2),inset 0 5px 0 rgba(20,37,58,.18)}
+  .door a,.door span{display:flex;align-items:center;justify-content:center;min-height:46px}
+  .door a{padding:0 16px;border-radius:6px;font-weight:900;text-decoration:none}
+  .door .go{flex:1 1 auto;background:var(--yellow);color:var(--ink)}
+  .door .go:hover{background:#FFDD4D}
+  .door .alt{box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+  .door .alt:hover{background:rgba(255,255,255,.16)}
+  .door .off{flex:1}
+  @media (hover:hover) and (prefers-reduced-motion:no-preference){   /* 滑鼠移到店門口，遮陽棚會往下放 */
+    .awn{transition:height .18s ease-out,margin-bottom .18s ease-out}
+    .shop:hover .awn{height:52px;margin-bottom:-26px}
+  }
+  .night .name{box-shadow:0 0 26px rgba(255,120,90,.45)}
+  .night .win:not(.shut){box-shadow:0 0 40px rgba(255,205,90,.42)}
+
+  /* ---- 人行道和馬路 ---- */
+  .ground{position:relative;height:87px;overflow:hidden;
+    background:linear-gradient(90deg,var(--yellow) 44px,transparent 44px) 50% 60px/80px 4px repeat-x,
+      linear-gradient(#E6E9E7 0 13px,#CDD3D3 13px 15px,#E6E9E7 15px 28px,#AEB8BC 28px 37px,#14253A 37px)}
+  .night .ground{background:linear-gradient(90deg,var(--yellow) 44px,transparent 44px) 50% 60px/80px 4px repeat-x,
+      linear-gradient(#33476B 0 13px,#3F557D 13px 15px,#33476B 15px 28px,#22314F 28px 37px,#0A1426 37px)}
+  .groundbox{position:relative}
+  .pair{position:absolute;left:0;bottom:2px;width:100px;height:84px;overflow:visible;will-change:transform}
+  .pair.b .legA{opacity:0}.pair.b .legB{opacity:1}
+  .prop{position:absolute;z-index:1;bottom:74px;width:140px;height:210px;overflow:visible;pointer-events:none;display:none}
+  .prop.l{right:calc(50% + 588px)}
+  .prop.r{left:calc(50% + 588px)}
+  @media (min-width:1400px){.prop{display:block}}
+
+  footer{background:var(--ink);color:#fff}
+  footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;padding-top:56px;padding-bottom:48px}
+  footer .say{flex:1 1 360px}
+  footer p{margin:0}
+  footer .bigline{font-size:30px;line-height:1.35;font-weight:900;margin-bottom:6px}
+  footer .links{display:flex;flex-wrap:wrap;gap:14px}
+  footer .links a{display:flex;align-items:center;min-height:52px;padding:0 26px;border-radius:6px;font-weight:900;text-decoration:none;box-shadow:inset 0 0 0 2px #fff}
+  footer .links a:hover{background:#fff;color:var(--ink)}
+  footer .links a.main{background:var(--yellow);color:var(--ink);box-shadow:none}
+  footer .links a.main:hover{background:#FFDD4D}
+  footer .note{flex:1 1 100%;font-size:15px;color:#C9D5E3;border-top:1px solid #33476B;padding-top:22px;max-width:none}
+  footer small{font-size:14px;color:#A9BACD}
+
+  /* ---- 手機和平板：每條街左右滑 ---- */
+  .strip{display:flex;align-items:flex-end;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:8px 24px 0;scroll-padding-left:24px}
+  .strip::-webkit-scrollbar{display:none}
+  .strip .shop{flex:0 0 min(82vw,330px);scroll-snap-align:start}
+  .strip .shop:only-child{flex-basis:min(100%,420px)}
+  .strip .big .name{font-size:min(32px,calc((100cqw - 80px)/var(--len)))}
+  .arrows{display:flex;gap:8px;margin-left:auto}
+  .arrows button{width:48px;height:48px;border:0;border-radius:6px;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center}
+  .night .arrows button{background:#fff;color:var(--ink)}
+  .arrows button:disabled{opacity:.28;cursor:default}
+  .arrows svg{width:24px;height:24px}
+  @media (max-width:1079px){
+    .street{padding-top:44px}
+    .plate{margin-bottom:26px;padding-right:0}
+    .plate p{flex-basis:100%}
+    .stars{height:300px}
+    .moon{display:none}
+  }
+  @media (max-width:760px){
+    .wrap{padding-left:20px;padding-right:20px}
+    .strip{padding:8px 20px 0;scroll-padding-left:20px}
+    body{font-size:16.5px}
+    .top{min-height:60px}
+    .brand{font-size:18px}
+    .top nav a:nth-child(2),.sky{display:none}
+    .top nav{font-size:15px}
+    .lead{padding-top:14px}
+    .lead h1{margin-bottom:14px}
+    .hint .tap{display:none}.hint .swipe{display:inline}
+    .scene{margin-top:-64px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+    .scene::-webkit-scrollbar{display:none}
+    .scene svg{width:960px;max-width:none}
+    #heroPair{animation-delay:-15.5s}
+    .plate h2{font-size:29px;line-height:62px;padding:0 24px}
+    footer .bigline{font-size:26px}
+  }
+  @media (min-width:1080px) and (max-height:840px){   /* 筆電螢幕比較矮，讓街景早點露出來 */
+    .lead{padding-top:6px}
+    .lead h1{font-size:46px;margin-bottom:12px}
+  }
   @media (prefers-reduced-motion:reduce){
-    .walker{animation:none;transform:translateX(6vw)}
-    .walker .limb,.walker .body{animation:none}
-  }
-  .post::before,.post::after{content:"";position:absolute;bottom:0;width:12px;height:66px;
-    background:linear-gradient(90deg,#8D97A1,#C9CFD4 45%,#7D8791);border-radius:2px 2px 0 0}
-  .post::before{left:22%}
-  .post::after{right:22%}
-  .road{height:22px;background:var(--ink);position:relative}
-  .road::after{content:"";position:absolute;left:0;right:0;top:10px;height:3px;
-    background:repeating-linear-gradient(90deg,var(--yellow) 0 44px,transparent 44px 80px)}
-  .board{position:relative;z-index:1;background:var(--ink);color:#fff;border-radius:10px;padding:10px 10px 12px;box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--ink)}
-  .board h2{margin:0;padding:14px 16px 12px;font-size:16px;font-weight:700;color:var(--yellow);letter-spacing:.08em;
-    border-bottom:2px solid var(--yellow)}
-  .board ul{list-style:none;margin:0;padding:0}
-  .board li + li{border-top:1px solid rgba(255,255,255,.14)}
-  .board a{display:grid;grid-template-columns:28px 1fr auto 22px;align-items:center;gap:14px;padding:15px 16px;
-    text-decoration:none;font-size:20px;font-weight:700;border-radius:6px}
-  .board a:hover{background:rgba(255,255,255,.08)}
-  .chip{width:28px;height:28px;border-radius:5px;display:grid;place-items:center;font-size:15px}
-  .board .n{font-size:15px;font-weight:500;color:rgba(255,255,255,.7)}
-  .board .arw{width:22px;height:22px}
-
-  /* ---------- 捲動時固定的分類列 ---------- */
-  .catbar{position:sticky;top:0;z-index:10;background:rgba(242,243,240,.94);backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .catbar .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
-  .catbar .wrap::-webkit-scrollbar{display:none}
-  .catbar a{flex:none;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;font-weight:700;
-    padding:6px 14px;border-radius:999px;color:var(--muted)}
-  .catbar a i{width:10px;height:10px;border-radius:50%;display:inline-block}
-  .catbar a:hover{color:var(--ink);background:rgba(20,37,58,.06)}
-  .catbar a.on{background:var(--ink);color:#fff}
-
-  /* ---------- 分類區塊 ---------- */
-  .cat{padding:56px 0 8px;scroll-margin-top:60px}
-  .cat-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
-    padding-bottom:18px;margin-bottom:28px;border-bottom:1px solid var(--line)}
-  .cat-head h2{display:inline-flex;align-items:center;gap:14px;margin:0;font-size:28px;font-weight:900;line-height:1.2;
-    background:var(--ink);color:#fff;padding:10px 22px 10px 12px;border-radius:8px;position:relative;
-    box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
-  .cat-head h2::after{content:"";width:18px;height:18px;margin-left:6px;flex:none;
-    background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h13m-5-6 6 6-6 6' fill='none' stroke='%23F6C300' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-  .cat-head h2 .chip{width:36px;height:36px;font-size:19px;border-radius:6px}
-  .cat{position:relative}
-  .cat-head p{margin:0;color:var(--muted);font-size:15px;max-width:36em}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
-  .work{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;
-    box-shadow:0 1px 0 rgba(20,37,58,.04),0 10px 24px -18px rgba(20,37,58,.35);transition:border-color .15s}
-  .work:hover{border-color:var(--ink)}
-  .work .cover{border-bottom:1px solid var(--line)}
-  .work.wide{grid-column:1/-1;flex-direction:row}
-  .work.wide .cover{flex:0 0 40%;aspect-ratio:16/10;border-bottom:0;border-right:1px solid var(--line)}
-  .work.wide .body{padding:28px 32px;justify-content:center}
-  .work.wide .desc{flex:0 1 auto;max-width:34em}
-  .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-  @media (min-width:881px){
-    .grid.six{grid-template-columns:repeat(6,minmax(0,1fr))}
-    .grid.six>.work{grid-column:span 2}
-    .grid.six>.work.feature{grid-column:1/-1}
-    .grid.six>.work.half{grid-column:span 3}
-  }
-  /* 精選作品：整排大卡 */
-  .work.feature{grid-column:1/-1;flex-direction:row}
-  .work.feature .cover{flex:0 0 58%;aspect-ratio:16/10;border-bottom:0;border-right:1px solid var(--line)}
-  .work.feature .body{padding:36px 40px;justify-content:center}
-  .work.feature h3{font-size:30px;margin-bottom:12px}
-  .work.feature .desc{font-size:16px;flex:0 1 auto;margin-bottom:28px;max-width:30em}
-  .pick{align-self:flex-start;font-size:13px;font-weight:700;background:var(--yellow);color:var(--ink);
-    padding:2px 10px;border-radius:4px;margin-bottom:14px}
-  .cover{aspect-ratio:16/10;position:relative;overflow:hidden;background:#ccc;display:block}
-  .cover .art,.cover img{position:absolute;inset:0;width:100%;height:100%}
-  .cover img{object-fit:cover;object-position:top center}
-  .cover svg{width:100%;height:100%;display:block}
-  .wip-tag{position:absolute;left:12px;top:12px;background:var(--yellow);color:var(--ink);font-size:13px;font-weight:700;
-    padding:2px 10px;border-radius:4px}
-  .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
-  .work h3{margin:0 0 8px;font-size:20px;font-weight:900;line-height:1.35}
-  .work h3 a{text-decoration:none}
-  .work h3 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-  .desc{margin:0 0 20px;color:var(--muted);font-size:15px;line-height:1.75;flex:1}
-  .actions{display:flex;gap:8px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none;padding:8px 16px;
-    border-radius:5px;border:2px solid var(--ink);color:var(--ink);background:transparent}
-  .btn.main{background:var(--ink);color:#fff}
-  .btn:hover{background:var(--yellow);color:var(--ink)}
-  .soon{font-size:14px;color:var(--muted)}
-
-  /* ---------- 頁尾 ---------- */
-  footer{margin-top:104px;background:var(--ink);color:#fff;position:relative}
-  footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
-    background:repeating-linear-gradient(90deg,var(--yellow) 0 44px,transparent 44px 80px)}
-  footer .wrap{display:grid;grid-template-columns:1fr auto;gap:32px;padding-top:48px;padding-bottom:48px;align-items:end}
-  footer .brand{color:#fff;margin-bottom:14px}
-  footer .sign{background:var(--yellow)}
-  footer p{margin:0;color:rgba(255,255,255,.75);font-size:15px;max-width:36em}
-  footer .links{display:flex;gap:10px;flex-wrap:wrap}
-  footer .btn{border-color:#fff;color:#fff}
-  footer .btn:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
-  footer small{grid-column:1/-1;color:rgba(255,255,255,.5);font-size:13px;border-top:1px solid rgba(255,255,255,.15);padding-top:20px}
-
-  @media (max-width:880px){
-    .hero{padding:44px 0 0}
-    .hero-text{padding-bottom:0}
-    .work.feature,.work.wide{flex-direction:column}
-    .work.feature .cover,.work.wide .cover{flex:none;aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}
-    .work.wide .body{padding:20px 22px 22px}
-    .grid.two{grid-template-columns:1fr}
-    .hero .scene{height:150px}
-    .work.feature .body{padding:22px 22px 24px}
-    .work.feature h3{font-size:24px}
-    .hero .wrap{grid-template-columns:1fr;gap:40px}
-    footer .wrap{grid-template-columns:1fr;align-items:start}
-  }
-  @media (max-width:520px){
-    .wrap{padding:0 18px}
-    .brand{font-size:17px}
-    .yt span{display:none}
-    .facts{gap:24px}
-    .facts dd{font-size:26px}
-    .cat-head h2{font-size:25px}
-    .grid{grid-template-columns:1fr}
+    html{scroll-behavior:auto}
+    #heroPair,#heroPair .legA,#heroPair .legB{animation:none}
+    #heroPair{transform:translateX(596px)}
   }
 </style>
 </head>
@@ -218,182 +217,216 @@ const SITE = {
 };
 
 /*
-  分類：依照這裡的順序排在網頁上。
-  color 是路標分色，同一類作品的自動封面也會用這個顏色。
-  open  是這一類作品的主要按鈕文字。
+  分類：一個分類就是一條街，依照這裡的順序排。前六個分類會出現在最上面街景的招牌上。
+  color  招牌、屋簷和門口的顏色
+  open   這條街主要按鈕的文字
+  night  填 true 就是晚上的街（深藍夜空、招牌亮燈）
+  serif  填 true，招牌改用明體字（白紙系列用）
 */
 const CATEGORIES = [
-  { name: "白紙系列", short: "讀書・上班", icon: "📄", color: "#2E6B4F", open: "打開使用", desc: "把熟悉的那張紙，做成好用的工具：讀書、準備考試、考證照、上班、練打字。" },
-  { name: "遊戲", short: "跟電腦對戰",     icon: "🎲", color: "#C8372D", open: "開始玩",   desc: "自己想玩、小時候玩過的遊戲，重新做成網頁版，存檔都留在你的瀏覽器裡。" },
-  { name: "考生工具", short: "行事曆・薪水", icon: "🧭", color: "#1F5FAD", open: "打開使用", desc: "準備國考時，報名日期和考上後的薪水，是大家最常問的兩件事。" },
-  { name: "親子學習", short: "陪孩子練習", icon: "✏️", color: "#1E8449", open: "打開使用", desc: "原本做給自己孩子練習用的，iPad 也能用。" },
-  { name: "運動", short: "三對三",     icon: "🏀", color: "#E07A10", open: "打開使用", desc: "打球遇到的問題，用程式來練。" },
-  { name: "實用工具", short: "生活・工作", icon: "🧰", color: "#5B4BA8", open: "打開使用", desc: "生活、拍片和工作上用得到的小工具。" }
+  { name: "白紙系列", color: "#2E6B4F", open: "打開使用", serif: true, desc: "把熟悉的那張紙，做成好用的工具：讀書、準備考試、考證照、上班、練打字。" },
+  { name: "遊戲",     color: "#C8372D", open: "開始玩",   night: true, desc: "自己想玩、小時候玩過的遊戲，重新做成網頁版，存檔都留在你的瀏覽器裡。" },
+  { name: "考生工具", color: "#1F5FAD", open: "打開使用", desc: "準備國考時，報名日期和考上後的薪水，是大家最常問的兩件事。" },
+  { name: "親子學習", color: "#C83D77", open: "打開使用", desc: "原本做給自己孩子練習用的，iPad 也能用。" },
+  { name: "運動",     color: "#C35600", open: "打開使用", desc: "打球遇到的問題，用程式來練。" },
+  { name: "實用工具", color: "#5B4BA8", open: "打開使用", desc: "生活、拍片和工作上用得到的小工具。" }
 ];
 
 /*
-  每個作品一段：
+  每個作品一段，就是街上的一間店：
   title    名稱
+  sign     招牌上的短名稱（名稱太長才需要填，不填就用 title）
+  sub      招牌上的小字（可以不填）
   desc     一兩句介紹
   cat      屬於哪個分類（要跟上面的 name 一樣）
   link     網址（小作品放在 apps 資料夾，就寫 "apps/檔名.html"；還沒上線就留空 ""）
   more     其他連結，例如 [{ text: "itch.io 版", url: "https://..." }]（沒有就留空 []）
-  video    介紹影片網址（沒有就留空）
-  img      截圖，例如 "images/hero.jpg"（沒有或找不到，會自動顯示封面）
-  status   "ok" = 可以用，"wip" = 製作中（有網址的話照樣可以點進去試用）
-  feature  填 true 會變成整排的大卡片（建議同一分類只放一個）
-  open     主要按鈕的文字（不填就用分類的預設，例如「開始玩」）
-  art      手繪縮圖（stick / study / paper / work / noir），沒有就留空
-  emoji    自動封面上的圖示
+  video    介紹影片網址（沒有就不用寫）
+  img      櫥窗裡的畫面，寬高 16:10 最剛好，例如 "images/near/hero.jpg"
+  status   "ok" = 營業中；"wip" = 製作中（沒有網址會拉下鐵門掛「裝潢中」，有網址會標「試營運」）
+  feature  填 true 會變成這條街最大的一間店（建議同一分類只放一個）
+  open     主要按鈕的文字（不填就用分類的，例如「開始玩」）
+  emoji    沒有截圖時，櫥窗裡放的圖示
   hide     填 true 就先不顯示（檔案還在，只是不列出來）
 */
 const PROJECTS = [
   /* ---------- 白紙系列 ---------- */
   { cat: "白紙系列", title: "白紙系列", feature: true,
     desc: "先有書桌，再有題庫；考上了，還有一張放在手邊的紙。五個工具都從「白紙讀書法」出發：以輸出代替輸入，先做題，才知道自己哪裡不會。",
-    link: "https://keigo733-nn.github.io/", open: "看白紙系列首頁", more: [], img: "images/baizhi-home.jpg", status: "ok" },
+    link: "https://keigo733-nn.github.io/", open: "看白紙系列首頁", more: [], img: "images/near/home.jpg", status: "ok" },
   { cat: "白紙系列", title: "白紙書房",
     desc: "線上讀書室，取個暱稱就能開始計時。讀完一段要先在白紙上默寫記得的內容，才算有效讀書時數。",
-    link: "https://baizhi-shufang.netlify.app", more: [], img: "images/baizhi.jpg", status: "ok" },
+    link: "https://baizhi-shufang.netlify.app", more: [], img: "images/near/shufang.jpg", status: "ok" },
   { cat: "白紙系列", title: "白紙六法",
-    desc: "以法典為中心的國考題庫：做考古題時直接翻到條文，看得到每一條考過幾次，錯題會排進默寫，註記就是你的筆記。",
-    link: "https://keigo733-nn.github.io/study-system/", more: [], img: "images/liufa.jpg", status: "ok" },
+    desc: "以法典為中心的國考題庫：做考古題時直接翻到條文，看得到每一條考過幾次，錯題會排進默寫。",
+    link: "https://keigo733-nn.github.io/study-system/", more: [], img: "images/near/liufa.jpg", status: "ok" },
   { cat: "白紙系列", title: "白紙技檢",
-    desc: "技術士丙級、乙級學科題庫，含全部職類和模擬考。錯題自動收集、選項重新洗牌，練到每一題都會。",
-    link: "https://keigo733-nn.github.io/baizhi-jijian/", more: [], img: "images/jijian.jpg", status: "ok" },
+    desc: "技術士學科題庫，含全部職類和模擬考。錯題自動收集、選項重新洗牌，練到每一題都會。",
+    link: "https://keigo733-nn.github.io/baizhi-jijian/", more: [], img: "images/near/jijian.jpg", status: "ok" },
   { cat: "白紙系列", title: "白紙手邊",
     desc: "上班族的第二大腦：待辦、行事曆、筆記、法規、公文、核銷都在一頁。資料只存在自己的電腦。",
     link: "https://keigo733-nn.github.io/shoubian/workdesk-demo.html",
-    more: [{ text: "下載完整版", url: "https://keigo733-nn.github.io/#shoubian" }], img: "images/shoubian.jpg", status: "ok" },
+    more: [{ text: "下載完整版", url: "https://keigo733-nn.github.io/#shoubian" }], img: "images/near/shoubian.jpg", status: "ok" },
   { cat: "白紙系列", title: "白紙打字",
     desc: "從指法開始一步一步練：英打、數字、注音、倉頡，還有點字練習。",
-    link: "https://keigo733-nn.github.io/baizhi-typing/", more: [], img: "images/typing.jpg", status: "ok" },
+    link: "https://keigo733-nn.github.io/baizhi-typing/", more: [], img: "images/near/typing.jpg", status: "ok" },
 
   /* ---------- 遊戲 ---------- */
   { cat: "遊戲", title: "火柴勇者", feature: true,
     desc: "三十年前三個國中生在筆記本寫下的小說《超時空の傘》，變成一款動作冒險網頁遊戲。可以選角色、養寵物、挖礦升級武器、騎北極熊游過大海。中文、English 都能玩。",
     link: "https://keigo733-nn.github.io/stickhero/", more: [{ text: "itch.io 版", url: "https://keigo733-nn.itch.io/stickhero" }],
-    img: "images/stickhero.jpg", status: "ok", art: "stick" },
+    img: "images/near/stickhero.jpg", status: "ok" },
   { cat: "遊戲", title: "Yellow 的遊戲台",
-    desc: "桌遊、牌類、紙筆、猜拳和療癒小遊戲都收在這裡：地王爭霸、德州撲克、星星動物園、五肉卡牌、大老二、拉米數字牌、三角形圈圈、筆尖彈射、狼人殺、鐵板燒煎台……大多可以跟電腦對戰。",
-    link: "apps/game-hub.html", more: [], img: "images/gamehub.jpg", status: "ok", emoji: "🃏" },
+    desc: "桌遊、牌類、紙筆、猜拳和療癒小遊戲都收在這裡：地王爭霸、德州撲克、星星動物園、五肉卡牌、狼人殺、鐵板燒煎台……大多可以跟電腦對戰。",
+    link: "apps/game-hub.html", more: [], img: "images/near/hub.jpg", status: "ok", emoji: "🃏" },
   { cat: "遊戲", title: "骰出人生",
-    desc: "向小時候玩的《虛擬人生》致敬的擲骰人生遊戲，兩個篇章任選：籃球篇從 15 歲加入校隊一路打到職籃、旅外；台灣篇從 18 歲讀書、國考、買房，最後都要面對自己的心魔。",
-    link: "apps/dice-life.html", more: [], img: "images/dice-life.jpg", status: "ok", emoji: "🎲" },
-  { cat: "遊戲", title: "二度押模擬器（實況野球練習用）",
-    desc: "練《實況野球》投球「二度押」時機的非官方模擬器：圈圈縮到球的那一刻出手，還有控球飄移、投手輪值、指定落點和手把支援，練完可以存成紀錄。",
-    link: "apps/pawapuro-pitch.html", more: [], img: "images/pawapuro-pitch.jpg", status: "ok", emoji: "⚾" },
+    desc: "向小時候玩的《虛擬人生》致敬的擲骰人生遊戲：籃球篇從校隊打到職籃、旅外；台灣篇從 18 歲讀書、國考、買房。",
+    link: "apps/dice-life.html", more: [], img: "images/near/dice.jpg", status: "ok", emoji: "🎲" },
+  { cat: "遊戲", title: "二度押模擬器（實況野球練習用）", sign: "二度押模擬器", sub: "實況野球練習用",
+    desc: "練投球「二度押」時機的非官方模擬器：圈圈縮到球的那一刻出手，還有控球飄移、指定落點和手把支援。",
+    link: "apps/pawapuro-pitch.html", more: [], img: "images/near/pitch.jpg", status: "ok", emoji: "⚾" },
   { cat: "遊戲", title: "霓虹市賽車手",
-    desc: "原本在做偵探遊戲，後來改成賽車：在霓門町街區裡走動，城市外圈就是環形賽道，還有加油站和修車廠可以升級車子。製作中。",
-    link: "", more: [], img: "", status: "wip", emoji: "🏎️" },
+    desc: "原本在做偵探遊戲，後來改成賽車：在霓門町街區裡走動，城市外圈就是環形賽道，還有加油站和修車廠。",
+    link: "", more: [], img: "", status: "wip", art: "car", emoji: "🏎️" },
 
   /* ---------- 考生工具 ---------- */
   { cat: "考生工具", title: "國考技檢行事曆",
     desc: "116 年國考和技檢的報名、考試日期，倒數幾天一目了然，可以篩選考試類別、加進 Google 日曆。",
-    link: "https://keigo733-nn.github.io/calendar/", more: [], img: "images/calendar.jpg", status: "ok" },
+    link: "https://keigo733-nn.github.io/calendar/", more: [], img: "images/near/calendar.jpg", status: "ok" },
   { cat: "考生工具", title: "公務人員薪資試算",
-    desc: "依官方俸給表算出高普初考、警察、司法特考的起薪與年薪，還能跟大學新鮮人比，算算準備幾年考上還划算。",
+    desc: "依官方俸給表算出起薪與年薪，還能跟大學新鮮人比，算算準備幾年考上還划算。",
     link: "https://keigo733-nn.github.io/salary/",
     more: [{ text: "教師", url: "https://keigo733-nn.github.io/salary/teacher.html" },
            { text: "護理師・社工師", url: "https://keigo733-nn.github.io/salary/nurse-social-worker.html" },
            { text: "志願役軍人", url: "https://keigo733-nn.github.io/salary/military.html" }],
-    img: "images/salary.jpg", status: "ok" },
+    img: "images/near/salary.jpg", status: "ok" },
 
   /* ---------- 親子學習 ---------- */
   { cat: "親子學習", title: "快樂學習",
-    desc: "四個練功房放在一起：九九乘法、英語發音（自然發音＋KK 音標）、國語聽寫、看時鐘。全頁有注音，每個孩子的進度分開記。",
-    link: "apps/happy-learning.html", more: [], img: "images/happy-learning.jpg", status: "ok", emoji: "✏️" },
+    desc: "四個練功房放在一起：九九乘法、英語發音、國語聽寫、看時鐘。全頁有注音，每個孩子的進度分開記。",
+    link: "apps/happy-learning.html", more: [], img: "images/near/happy.jpg", status: "ok", emoji: "✏️" },
   { cat: "親子學習", title: "國小英語單字發音",
-    desc: "國小一到六年級常見的英語單字和句型，依年級和主題分好。點一下就念給你聽，可以放慢，也有 KK 音標。",
-    link: "apps/english-words.html", more: [], img: "images/english-words.jpg", status: "ok", emoji: "🔤" },
+    desc: "國小一到六年級常見的英語單字和句型，點一下就念給你聽，可以放慢，也有 KK 音標。",
+    link: "apps/english-words.html", more: [], img: "images/near/english.jpg", status: "ok", emoji: "🔤" },
 
   /* ---------- 運動 ---------- */
   { cat: "運動", title: "3 對 3 走位教練",
-    desc: "打三對三常常不知道沒球時該站哪，就做了這個：看戰術動畫、自己拖著球員走位、情境測驗，還有即時實戰和走位診斷。",
-    link: "apps/3x3-coach.html", more: [], img: "images/3x3.jpg", status: "ok", emoji: "⛹️" },
+    desc: "打三對三常常不知道沒球時該站哪，就做了這個：看戰術動畫、自己拖著球員走位，還有情境測驗和即時實戰。",
+    link: "apps/3x3-coach.html", more: [], img: "images/near/coach.jpg", status: "ok", emoji: "⛹️" },
 
   /* ---------- 實用工具 ---------- */
   { cat: "實用工具", title: "北北基桃安養院查詢",
-    desc: "幫家人找安養院時整理的資料：台北、新北、基隆、桃園八百多家安養與長照機構，床位、費用、地址一次查，每週自動更新。",
-    link: "https://keigo733-nn.github.io/ltc/", more: [], img: "images/ltc.jpg", status: "ok", emoji: "🏡" },
+    desc: "幫家人找安養院時整理的資料：台北、新北、基隆、桃園的安養與長照機構，床位、費用、地址一次查。",
+    link: "https://keigo733-nn.github.io/ltc/", more: [], img: "images/near/ltc.jpg", status: "ok", emoji: "🏡" },
   { cat: "實用工具", title: "剪空白",
-    desc: "拍口播影片用：自動把太長的停頓剪短，直接輸出達文西時間線。影片只在自己電腦上處理，不會上傳。請用 Chrome 開啟。",
-    link: "apps/cut-silence.html", more: [], img: "images/cut-silence.jpg", status: "ok", emoji: "✂️" },
+    desc: "拍口播影片用：自動把太長的停頓剪短，直接輸出達文西時間線。影片不會上傳。請用 Chrome 開啟。",
+    link: "apps/cut-silence.html", more: [], img: "images/near/cut.jpg", status: "ok", emoji: "✂️" },
   { cat: "實用工具", title: "公寓大廈管理系統",
-    desc: "給社區管理員用的試作版：住戶、人員進出、包裹、管理費、公設預約、報修、值班日誌和公告都在一頁。資料只存在自己電腦，可以先用範例社區試玩；還在試作，請勿輸入真實住戶資料。",
-    link: "apps/apartment.html", more: [], img: "images/apartment.jpg", status: "wip", emoji: "🏢" }
+    desc: "給社區管理員用的試作版：住戶、包裹、管理費、報修都在一頁。還在試作，請勿輸入真實住戶資料。",
+    link: "apps/apartment.html", more: [], img: "images/near/apt.jpg", status: "wip", emoji: "🏢" }
 ];
 /* ============================================================ */
 </script>
 
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="#top" id="top"><span class="sign" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="#F6C300"><circle cx="13.2" cy="3.6" r="2.3"/><path d="M11.2 7.2c.5-.4 1.2-.6 1.9-.5l1.1.2c.8.1 1.5.7 1.8 1.4l1.2 2.9 2.4.9c.6.2.9.9.6 1.5-.2.5-.8.8-1.4.6l-3-1.1c-.3-.1-.6-.4-.7-.7l-.4-1-1 4.1 2.2 2.4c.2.2.3.4.4.7l.9 4.6c.1.7-.3 1.3-1 1.4-.6.1-1.2-.3-1.3-.9l-.8-4.2-2.6-2.7-.9 3.3c-.1.3-.2.5-.4.7l-3 3.4c-.4.5-1.2.5-1.7.1-.5-.4-.5-1.1-.1-1.6l2.8-3.2 2.1-8.6-1.3.6-1.2 2.6c-.3.6-.9.8-1.5.6-.6-.3-.8-.9-.6-1.5l1.4-3c.1-.3.3-.5.6-.6z"/></svg>
-    </span><span id="brandName"></span></a>
-    <a class="yt" id="ytTop" target="_blank" rel="noopener" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span>YouTube 頻道</span></a>
+<header class="hero" id="top">
+  <div class="wrap top">
+    <a class="brand" href="#top" id="brandName"></a>
+    <nav aria-label="頻道與諮詢"><a id="ytTop" target="_blank" rel="noopener" hidden>YouTube 頻道</a><a id="consultTop" target="_blank" rel="noopener" hidden>一對一諮詢</a></nav>
+  </div>
+  <svg class="sky" viewBox="0 0 700 250" aria-hidden="true">
+    <path d="M28 236C90 120 214 66 330 92s128 118 62 128-62-104 66-146" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 15"/>
+    <g transform="translate(478 62) rotate(-12)"><path d="M0 0 96-34 44 40z" fill="#fff"/><path d="M0 0 96-34 30 14z" fill="#E6EEF1"/><path d="M30 14 96-34 44 40 40 22z" fill="#B9C8D0"/><path d="M30 14l2 26 12-12z" fill="#8FA3AE"/></g>
+  </svg>
+  <div class="wrap lead">
+    <h1 id="headline"></h1>
+    <p id="intro"></p>
+    <p class="hint"><span class="tap">點招牌，就走進那條街。</span><span class="swipe">左右滑逛街景，點招牌走進去。</span></p>
+  </div>
+  <div class="scene" id="scene">
+<svg viewBox="0 -60 1440 620" role="img" aria-label="六間店排在路邊，一個人和一台小機器人走在路上">
+<defs>
+<symbol id="win" viewBox="0 0 60 54" width="60" height="54"><rect x="4" width="52" height="48" rx="2" fill="#14253A"/><rect x="8" y="4" width="20" height="40" fill="#BEDBEA"/><rect x="32" y="4" width="20" height="40" fill="#A8CCDF"/><path d="M8 32 26 4h2v12L8 44z" fill="#fff" opacity=".45"/><rect y="48" width="60" height="6" fill="#14253A" opacity=".16"/></symbol>
+<symbol id="aw" viewBox="0 0 240 34" width="240" height="34" preserveAspectRatio="none"><path d="M20 0h20v22a10 10 0 0 1-20 0zM60 0h20v22a10 10 0 0 1-20 0zM100 0h20v22a10 10 0 0 1-20 0zM140 0h20v22a10 10 0 0 1-20 0zM180 0h20v22a10 10 0 0 1-20 0zM220 0h20v22a10 10 0 0 1-20 0z" fill="#fff"/><path d="M0 0h20v22a10 10 0 0 1-20 0zM40 0h20v22a10 10 0 0 1-20 0zM80 0h20v22a10 10 0 0 1-20 0zM120 0h20v22a10 10 0 0 1-20 0zM160 0h20v22a10 10 0 0 1-20 0zM200 0h20v22a10 10 0 0 1-20 0z" fill="currentColor"/><path d="M0 0h240v5H0z" fill="#14253A" opacity=".22"/></symbol>
+</defs>
+<circle cx="1036" cy="150" r="176" fill="#FFD94A"/>
+<g fill="#fff"><rect x="1190" y="2" width="190" height="34" rx="17"/><circle cx="1254" cy="2" r="31"/><circle cx="1304" cy="-8" r="40"/><rect x="700" y="86" width="128" height="26" rx="13"/><circle cx="744" cy="86" r="22"/><circle cx="780" cy="80" r="27"/></g>
+<path d="M-800 300C-560 240-240 372 0 330 160 270 300 300 440 262 620 214 760 276 940 226 1100 184 1280 226 1440 180 1700 100 2000 260 2240 200V470H-800z" fill="#EFB900"/>
+<g fill="#E2AB00"><path d="M430 250h52v220h-52zM600 268h70v202h-70zM842 236h40v234h-40zM1064 214h60v256h-60zM1392 190h48v280h-48zM0 330h60v140H0z"/></g>
+<g fill="none" stroke="#14253A" stroke-width="2" opacity=".6"><path d="M-800 196H24Q720 330 1412 162H2240"/><path d="M-800 212H24Q720 346 1412 178H2240"/></g>
+<g transform="translate(48 470)">
+<g transform="translate(30 -186) rotate(-6)"><path d="M0 0v-122h76l24 24V0z" fill="#fff"/><path d="M88 0v-110l12 12V0z" fill="#E1E8E2"/><path d="M76-122v24h24z" fill="#BFD0C5"/><path d="M14-96h46M14-76h66M14-56h66" stroke="var(--c0)" stroke-width="6" stroke-linecap="round"/><path d="M14-34h50" stroke="#C8372D" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M0-180h224V0H0z" fill="#fff"/><path d="M208-180h16V0h-16z" fill="#DDE6DF"/><path d="M-6-192h236v14H-6z" fill="var(--c0)"/><path d="M0-178h224v5H0z" fill="#14253A" opacity=".12"/>
+<use href="#win" x="16" y="-164"/><use href="#win" x="86" y="-164"/>
+<path d="M14-70h132v56H14z" fill="#14253A"/><path d="M19-65h122v46H19z" fill="#CFE3EE"/><path d="M26-44h8v25h-8zM36-50h7v31h-7zM45-41h10v22H45zM60-46h7v27h-7z" fill="var(--c0)"/><path d="M69-39h9v20h-9zM80-52h7v33h-7z" fill="#C8372D"/><path d="M98-48h30v29H98z" fill="#fff"/><path d="M103-41h20M103-34h20M103-27h12" stroke="var(--c0)" stroke-width="3"/>
+<path d="M156-74h44V0h-44z" fill="var(--c0)"/><path d="M163-66h30v38h-30z" fill="#CFE3EE"/><circle cx="164" cy="-16" r="3" fill="#F6C300"/>
+<path d="M0-82h224v20H0z" fill="#14253A" opacity=".16"/><use href="#aw" x="-8" y="-108" style="color: var(--c0)"/>
+</g>
+<g transform="translate(272 470)">
+<path d="M62-340 114-314 62-288 10-314z" fill="#fff"/><path d="M10-314 62-288v58L10-256z" fill="#F0E4DE"/><path d="M114-314 62-288v58l52-26z" fill="#D2C3BC"/><g fill="var(--c1)"><circle r="8" transform="matrix(1 .5 -1 .5 62 -314)"/><circle r="6" transform="matrix(1 .5 0 1 23 -294)"/><circle r="6" transform="matrix(1 .5 0 1 36 -272)"/><circle r="6" transform="matrix(1 .5 0 1 49 -250)"/><circle r="5.5" transform="matrix(1 -.5 0 1 75 -281)"/><circle r="5.5" transform="matrix(1 -.5 0 1 101 -294)"/><circle r="5.5" transform="matrix(1 -.5 0 1 75 -252)"/><circle r="5.5" transform="matrix(1 -.5 0 1 101 -265)"/></g>
+<path d="M0-225h216V0H0z" fill="#27416A"/><path d="M200-225h16V0h-16z" fill="#1C3153"/><path d="M-6-237h228v14H-6z" fill="var(--c1)"/>
+<g fill="#14253A"><path d="M16-204h52v66H16zM82-204h52v66H82z"/></g><g fill="#FFD84A"><path d="M21-199h19v56H21zM44-199h19v56H44zM87-199h19v56H87zM110-199h19v56h-19z"/></g>
+<path d="M10-84h192V0H10z" fill="#0E1A2B"/>
+<g><path d="M26 0v-66h40V0z" fill="var(--c1)"/><path d="M31-60h30v24H31z" fill="#8FE3F2"/><path d="M26-30h40v7H26z" fill="#F6C300"/><path d="M80 0v-66h40V0z" fill="#6A4FC0"/><path d="M85-60h30v24H85z" fill="#FFB3D1"/><path d="M80-30h40v7H80z" fill="#F6C300"/><path d="M134 0v-66h56V0z" fill="#E8EEF1"/><path d="M139-60h46v38h-46z" fill="#BFE0EE"/><path d="M162-60v14m-6 8 6-8 6 8" stroke="#14253A" stroke-width="3" fill="none"/><circle cx="150" cy="-28" r="6" fill="#D64F86"/><circle cx="164" cy="-28" r="6" fill="#F6C300"/><circle cx="176" cy="-28" r="6" fill="#2E6B4F"/></g>
+<path d="M-8-118h232v36H-8z" fill="var(--c1)"/><path d="M0-112h216M0-88h216" stroke="#FFEFB0" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 15.4"/>
+</g>
+<g transform="translate(488 470)">
+<path d="M28-300h12v104H28z" fill="#5C93D6"/><path d="M40-300h14v104H40z" fill="var(--c2)"/><path d="M54-300h12v104H54z" fill="#164682"/><path d="M28-300 41-326h12l13 26-6 7-6-7-7 7-7-7-6 7z" fill="#F7DDB4"/><path d="M41-326h12l-6-14z" fill="#14253A"/>
+<path d="M0-200h196V0H0z" fill="#D8E6F2"/><path d="M0-182h196M0-164h196M0-146h196M0-128h196" stroke="#C3D6E7" stroke-width="2"/><path d="M182-200h14V0h-14z" fill="#BDD0E2"/><path d="M-4-212h204v14H-4z" fill="var(--c2)"/>
+<circle cx="50" cy="-154" r="29" fill="#14253A"/><circle cx="50" cy="-154" r="24" fill="#fff"/><path d="M50-154v-15M50-154l11 7" stroke="#14253A" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="-154" r="3" fill="#C8372D"/>
+<use href="#win" x="84" y="-178"/>
+<path d="M12-72h112v58H12z" fill="#14253A"/><path d="M17-67h102v48H17z" fill="#EAF3FA"/><path d="M26-60h34v34H26z" fill="#fff"/><path d="M26-60h34v9H26z" fill="#C8372D"/><path d="M33-44h5M41-44h5M49-44h5M33-36h5M41-36h5" stroke="#14253A" stroke-width="4"/><circle cx="90" cy="-42" r="15" fill="#F6C300"/><path d="M85-42h10M90-48v12" stroke="#14253A" stroke-width="3"/>
+<path d="M134-74h42V0h-42z" fill="var(--c2)"/><path d="M141-66h28v38h-28z" fill="#CFE3EE"/><circle cx="142" cy="-16" r="3" fill="#F6C300"/>
+<path d="M0-82h196v20H0z" fill="#14253A" opacity=".16"/><use href="#aw" x="-6" y="-108" width="208" style="color: var(--c2)"/>
+</g>
+<g transform="translate(684 470)">
+<g transform="translate(0 -13)" font-size="36" font-weight="900" fill="#fff" text-anchor="middle"><path d="M10-312h58v58H10z" fill="#1B8F8C"/><path d="M58-312h10v58H58z" fill="#136E6C"/><text x="36" y="-270">ㄅ</text><path d="M72-312h58v58H72z" fill="#C8372D"/><path d="M120-312h10v58h-10z" fill="#9E2921"/><text x="98" y="-270">A</text><g transform="rotate(7 70 -340)"><path d="M41-370h58v58H41z" fill="#3B6FD0"/><path d="M89-370h10v58H89z" fill="#2A54A6"/><text x="67" y="-328">9</text></g></g>
+<path d="M0-255h212V0H0z" fill="#FFF3F6"/><path d="M196-255h16V0h-16z" fill="#F3D3DF"/><path d="M-6-267h224v14H-6z" fill="var(--c3)"/>
+<g><path d="M18-142v-58a24 24 0 0 1 48 0v58zM80-142v-58a24 24 0 0 1 48 0v58z" fill="var(--c3)"/><path d="M24-148v-52a18 18 0 0 1 36 0v52zM86-148v-52a18 18 0 0 1 36 0v52z" fill="#BEDBEA"/><path d="M42-218v70M24-184h36M104-218v70M86-184h36" stroke="var(--c3)" stroke-width="4"/></g>
+<path d="M14-74h118v60H14z" fill="var(--c3)"/><path d="M19-69h108v50H19z" fill="#FDF6D8"/><circle cx="38" cy="-32" r="12" fill="#1B8F8C"/><path d="M58-44h24v24H58z" fill="#F6C300"/><path d="M92-20l14-28 14 28z" fill="#3B6FD0"/>
+<path d="M146 0v-50a23 23 0 0 1 46 0V0z" fill="var(--c3)"/><path d="M153-28v-22a16 16 0 0 1 32 0v22z" fill="#CFE3EE"/><circle cx="154" cy="-16" r="3" fill="#F6C300"/>
+<path d="M0-88h212v20H0z" fill="#14253A" opacity=".14"/><use href="#aw" x="-8" y="-114" width="228" style="color: var(--c3)"/>
+</g>
+<g transform="translate(896 470)">
+<path d="M50-300h9v70h-9z" fill="#14253A"/><path d="M4-384h102v70H4z" fill="#14253A"/><path d="M9-379h92v60H9z" fill="#fff"/><path d="M89-379h12v60H89z" fill="#E3E8EA"/><path d="M37-356h36v26H37z" fill="none" stroke="#E07A10" stroke-width="5"/><path d="M31-314 40-284h30l9-30M46-314l4 30M64-314l-4 30M34-302h42" stroke="#fff" stroke-width="3" fill="none"/><path d="M28-316h54" stroke="#E0561A" stroke-width="7" stroke-linecap="round"/>
+<path d="M206-262C204-352 168-404 118-392" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13" fill="none"/><circle cx="112" cy="-404" r="21" fill="#E8741A" stroke="#14253A" stroke-width="4"/><path d="M92-410q20 10 40 12M112-425q-8 20 4 42" stroke="#14253A" stroke-width="3" fill="none"/>
+<path d="M0-235h220V0H0z" fill="#FFF7EE"/><path d="M204-235h16V0h-16z" fill="#F1DBC4"/><path d="M-6-247h232v14H-6z" fill="var(--c4)"/>
+<g fill="#14253A"><path d="M16-214h128v66H16z"/></g><g fill="#BEDBEA"><path d="M21-209h27v56H21zM52-209h27v56H52zM83-209h27v56H83zM114-209h25v56h-25z"/></g><path d="M21-170 60-209h16L21-154z" fill="#fff" opacity=".4"/>
+<path d="M12-76h196V0H12z" fill="#3A2A1C"/><path d="M12-76h196v18H12z" fill="#C9D0D3"/><path d="M12-70h196M12-64h196" stroke="#A9B3B8" stroke-width="2"/><path d="M24-12h100M24-36h100" stroke="#C99A5B" stroke-width="4"/><g fill="#E8741A"><circle cx="38" cy="-23" r="9"/><circle cx="62" cy="-23" r="9"/><circle cx="86" cy="-23" r="9"/><circle cx="110" cy="-23" r="9"/><circle cx="50" cy="-47" r="9"/><circle cx="74" cy="-47" r="9"/><circle cx="98" cy="-47" r="9"/></g><path d="M150 0v-44h40V0z" fill="#fff"/><path d="M156-38h28v18h-28z" fill="var(--c4)"/>
+<path d="M0-90h220v16H0z" fill="#14253A" opacity=".16"/><use href="#aw" x="-8" y="-114" width="236" style="color: var(--c4)"/>
+</g>
+<g transform="translate(1116 470)">
+<path d="M34-372v24M96-372v24M65-372v24" stroke="#14253A" stroke-width="5"/><path d="M26-432h78v62H26z" fill="#DCE4E8"/><path d="M80-432h24v62H80z" fill="#A9B9C3"/><path d="M36-432h8v62h-8z" fill="#fff"/><path d="M22-438h86v10H22z" fill="#8397A4"/><path d="M26-412h78M26-392h78" stroke="#A9B9C3" stroke-width="2"/>
+<g transform="translate(168 -352) rotate(18)"><path d="M-10 10v-62a30 30 0 0 1-6-52v26l16 9 16-9v-26a30 30 0 0 1-6 52v62z" fill="#E7EDF0"/><path d="M0 10v-79l16-9v-26a30 30 0 0 1-6 52v62z" fill="#A9B9C3"/></g>
+<path d="M0-350h276V0H0z" fill="#ECE8F6"/><path d="M256-350h20V0h-20z" fill="#CFC7E4"/><path d="M-6-362h288v14H-6z" fill="var(--c5)"/>
+<use href="#win" x="16" y="-330"/><use href="#win" x="86" y="-330"/><use href="#win" x="86" y="-262"/><use href="#win" x="16" y="-194"/><use href="#win" x="86" y="-194"/>
+<path d="M20-262h52v48H20z" fill="#14253A"/><path d="M24-258h20v40H24zM48-258h20v40H48z" fill="#FFD84A"/>
+<g><path d="M150-236h38v24h-38z" fill="#fff"/><path d="M180-236h8v24h-8z" fill="#CAD3D8"/><circle cx="165" cy="-224" r="8" fill="none" stroke="#8397A4" stroke-width="3"/></g>
+<path d="M12-76h170V0H12z" fill="#241D42"/><path d="M12-76h170v26H12z" fill="#D5DBDF"/><path d="M12-68h170M12-60h170M12-52h170" stroke="#A9B3B8" stroke-width="2"/><path d="M28-50v34M46-50v26M64-50v38M82-50v24" stroke="#F6C300" stroke-width="6" stroke-linecap="round"/><path d="M100-14h70V-4h-70z" fill="var(--c5)"/><path d="M108-28h22v14h-22zM136-34h26v20h-26z" fill="#E07A10"/>
+<path d="M196-78h46V0h-46z" fill="var(--c5)"/><path d="M203-70h32v40h-32z" fill="#CFE3EE"/><circle cx="204" cy="-16" r="3" fill="#F6C300"/>
+<path d="M0-90h276v16H0z" fill="#14253A" opacity=".16"/><use href="#aw" x="-8" y="-114" width="292" style="color: var(--c5)"/>
+</g>
+<path d="M-800 470h3040v26H-800z" fill="#E6E9E7"/><path d="M-800 482h3040" stroke="#CDD3D3" stroke-width="2"/><path d="M-800 496h3040v8H-800z" fill="#AEB8BC"/><path d="M-800 504h3040v56H-800z" fill="#14253A"/><path d="M-800 532h3040" stroke="#F6C300" stroke-width="4" stroke-dasharray="44 36"/>
+<path d="M20 176h9v320h-9z" fill="#4A596A"/><path d="M-4 194h58v7H-4zM4 210h42v6H4z" fill="#4A596A"/><path d="M1408 146h9v350h-9z" fill="#4A596A"/><path d="M1384 160h58v7h-58zM1392 176h42v6h-42z" fill="#4A596A"/>
+<g><path d="M448 432a13 13 0 0 1 26 0v52h-26z" fill="#1E7A46"/><path d="M466 424a13 13 0 0 1 8 8v52h-8z" fill="#155C34"/><path d="M452 438h16v5h-16z" fill="#fff"/><path d="M478 432a13 13 0 0 1 26 0v52h-26z" fill="#D23A2C"/><path d="M496 424a13 13 0 0 1 8 8v52h-8z" fill="#A32A1F"/><path d="M482 438h16v5h-16z" fill="#fff"/></g>
+<g id="heroPair"></g>
+<g id="heroSigns"></g>
+</svg>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-text">
-      <h1 id="headline"></h1>
-      <p class="intro" id="intro"></p>
-      <div class="hero-cta"><a class="btn main" href="#cats">開始逛作品</a><a class="btn" id="ytHero" target="_blank" rel="noopener" hidden>YouTube 頻道</a></div>
-    </div>
-    <div class="post">
-      <nav class="board" aria-label="作品目錄">
-        <h2>作品目錄</h2>
-        <ul id="board"></ul>
-      </nav>
-    </div>
-  </div>
-  <svg class="scene" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0 150 C160 95 280 120 420 88 C560 56 660 110 800 92 C960 72 1080 40 1220 70 C1320 92 1390 84 1440 76 V230 H0Z" fill="#D5DFE6"/>
-    <path d="M0 186 C200 150 360 170 540 146 C720 124 860 168 1040 150 C1200 134 1320 150 1440 140 V230 H0Z" fill="#C6D2DA"/>
-    <g fill="#B4C2CC">
-      <rect x="980" y="128" width="26" height="80"/><rect x="1010" y="104" width="34" height="104"/><rect x="1048" y="140" width="22" height="68"/>
-      <rect x="1074" y="118" width="30" height="90"/><rect x="1108" y="150" width="40" height="58"/><rect x="1152" y="132" width="24" height="76"/>
-      <rect x="140" y="150" width="30" height="58"/><rect x="174" y="132" width="22" height="76"/><rect x="200" y="160" width="40" height="48"/>
-    </g>
-    <g fill="#9FB0BC"><circle cx="330" cy="188" r="16"/><rect x="328" y="196" width="4" height="14"/><circle cx="362" cy="194" r="11"/><rect x="360" y="200" width="4" height="10"/>
-      <circle cx="1270" cy="186" r="15"/><rect x="1268" y="194" width="4" height="16"/></g>
-    <rect y="206" width="1440" height="24" fill="#AEB8BF"/>
-  </svg>
-  <div class="walker" aria-hidden="true">
-    <svg viewBox="0 0 24 34">
-      <g class="body" fill="none" stroke="#14253A" stroke-linecap="round" stroke-width="3.6">
-        <line class="limb leg a" x1="12" y1="20" x2="12" y2="32"/>
-        <line class="limb arm b" x1="12" y1="11" x2="12" y2="19"/>
-        <line x1="12" y1="10" x2="12" y2="20"/>
-        <line class="limb leg b" x1="12" y1="20" x2="12" y2="32"/>
-        <line class="limb arm a" x1="12" y1="11" x2="12" y2="19"/>
-        <circle cx="12" cy="4.5" r="3.4" fill="#14253A" stroke="none"/>
-      </g>
-    </svg>
-  </div>
-  <div class="road" aria-hidden="true"></div>
-</section>
+<nav class="signs" aria-label="作品分類"><div class="wrap" id="signs"></div></nav>
 
-<nav class="catbar" aria-label="分類"><div class="wrap" id="catbar"></div></nav>
-
-<main class="wrap" id="cats"></main>
+<main id="streets"></main>
 
 <footer>
   <div class="wrap">
-    <div>
-      <div class="brand"><span class="sign" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="#14253A"><circle cx="13.2" cy="3.6" r="2.3"/><path d="M11.2 7.2c.5-.4 1.2-.6 1.9-.5l1.1.2c.8.1 1.5.7 1.8 1.4l1.2 2.9 2.4.9c.6.2.9.9.6 1.5-.2.5-.8.8-1.4.6l-3-1.1c-.3-.1-.6-.4-.7-.7l-.4-1-1 4.1 2.2 2.4c.2.2.3.4.4.7l.9 4.6c.1.7-.3 1.3-1 1.4-.6.1-1.2-.3-1.3-.9l-.8-4.2-2.6-2.7-.9 3.3c-.1.3-.2.5-.4.7l-3 3.4c-.4.5-1.2.5-1.7.1-.5-.4-.5-1.1-.1-1.6l2.8-3.2 2.1-8.6-1.3.6-1.2 2.6c-.3.6-.9.8-1.5.6-.6-.3-.8-.9-.6-1.5l1.4-3c.1-.3.3-.5.6-.6z"/></svg>
-      </span><span id="footName"></span></div>
-      <p>作品都可以免費使用。遊戲存檔、學習進度和筆記，多半只存在你自己的瀏覽器裡，換電腦或清除瀏覽資料就會不見；白紙六法和白紙技檢可以用同步碼帶到別台裝置。</p>
-    </div>
+    <div class="say"><p class="bigline">逛到這裡，路還沒走完</p><p>遇到新的問題，就會再開一間新店。</p></div>
     <div class="links">
-      <a class="btn" id="ytFoot" target="_blank" rel="noopener" hidden>YouTube 頻道</a>
-      <a class="btn" id="consult" target="_blank" rel="noopener" hidden>一對一諮詢</a>
-      <a class="btn" id="donate" target="_blank" rel="noopener" hidden>贊助支持</a>
+      <a class="main" id="ytFoot" target="_blank" rel="noopener" hidden>到 YouTube 頻道看看</a>
+      <a id="consult" target="_blank" rel="noopener" hidden>一對一諮詢</a>
+      <a id="donate" target="_blank" rel="noopener" hidden>贊助支持</a>
     </div>
+    <p class="note">作品都可以免費使用。遊戲存檔、學習進度和筆記，多半只存在你自己的瀏覽器裡，換電腦或清除瀏覽資料就會不見；白紙六法和白紙技檢可以用同步碼帶到別台裝置。</p>
     <small id="copy"></small>
   </div>
 </footer>
@@ -401,152 +434,206 @@ const PROJECTS = [
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-/* ===== 手繪縮圖 ===== */
-const RAIN = Array.from({length:70},(_,i)=>{const x=(i*47)%330-5,y=(i*83)%200;return `<line x1="${x}" y1="${y}" x2="${x-4}" y2="${y+12}"/>`}).join("");
-const ART = {
-stick:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient></defs>
-<rect width="320" height="200" fill="url(#sk1)"/><circle cx="266" cy="38" r="18" fill="#fbbf24"/><circle cx="266" cy="38" r="26" fill="#fbbf24" opacity=".25"/>
-<path d="M40 30q8-8 18 0q10-6 16 4h-40z" fill="#fff" opacity=".9"/><path d="M150 50q8-8 18 0q10-6 16 4h-40z" fill="#fff" opacity=".8"/>
-<rect y="128" width="320" height="72" fill="#0ea5e9"/><path d="M150 140q10-5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#bae6fd" stroke-width="2"/>
-<path d="M240 160h56l-8 12h-40z" fill="#7c2d12"/><line x1="266" y1="160" x2="266" y2="122" stroke="#44403c" stroke-width="2"/><path d="M268 124l22 30h-22z" fill="#fff"/><path d="M266 122l12 4l-12 4z" fill="#dc2626"/>
-<ellipse cx="200" cy="158" rx="16" ry="6" fill="#fff"/><circle cx="214" cy="152" r="7" fill="#fff"/><circle cx="211" cy="146" r="2.5" fill="#fff"/><circle cx="217" cy="146" r="2.5" fill="#fff"/><circle cx="217" cy="152" r="1.2" fill="#1f2937"/>
-<path d="M0 140q80-14 168 4v56H0z" fill="#65a30d"/><path d="M0 136q80-14 160 6" fill="none" stroke="#a3e635" stroke-width="4"/>
-<rect x="26" y="104" width="7" height="34" fill="#78350f"/><circle cx="30" cy="96" r="18" fill="#15803d"/><circle cx="20" cy="104" r="12" fill="#16a34a"/>
-<path d="M126 141q0-16 12-16t12 16z" fill="#a855f7"/><circle cx="134" cy="133" r="2" fill="#fff"/><circle cx="142" cy="133" r="2" fill="#fff"/>
-<g stroke="#1f2937" stroke-width="3.5" stroke-linecap="round" fill="none"><circle cx="86" cy="96" r="8" fill="#fff"/><line x1="86" y1="104" x2="86" y2="122"/><line x1="86" y1="122" x2="77" y2="138"/><line x1="86" y1="122" x2="96" y2="138"/><line x1="86" y1="109" x2="74" y2="117"/><line x1="86" y1="109" x2="100" y2="104"/></g>
-<line x1="100" y1="104" x2="118" y2="82" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/><path d="M84 89l8-4" stroke="#dc2626" stroke-width="3"/></svg>`,
-
-study:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#c7d2fe"/>
-<rect x="18" y="18" width="284" height="200" rx="8" fill="#fff"/><rect x="18" y="18" width="284" height="18" rx="8" fill="#1e1b4b"/><rect x="18" y="28" width="284" height="8" fill="#1e1b4b"/>
-<circle cx="30" cy="27" r="3" fill="#f87171"/><circle cx="40" cy="27" r="3" fill="#fbbf24"/><circle cx="50" cy="27" r="3" fill="#4ade80"/>
-<rect x="18" y="36" width="46" height="182" fill="#eef2ff"/><g fill="#a5b4fc"><rect x="27" y="48" width="28" height="6" rx="3"/><rect x="27" y="62" width="22" height="6" rx="3"/><rect x="27" y="76" width="26" height="6" rx="3"/><rect x="27" y="90" width="20" height="6" rx="3"/></g><rect x="24" y="44" width="34" height="14" rx="4" fill="#4f46e5" opacity=".2"/>
-<text x="76" y="58" font-size="11" font-weight="700" fill="#1e1b4b">侵權行為 筆記</text>
-<g fill="#cbd5e1"><rect x="76" y="68" width="110" height="5" rx="2.5"/><rect x="76" y="80" width="96" height="5" rx="2.5"/><rect x="76" y="104" width="104" height="5" rx="2.5"/><rect x="76" y="116" width="84" height="5" rx="2.5"/><rect x="76" y="128" width="100" height="5" rx="2.5"/><rect x="76" y="152" width="90" height="5" rx="2.5"/></g>
-<rect x="76" y="89" width="36" height="12" rx="6" fill="#e0e7ff"/><text x="94" y="98" font-size="8" font-weight="700" fill="#4338ca" text-anchor="middle">民184</text>
-<rect x="198" y="44" width="96" height="160" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
-<rect x="204" y="50" width="40" height="14" rx="4" fill="#fff" stroke="#e2e8f0"/><rect x="248" y="50" width="40" height="14" rx="4" fill="#4f46e5"/>
-<text x="224" y="60" font-size="7" fill="#64748b" text-anchor="middle">引用法條</text><text x="268" y="60" font-size="7" fill="#fff" text-anchor="middle">翻法典</text>
-<text x="206" y="82" font-size="9" font-weight="700" fill="#1e1b4b">民法 第184條</text><rect x="206" y="86" width="40" height="2" fill="#dc2626"/>
-<g fill="#cbd5e1"><rect x="206" y="94" width="80" height="4" rx="2"/><rect x="206" y="103" width="76" height="4" rx="2"/><rect x="206" y="112" width="82" height="4" rx="2"/><rect x="206" y="121" width="60" height="4" rx="2"/></g>
-<rect x="206" y="134" width="34" height="12" rx="4" fill="#4f46e5"/><text x="223" y="143" font-size="7" fill="#fff" text-anchor="middle">引用</text>
-<rect x="244" y="134" width="34" height="12" rx="4" fill="#fff" stroke="#c7d2fe"/><text x="261" y="143" font-size="7" fill="#4338ca" text-anchor="middle">＋全文</text></svg>`,
-
-paper:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pp1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6a96b"/><stop offset="1" stop-color="#a16207"/></linearGradient></defs>
-<rect width="320" height="200" fill="url(#pp1)"/><g stroke="#92400e" opacity=".25"><line x1="0" y1="40" x2="320" y2="52"/><line x1="0" y1="110" x2="320" y2="120"/><line x1="0" y1="170" x2="320" y2="178"/></g>
-<circle cx="40" cy="44" r="22" fill="#f5f5f4"/><circle cx="40" cy="44" r="16" fill="#78350f"/><path d="M60 38q12 6 0 14" fill="none" stroke="#f5f5f4" stroke-width="5"/>
-<g transform="rotate(-4 150 110)"><rect x="82" y="30" width="142" height="186" fill="#000" opacity=".15" transform="translate(4 4)"/><rect x="82" y="30" width="142" height="186" fill="#fffdf7"/>
-<text x="96" y="54" font-size="10" font-weight="700" fill="#334155">今天記得的：</text>
-<g fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round"><path d="M96 70q8-5 16 0t16 0t16 0t16 0t16 0t14 0"/><path d="M96 86q8-5 16 0t16 0t16 0t16 0t12 0"/><path d="M96 102q8-5 16 0t16 0t16 0t16 0t16 0t16 0"/><path d="M96 118q8-5 16 0t16 0t14 0"/><path d="M96 134q8-5 16 0t16 0t16 0t16 0t10 0"/></g>
-<circle cx="200" cy="114" r="9" fill="none" stroke="#dc2626" stroke-width="1.6"/></g>
-<g transform="rotate(35 250 150)"><rect x="200" y="146" width="92" height="9" fill="#facc15"/><rect x="284" y="146" width="10" height="9" fill="#f9a8d4"/><path d="M200 146l-12 4.5l12 4.5z" fill="#fde68a"/><path d="M192 148.5l-4 2l4 2z" fill="#1f2937"/></g>
-<rect x="236" y="22" width="70" height="44" rx="10" fill="#1c1917"/><text x="271" y="50" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">25:00</text>
-<circle cx="246" cy="31" r="3" fill="#ef4444"/></svg>`,
-
-work:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#99f6e4"/>
-<rect x="18" y="18" width="284" height="200" rx="8" fill="#fff"/><rect x="18" y="18" width="284" height="18" rx="8" fill="#134e4a"/><rect x="18" y="28" width="284" height="8" fill="#134e4a"/>
-<circle cx="30" cy="27" r="3" fill="#f87171"/><circle cx="40" cy="27" r="3" fill="#fbbf24"/><circle cx="50" cy="27" r="3" fill="#4ade80"/>
-<text x="30" y="56" font-size="11" font-weight="700" fill="#134e4a">今天 · 11/24 週二</text>
-<g font-size="8" text-anchor="middle">${["一","二","三","四","五","六","日"].map((d,i)=>`<rect x="${30+i*24}" y="64" width="20" height="26" rx="5" fill="${i==1?"#0f766e":"#f0fdfa"}" stroke="#ccfbf1"/><text x="${40+i*24}" y="74" fill="${i==1?"#ccfbf1":"#64748b"}">${d}</text><text x="${40+i*24}" y="85" font-weight="700" fill="${i==1?"#fff":"#334155"}">${23+i}</text>`).join("")}</g>
-${[0,1,2,3].map(i=>`<rect x="30" y="${102+i*20}" width="10" height="10" rx="2.5" fill="${i<2?"#0f766e":"#fff"}" stroke="#0f766e"/>${i<2?`<path d="M32.5 ${107+i*20}l2.2 2.2l3.6-4" stroke="#fff" stroke-width="1.6" fill="none"/>`:""}<rect x="46" y="${104+i*20}" width="${[90,70,104,80][i]}" height="6" rx="3" fill="${i<2?"#e2e8f0":"#94a3b8"}"/>`).join("")}
-<rect x="210" y="46" width="82" height="80" rx="6" fill="#f0fdfa"/><text x="218" y="60" font-size="8" font-weight="700" fill="#134e4a">十一月</text>
-${Array.from({length:20},(_,i)=>`<rect x="${218+(i%5)*14}" y="${66+Math.floor(i/5)*14}" width="10" height="10" rx="2" fill="${[3,8,16].includes(i)?"#5eead4":i==12?"#0f766e":"#ccfbf1"}"/>`).join("")}
-<rect x="210" y="134" width="82" height="60" rx="6" fill="#fefce8" stroke="#fde68a"/><g fill="#d6d3d1"><rect x="218" y="146" width="60" height="5" rx="2.5"/><rect x="218" y="157" width="48" height="5" rx="2.5"/><rect x="218" y="168" width="56" height="5" rx="2.5"/></g></svg>`,
-
-noir:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="nr1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1026"/><stop offset="1" stop-color="#312e81"/></linearGradient>
-<radialGradient id="nr2"><stop offset="0" stop-color="#fde68a" stop-opacity=".7"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient><filter id="nr3"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
-<rect width="320" height="200" fill="url(#nr1)"/>
-<g fill="#111827"><rect x="0" y="50" width="62" height="120"/><rect x="58" y="80" width="56" height="90"/><rect x="190" y="40" width="58" height="130"/><rect x="244" y="70" width="80" height="100"/></g><rect x="112" y="100" width="80" height="70" fill="#1f2937"/>
-<g fill="#fbbf24">${[[10,62],[34,62],[10,84],[34,106],[70,92],[90,114],[202,52],[226,74],[202,96],[226,118],[258,82],[290,82],[258,104],[290,126]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="12" height="10" opacity="${[.9,.3,.6,.8,.5,.9,.4,.8,.6,.3,.9,.5,.7,.4][i]}"/>`).join("")}</g>
-<rect x="124" y="110" width="56" height="18" rx="3" fill="none" stroke="#f472b6" stroke-width="3" filter="url(#nr3)"/><rect x="124" y="110" width="56" height="18" rx="3" fill="none" stroke="#fbcfe8" stroke-width="1.2"/>
-<rect x="0" y="168" width="320" height="32" fill="#0b1020"/><rect x="124" y="172" width="56" height="10" fill="#f472b6" opacity=".25" filter="url(#nr3)"/><rect x="250" y="170" width="20" height="28" fill="#fde68a" opacity=".18" filter="url(#nr3)"/>
-<circle cx="262" cy="96" r="40" fill="url(#nr2)"/><line x1="262" y1="96" x2="262" y2="170" stroke="#374151" stroke-width="3"/><path d="M262 96h-12" stroke="#374151" stroke-width="3"/><circle cx="249" cy="99" r="4" fill="#fef3c7"/>
-<path d="M150 170l3-28q-6-4-4-14l3-10q4-6 10-6q6 0 9 6l3 10q2 10-4 14l3 28h-6l-4-22l-4 22z" fill="#030712"/><circle cx="161" cy="104" r="7" fill="#030712"/><path d="M151 101h20l-3-5h-14z" fill="#030712"/>
-<g stroke="#a5b4fc" stroke-width="1" opacity=".35">${RAIN}</g></svg>`
-};
-
-/* ===== 自動封面：分類顏色＋圖示，像一塊指示牌 ===== */
-function autoArt(p, color) {
-  const t = esc(p.title.length > 12 ? p.title.slice(0, 12) + "…" : p.title);
-  return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<rect width="320" height="200" fill="${color}"/>
-<rect x="10" y="10" width="300" height="180" rx="8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
-<rect x="28" y="28" width="76" height="76" rx="10" fill="#fff"/>
-<text x="66" y="80" font-size="44" text-anchor="middle">${esc(p.emoji || "✨")}</text>
-<text x="28" y="164" font-size="25" font-weight="900" fill="#fff" font-family="Chiron Hei HK,PingFang TC,Noto Sans TC,sans-serif">${t}</text>
-</svg>`;
-}
-
-const ICON_ARROW = '<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h13m-5-6 6 6-6 6" fill="none" stroke="#F6C300" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* 兩個顏色混在一起，t 是第二個顏色的比例 */
+const mix = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
+/* 招牌字寬：中文算 1，英文數字算 0.56 */
+const width = s => [...s].reduce((n, ch) => n + (ch.charCodeAt(0) < 256 ? .56 : 1), 0);
 
 const shown = PROJECTS.filter(p => !p.hide);
-const cats = CATEGORIES.map((c, i) => ({ ...c, id: "cat" + i, items: shown.filter(p => p.cat === c.name) }))
-                       .filter(c => c.items.length);
+const cats = CATEGORIES.map((c, i) => ({ ...c, i, id: "cat" + i,
+  items: shown.filter(p => p.cat === c.name).sort((a, b) => !!b.feature - !!a.feature) })).filter(c => c.items.length);
 
+/* ===== 文字和連結 ===== */
 document.title = SITE.name;
 $("brandName").textContent = SITE.name;
-$("footName").textContent = SITE.name;
 $("headline").innerHTML = SITE.headline;
 $("intro").textContent = SITE.intro;
 $("copy").textContent = "© " + new Date().getFullYear() + " " + SITE.name;
-if (SITE.youtube) for (const id of ["ytTop", "ytFoot", "ytHero"]) { $(id).href = SITE.youtube; $(id).hidden = false; }
-if (SITE.consult) { $("consult").href = SITE.consult; $("consult").hidden = false; }
-if (SITE.donate) { $("donate").href = SITE.donate; $("donate").hidden = false; }
+const setLink = (ids, url) => { if (url) for (const id of ids) { $(id).href = url; $(id).hidden = false; } };
+setLink(["ytTop", "ytFoot"], SITE.youtube);
+setLink(["consultTop", "consult"], SITE.consult);
+setLink(["donate"], SITE.donate);
 
-$("board").innerHTML = cats.map(c =>
-  `<li><a href="#${c.id}"><span class="chip" style="background:${c.color}" aria-hidden="true">${c.icon}</span>` +
-  `<span>${esc(c.name)}</span><span class="n">${esc(c.short||"")}</span>${ICON_ARROW}</a></li>`).join("");
+/* ===== 走路的人和 AI 小機器人 ===== */
+const LEGS = { A: "M0-34-15-3M0-34 17-5", B: "M0-34-4-3M0-34 6-3" };
+const person = leg => `<path d="M0-62v28${LEGS[leg]}M0-57l-15 18M0-57l17 15"/>`;
+const PAIR = `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <circle cy="-80" r="17" fill="#14253A"/><g stroke="#14253A" stroke-width="17"><g class="legA">${person("A")}</g><g class="legB">${person("B")}</g></g>
+  <g stroke="#F6C300" stroke-width="9"><g class="legA">${person("A")}</g><g class="legB">${person("B")}</g></g><circle cy="-80" r="12" fill="#F6C300"/></g>
+  <g transform="translate(60 -2)"><path d="M0-52v-12" stroke="#14253A" stroke-width="4"/><circle cy="-67" r="6" fill="#F6C300" stroke="#14253A" stroke-width="3"/>
+  <rect x="-21" y="-54" width="42" height="38" rx="12" fill="#fff" stroke="#14253A" stroke-width="4"/><rect x="-14" y="-46" width="28" height="18" rx="8" fill="#14253A"/>
+  <circle cx="-6" cy="-37" r="3.4" fill="#8FE3F2"/><circle cx="6" cy="-37" r="3.4" fill="#8FE3F2"/>
+  <circle cx="-11" cy="-9" r="8" fill="#14253A" stroke="#fff" stroke-width="3"/><circle cx="11" cy="-9" r="8" fill="#14253A" stroke="#fff" stroke-width="3"/></g>`;
+$("heroPair").innerHTML = `<g transform="translate(0 550)">${PAIR}</g>`;
 
-function card(p, c, wide, half) {
-  const open = p.link ? ` href="${esc(p.link)}" target="_blank" rel="noopener"` : "";
-  const art = ART[p.art] || autoArt(p, p.color || c.color);
-  const img = p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.remove()">` : "";
-  const wip = p.status === "ok" && p.link ? "" : `<span class="wip-tag">${p.status === "ok" ? "即將上線" : "製作中"}</span>`;
-  const btns = [];
-  if (p.link) btns.push(`<a class="btn main"${open}>${esc(p.open || c.open)}</a>`);
-  for (const m of (p.more || [])) if (m && m.url) btns.push(`<a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.text || "其他版本")}</a>`);
-  if (p.video) btns.push(`<a class="btn" href="${esc(p.video)}" target="_blank" rel="noopener">看介紹影片</a>`);
-  const cover = p.link
-    ? `<a class="cover"${open} tabindex="-1" aria-hidden="true"><span class="art">${art}</span>${img}${wip}</a>`
-    : `<div class="cover"><span class="art">${art}</span>${img}${wip}</div>`;
-  return `<article class="work${p.feature ? " feature" : wide ? " wide" : ""}${half ? " half" : ""}">${cover}
-    <div class="body">
-      ${p.feature ? '<span class="pick">從這裡開始</span>' : ""}
-      <h3>${p.link ? `<a${open}>${esc(p.title)}</a>` : esc(p.title)}</h3>
-      <p class="desc">${esc(p.desc)}</p>
-      ${btns.length ? `<div class="actions">${btns.join("")}</div>` : '<div class="soon">完成後會放在這裡</div>'}
-    </div></article>`;
+/* ===== 街景上的直式招牌 ===== */
+const SPOTS = [[212, 202], [420, 174], [628, 188], [832, 140], [1052, 170], [1312, 132]];
+cats.forEach(c => $("scene").querySelector("svg").style.setProperty("--c" + c.i, c.color));
+$("heroSigns").innerHTML = cats.filter(c => c.i < SPOTS.length).map(c => {
+  const [x, y] = SPOTS[c.i], ch = [...c.name], short = ch.length < 3;
+  const w = short ? 54 : 50, size = short ? 32 : Math.min(28, 112 / ch.length), step = size * 1.19, h = step * ch.length + 20;
+  return `<a href="#${c.id}" aria-label="${esc(c.name)}"><path d="M${x} ${y}h${w}v${h}h${-w}z" fill="${c.color}"/>` +
+    `<path d="M${x + 4} ${y + 4}h${w - 8}v${h - 8}h${8 - w}z" fill="none" stroke="#fff" stroke-width="2"/>` +
+    `<text text-anchor="middle" font-size="${size}" font-weight="900" fill="#fff"${c.serif ? ` font-family="'Noto Serif TC',serif"` : ""}>` +
+    ch.map((t, k) => `<tspan x="${x + w / 2}" y="${y + 10 + step * k + size * .92}">${esc(t)}</tspan>`).join("") + `</text></a>`;
+}).join("");
+
+/* ===== 店面 ===== */
+const ROOF = {   // 屋頂外形、屋簷線、右側陰影從哪裡開始
+  flat: ["M0 40V20H300V40Z", "M-4 15H304", 20],
+  step: ["M0 40V30H62V20H108V10H192V20H238V30H300V40Z", "M-4 27H59V17H105V7H195V17H241V27H304", 33],
+  arch: ["M0 40V30H76C92 30 92 8 150 8S208 30 224 30H300V40Z", "M-4 27H74C90 27 92 5 150 5S210 27 226 27H304", 33],
+  tri:  ["M0 40V32L150 6L300 32V40Z", "M-6 30L150 3L306 30", 36]
+};
+const ROOFS = ["step", "flat", "tri", "arch"];
+let roofNo = 0;
+const ART = {
+  car: `<svg viewBox="0 0 200 60"><path d="M8 46c0-16 14-18 30-20 12-14 30-20 58-20 30 0 40 10 52 20 26 2 44 8 44 20v4H8z" fill="#E0337A"/><path d="M58 26c8-9 18-13 34-13v13zM98 13c18 0 28 6 36 13H98z" fill="#8FE3F2"/><path d="M8 44h184v6H8z" fill="#8E1D4D"/><circle cx="50" cy="48" r="11" fill="#14253A" stroke="#DCE4E8" stroke-width="5"/><circle cx="150" cy="48" r="11" fill="#14253A" stroke="#DCE4E8" stroke-width="5"/><path d="M182 32h10v7h-10z" fill="#FFEFB0"/></svg>`
+};
+function awning(c, n) {
+  if (c.night) return '<div class="bulbs"></div>';
+  let a = "", b = "";
+  for (let i = 0; i < n; i++) { a += `M${40 * i} 0h20v22a10 10 0 0 1-20 0z`; b += `M${40 * i + 20} 0h20v22a10 10 0 0 1-20 0z`; }
+  const w = 40 * n;
+  return `<svg class="awn" viewBox="0 0 ${w} 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6h${w}v32H0z" fill="#14253A" opacity=".13"/><path d="${b}" fill="#fff"/><path d="${a}" fill="${c.color}"/><path d="M0 0h${w}v5H0z" fill="#14253A" opacity=".22"/></svg>`;
+}
+function shop(p, c) {
+  const roof = p.feature ? "arch" : ROOFS[roofNo++ % ROOFS.length], [shape, line, top] = ROOF[roof];
+  const wall = c.night ? mix(c.color, "#1E3C68", .92) : mix(c.color, "#FFFFFF", .93), shade = c.night ? "rgba(8,16,32,.3)" : "rgba(20,37,58,.07)";
+  const to = url => `href="${esc(url)}" target="_blank" rel="noopener"`;
+  const name = p.sign || p.title, more = (p.more || []).filter(m => m && m.url);
+  const win = p.link
+    ? `<a class="win" ${to(p.link)} tabindex="-1" aria-hidden="true">${p.img ? `<img src="${esc(p.img)}" alt="" width="880" height="550" loading="lazy">` : `<span class="fill">${esc(p.emoji || "✨")}</span>`}</a>`
+    : `<div class="win shut"><span class="fill"></span><b></b><em>${p.status === "ok" ? "即將開幕" : "裝潢中"}</em>${ART[p.art] || `<span>${esc(p.emoji || "")}</span>`}</div>`;
+  const door = p.link
+    ? `<a class="go" ${to(p.link)}>${esc(p.open || c.open)}</a>` +
+      (more.length === 1 ? `<a class="alt" ${to(more[0].url)}>${esc(more[0].text || "其他版本")}</a>` : "") +
+      (p.video ? `<a class="alt" ${to(p.video)}>看介紹影片</a>` : "") + (p.status === "wip" ? "<span>試營運</span>" : "")
+    : '<span class="off">做好再開門</span>';
+  const also = more.length > 1 ? `<p class="also">也可以看：${more.map(m => `<span><a ${to(m.url)}>${esc(m.text)}</a></span>`).join("")}</p>` : "";
+  return `<article class="shop${p.feature ? " big" : ""}" style="--c:${c.color};--w:${wall};--sh:${shade};--frame:${c.night ? "#0A1426" : "#14253A"};--len:${width(name).toFixed(2)}">
+    <svg class="roof" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="${shape}" fill="${wall}"/><path d="${line}" fill="none" stroke="${c.color}" stroke-width="9"/></svg>
+    <span class="side" style="top:${top}px;height:${44 - top}px"></span>
+    <div class="wall"><h3 class="name${p.sub ? " duo" : ""}">${esc(name)}${p.sub ? `<small>${esc(p.sub)}</small>` : ""}</h3>
+    ${awning(c, p.feature ? 11 : 7)}${win}<p>${esc(p.desc)}</p>${also}<div class="door">${door}</div></div></article>`;
+}
+const plate = (c, extra = "") => `<div class="plate" style="--c:${c.color}"><h2>${esc(c.name)}</h2>${extra}<p>${esc(c.desc)}</p></div>`;
+
+/* ===== 街上的東西 ===== */
+const PROP = {
+  tree: '<path d="M-5-60h10V-14H-5z" fill="#7A5236"/><circle cy="-96" r="36" fill="#3C8B5A"/><circle cx="-22" cy="-74" r="25" fill="#3C8B5A"/><circle cx="24" cy="-74" r="24" fill="#2F7449"/><circle cx="-10" cy="-106" r="20" fill="#5BAE74"/><path d="M-24-18h48l-5 18h-38z" fill="#B5532E"/><path d="M6-18h18l-5 18H4z" fill="#8E3F21"/>',
+  post: '<path d="M-28-52a13 13 0 0 1 26 0V0h-26z" fill="#1E7A46"/><path d="M-10-62a13 13 0 0 1 8 10V0h-8z" fill="#155C34"/><path d="M-24-46h16v5h-16z" fill="#fff"/><path d="M2-52a13 13 0 0 1 26 0V0H2z" fill="#D23A2C"/><path d="M20-62a13 13 0 0 1 8 10V0h-8z" fill="#A32A1F"/><path d="M6-46h16v5H6z" fill="#fff"/>',
+  bench: '<path d="M-46-44h92v10h-92zM-46-30h92v8h-92z" fill="#B5753E"/><path d="M-46-20h92v6h-92z" fill="#8A5A3B"/><path d="M-38-14h7V0h-7zM31-14h7V0h-7z" fill="#4A596A"/>',
+  scooter: '<circle cx="-34" cy="-13" r="13" fill="#14253A"/><circle cx="34" cy="-13" r="13" fill="#14253A"/><circle cx="-34" cy="-13" r="5" fill="#C9D2D8"/><circle cx="34" cy="-13" r="5" fill="#C9D2D8"/><path d="M-50-26q4-22 28-22h20q6 0 8 6l5 14h10l8-40h8l-9 46q-1 6-8 6H-44q-8 0-6-10z" fill="#1B8F8C"/><path d="M-46-52h46q4 0 4 6h-54q0-6 4-6z" fill="#14253A"/><path d="M24-76h16" stroke="#14253A" stroke-width="5" stroke-linecap="round"/><circle cx="35" cy="-60" r="6" fill="#FFEFB0"/>',
+  lamp: '<g transform="scale(-1 1)"><path d="M43-176 92 0H-6z" fill="#FFD84A" opacity=".2"/><ellipse cx="42" rx="64" ry="9" fill="#FFE9A0" opacity=".28"/><path d="M-4-176h8V0h-8z" fill="#8FA3BC"/><path d="M-10-10h20V0h-20z" fill="#8FA3BC"/><path d="M0-176q0-16 16-16h18v7H18q-10 0-10 9z" fill="#8FA3BC"/><path d="M26-194h34l-7 14H33z" fill="#5C7290"/><path d="M33-180h20l-3 6H36z" fill="#FFF3C4"/></g>',
+  moto: '<circle cx="-34" cy="-13" r="13" fill="#0A1426"/><circle cx="34" cy="-13" r="13" fill="#0A1426"/><circle cx="-34" cy="-13" r="5" fill="#C9D2D8"/><circle cx="34" cy="-13" r="5" fill="#C9D2D8"/><path d="M-50-26q4-22 28-22h20q6 0 8 6l5 14h10l8-40h8l-9 46q-1 6-8 6H-44q-8 0-6-10z" fill="#F6C300"/><path d="M-46-52h46q4 0 4 6h-54q0-6 4-6z" fill="#5C7290"/><path d="M24-76h16" stroke="#8FA3BC" stroke-width="5" stroke-linecap="round"/><circle cx="35" cy="-60" r="6" fill="#FFF3C4"/>',
+  cat: '<g transform="scale(1.5)" fill="#E8EEF6"><path d="M-10 0q-6-22 4-30l-3-12 8 5h6l8-5-3 12q8 8 5 30z"/><path d="M12-3q16 2 14-14" stroke="#E8EEF6" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-1" cy="-32" r="1.8" fill="#14253A"/><circle cx="7" cy="-32" r="1.8" fill="#14253A"/></g>'
+};
+const DAY = [["tree", "post"], ["scooter", "tree"], ["post", "bench"], ["tree", "scooter"]], NIGHT = [["lamp", "moto"], ["lamp", "cat"]];
+let dayNo = 0, nightNo = 0;
+const prop = (k, side) => `<svg class="prop ${side}" viewBox="-70 -210 140 210" aria-hidden="true">${PROP[k]}</svg>`;
+function ground(night) {
+  const set = night ? NIGHT[nightNo++ % NIGHT.length] : DAY[dayNo++ % DAY.length];
+  return `<div class="groundbox">${prop(set[0], "l")}${prop(set[1], "r")}<div class="ground"><svg class="pair" viewBox="-26 -100 112 100" aria-hidden="true">${PAIR}</svg></div></div>`;
+}
+const STARS = [[60,70],[150,180],[240,60],[330,130],[420,40],[520,170],[610,80],[700,30],[790,150],[880,70],[960,190],[1050,50],[1130,140],[1210,40],[1290,200],[1390,90],[1420,240],[30,300],[1360,330],[90,420]];
+const nightSky = `<svg class="stars" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff" opacity=".8">${STARS.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.5 : 2.2}"/>`).join("")}</g></svg>
+  <svg class="moon" viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;right:max(24px,calc(50% - 660px));top:40px;width:96px"><circle cx="46" cy="54" r="44" fill="#FFE27A"/><circle cx="64" cy="42" r="39" fill="#101D38"/></svg>`;
+
+/* ===== 排街道 =====
+   電腦：店一間接一間排成一排排，小分類會併在同一條街；手機和平板：每個分類一條街，左右滑。
+   多一個作品就多一間店，不用另外排版。 */
+let sunny = 0;
+const bg = c => c.night ? "night" : (sunny++ % 2 ? "sun" : "");
+const street = (cls, inner) => `<section class="street ${cls}">${cls === "night" ? nightSky : ""}${inner}</section>`;
+const block = (c, inner, grow) => `<div class="block${c.serif ? " serif" : ""}" id="${c.id}"${grow ? ` style="flex:${grow} 1 0"` : ""}>${inner}</div>`;
+
+function split(items) {   // 一個分類的店分成幾排，不讓最後一排只剩一間
+  const rows = []; let rest = items;
+  if (items[0].feature) { const m = items.length - 1, k = Math.min(m, m % 3 === 2 ? 2 : 1); rows.push(items.slice(0, k + 1)); rest = items.slice(k + 1); }
+  while (rest.length) { const n = rest.length <= 4 ? rest.length : rest.length % 3 === 1 ? 4 : 3; rows.push(rest.slice(0, n)); rest = rest.slice(n); }
+  return rows;
+}
+const COUNT = ["", "one", "two", "three", "four"];
+function desktop() {
+  const out = []; let group = [], sum = 0;
+  const flush = () => {
+    if (!group.length) return;
+    const cls = bg(group[0]);
+    out.push(street(cls, `<div class="wrap shared">${group.map(c => block(c, plate(c) + `<div class="row">${c.items.map(p => shop(p, c)).join("")}</div>`, c.items.length)).join("")}</div>` + ground(cls === "night")));
+    group = []; sum = 0;
+  };
+  for (const c of cats) {
+    const n = c.items.length;
+    if (n > 4 || c.items[0].feature) {
+      flush();
+      const cls = bg(c);
+      out.push(street(cls, block(c, `<div class="wrap">${plate(c)}</div>` + split(c.items).map(r =>
+        `<div class="wrap row ${COUNT[r.length]}">${r.map(p => shop(p, c)).join("")}</div>` + ground(c.night)).join('<div class="gap"></div>'))));
+    } else {
+      if (sum + n > 4 || c.night || (group[0] && group[0].night)) flush();
+      group.push(c); sum += n;
+    }
+  }
+  flush();
+  return out.join("");
+}
+const ARROW = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function mobile() {
+  return cats.map(c => {
+    const arrows = c.items.length > 1 ? `<div class="arrows"><button type="button" data-go="-1" aria-label="往左逛${esc(c.name)}">${ARROW("M15 5l-7 7 7 7")}</button><button type="button" data-go="1" aria-label="往右逛${esc(c.name)}">${ARROW("M9 5l7 7-7 7")}</button></div>` : "";
+    return street(bg(c), block(c, `<div class="wrap">${plate(c, arrows)}</div><div class="strip" tabindex="0" role="group" aria-label="${esc(c.name)}">${c.items.map(p => shop(p, c)).join("")}</div>` + ground(c.night)));
+  }).join("");
 }
 
-/* 排版：只有一張的分類用橫式大卡；落單在最後一排的卡片也拉成橫式，不留空格 */
-function gridCls(c){const m=c.items.filter(p=>!p.feature).length;
-  if(m===2&&!c.items.some(p=>p.feature))return " two";return m>2&&m%3===2?" six":""}
-function layout(c){
-  const rest=c.items.filter(p=>!p.feature),m=rest.length;
-  return c.items.map(p=>{if(p.feature)return card(p,c);const i=rest.indexOf(p);
-    const wide=(m===1)||(m>3&&m%3===1&&i===m-1);
-    const half=m>2&&m%3===2&&i>=m-2;return card(p,c,wide,half)}).join("");
-}
-$("cats").innerHTML = cats.map(c => `
-  <section class="cat" id="${c.id}" aria-labelledby="${c.id}h">
-    <div class="cat-head">
-      <h2 id="${c.id}h"><span class="chip" style="background:${c.color}" aria-hidden="true">${c.icon}</span>${esc(c.name)}</h2>
-      <p>${esc(c.desc)}</p>
-    </div>
-    <div class="grid${gridCls(c)}">${layout(c)}</div>
-  </section>`).join("");
+/* ===== 分類招牌列 ===== */
+$("signs").innerHTML = cats.map(c => `<a href="#${c.id}" style="--c:${c.color}">${esc(c.name)}</a>`).join("");
+const signLinks = [...$("signs").children];
 
-/* 分類列：點了跳過去，捲動時標出目前在哪一區 */
-$("catbar").innerHTML = cats.map(c =>
-  `<a href="#${c.id}" data-id="${c.id}"><i style="background:${c.color}"></i>${esc(c.name)}</a>`).join("");
-const barLinks = [...document.querySelectorAll("#catbar a")];
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    barLinks.forEach(a => a.classList.toggle("on", a.dataset.id === e.target.id));
-  });
-}, { rootMargin: "-45% 0px -50% 0px" });
-document.querySelectorAll(".cat").forEach(sec => spy.observe(sec));
+/* ===== 往下捲，兩個人就沿著馬路往前走 ===== */
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+let roads = [], blocks = [], ticking = false;
+function walk() {
+  ticking = false;
+  const vh = innerHeight;
+  for (const r of roads) {
+    const b = r.getBoundingClientRect();
+    if (b.bottom < 0 || b.top > vh) continue;
+    const go = still.matches ? .5 : Math.max(0, Math.min(1, 1 - (b.top + b.height / 2) / vh));
+    const x = -100 + go * (b.width + 100), pair = r.firstElementChild;
+    pair.style.transform = `translateX(${x.toFixed(1)}px)`;
+    pair.classList.toggle("b", Math.floor(x / 24) % 2 !== 0);
+  }
+  blocks.forEach((el, i) => { const b = el.getBoundingClientRect(); signLinks[i].classList.toggle("on", b.top < vh * .45 && b.bottom > vh * .45); });
+}
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(walk); } }, { passive: true });
+addEventListener("resize", walk);
+
+const big = matchMedia("(min-width: 1080px)");
+function render() {
+  roofNo = dayNo = nightNo = sunny = 0;
+  $("streets").innerHTML = big.matches ? desktop() : mobile();
+  roads = [...document.querySelectorAll(".ground")];
+  blocks = cats.map(c => $(c.id));
+  document.querySelectorAll(".strip").forEach(ends);
+  walk();
+}
+big.addEventListener("change", render);
+render();
+if (location.hash.startsWith("#cat")) { const t = $(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+
+/* 手機版的左右箭頭：滑到頭就變淡 */
+function ends(strip) {
+  const [l, r] = strip.closest(".block").querySelectorAll("[data-go]"); if (!l) return;
+  l.disabled = strip.scrollLeft < 8;
+  r.disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 8;
+}
+document.addEventListener("scroll", e => { if (e.target.classList && e.target.classList.contains("strip")) ends(e.target); }, { capture: true, passive: true });
+$("streets").addEventListener("click", e => {
+  const b = e.target.closest("[data-go]"); if (!b) return;
+  const strip = b.closest(".block").querySelector(".strip");
+  strip.scrollBy({ left: b.dataset.go * strip.querySelector(".shop").offsetWidth, behavior: still.matches ? "auto" : "smooth" });
+});
 </script>
 </body>
 </html>
