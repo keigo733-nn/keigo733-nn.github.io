@@ -4036,10 +4036,10 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     if(!keys.length) keys=['高','普','初'];
     var NS=[0,1,2,3,5,8], rows=keys.map(function(k){ var r=civRow(k); if(!r||r.missing) return ''; var R0=CI(baseOpts()).retireAge;
       var cells=NS.map(function(n){ if(S+n>=R0-1) return '<td class="n">—</td>'; var p=planRowN(r, base, n); return '<td class="n" style="color:var('+(p.diff>=0?'--good':'--bad')+')">'+(p.diff>=0?'多 ':'少 ')+wan(Math.abs(p.diff))+'</td>'; }).join('');
-      var py=prepYears(r, base); return '<tr><td>'+r.name+'</td>'+cells+'<td class="n"><b>'+(py===null?'—':py<0?'直接上班較多':py>=20?'20 年以上':py+' 年內')+'</b></td></tr>'; }).join('');
+      var py=prepYears(r, base); return '<tr><td style="min-width:6.5em">'+r.name+'</td>'+cells+'<td class="n"><b>'+(py===null?'—':py<0?'直接上班較多':py>=20?'20 年以上':py+' 年內')+'</b></td></tr>'; }).join('');
     box.innerHTML='<div style="background:var(--row);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0 12px">'
       +'<b>從你的情況看</b>（跟首頁大表同步，到首頁改）<div class="f" style="margin:4px 0 6px">你現在 <b>'+S+' 歲</b>，'+(mine>0?'月薪 <b>'+fmtN(mine)+'</b>、年終 <b>'+LM(mine,true).bonus+' 個月</b>':'沒填月薪，先用大學新鮮人平均 '+fmtN(base)+'、年終 '+LM(base,false).bonus+' 個月')+'，打算做到 <b>'+qR()+' 歲</b>。</div>'
-      +'<div class="tw"><table><thead><tr><th>如果去考</th>'+NS.map(function(n){return '<th class="n">準備 '+n+' 年考上</th>';}).join('')+'<th class="n">最多可以準備</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+      +'<div class="tw"><table><thead><tr><th style="min-width:6.5em">如果去考</th>'+NS.map(function(n){return '<th class="n">準備 '+n+' 年考上</th>';}).join('')+'<th class="n">最多可以準備</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
       +'<div class="f">每一格＝準備那麼多年（'+pmText()+'）再考上，做到退休的累計實領＋退休帳戶＋退休後到 85 歲的年金，跟「繼續做你現在的工作」比多或少多少（換算成今天的錢）。要準備幾年，你自己判斷。想比其他特考，在首頁大表勾選後再進來。</div></div>';
   }
   /* 「準備幾年還划算」頁：下面並排比的「一般工作」欄，選用首頁填的月薪或原本的新鮮人平均 */
