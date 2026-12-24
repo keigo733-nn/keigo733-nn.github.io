@@ -3,3 +3,4 @@ Allow: /
 Disallow: /works/
 
 Sitemap: https://keigo733-nn.github.io/sitemap.xml
+Sitemap: https://keigo733-nn.github.io/baizhi-jijian/sitemap.xml
