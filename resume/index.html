@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白紙履歷｜免費履歷產生器：每一格都告訴你該寫什麼，一鍵印成 PDF</title>
+<meta name="description" content="準備國考需要一份工作、剛畢業第一次找工作都適用。白紙履歷每一格都告訴你要不要寫、寫什麼，還會幫你對照職缺、寫投遞信、準備面試。免費、不用註冊，內容只存在你的電腦，一鍵印成 PDF。">
+<meta property="og:title" content="白紙履歷｜每一格都告訴你該寫什麼">
+<meta property="og:description" content="免費履歷產生器：提示每一格要不要寫、寫什麼，對照職缺、投遞信、面試準備一次完成，一鍵印成 PDF。不用註冊。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keigo733-nn.github.io/resume/">
+<link rel="canonical" href="https://keigo733-nn.github.io/resume/">
+<meta name="theme-color" content="#F3F6F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232F6FA8'/%3E%3Cpath d='M9 7h12l6 6v18H9z' fill='%23fff'/%3E%3Cpath d='M21 7v6h6' fill='%23CBDBE9'/%3E%3Cpath d='M13 16h8M13 20h5' stroke='%232F6FA8' stroke-width='2' stroke-linecap='round' opacity='.8'/%3E%3Cg transform='rotate(-7 26 27)'%3E%3Crect x='19' y='19' width='14' height='15.5' rx='2' fill='%23E0592A'/%3E%3Ccircle cx='26' cy='24.3' r='2.8' fill='%23fff'/%3E%3Cpath d='M21.4 31.9a4.6 3.9 0 0 1 9.2 0z' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{--paper:#F3F6F9;--card:#fff;--field:#fff;--on-accent:#fff;--ink:#19222E;--sub:#5D6977;--line:#DCE3EA;
+--blue:#2F6FA8;--blue-soft:#E3EEF8;--seal:#E0592A;--seal-soft:#FBE6DC;--ok:#2E8B57;--ok-soft:#E1F2E8;--bad:#C0392B;--bad-soft:#FBE3E0;
+--serif:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;
+--sans:"Noto Sans TC","Noto Sans CJK TC",-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;
+--bg-img:linear-gradient(180deg,#DDEBF7 0,rgba(243,246,249,0) 420px);--hh:57px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hh) + 60px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 16px}
+button:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+button:disabled{opacity:.4;cursor:default}
+button.main{background:var(--blue);border-color:var(--blue);color:var(--on-accent);font-weight:700}
+button.main:hover:not(:disabled){color:var(--on-accent);filter:brightness(1.08)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
+input,select,textarea{width:100%;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--card));border-radius:8px;background:var(--field);padding:9px 12px;min-height:44px}
+textarea{resize:vertical;line-height:1.7}
+::placeholder{color:color-mix(in srgb,var(--sub) 70%,transparent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 頁首：跟白紙技檢、白紙打字同一套 */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .in{max-width:1320px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:10px}
+.brand{font:800 1.15rem var(--serif);text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.blogo{display:inline-flex;flex:none;margin-right:2px}.blogo svg{display:block;border-radius:7px}
+.brand small{font:500 .72rem var(--sans);color:var(--sub)}
+header.top .sp{flex:1}
+header.top .hb{min-height:34px;padding:2px 14px;border-radius:999px;font-size:.88rem}
+.intro{max-width:1320px;margin:14px auto 14px;padding:0 20px;color:var(--sub);font-size:.95rem}
+.intro b{color:var(--ink)}
+.intro span{display:inline-block;margin-left:6px;font-size:.85rem;color:var(--blue);font-weight:700}
+
+/* 版面：左邊填、右邊看 */
+.layout{max-width:1320px;margin:auto;padding:0 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+section{background:var(--card);border:1px solid var(--line);border-radius:6px 6px 18px 6px;padding:20px 22px;margin-bottom:18px;scroll-margin-top:calc(var(--hh) + 56px)}
+section.tool{border-style:dashed}
+.kicker{font-size:.8rem;font-weight:700;color:var(--seal);letter-spacing:.1em}
+h2{font:800 1.2rem/1.4 var(--serif);letter-spacing:.08em;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 14px;font-size:.95rem}
+.f{margin:0 0 18px;scroll-margin-top:calc(var(--hh) + 70px)}
+.f>label,.lab{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}
+.tag{font-size:.8rem;font-weight:700;border-radius:99px;padding:1px 10px;white-space:nowrap}
+.t2{background:var(--seal-soft);color:color-mix(in srgb,var(--seal) 78%,var(--ink))}
+.t1{background:var(--blue-soft);color:color-mix(in srgb,var(--blue) 82%,var(--ink))}
+.t0{background:color-mix(in srgb,var(--line) 55%,var(--card));color:var(--sub)}
+.tip{font-size:.92rem;color:var(--sub);margin:2px 0 6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.cmp{margin:8px 0;border:1px solid var(--line);border-radius:8px;font-size:.92rem;overflow:hidden}
+.cmp p{margin:0;padding:8px 12px}.cmp p+p{background:var(--blue-soft)}
+.cmp b{margin-right:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips button{font-size:.92rem;text-align:left;padding:6px 12px;border-style:dashed;border-color:color-mix(in srgb,var(--blue) 50%,var(--card))}
+.item{border-top:1px dashed var(--line);padding-top:16px;margin-top:4px}
+.item:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.ihd{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.ihd b{font-size:.9rem;color:var(--sub)}
+.ihd .sp{flex:1}
+button.mini{min-height:34px;padding:2px 11px;font-size:.86rem}
+.dur{font-size:.86rem;color:var(--ok);margin:-8px 0 14px;font-weight:700}
+.dur:empty{display:none}
+.dur.bad{color:var(--seal)}
+.addrow{margin:16px 0 0}
+button.ai{min-height:34px;padding:2px 12px;margin-top:8px;font-size:.85rem;border-style:dashed;color:var(--sub);border-radius:99px}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.who button{height:100%;text-align:left;line-height:1.45;padding:10px 14px}
+.who button[aria-pressed=true]{border:2px solid var(--blue);background:var(--blue-soft);color:var(--ink)}
+.who b{display:block}.who span{font-size:.86rem;color:var(--sub)}
+.auto{background:var(--seal-soft);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:.93rem}
+.auto>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px}
+.auto p{margin:6px 0 0;color:var(--sub)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.acts .sp{flex:1}
+.acts span{font-size:.9rem;color:var(--sub)}
+
+/* 正在編輯哪一份、段落導覽 */
+.docs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.docs label{font-weight:700;font-size:.92rem}
+.docs select{width:auto;flex:1 1 200px;min-height:40px}
+.docs>button{min-height:40px}
+.more{position:relative}
+.more summary{list-style:none;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;min-height:40px;display:flex;align-items:center}
+.more summary::-webkit-details-marker{display:none}
+.more summary:hover{border-color:var(--blue);color:var(--blue)}
+.more .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:15;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:6px;display:grid;min-width:220px}
+.more .menu button{border:0;text-align:left;min-height:40px;border-radius:8px;background:none}
+.more .menu button:hover{background:var(--blue-soft)}
+.more .menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.more .menu .danger{color:var(--bad)}
+.steps{position:sticky;top:var(--hh);z-index:10;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;margin:0 0 8px;background:color-mix(in oklab,var(--paper) 94%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.steps::-webkit-scrollbar{display:none}
+.steps a{flex:none;display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:var(--sub);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;font-size:.85rem;white-space:nowrap}
+.steps a:hover{border-color:var(--blue);color:var(--blue)}
+.steps a i{font-style:normal;font-size:.75rem;font-weight:700;border-radius:99px;padding:0 6px;line-height:1.6}
+.steps a.need{color:var(--ink)}.steps a.need i{background:var(--seal-soft);color:var(--seal)}
+.steps a.ok,.steps a.tip{color:var(--ink)}.steps a.ok i{color:var(--ok);padding:0}
+.steps a.tip i{background:var(--blue-soft);color:var(--blue)}
+.steps b{flex:none;width:1px;background:var(--line);margin:4px 2px}
+
+/* 對照職缺、投遞信、面試 */
+.rq{display:grid;grid-template-columns:6.5em minmax(0,1fr) minmax(0,1fr);gap:2px 12px;border-top:1px solid var(--line);padding:7px 0;font-size:.92rem}
+.rq b{color:var(--sub)}
+.rq .me.warn{color:var(--seal);font-weight:700}
+.kwh{font-weight:700;margin:12px 0 2px}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.kw{font-size:.88rem;border-radius:99px;padding:2px 12px;min-height:32px;display:inline-flex;align-items:center}
+.kw.ok{background:var(--ok-soft);color:var(--ok);font-weight:700}
+button.kw.miss{border:1px dashed var(--seal);color:var(--seal);background:var(--card)}
+button.kw.soft{border:1px dashed var(--blue);color:var(--blue);background:var(--card)}
+.note{font-size:.9rem;color:var(--sub);margin:4px 0}
+.mailbox{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0 10px}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:var(--blue-soft)}
+.mrow span{flex:1 1 220px;font-weight:700;overflow-wrap:anywhere}
+.mrow button{min-height:34px;padding:2px 12px}
+.mbody{margin:0;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.95rem;line-height:1.75;background:var(--field)}
+.tips{margin:4px 0 0;padding-left:1.2em;font-size:.92rem;color:var(--sub)}
+details.iv{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:8px 0;background:var(--field)}
+details.iv summary{cursor:pointer;font-weight:700;padding:10px 0}
+details.iv[open]{padding-bottom:12px}
+details.iv .tip{margin-top:0}
+
+/* 右邊：選版面、檢查、預覽 */
+.right{position:sticky;top:calc(var(--hh) + 12px);max-height:calc(100vh - var(--hh) - 24px);overflow:auto;padding-right:4px}
+.banner{background:var(--seal-soft);border-radius:10px;padding:8px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:12px}
+.pick .tp{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 7px}
+.pick [aria-pressed=true]{border:2px solid var(--blue);background:var(--blue-soft);color:var(--ink)}
+.pick svg{width:24px;height:32px}
+.pick .co{width:44px;padding:0;border-radius:50%}.pick .co i{display:block;width:26px;height:26px;border-radius:50%;margin:auto}
+.pick .df{display:inline-flex;align-items:center;gap:4px;font-size:.88rem;color:var(--sub)}
+.pick .df button{min-height:36px;padding:2px 10px}
+.chk{padding:14px 18px;margin-bottom:12px}
+.chk h2{font-size:1.05rem}
+.chk .pn{display:flex;justify-content:space-between;font-size:.82rem;color:var(--sub)}
+.prog{height:6px;border-radius:99px;background:var(--blue-soft);overflow:hidden;margin:2px 0 8px}
+.prog i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .3s}
+.chk ul{list-style:none;margin:6px 0 0;padding:0;max-height:176px;overflow:auto}
+.chk li button{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;border:0;background:none;padding:4px 0;min-height:36px;font-size:.93rem}
+#fit{overflow:hidden}
+
+/* 履歷本體：固定白紙，不跟著配色變 */
+#sheet{position:relative;width:794px;min-height:1123px;background:#fff;padding:45px;transform-origin:0 0;box-shadow:0 0 0 1px var(--line),0 12px 30px -18px rgba(0,0,0,.35);font:14.5px/1.65 var(--sans);color:#1b2430;--c:#23527C;--s:#E8F0F7}
+#sheet[data-c=green]{--c:#28594B;--s:#E6F0EC}#sheet[data-c=red]{--c:#8E3B2A;--s:#F8EBE7}#sheet[data-c=gray]{--c:#333C47;--s:#ECEFF2}
+#sheet h3{font:800 34px/1.25 var(--serif);letter-spacing:.14em;margin:0}
+#sheet h4{font:800 17px/1.4 var(--serif);letter-spacing:.12em;margin:0 0 8px;color:var(--c);break-after:avoid}
+#sheet .b{margin-bottom:20px}
+#sheet .e{break-inside:avoid;margin-bottom:12px}
+#sheet .e>div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+#sheet .e b{font-size:15.5px}#sheet .e em{font-style:normal;color:var(--c);font-weight:700;margin-left:10px}
+#sheet .e time{white-space:nowrap;font-size:13px;color:#566371}
+#sheet ul{margin:3px 0 0;padding-left:1.2em}#sheet li::marker{color:var(--c)}
+#sheet p{margin:0 0 7px;white-space:pre-wrap;overflow-wrap:anywhere;orphans:2;widows:2}
+#sheet .ph{opacity:.45}
+#sheet img{display:block;object-fit:cover}
+#sheet .kv span{display:block;overflow-wrap:anywhere}#sheet .kv small{display:block;font-size:12px;opacity:.78}
+#sheet .tl{border-left:2px solid var(--s);padding-left:18px;margin-left:5px}
+#sheet .tl .e{position:relative}
+#sheet .tl .e::before{content:"";position:absolute;left:-24px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff}
+#sheet .b:last-child,#sheet .b:last-child p:last-child,#sheet .e:last-child{margin-bottom:0}
+.side{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:1030px}
+.side aside{background:var(--c);color:#fff;padding:28px 22px;border-radius:4px 4px 22px 4px}
+.side .mn{padding:26px 6px 0 28px}
+#sheet .side aside img{width:132px;height:170px;margin:0 auto 22px;border:4px solid rgba(255,255,255,.9);border-radius:4px 4px 16px 4px}
+#sheet .side aside h4{color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:4px;margin-top:26px}
+.side .want{font-weight:700;font-size:16px;margin-top:4px}
+.side .kv span{margin-bottom:8px}.side .kv{font-size:14px}
+.side aside .k{margin-bottom:9px;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere;break-inside:avoid}.side aside .k b{display:block;font-size:14.5px}
+.side .sum{background:var(--s);border-radius:4px 4px 16px 4px;padding:14px 16px 8px;font-size:15px}
+.band .hd{background:var(--c);color:#fff;display:flex;gap:26px;align-items:center;padding:20px 26px;border-radius:4px 4px 22px 4px;margin-bottom:18px;break-inside:avoid}
+.band .hd>div{flex:1}#sheet .band .hd img{width:104px;height:134px;border:3px solid rgba(255,255,255,.9);border-radius:4px 4px 14px 4px}
+.band .want{font-weight:700;font-size:16.5px;margin:3px 0 10px}
+.band .kv{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:14px}
+#sheet .band .b{display:grid;grid-template-columns:116px minmax(0,1fr);gap:16px;margin-bottom:10px}
+#sheet .band .b>h4{border-top:3px solid var(--c);padding-top:6px;margin:0;align-self:start}.band .b>div{border-top:1px solid #CBD4DD;padding-top:8px}
+.plain .hd{display:flex;gap:24px;border-bottom:2px solid var(--c);padding-bottom:12px;margin-bottom:14px}
+.plain .hd>div{flex:1}#sheet .plain .hd img{width:104px;height:134px}
+.plain .want{font-weight:700;font-size:16px;color:var(--c)}
+.plain .kv{display:flex;flex-wrap:wrap;gap:0 22px}#sheet .plain .kv span{display:inline}#sheet .plain .kv small{display:inline;margin-right:5px;font-size:12.5px;opacity:.7}
+#sheet .plain h4{border-bottom:1px solid #B9C4CF}#sheet .plain .b{margin-bottom:12px}
+.cut{position:absolute;left:0;right:0;border-top:2px dashed var(--seal);font-size:12px;color:var(--seal);text-align:right;padding-right:8px}
+
+/* 對話框、提示 */
+dialog{border:0;border-radius:14px;padding:22px 24px;max-width:480px;width:calc(100% - 32px);color:var(--ink);background:var(--card)}
+dialog::backdrop{background:rgba(25,34,46,.5)}
+dialog input,dialog textarea{margin-top:12px}
+dialog .acts{margin:14px 0 0}
+dialog.crop{max-width:400px}
+.cropbox{position:relative;width:min(280px,72vw);aspect-ratio:7/9;margin:12px auto 8px;touch-action:none;cursor:grab;border-radius:6px;overflow:hidden;background:#E9EDF1;box-shadow:0 0 0 1px var(--line)}
+.cropbox:active{cursor:grabbing}
+.cropbox canvas{display:block;width:100%;height:100%}
+.zoom{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--sub)}
+.zoom input[type=range]{flex:1;min-height:36px;padding:0;border:0;background:transparent;accent-color:var(--blue)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);width:max-content;max-width:calc(100vw - 32px);font-size:.95rem}
+.toast button{min-height:34px;padding:2px 12px;background:transparent;color:inherit;border-color:currentColor}
+.mob{display:none}
+footer{max-width:1320px;margin:auto;padding:0 20px 90px;color:var(--sub);font-size:.88rem}
+footer p{margin:0 0 6px}
+@media(max-width:900px){
+.layout{grid-template-columns:minmax(0,1fr)}.right{position:static;max-height:none;overflow:visible;padding:0}
+.mob{display:flex;gap:8px;position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:8px 14px;z-index:30}
+.mob button{flex:1;padding:6px}
+body[data-v=form] .right,body[data-v=pv] .left{display:none}
+.toast{bottom:80px}}
+@media(max-width:560px){.who{grid-template-columns:1fr}section{padding:16px}.row{grid-template-columns:1fr}.rq{grid-template-columns:1fr}.intro span{display:block;margin:2px 0 0}header.top .in{padding:8px 14px}.layout,.intro,footer{padding-left:14px;padding-right:14px}}
+@media(max-width:420px){.brand small{display:none}}
+
+/* ===== 配色：跟白紙六法「風格」同一套名字和顏色；記在這台裝置（localStorage 的 skin，六法也會跟著換） ===== */
+body{background-image:var(--bg-img,none);background-repeat:no-repeat;background-attachment:fixed}
+:root[data-skin="night"]{color-scheme:dark;--paper:#14110D;--card:#1F1A14;--field:#1F1A14;--ink:#F1E6D2;--sub:#A8987F;--line:#3A3026;--blue:#8FC09D;--blue-soft:#22302A;--on-accent:#1A1208;--seal:#F2A640;--seal-soft:#3D2C16;--ok:#8FD3A0;--ok-soft:#1E2C21;--bad:#F08C7A;--bad-soft:#3A201A;--done:#5E5446;--kb:#2A231B;--ksp:#3A3026;--bg-img:radial-gradient(ellipse 120% 60% at 50% -12%,rgba(242,166,64,.20),rgba(20,17,13,0) 70%)}
+:root[data-skin="kraft"]{--paper:#E8DAC0;--card:#F3E9D6;--field:#F3E9D6;--ink:#33281D;--sub:#76644F;--line:#D2BF9E;--blue:#3F5E52;--blue-soft:#D8DFCF;--seal:#A8432F;--seal-soft:#EED4C6;--done:#B3A184;--kb:#DCCBA8;--ksp:#CDB994;--bg-img:repeating-linear-gradient(90deg,rgba(120,90,50,.035) 0 2px,transparent 2px 7px),linear-gradient(180deg,#E0CFAE 0,rgba(232,218,192,0) 320px)}
+:root[data-skin="ink"]{--paper:#F6F6F3;--card:#FFFFFF;--field:#FFFFFF;--ink:#141414;--sub:#6B6B66;--line:#DCDCD7;--blue:#1A1A1A;--blue-soft:#ECECE8;--seal:#C8102E;--seal-soft:#F7E1E4;--done:#B5B5AF;--kb:#E8E8E4;--ksp:#DADAD5}
+:root[data-skin="matcha"]{--paper:#F2F0E4;--card:#FBFAF3;--field:#FBFAF3;--ink:#2E3326;--sub:#6E7462;--line:#DEDCC9;--blue:#5E7D3E;--blue-soft:#E3EAD3;--seal:#C0533A;--seal-soft:#F4DED4;--done:#B0B39F;--kb:#E4E2CF;--ksp:#D6D3BC;--bg-img:linear-gradient(180deg,#E6EAD6 0,rgba(242,240,228,0) 300px)}
+:root[data-skin="xmas"]{--paper:#F7F3EC;--card:#FFFDF9;--field:#FFFFFF;--ink:#1F2A22;--sub:#5E6A60;--line:#E5DCCB;--blue:#1F6B45;--blue-soft:#E0EEE4;--seal:#C62D3A;--seal-soft:#F9E0E1;--done:#B3B0A6;--kb:#ECE4D6;--ksp:#E0D6C4}
+:root[data-skin="xmas"] body{background-image:radial-gradient(circle,rgba(31,107,69,.10) 0 1.6px,transparent 2.2px),radial-gradient(circle,rgba(198,45,58,.09) 0 1.4px,transparent 2px),linear-gradient(180deg,#E2EEE5 0,rgba(247,243,236,0) 420px);background-size:44px 44px,44px 44px,100% 420px;background-position:0 0,22px 22px,0 0;background-repeat:repeat,repeat,no-repeat;background-attachment:scroll}
+:root[data-skin="xmas"] body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:50;pointer-events:none;background:repeating-linear-gradient(90deg,#C62D3A 0 16px,#FFFDF9 16px 22px,#1F6B45 22px 38px,#FFFDF9 38px 44px,#C9A24A 44px 52px,#FFFDF9 52px 58px)}
+/* 新春書齋：紅紙春聯、金色點綴（農曆新年期間自動換上，平常一樣可以選） */
+:root[data-skin="cny"]{--paper:#FBF2E6;--card:#FFFBF5;--field:#FFFFFF;--ink:#2A1C17;--sub:#73605A;--line:#EED8C3;--blue:#B3262D;--blue-soft:#F9E2DD;--seal:#9A6A0C;--seal-soft:#F8EBCB;--done:#BFAE9F;--kb:#F3E3D3;--ksp:#E8D2BE}
+:root[data-skin="cny"] body{background-image:radial-gradient(circle,rgba(212,167,44,.17) 0 1.7px,transparent 2.3px),radial-gradient(circle,rgba(179,38,45,.08) 0 1.4px,transparent 2px),linear-gradient(180deg,#F8DCCF 0,rgba(251,242,230,0) 420px);background-size:48px 48px,48px 48px,100% 420px;background-position:0 0,24px 24px,0 0;background-repeat:repeat,repeat,no-repeat;background-attachment:scroll}
+:root[data-skin="cny"] body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:50;pointer-events:none;background:repeating-linear-gradient(90deg,#B3262D 0 22px,#E3B341 22px 26px,#B3262D 26px 30px,#E3B341 30px 34px)}
+.sk-holi{background:var(--seal-soft);color:var(--ink)!important;border-radius:8px;padding:6px 9px}
+/* LOGO 跟著風格變色：底色和線條用主色、小印記用印章色，白紙在暗色風格時改成米白（跟白紙六法一樣） */
+.lg-bg{fill:var(--blue)}.lg-line{stroke:var(--blue)}.lg-paper{fill:#fff}.lg-fold{fill:color-mix(in srgb,var(--blue) 25%,#fff)}.lg-seal{fill:var(--seal)}.lg-seal-s{stroke:var(--seal)}
+.lg-back{fill:color-mix(in srgb,var(--blue) 55%,#fff)}.lg-edge{stroke:var(--ink)}.lg-rule{stroke:color-mix(in srgb,var(--blue) 22%,#fff)}
+:root[data-skin="night"] .lg-paper{fill:#E9DDC6}:root[data-skin="night"] .lg-fold{fill:#B9AC93}:root[data-skin="night"] .lg-edge{stroke:#14110D}:root[data-skin="night"] .lg-rule{stroke:#B9AC93}
+/* 右上角的「配色」按鈕與選單 */
+.sk-btn{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:3px 11px;font:inherit;font-size:.8rem;line-height:1.6;cursor:pointer}
+.sk-btn:hover,.sk-btn[aria-expanded="true"]{border-color:var(--blue);color:var(--blue)}
+@media (max-width:520px){.sk-btn span{display:none}.sk-btn{padding:3px 8px}}
+.skpop{position:fixed;z-index:40;top:var(--skt,60px);right:12px;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - var(--skt,60px) - 16px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.18);padding:12px 14px 14px}
+.skpop[hidden]{display:none}
+.skpop-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.skpop-h b{font-size:1rem}
+.skpop-x{border:0;background:none;color:var(--sub);font-size:1.2rem;line-height:1;padding:4px 6px;border-radius:8px}
+.skpop-x:hover{background:var(--blue-soft);color:var(--ink)}
+.skpop p{margin:2px 0 8px;font-size:.78rem;color:var(--sub);line-height:1.5}
+.skins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.skin{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:7px;text-align:left;display:flex;flex-direction:column;gap:4px;cursor:pointer;font:inherit}
+.skin[aria-checked=true]{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.skin .sw{height:36px;border-radius:7px;position:relative;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+.skin .sw i{position:absolute;bottom:7px;height:10px;border-radius:3px}
+.skin b{font-size:.86rem}.skin small{font-size:.7rem;color:var(--sub);line-height:1.35}
+@media print{.sk-btn,.skpop{display:none}:root[data-skin="xmas"] body::before,:root[data-skin="cny"] body::before{display:none}}
+:root[data-skin="night"] #sheet{box-shadow:0 0 0 1px rgba(0,0,0,.5),0 14px 30px -14px rgba(0,0,0,.8)}
+:root[data-skin="night"] .toast{background:#F1E6D2;color:#14110D}
+
+/* ==BZ-BIG-START== */
+/* ===== 大字高對比（跟白紙打字同一套，給看字吃力的人）：字放大、對比拉到最高、焦點框很明顯；蓋過配色。
+   記在這台裝置的 localStorage「bz-big」：dark 黑底黃字、light 白底黑字。同一個網域的白紙各站一起換。 ===== */
+.bzbig-row{margin:4px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.bzbig-row>b{display:block;font-size:.95rem}
+.bzbig-row>small{display:block;color:var(--sub);font-size:.78rem;line-height:1.5;margin:2px 0 8px}
+.bzbig-opts{display:flex;gap:6px;flex-wrap:wrap}
+.bzbig-opts button{flex:1 1 0;min-width:84px;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:7px 8px;font:inherit;font-size:.85rem;cursor:pointer}
+.bzbig-opts button[aria-checked="true"]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue);font-weight:700}
+.bzbig-opts .bz-d{background:#000!important;color:#FFE24A!important;border-color:#000}
+.bzbig-opts .bz-l{background:#FFF!important;color:#000!important;border-color:#333}
+@media screen{
+:root[data-big]{font-size:125%}
+:root[data-big] body{font-size:1.1rem;line-height:1.75;background-image:none!important}
+:root[data-big] body::before{display:none!important}
+:root[data-big] *:focus-visible{outline:4px solid var(--seal)!important;outline-offset:3px!important}
+:root[data-big] a{text-decoration-thickness:2px}
+:root[data-big] .bg-btn,:root[data-big] .sk-btn{border-width:2px}
+:root[data-big="dark"]{color-scheme:dark;--paper:#000!important;--card:#000!important;--field:#0B0B0B!important;--ink:#FFF!important;--sub:#F2F2F2!important;--line:#BDBDBD!important;--blue:#FFE24A!important;--blue-soft:#2E2800!important;--on-accent:#000!important;--seal:#4FD8FF!important;--seal-soft:#00303D!important;--ok:#7CFF8A!important;--ok-soft:#0D2A12!important;--bad:#FF7A7A!important;--bad-soft:#3A0D0D!important;--done:#9A9A9A!important;--kb:#1A1A1A!important;--ksp:#333!important;--bg-img:none!important}
+:root[data-big="light"]{color-scheme:light;--paper:#FFF!important;--card:#FFF!important;--field:#FFF!important;--ink:#000!important;--sub:#1A1A1A!important;--line:#333!important;--blue:#0031B5!important;--blue-soft:#DCE6FF!important;--on-accent:#FFF!important;--seal:#B00020!important;--seal-soft:#FFE0E5!important;--ok:#006B1F!important;--ok-soft:#DFF5E4!important;--bad:#B00020!important;--bad-soft:#FFE0E5!important;--done:#666!important;--kb:#E6E6E6!important;--ksp:#CCC!important;--bg-img:none!important}
+:root[data-big="dark"] .lg-paper{fill:#FFF!important}:root[data-big="dark"] .lg-fold{fill:#BDBDBD!important}:root[data-big="dark"] .lg-edge{stroke:#000!important}:root[data-big="dark"] .lg-rule{stroke:#BDBDBD!important}
+:root[data-big] ::placeholder{color:var(--sub);opacity:1}
+}
+@media print{.bg-btn,.bzbig-row{display:none!important}}
+/* ==BZ-BIG-END== */
+@media screen{
+:root[data-big] .layout,:root[data-big] header.top .in,:root[data-big] .intro,:root[data-big] footer{max-width:1400px}
+:root[data-big] input,:root[data-big] select,:root[data-big] textarea,:root[data-big] section,:root[data-big] .chips button,:root[data-big] .steps a{border-width:2px}
+:root[data-big="dark"] .auto,:root[data-big="dark"] .banner{background:#2E2800!important;color:#FFF;border:2px solid #FFE24A}
+}
+
+@page{size:A4;margin:12mm}
+@media print{
+body{background:#fff!important;background-image:none!important}
+header.top,.intro,footer,.left,.chk,.acts,.pick,.banner,.mob,.cut,.ph,dialog,.toast,.skpop{display:none!important}
+.layout,.right,#fit{display:block!important;position:static;max-width:none;max-height:none!important;height:auto!important;overflow:visible!important;padding:0;margin:0}
+#sheet{width:auto;min-height:0;padding:0;box-shadow:none!important;transform:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.side{min-height:271mm}}
+</style>
+<script>window.goatcounter={path:"白紙履歷"}</script>
+<script data-goatcounter="https://keigo733.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+/* 白紙系列節日主題：聖誕 12/1–12/26、農曆新年從除夕前一週到元宵，期間自動換成節日風格。期間內自己選了別的風格就照他的，過了期間回到原本的風格 */
+window.BZ_HOLI = window.BZ_HOLI || (function () {
+  var CNY = { 2025: 129, 2026: 217, 2027: 206, 2028: 126, 2029: 213, 2030: 203, 2031: 123, 2032: 211, 2033: 131, 2034: 219, 2035: 208, 2036: 128, 2037: 215, 2038: 204, 2039: 124, 2040: 212, 2041: 201, 2042: 122, 2043: 210, 2044: 130, 2045: 217, 2046: 206, 2047: 126, 2048: 214, 2049: 202, 2050: 123 };   // 農曆正月初一（香港天文台、中央氣象署曆表）
+  var SK = 'skin-holiday-skip', memo = {};
+  function cny(y) {   // 這一年的正月初一；表外的年份用瀏覽器內建農曆推算
+    if (y in memo) return memo[y];
+    var v = CNY[y], r = null;
+    if (v) r = new Date(y, Math.floor(v / 100) - 1, v % 100);
+    else try {
+      var f = new Intl.DateTimeFormat('en-u-ca-chinese', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric' });
+      for (var i = 0; i < 35 && !r; i++) {
+        var d = new Date(y, 0, 19 + i, 12), p = f.formatToParts(d), m = '', dd = '';
+        for (var j = 0; j < p.length; j++) { if (p[j].type === 'month') m = p[j].value; if (p[j].type === 'day') dd = p[j].value; }
+        if (m === '1' && dd === '1') r = new Date(y, 0, 19 + i);
+      }
+    } catch (e) {}
+    return (memo[y] = r);
+  }
+  var md = function (d) { return (d.getMonth() + 1) + '/' + d.getDate(); };
+  function info(now) {   // 現在是不是節日期間
+    var d = now || new Date(), y = d.getFullYear(), t = new Date(y, d.getMonth(), d.getDate()).getTime();
+    if (d.getMonth() === 11 && d.getDate() <= 26) return { id: 'xmas-' + y, skin: 'xmas', name: '聖誕', theme: '聖誕小屋', icon: '🎄', from: '12/1', to: '12/26' };
+    var c = cny(y);
+    if (c) {
+      var s = new Date(y, c.getMonth(), c.getDate() - 8), e = new Date(y, c.getMonth(), c.getDate() + 14);
+      if (t >= s.getTime() && t <= e.getTime()) return { id: 'cny-' + y, skin: 'cny', name: '新年', theme: '新春書齋', icon: '🧧', from: md(s), to: md(e) };
+    }
+    return null;
+  }
+  function active(now) { var h = info(now); try { if (h && localStorage.getItem(SK) === h.id) return null; } catch (e) {} return h; }
+  function picked(k) {   // 他自己點了一個風格：節日期間選節日風格只是「照節日走」，不存成他的風格；選別的就這次節日先不換
+    var h = info(); if (!h) return true;
+    try { if (k === h.skin) { localStorage.removeItem(SK); return false; } localStorage.setItem(SK, h.id); } catch (e) {}
+    return true;
+  }
+  function note() { var h = info(); return h ? h.icon + ' ' + h.name + '期間（' + h.from + '–' + h.to + '）會自動換成「' + h.theme + '」；想用別的直接選，過了期間就回到你原本的風格。' : ''; }
+  return { info: info, active: active, picked: picked, note: note, cny: cny, key: SK };
+})();
+try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="auto"){var h=new Date().getHours();k=h>=6&&h<18?"morning":"night"}if(["night","kraft","ink","matcha","xmas","cny"].indexOf(k)>=0)document.documentElement.dataset.skin=k}catch(e){}</script>
+<script id="bzBigEarly">try{var bg=localStorage.getItem("bz-big");if(bg==="dark"||bg==="light")document.documentElement.setAttribute("data-big",bg)}catch(e){}</script>
+</head>
+<body data-v="form">
+<header class="top"><div class="in">
+<a class="brand" href="https://keigo733-nn.github.io/" title="白紙系列首頁"><span class="blogo" aria-hidden="true"><svg width="28" height="28" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" class="lg-bg"/><path d="M9 7h12l6 6v18H9z" class="lg-paper"/><path d="M21 7v6h6" class="lg-fold"/><path d="M13 16h8M13 20h5" class="lg-line" stroke-width="2" stroke-linecap="round" opacity=".8"/><g transform="rotate(-7 26 27)"><rect x="19" y="19" width="14" height="15.5" rx="2" class="lg-seal"/><circle cx="26" cy="24.3" r="2.8" fill="#fff"/><path d="M21.4 31.9a4.6 3.9 0 0 1 9.2 0z" fill="#fff"/></g></svg></span>白紙履歷<small>by Yellow</small></a>
+<span class="sp"></span>
+<button type="button" class="hb" id="bSample">看範例</button>
+<button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色、大字畫面">🎨<span>配色</span></button>
+</div></header>
+<div class="skpop" id="skPop" hidden role="dialog" aria-label="配色"></div>
+<p class="intro">當你準備國考，需要一份工作的時候。<b>每一格都告訴你要不要寫、寫什麼</b>，寫完一鍵印成 PDF。<span>免費・不用註冊・內容只存在這台電腦</span></p>
+<div class="layout">
+<div class="left">
+<div class="docs">
+<label for="docSel">正在編輯</label><select id="docSel"></select>
+<button type="button" id="bDup">＋ 複製一份</button>
+<details class="more"><summary>更多</summary><div class="menu">
+<button type="button" id="bRen">改這份的名字</button>
+<button type="button" id="bDel" class="danger">刪除這份</button>
+<hr>
+<button type="button" id="bSave">備份成檔案</button>
+<button type="button" id="bLoad">讀回備份</button>
+<hr>
+<button type="button" id="bClear" class="danger">清空這台電腦的資料</button>
+</div></details>
+</div>
+<nav class="steps" id="steps" aria-label="跳到段落"></nav>
+<div id="form"></div>
+</div>
+<div class="right">
+<div class="banner" id="banner" hidden><span>這是範例，人物和公司都是虛構的。你的資料都還在。</span><button type="button" id="bBack">回到我的履歷</button></div>
+<div class="pick" id="pick"></div>
+<div class="acts"><button type="button" class="main" id="bPrint">列印／存成 PDF</button><button type="button" id="bTxt">複製文字版</button><span id="pages"></span></div>
+<section class="chk"><div class="pn"><span id="progN"></span></div><div class="prog"><i id="progBar"></i></div><h2 id="ckT"></h2><ul id="ck"></ul><button type="button" class="ai" data-ai="all">整份複製給 AI，請它挑出最該改的地方</button></section>
+<div id="fit"><div id="sheet"></div></div>
+</div>
+</div>
+<footer>
+<p>你填的內容只存在這台電腦的這個瀏覽器，不會送到任何地方；網站只計算瀏覽人次。換電腦前，請按「更多 → 備份成檔案」。用公用電腦的話，印完請按「更多 → 清空這台電腦的資料」。</p>
+<p>「複製給 AI」的指令不含姓名、電話和 Email，要貼到哪一個 AI 由你決定。</p>
+<p><a href="https://keigo733-nn.github.io/">白紙系列</a>・by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a></p>
+<p>若覺得以上的內容，真的有幫助到您、很實用，歡迎「<a href="https://www.youtube.com/@YellowDebug?sub_confirmation=1" target="_blank" rel="noopener">訂閱</a>」我的頻道，或使用「超級感謝」支持，謝謝</p>
+</footer>
+<div class="mob"><button type="button" data-v="form">填寫</button><button type="button" data-v="pv">檢查和預覽</button><button type="button" class="main" id="bPrint2">列印</button></div>
+<dialog id="dlg"><p id="dT" style="margin:0;white-space:pre-wrap"></p><input id="dIn" maxlength="30" hidden><textarea id="dTa" rows="8" readonly hidden></textarea><div class="acts"><button type="button" class="main" id="dY"></button><button type="button" id="dN"></button></div></dialog>
+<dialog id="crop" class="crop" aria-labelledby="cropT"><h2 id="cropT">調整照片</h2><p class="tip">拖拉照片移動位置，用拉桿或兩指放大縮小。臉放在虛線框裡，頭頂留一點空間。</p><div class="cropbox" id="cropBox" tabindex="0" aria-label="照片位置：可以拖拉，也可以用方向鍵移動、加減鍵縮放"><canvas id="cropCv"></canvas></div><label class="zoom">縮小<input type="range" id="cropZ" min="1" max="4" step="0.01" value="1" aria-label="放大縮小">放大</label><div class="acts"><button type="button" class="main" id="cropOk">用這張</button><button type="button" id="cropMid">置中</button><button type="button" id="cropNo">取消</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="fLoad" accept=".json,application/json" hidden>
+<input type="file" id="fPhoto" accept="image/*" hidden>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const clone=o=>JSON.parse(JSON.stringify(o));
+const KEY='baizhi-resume-v2',OLD='baizhi-resume-v1';
+const TD=new Date(),NOW={y:TD.getFullYear(),m:TD.getMonth()+1},NI=NOW.y*12+NOW.m-1;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=['可以不寫','建議寫','一定要寫'];
+const WHO={change:['一般轉職','有工作經驗，想換工作'],exam:['準備國考，需要一份工作','還在考、或剛考完都適用'],fresh:['求職新手','剛畢業，沒什麼正職經驗']};
+const TPL={side:['側欄','<path d="M0 0h9v32H0z" fill="#23527C"/><path d="M12 5h9M12 10h9M12 15h9M12 20h6" stroke="#8A97A4"/>'],band:['橫幅','<path d="M0 0h24v10H0z" fill="#23527C"/><path d="M3 15h4M10 15h11M3 21h4M10 21h11M3 27h4M10 27h8" stroke="#8A97A4"/>'],plain:['素面','<path d="M3 6h10" stroke="#23527C" stroke-width="3"/><path d="M3 11h18M3 16h18M3 21h18M3 26h12" stroke="#8A97A4"/>']};
+const COL={blue:['藍','#23527C'],green:['墨綠','#28594B'],red:['磚紅','#8E3B2A'],gray:['墨灰','#333C47']};
+const ES=['畢業','肄業','在學','休學'];
+
+/* 每一種工作：太空 vs 這樣寫的範例、按了會幫忙開頭的問題 */
+const KIND={
+office:{n:'行政／文書',cmp:['負責行政庶務工作','每月處理約 200 份請購與核銷單據，月底前完成結帳'],q:[['每天或每月處理多少件？','每月處理約＿＿件＿＿'],['管過什麼表、帳或系統？','管理＿＿，維護約＿＿筆資料'],['有沒有讓哪件事變快、變少錯？','整理＿＿流程，作業時間由＿＿縮短為＿＿'],['你是誰的聯絡窗口？','擔任＿＿的聯絡窗口，對接＿＿個單位']]},
+gov:{n:'公部門約聘／臨時人員',tip:'約聘、約僱、臨時人員、職務代理都算，職稱照聘用名稱寫。',cmp:['協助承辦人辦理業務','承辦租屋補助受理，每月審核約 40 件申請並回覆民眾來電'],q:[['承辦或協辦什麼業務？','承辦＿＿業務，從＿＿到＿＿全程處理'],['每月處理多少公文或案件？','每月處理約＿＿件公文／案件'],['用過哪些系統？','熟悉＿＿、＿＿等系統操作'],['有沒有面對民眾？','臨櫃與電話服務民眾，每日約＿＿人次']]},
+service:{n:'客服',cmp:['負責客服工作，協助處理客戶問題','每日處理約 60 通來電，帳務爭議多半當天結案'],q:[['一天接多少通、多少件？','每日處理約＿＿通客戶來電'],['最常處理什麼問題？','處理＿＿、＿＿等客戶問題'],['碰過最難的客訴，怎麼收尾？','處理＿＿客訴，以＿＿方式解決'],['有沒有考核成績或被表揚？','客服考核連續＿＿個月達＿＿']]},
+shop:{n:'門市／餐飲',cmp:['負責門市銷售與顧客服務','5 人班別，假日每天服務約 300 位客人，負責收銀與盤點'],q:[['一個班幾個人、多少客人？','＿＿人班別，每日服務約＿＿位客人'],['開店、關店、收銀、盤點？','負責開關店、收銀結帳與每月盤點，管理約＿＿項商品'],['有沒有帶過新人？','帶過＿＿位新人，教＿＿'],['業績或營業額呢？','門市月營業額約＿＿元，個人業績＿＿']]},
+sales:{n:'業務',cmp:['負責業務開發與客戶維護','維護約 50 家既有客戶，年度業績達成率 110%'],q:[['手上有多少客戶？','維護約＿＿家客戶'],['業績多少、達成幾成？','年度業績約＿＿元，目標達成率＿＿%'],['新客戶怎麼來的？','以＿＿方式開發＿＿家新客戶'],['最大的一筆或最難的客戶？','談成＿＿案，金額約＿＿元']]},
+site:{n:'現場／倉儲／技術',cmp:['負責倉庫管理相關事務','管理約 2,000 項庫存，每月盤點差異控制在 1% 以內'],q:[['負責多大範圍、多少設備？','負責＿＿區域，管理約＿＿台設備'],['操作什麼機具、有沒有證照？','操作＿＿，持有＿＿證照'],['出狀況都是誰處理？','處理＿＿異常狀況，平均＿＿內排除'],['有沒有安全或品質紀錄？','負責區域連續＿＿個月零工安事故']]},
+acct:{n:'會計／財務',cmp:['負責公司帳務處理','每月處理約 300 張傳票，於次月 5 日前完成結帳'],q:[['每月處理多少傳票、帳款？','每月處理約＿＿張傳票、＿＿筆帳款'],['用什麼系統？','使用＿＿處理＿＿'],['報稅、薪資、對帳有做嗎？','負責＿＿與＿＿'],['有沒有抓到錯、追回款項？','發現＿＿差異，追回約＿＿元']]},
+edu:{n:'教育／補習班／家教',tip:'家教也算，寫「家教」就好，不用寫學生名字。',cmp:['擔任補習班老師','帶國中數學 3 個班、約 60 位學生，負責出題與家長聯繫'],q:[['帶過幾個班、多少學生？','帶＿＿個班，約＿＿位學生'],['教什麼科目、哪個年級？','教授＿＿年級＿＿'],['學生成績有進步嗎？','學生＿＿成績平均進步＿＿分'],['除了上課還做什麼？','負責＿＿與＿＿']]},
+care:{n:'醫療／照護',cmp:['負責病人照護工作','內科病房護理師，每班照顧約 8 位病人，負責給藥與衛教'],q:[['在什麼單位、每班照顧幾位？','在＿＿單位，每班照顧約＿＿位＿＿'],['常做哪些照護或處置？','執行＿＿、＿＿等照護'],['有沒有帶新人或做專案？','帶過＿＿位新人，參與＿＿專案'],['輪什麼班？','配合＿＿輪班']]},
+club:{n:'社團／志工／專題',tip:'專題、志工、校外比賽都算，挑跟這份工作最接近的寫。',cmp:['擔任社團幹部','擔任吉他社社長，辦了 4 場成果發表，每場約 100 人參加'],q:[['擔任什麼職位、帶多少人？','擔任＿＿，帶領約＿＿人'],['辦過什麼活動？','籌辦＿＿，約＿＿人參加'],['你負責哪一段？','負責＿＿與＿＿'],['做出什麼成果？','完成＿＿，獲得＿＿']]},
+other:{n:'其他',cmp:['負責相關業務','每週處理約 30 件訂單，從報價到出貨全程負責'],q:[['每天最花時間的是哪件事？','主要負責＿＿，每＿＿處理約＿＿件'],['你請假時，哪件事沒人會做？','獨立負責＿＿'],['主管放心交給你什麼？','負責＿＿，從＿＿到＿＿全程處理']]}};
+const GX=[['在準備什麼？','全職準備國家考試（＿＿類科）。'],['學到什麼用得上？','期間熟悉＿＿，對＿＿工作有幫助。'],['還在準備','目前可全職上班，可於＿＿到職。'],['已經考完','考試已告一段落，可於＿＿到職。']];
+const GO=[['照顧家人','因照顧家人暫離職場，目前已安排妥當，可於＿＿到職。'],['進修、考照','進修＿＿，取得＿＿。'],['準備考試','全職準備＿＿考試，熟悉＿＿，現已告一段落。'],['服兵役','服＿＿役，已於＿＿退伍。'],['休養一段時間','因個人因素休養，目前已可正常上班，可於＿＿到職。'],['打工度假','赴＿＿打工度假，從事＿＿，累積＿＿經驗。'],['自己接案','自行接案，期間完成約＿＿件＿＿。']];
+const CC=[['汽車駕照','普通小型車駕照'],['機車駕照','普通重型機車駕照'],['多益','多益＿＿分（＿＿年）'],['全民英檢','全民英檢＿＿級（＿＿年）'],['技術士證','＿＿技術士（＿＿級，＿＿年）']];
+const SC=[['Excel','Excel：＿＿'],['Word','Word：＿＿'],['中打速度','中文打字每分鐘＿＿字'],['英打速度','英文打字每分鐘＿＿字'],['語言','＿＿：可＿＿'],['其他工具','＿＿：＿＿']];
+const SRC=['104 人力銀行','1111 人力銀行','yes123 求職網','Yourator','LinkedIn','公司官網','朋友介紹'];
+const IV=[
+{id:'self',w:'all',q:'先簡單自我介紹一下',h:'一分鐘內講完，照履歷的開頭三行講就好：做過多久的什麼、最拿手的一件事、為什麼來應徵。不用從出生講起。'},
+{id:'why',w:'all',q:'為什麼想來我們公司？',h:'講一件你真的查過的事：他們的產品、服務，或職缺裡的某一條。只說「公司很穩定」，對方聽很多了。'},
+{id:'exam1',w:'exam',q:'你還會繼續考嗎？',h:'照實講。還在考，就說會用下班時間準備、不影響工作；已經考完，就說考試告一段落了。嘴上說不考了卻繼續考，被發現更難收拾。'},
+{id:'exam2',w:'exam',q:'如果考上了，你會離職嗎？',h:'可以照實說會考慮，再讓對方放心：會提早告知，把工作交接好。'},
+{id:'exam3',w:'exam',q:'準備考試的這段時間，學到什麼？',h:'跟履歷上的說明講同一件事，再多一個例子，例如你怎麼安排時間、怎麼自己找資料，這些上班也用得到。'},
+{id:'fresh1',w:'fresh',q:'沒有正職經驗，為什麼覺得自己做得來？',h:'拿一件打工、實習或社團的事證明：你做了什麼、結果怎樣。'},
+{id:'chg1',w:'change',q:'為什麼離開上一份工作？',h:'不批評前公司或主管，講你想要的：例如想多做哪一類的事，或想換到什麼樣的環境。'},
+{id:'gapq',w:'change',c:()=>!!(S.gap.trim()||holes().length),q:'中間這段時間在做什麼？',h:'跟履歷上的空白期說明一致，一兩句就好，接著講你現在已經準備好上班。'},
+{id:'weak',w:'all',q:'你的缺點是什麼？',h:'講一個真的、但不會影響這份工作的缺點，再講你怎麼改善。「我太認真」這種答案，面試官聽很多了。'},
+{id:'pay',w:'all',q:'期望薪資多少？',h:'可以先問這個職位的範圍。一定要講，就講一個範圍，下限是你真的能接受的數字。'},
+{id:'ask',w:'all',q:'你有什麼問題想問我們？',h:'準備兩個，例如：這個職位前三個月最重要的事是什麼？團隊大概幾個人？不要只問休假和福利。'}];
+/* 對照職缺用的關鍵字：[名稱, 職缺裡怎麼找, 沒寫的話加在哪, 幫忙開頭的句子, 履歷裡怎麼找（沒給就跟職缺同一個）] */
+const KW=[
+['Excel',/excel|試算表/i,'skill','Excel：＿＿'],
+['Word',/\bword\b|文書處理/i,'skill','Word：＿＿'],
+['PowerPoint',/powerpoint|\bppt\b|簡報/i,'skill','PowerPoint：＿＿'],
+['Office 軟體',/\boffice\b|文書軟體/i,'skill','Office：＿＿',/\boffice\b|excel|\bword\b|powerpoint|文書/i],
+['Outlook',/outlook/i,'skill','Outlook：＿＿'],
+['Google 文件',/google\s*(文件|試算表|雲端|drive|docs?|sheets?)|雲端硬碟/i,'skill','Google 文件與試算表：＿＿'],
+['ERP 系統',/\berp\b|鼎新|\bsap\b|正航/i,'skill','ERP 系統：＿＿'],
+['美編設計',/canva|photoshop|illustrator|美編|修圖/i,'skill','美編軟體：＿＿'],
+['影片剪輯',/剪輯|premiere|剪映|davinci|達文西|final\s*cut/i,'skill','剪輯軟體：＿＿'],
+['程式',/python|\bsql\b|javascript|\bhtml\b|\bcss\b|\bvba\b/i,'skill','程式：＿＿'],
+['中打',/中打|中文打字|中文輸入/,'skill','中文打字每分鐘＿＿字'],
+['英打',/英打|英文打字/,'skill','英文打字每分鐘＿＿字'],
+['英文',/英文|英語|多益|toeic|托福|toefl|ielts|全民英檢|英檢/i,'cert','多益＿＿分（＿＿年）',/英文(?!打字)|英語|多益|toeic|托福|toefl|ielts|全民英檢|英檢/i],
+['日文',/日文|日語|jlpt|日檢/i,'cert','日檢 N＿＿（＿＿年）'],
+['駕照',/駕照|駕駛執照|小型車|自備汽車|自備機車|開車/,'cert','普通小型車駕照'],
+['公文',/公文/,'did','處理公文收發與登記，每月約＿＿件'],
+['檔案管理',/歸檔|檔案管理|文件管理|檔案整理/,'did','整理與歸檔＿＿文件，約＿＿份'],
+['資料建檔',/建檔|key[\s-]?in|keyin|資料(輸入|登錄|登打)|登打/i,'did','資料登錄與建檔，每日約＿＿筆'],
+['會議紀錄',/會議(紀錄|記錄)/,'did','撰寫＿＿會議紀錄，每月約＿＿場'],
+['請購核銷',/請購|核銷|請款|報帳/,'did','處理請購與核銷單據，每月約＿＿份'],
+['採購',/採購|詢價|比價/,'did','負責＿＿採購，比價＿＿家廠商'],
+['庫存盤點',/庫存|盤點|進銷存|倉管/,'did','管理約＿＿項庫存，每月盤點'],
+['會計帳務',/會計|帳務|記帳|傳票|帳款|應收|應付|對帳/,'did','處理＿＿帳務，每月約＿＿筆'],
+['電話與接待',/接聽|來電|話務|總機|訪客|接待|電話(禮儀|應對|接聽)/,'did','接聽電話與訪客接待，每日約＿＿通'],
+['客訴處理',/客訴|申訴|抱怨/,'did','處理＿＿客訴，以＿＿方式解決'],
+['客服',/客服|客戶服務/,'did','處理客戶＿＿問題，每日約＿＿件'],
+['業務開發',/開發新客|客戶開發|陌生開發|拓展客戶|業務開發/,'did','以＿＿方式開發＿＿家新客戶'],
+['業績目標',/業績|kpi|目標達成/i,'did','年度業績約＿＿元，達成率＿＿%'],
+['報價',/報價/,'did','負責＿＿報價，每月約＿＿件'],
+['行銷企劃',/行銷|企劃|活動規劃/,'did','規劃＿＿活動，約＿＿人參加'],
+['社群經營',/社群|臉書|facebook|instagram|\big\b|小編|threads|line\s*官方/i,'did','經營＿＿社群，追蹤數成長＿＿'],
+['教學輔導',/教學|課輔|家教|輔導|帶班/,'did','帶＿＿個班，約＿＿位學生'],
+['照護',/照護|照顧服務|照服|護理/,'did','照顧約＿＿位＿＿，執行＿＿'],
+['輪班',/輪班|排班|大夜|小夜|假日班|輪休/,'did','配合＿＿輪班'],
+['溝通協調',/溝通|協調|跨部門/,'soft'],
+['細心',/細心|仔細|耐心/,'soft'],
+['抗壓',/抗壓|壓力/,'soft'],
+['主動積極',/主動|積極/,'soft'],
+['團隊合作',/團隊|合作/,'soft']];
+const STOP=new Set('http https www com tw net org the and or of to in for with on at by an be is are as from this that you your we our pm am id ok no yes etc fax tel mail email gmail line hr ps cc vs'.split(' '));
+const REQ=['工作經歷','學歷要求','科系要求','語文條件','擅長工具','工作技能','具備駕照','工作待遇','其他條件'];
+
+/* 資料 */
+const blankJob=()=>({co:'',title:'',from:'',to:'',kind:'office',did:''});
+const blankEdu=()=>({sch:'',dept:'',from:'',to:'',st:'畢業'});
+const blank=()=>({who:'change',name:'',want:'',phone:'',mail:'',city:'',start:'',pay:'',mil:'',photo:'',sum:'',jobs:[blankJob()],gFrom:'',gTo:'',gap:'',edus:[blankEdu()],cert:'',skill:'',a1:'',a2:'',a3:'',a4:'',tpl:'side',color:'blue',roc:false,ad:{text:'',co:'',hi:'',src:''},iv:{}});
+const STR=['who','name','want','phone','mail','city','start','pay','mil','photo','sum','gFrom','gTo','gap','cert','skill','a1','a2','a3','a4','tpl','color'];
+function clean(d){const b=blank();if(!d||typeof d!=='object')return b;
+ for(const k of STR)if(typeof d[k]==='string')b[k]=d[k];
+ if(Array.isArray(d.jobs)&&d.jobs.length)b.jobs=d.jobs.slice(0,20).map(j=>{const n=blankJob();for(const k in n)if(typeof j?.[k]==='string')n[k]=j[k];if(!KIND[n.kind])n.kind='other';return n});
+ if(Array.isArray(d.edus)&&d.edus.length)b.edus=d.edus.slice(0,3).map(e=>{const n=blankEdu();for(const k in n)if(typeof e?.[k]==='string')n[k]=e[k];return n});
+ else if(['sch','dept','eFrom','eTo'].some(k=>typeof d[k]==='string'&&d[k].trim()))b.edus=[{sch:d.sch||'',dept:d.dept||'',from:d.eFrom||'',to:d.eTo||'',st:typeof d.eSt==='string'?d.eSt:'畢業'}];
+ b.edus.forEach(e=>{if(!ES.includes(e.st))e.st='畢業'});
+ b.roc=d.roc===true;
+ if(d.ad&&typeof d.ad==='object')for(const k in b.ad)if(typeof d.ad[k]==='string')b.ad[k]=d.ad[k];
+ if(d.iv&&typeof d.iv==='object')for(const k in d.iv)if(/^\w{1,12}$/.test(k)&&typeof d.iv[k]==='string')b.iv[k]=d.iv[k];
+ if(!WHO[b.who])b.who='change';if(!TPL[b.tpl])b.tpl='side';if(!COL[b.color])b.color='blue';
+ if(!/^data:image\/(jpeg|png);base64,[\w+/=]+$/.test(b.photo))b.photo='';
+ return b}
+const nid=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const newDoc=(s,label)=>({id:nid(),label:label||'',s:s||blank()});
+function cleanStore(d){
+ if(d&&Array.isArray(d.list)&&d.list.length){const seen=new Set(),list=d.list.slice(0,30).map(x=>{let id=typeof x?.id==='string'&&/^[\w-]{1,40}$/.test(x.id)?x.id:nid();while(seen.has(id))id=nid();seen.add(id);return{id,label:typeof x?.label==='string'?x.label.slice(0,30):'',s:clean(x?.s)}});
+  return{v:2,cur:list.some(x=>x.id===d.cur)?d.cur:list[0].id,list}}
+ const x=newDoc(d&&Array.isArray(d.jobs)?clean(d):blank(),'我的履歷');return{v:2,cur:x.id,list:[x]}}
+let D,S,smp=false;
+const cur=()=>D.list.find(x=>x.id===D.cur)||D.list[0];
+const get=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],S);
+const set=(p,v)=>{const a=p.split('.'),k=a.pop(),o=a.reduce((o,x)=>o[x],S);o[k]=v};
+const fid=p=>'f-'+p.replace(/\./g,'-');
+const hasJob=j=>[j.co,j.title,j.did,j.from,j.to].some(x=>x.trim());
+const lines=t=>String(t||'').split('\n').map(x=>x.replace(/^[\s・•\-－*‧●○◆■□]+/,'').trim()).filter(Boolean);
+
+/* 日期：西元、民國都看得懂，顯示可以切換 */
+function ym(t){t=String(t??'').trim();if(!t)return null;
+ if(/^(迄今|至今|現在|目前|在職中?|now|present)$/i.test(t))return{now:1};
+ const s=t.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/^民國\s*/,'').replace(/[年\.\-－–—~～／\s]/g,'/').replace(/[月日號]/g,'').replace(/\/+/g,'/').replace(/^\/|\/$/g,'');
+ const m=s.match(/^(\d{2,4})(?:\/(\d{1,2}))?(?:\/\d{1,2})?$/)||s.match(/^(\d{4})(\d{2})$/);
+ if(!m)return{bad:1};
+ let y=+m[1];const mo=m[2]?+m[2]:0;if(y<1911)y+=1911;
+ if(y<1940||y>2100||mo>12)return{bad:1};
+ return{y,m:mo}}
+const mi=o=>o.now?NI:o.y*12+(o.m||1)-1;
+const me=o=>o.now?NI:o.m?o.y*12+o.m-1:o.y*12+11;
+const fy=(o,roc)=>o.now?'迄今':(roc?o.y-1911:o.y)+(o.m?'/'+String(o.m).padStart(2,'0'):'');
+const show=t=>{const o=ym(t);return !o?'':o.bad?String(t).trim():fy(o,S.roc)};
+const spanT=(a,b)=>[show(a),show(b)].filter(Boolean).join(' － ');
+const span=(a,b)=>esc(spanT(a,b));
+const fmI=i=>fy({y:Math.floor(i/12),m:i%12+1},S.roc);
+const dfmt=n=>[Math.floor(n/12)?Math.floor(n/12)+' 年':'',n%12?n%12+' 個月':''].filter(Boolean).join(' ')||'不到 1 個月';
+function ivals(){const iv=[],add=(a,b,ex)=>{const x=ym(a),y=ym(b);if(!x||!y||x.bad||y.bad||x.now||!x.m)return;const s=mi(x),e=Math.min(me(y),NI);if(e>=s)iv.push([s,e,ex])};
+ S.jobs.forEach(j=>add(j.from,j.to,0));S.edus.forEach(e=>add(e.from,e.st==='在學'?'迄今':e.to,0));add(S.gFrom,S.gTo,1);return iv}
+function holes(){const iv=ivals();if(!iv.some(x=>!x[2]))return[];iv.sort((a,b)=>a[0]-b[0]);
+ const out=[];let end=iv[0][1];for(const[s,e]of iv.slice(1)){if(s-end-1>6)out.push([end+1,s-1,0]);end=Math.max(end,e)}
+ if(NI-end>6)out.push([end+1,NI,1]);return out}
+function expM(){const iv=[];S.jobs.forEach(j=>{if(j.kind==='club')return;const x=ym(j.from),y=ym(j.to);if(!x||!y||x.bad||y.bad||x.now||!x.m)return;const s=mi(x),e=Math.min(me(y),NI);if(e>=s)iv.push([s,e])});
+ iv.sort((a,b)=>a[0]-b[0]);let t=0,cs=-1,ce=-2;for(const[s,e]of iv){if(s>ce+1){if(cs>=0)t+=ce-cs+1;cs=s;ce=e}else ce=Math.max(ce,e)}if(cs>=0)t+=ce-cs+1;return t}
+
+/* 表單 */
+const cmpH=c=>`<div class="cmp"><p><b>太空</b>${esc(c[0])}</p><p><b>這樣寫</b>${esc(c[1])}</p></div>`;
+const chips=(p,c)=>`<div class="chips">${c.map(([q,t])=>`<button type="button" data-add="${p}" data-t="${esc(t)}">${esc(q)}</button>`).join('')}</div>`;
+function F(p,label,lv,tip,o={}){const id=fid(p),v=esc(get(p)??'');
+ const ctl=o.rows?`<textarea id="${id}" data-p="${p}" rows="${o.rows}" placeholder="${esc(o.ph||'')}">${v}</textarea>`:`<input id="${id}" data-p="${p}" value="${v}" placeholder="${esc(o.ph||'')}" type="${o.type||'text'}"${o.ac?` autocomplete="${o.ac}"`:''}${o.list?` list="${o.list}"`:''}>`;
+ return `<div class="f"><label for="${id}">${label}${lv==null?'':`<span class="tag t${lv}">${T[lv]}</span>`}</label>${tip?`<div class="tip">${tip}</div>`:''}${o.cmp?cmpH(o.cmp):''}${o.chips?chips(p,o.chips):''}${ctl}${o.ai?`<button type="button" class="ai" data-ai="${o.ai}">複製給 AI 改這一段</button>`:''}</div>`}
+const SEL=(p,label,tip,opts)=>`<div class="f"><label for="${fid(p)}">${label}</label>${tip?`<div class="tip">${tip}</div>`:''}<select id="${fid(p)}" data-p="${p}">${opts.map(([v,n])=>`<option value="${esc(v)}"${get(p)===v?' selected':''}>${esc(n)}</option>`).join('')}</select></div>`;
+const FO=()=>S.who==='fresh'?['edu','jobs','gap']:['jobs','gap','edu'];
+function jobH(j,i){const K=KIND[j.kind]||KIND.other,n=S.jobs.length,fresh=S.who==='fresh';
+ return `<div class="item"><div class="ihd"><b>第 ${i+1} 筆</b><span class="sp"></span><button type="button" class="mini" data-mv="${i}:-1"${i?'':' disabled'} aria-label="第 ${i+1} 筆往上移">↑</button><button type="button" class="mini" data-mv="${i}:1"${i<n-1?'':' disabled'} aria-label="第 ${i+1} 筆往下移">↓</button><button type="button" class="mini" data-del="${i}">刪除</button></div>
+<div class="row">${F(`jobs.${i}.co`,fresh?'單位名稱':'公司名稱',2,'')}${F(`jobs.${i}.title`,'職稱',2,'')}${F(`jobs.${i}.from`,'開始',2,'寫到月份，民國年也可以',{ph:'2021/03'})}${F(`jobs.${i}.to`,'結束',2,'還在職就寫「迄今」',{ph:'2024/06'})}</div><div class="dur" id="dur-${i}"></div>
+${SEL(`jobs.${i}.kind`,'這份工作比較接近','選了之後，下面的範例和問題會換成適合的。這格不會印出來。',Object.entries(KIND).map(([k,x])=>[k,x.n]))}
+${F(`jobs.${i}.did`,'做了什麼',2,`一行寫一件事，三到五行就夠。${K.tip||''}不知道怎麼寫，先按下面的問題，會幫你開頭，再把 ＿＿ 換成你的。`,{rows:5,cmp:K.cmp,chips:K.q,ai:'job:'+i})}</div>`}
+function form(){const w=S.who,exam=w==='exam',fresh=w==='fresh';
+ const who=`<section id="sec-who"><h2>你現在是哪一種？</h2><p class="lead">選了之後，下面的提示和排版順序會跟著換。</p><div class="who">${Object.entries(WHO).map(([k,[a,b]])=>`<button type="button" data-who="${k}" aria-pressed="${w===k}"><b>${a}</b><span>${b}</span></button>`).join('')}</div></section>`;
+ const contact=`<section id="sec-contact"><h2>先讓人找得到你</h2><p class="lead">身分證字號、婚姻、生育計畫都不用寫。</p>
+<div class="row">${F('name','姓名',2,'寫證件上的本名',{ac:'name'})}${F('want','應徵職務',2,'照職缺上的名稱寫',{ph:'行政專員'})}${F('phone','手機',2,'寫錯一碼就接不到通知',{ac:'tel',type:'tel',ph:'0912-345-678'})}${F('mail','Email',2,'用姓名或英文名的信箱，別用綽號',{ac:'email',type:'email',ph:'name@example.com'})}</div>
+${F('city','居住地',1,'寫到行政區就好，讓對方知道通勤可行。不用寫完整地址。',{ph:'台北市北投區'})}
+<div class="row">${F('start','可到職日',1,'寫「錄取後一週」或明確日期。還在職，就寫離職需要多久。',{ph:'錄取後一週'})}${F('pay','希望待遇',0,'寫「依公司規定」最安全。要寫數字，就寫在職缺的範圍內。',{ph:'依公司規定'})}</div>
+${F('mil','兵役',0,'男生可以寫「役畢」「免役」或預計退伍日期，女生不用寫。',{ph:'役畢'})}
+<div class="f"><div class="lab">照片<span class="tag t0">可以不寫</span></div><div class="tip">職缺有要求才放。放的話用近半年、背景乾淨、看得清楚臉的，不要用生活照裁切。選好之後可以拖拉、放大，調整成大頭照。</div><div class="acts" style="margin:0"><button type="button" id="bPhoto">${S.photo?'換一張':'選照片'}</button>${S.photo&&imgFor.has(S)?'<button type="button" id="bRecrop">重新調整</button>':''}${S.photo?'<button type="button" id="bNoPhoto">拿掉照片</button>':''}</div></div></section>`;
+ const sum=`<section id="sec-sum"><h2>開頭三行</h2><p class="lead">對方第一眼看這裡。建議最後再回來寫。</p>${F('sum','我是誰，能幫你做什麼',1,'寫：做過多久的什麼、最拿手的一件事、想做什麼。三行以內。',{rows:4,cmp:['個性認真負責、學習能力強、抗壓性高',fresh?'企管系畢業，做過兩年餐飲門市，熟悉收銀與盤點，希望從門市管理做起':'五年客服與行政經驗，熟悉客訴處理與 Excel 報表，希望轉任行政專員'],chips:[['做過多久的什麼？',fresh?'＿＿系畢業，有＿＿經驗，':'{Y}＿＿經驗，'],['最拿手的一件事？','熟悉＿＿與＿＿，'],['想做什麼？','希望擔任＿＿。']],ai:'sum'})}</section>`;
+ const P={
+ jobs:()=>`<section id="sec-jobs"><h2>${fresh?'打工、實習、社團':'工作經歷'}</h2><p class="lead">${fresh?'沒有正職也有東西可以寫。打工、實習、社團幹部、專題都算，挑跟這份工作最接近的。':'最近的寫最前面。跟這份工作無關、又超過十年的，可以只留公司和職稱。'}</p>${S.jobs.map(jobH).join('')}<p class="addrow"><button type="button" id="addJob">＋ 再加一筆</button></p></section>`,
+ gap:()=>`<section id="sec-gap"><h2>${exam?'準備考試的這段時間':'空白期'}</h2><p class="lead">${exam?'一定要寫。準備期間一直有工作、沒有空白的人，選上面的「一般轉職」就好。你不寫，對方會自己猜，通常猜得比較糟。一兩行說清楚就好，不用道歉，也不用寫考幾次沒上。':'中間超過半年沒工作才需要寫，短的可以不理它。'}</p><div id="gapAuto"></div><div class="row">${F('gFrom','開始',exam?2:0,'',{ph:'2024/07'})}${F('gTo','結束',exam?2:0,'還沒結束就寫「迄今」',{ph:'迄今'})}</div>${F('gap','這段時間在做什麼',exam?2:0,'寫三件事：在做什麼、學到什麼這份工作用得上、現在可以上班了。',{rows:4,cmp:exam?['在家準備考試，沒有考上','全職準備國家考試（一般行政），熟悉行政程序法與公文格式。考試已告一段落，可立即到職']:['那段時間在家休息','因照顧家人暫離職場，目前已安排妥當，可立即到職'],chips:exam?GX:GO,ai:'gap'})}${exam?'<div class="tip">還在考的人：履歷不用主動寫之後的考試計畫，但也別寫「考試已告一段落」。面試被問到就照實講，例如「會利用下班時間準備，不影響排班」，做得到再說。</div>':''}</section>`,
+ edu:()=>`<section id="sec-edu"><h2>學歷</h2><p class="lead">寫最高學歷就好。研究所畢業的，可以寫研究所和大學兩筆。國中、國小不用寫。</p>${S.edus.map((e,i)=>`<div class="item">${S.edus.length>1?`<div class="ihd"><b>第 ${i+1} 筆</b><span class="sp"></span><button type="button" class="mini" data-edel="${i}">刪除</button></div>`:''}<div class="row">${F(`edus.${i}.sch`,'學校',i?1:2,'寫全名')}${F(`edus.${i}.dept`,'科系',i?1:2,'')}${F(`edus.${i}.from`,'入學',1,'',{ph:'2014/09'})}${F(`edus.${i}.to`,e.st==='在學'?'預計畢業':'畢業',1,'',{ph:'2018/06'})}</div>${SEL(`edus.${i}.st`,'狀態','',ES.map(x=>[x,x]))}</div>`).join('')}${S.edus.length<3?'<p class="addrow"><button type="button" id="addEdu">＋ 再加一筆學歷</button></p>':''}</section>`};
+ const cert=`<section id="sec-cert"><h2>證照和專長</h2><p class="lead">只寫你被當場考也不怕的。</p>${F('cert','證照、語言成績',1,'一行一個，寫全名和取得年份，跟工作無關的可以省。想考技術士證，可以用<a href="https://keigo733-nn.github.io/baizhi-jijian/" target="_blank" rel="noopener">白紙技檢</a>練學科。',{rows:3,ph:'電腦軟體應用乙級技術士（2022）',chips:CC})}${F('skill','會用的工具',1,'寫會用到什麼程度，不要只寫名稱。不知道自己打字多快，可以用<a href="https://keigo733-nn.github.io/baizhi-typing/" target="_blank" rel="noopener">白紙打字</a>測一下。',{rows:3,cmp:['Office、Excel','Excel：樞紐分析、VLOOKUP，每月製作業績報表'],chips:SC})}</section>`;
+ const auto=`<section id="sec-auto"><h2>自傳</h2><p class="lead">職缺沒要求可以整段不寫。要寫的話，四格各兩三句，會自動接成一篇。不用從「我出生於」開始寫。</p>
+${F('a1','你做過最像這份工作的事',1,'挑一件，不要每份工作都講一遍。',{rows:3,ph:'在前公司，我負責……'})}
+${F('a2','那件事遇到什麼困難，你怎麼處理',1,'這格最能看出你跟別人不同。小事也可以，真的發生過就好。',{rows:3,ph:'有一次……，我先……，後來……'})}
+${F('a3','為什麼想來這間',1,'寫一件你真的查過的事：他們的產品、服務，或職缺裡的某一條。',{rows:3,cmp:['貴公司是業界龍頭，福利完善','職缺提到要整理歷年檔案，我在前公司正好做過同樣的事']})}
+${F('a4','最後一句：想怎麼開始',1,'一兩句就好，例如什麼時候可以上班、想先把什麼做好。',{rows:2,ph:'錄取後兩週內可到職，希望先從檔案整理做起。'})}
+<div class="acts" style="margin:0"><span id="autoN"></span><span class="sp"></span><button type="button" data-copy="auto">複製自傳全文</button><button type="button" class="ai" style="margin:0" data-ai="auto">複製給 AI 順稿</button></div></section>`;
+ const ad=`<section id="sec-ad" class="tool"><div class="kicker">投遞前</div><h2>對照職缺</h2><p class="lead">把職缺整段貼進來，104、1111、公司官網都可以。會列出職缺提到、你履歷還沒寫的東西。這格不會印出來。</p>${F('ad.text','職缺內容',null,'',{rows:6,ph:'從「工作內容」一路複製到「條件要求」最完整'})}<div id="adOut"></div></section>`;
+ const mail=`<section id="sec-mail" class="tool"><div class="kicker">投遞前</div><h2>投遞信</h2><p class="lead">用 Email 寄履歷，或在 104 寫應徵信時用。填好這三格，內文會自動帶入你的資料。</p>${F('ad.co','公司名稱',null,'',{ph:'範例物流'})}<div class="row">${F('ad.hi','怎麼稱呼對方',null,'不知道名字，寫「人資部門」就好',{ph:'人資部門'})}${F('ad.src','在哪裡看到職缺',null,'',{ph:'104 人力銀行',list:'srcList'})}</div><datalist id="srcList">${SRC.map(x=>`<option value="${x}"></option>`).join('')}</datalist><div id="mailOut"></div></section>`;
+ const ivs=IV.filter(x=>(x.w==='all'||x.w===w)&&(!x.c||x.c()));
+ const iv=`<section id="sec-iv" class="tool"><div class="kicker">投遞前</div><h2>面試會被問</h2><p class="lead">${exam?'準備國考的人，最常被問的是「還會繼續考嗎」。先想好怎麼照實回答，面試就不會慌。':'挑幾題先寫下你的回答，面試時就不會一片空白。'}寫在這裡的不會印出來。</p>${ivs.map(x=>`<details class="iv"${x.w!=='all'||(S.iv[x.id]||'').trim()?' open':''}><summary>${esc(x.q)}</summary><div class="tip">${x.h}</div><textarea id="${fid('iv.'+x.id)}" data-p="iv.${x.id}" rows="3" placeholder="先寫下你會怎麼說">${esc(S.iv[x.id]||'')}</textarea></details>`).join('')}<button type="button" class="ai" data-ai="iv">複製給 AI，請它當面試官陪你練</button></section>`;
+ $('form').innerHTML=who+contact+sum+FO().map(k=>P[k]()).join('')+cert+auto+ad+mail+iv}
+
+/* 右邊的履歷 */
+const E=(a,b,t,c)=>`<div class="e"><div><span><b>${esc(a)}</b>${b?`<em>${esc(b)}</em>`:''}</span><time>${t}</time></div>${c}</div>`;
+const li=t=>{const a=lines(t);return a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''};
+const kk=t=>lines(t).map(x=>{const m=x.match(/^([^：:]{1,14})[：:]\s*(.+)$/);return `<div class="k">${m?`<b>${esc(m[1])}</b>${esc(m[2])}`:esc(x)}</div>`}).join('');
+const order=()=>S.who==='fresh'?['edu','jobs','gap']:S.who==='exam'?['gap','jobs','edu']:['jobs','gap','edu'];
+function sheet(){const s=S,ph=(v,t)=>v.trim()?esc(v.trim()):`<span class="ph">${t}</span>`,B=(t,b)=>b?`<div class="b"><h4>${t}</h4><div>${b}</div></div>`:'',tl=x=>x&&s.tpl!=='plain'?`<div class="tl">${x}</div>`:x;
+ const P={jobs:()=>B(s.who==='fresh'?'實務經驗':'工作經歷',tl(s.jobs.filter(j=>j.co.trim()||j.title.trim()||j.did.trim()).map(j=>E(j.co.trim()||j.title.trim(),j.co.trim()?j.title.trim():'',span(j.from,j.to),li(j.did))).join(''))),
+  gap:()=>B('近期說明',s.gap.trim()?E(s.who==='exam'?'準備國家考試':'職涯間隔','',span(s.gFrom,s.gTo),`<p>${esc(s.gap.trim())}</p>`):''),
+  edu:()=>B('學歷',s.edus.filter(e=>e.sch.trim()||e.dept.trim()).map(e=>E(e.sch.trim()||e.dept.trim(),(e.sch.trim()?e.dept.trim():'')+'（'+e.st+'）',span(e.from,e.to),'')).join(''))};
+ const mid=order().map(k=>P[k]()).join('');
+ const auto=B('自傳',[s.a1,s.a2,s.a3,s.a4].filter(x=>x.trim()).map(x=>`<p>${esc(x.trim())}</p>`).join(''));
+ const nm=`<h3>${ph(s.name,'你的姓名')}</h3><div class="want">${s.want.trim()?'應徵 '+esc(s.want.trim()):'<span class="ph">應徵職務</span>'}</div>`;
+ const kv=`<div class="kv">${[['手機',s.phone,1],['Email',s.mail,1],['居住地',s.city],['可到職',s.start],['希望待遇',s.pay],['兵役',s.mil]].filter(x=>x[1].trim()||x[2]).map(([k,v])=>`<span><small>${k}</small>${ph(v,k)}</span>`).join('')}</div>`;
+ const im=s.photo?`<img src="${s.photo}" alt="">`:'',sum=s.sum.trim()?`<p>${esc(s.sum.trim())}</p>`:'',sh=$('sheet');sh.dataset.c=s.color;
+ sh.innerHTML=s.tpl==='side'?`<div class="side"><aside>${im}${nm}<h4>聯絡方式</h4>${kv}${s.skill.trim()?'<h4>專長</h4>'+kk(s.skill):''}${s.cert.trim()?'<h4>證照與語言</h4>'+kk(s.cert):''}</aside><div class="mn">${sum?`<div class="b sum">${sum}</div>`:''}${mid}${auto}</div></div>`
+ :`<div class="${s.tpl}"><div class="hd"><div>${nm}${kv}</div>${im}</div>${B('簡介',sum)}${mid}${B('專長',li(s.skill))}${B('證照與語言',li(s.cert))}${auto}</div>`;
+ fit()}
+function fit(){const sh=$('sheet'),w=$('fit').clientWidth;if(!w)return;sh.querySelectorAll('.cut').forEach(e=>e.remove());
+ const h=Math.max(0,...[...sh.querySelectorAll('aside>*,.mn>*,.band>*,.plain>*')].map(e=>{let y=e.offsetHeight,x=e;while(x&&x!==sh){y+=x.offsetTop;x=x.offsetParent}return y}))-45,P=1032,n=Math.max(1,Math.ceil(h/P));
+ for(let i=1;i<n;i++){const c=document.createElement('div');c.className='cut';c.style.top=45+P*i+'px';c.textContent='大約從這裡換頁';sh.append(c)}
+ const k=Math.min(1,w/794);sh.style.transform=`scale(${k})`;$('fit').style.height=sh.offsetHeight*k+'px';
+ $('pages').textContent=`約 ${n} 張 A4`+(n>2?'，有點長，建議刪到 2 張內':'')}
+
+/* 檢查 */
+const SEC=p=>/^(name|want|phone|mail|city|start|pay|mil)$/.test(p)?'contact':p==='sum'?'sum':/^jobs/.test(p)?'jobs':/^(gap|gFrom|gTo)$/.test(p)?'gap':/^edus/.test(p)?'edu':/^(cert|skill)$/.test(p)?'cert':/^a[1-4]$/.test(p)?'auto':'';
+const autoText=()=>[S.a1,S.a2,S.a3,S.a4].map(x=>x.trim()).filter(Boolean).join('\n\n');
+const autoLen=()=>autoText().replace(/\s/g,'').length;
+function check(){const s=S,items=[],add=(l,p,t)=>items.push([l,p,t]);let tot=0,miss=0;
+ const R=(ok,p,t)=>{tot++;if(!ok){miss++;add(2,p,t)}};
+ const dc=(a,b,p,n,edu)=>{const x=ym(a),y=ym(b);
+  if(x?.bad||y?.bad){add(2,p,`${n}：日期看不懂，請寫成 2021/03 或民國 110/03`);return}
+  if(x?.now){add(2,p,`${n}：開始時間不能寫「迄今」`);return}
+  if(!edu&&x&&!x.m)add(1,p,`${n}：開始時間寫到月份比較清楚`);
+  if(x&&y&&me(y)<mi(x))add(2,p,`${n}：結束比開始早，再看一次`);
+  if(!edu&&x&&mi(x)>NI)add(1,p,`${n}：開始時間在未來？再看一次`)};
+ R(s.name.trim(),'name','還沒寫姓名');R(s.want.trim(),'want','還沒寫應徵職務');R(s.phone.trim(),'phone','還沒寫手機');R(s.mail.trim(),'mail','還沒寫 Email');
+ const pd=s.phone.replace(/\D/g,'');if(s.phone.trim()&&/^09/.test(pd)&&pd.length!==10)add(2,'phone','手機號碼不是 10 碼，再看一次');
+ if(s.mail.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.mail.trim()))add(2,'mail','Email 格式怪怪的，再看一次');
+ const e0=s.edus[0];R(e0.sch.trim(),'edus.0.sch','還沒寫學校');R(e0.dept.trim(),'edus.0.dept','還沒寫科系');
+ s.edus.forEach((e,i)=>{if(i&&(e.dept.trim()||e.from.trim()||e.to.trim())&&!e.sch.trim())add(2,`edus.${i}.sch`,`第 ${i+1} 筆學歷沒寫學校`);dc(e.from,e.to,`edus.${i}.from`,`第 ${i+1} 筆學歷`,1)});
+ const used=s.jobs.map((j,i)=>[j,i]).filter(([j])=>hasJob(j));
+ if(!used.length){if(s.who==='fresh')add(1,'jobs.0.co','還沒寫任何經歷，打工、實習、社團都可以寫');else R(false,'jobs.0.co','還沒寫任何經歷')}
+ let nowN=0;
+ for(const[j,i]of used){const n=j.co.trim()||`第 ${i+1} 筆經歷`;
+  R(j.co.trim(),`jobs.${i}.co`,`${n}：沒寫${s.who==='fresh'?'單位':'公司'}名稱`);R(j.title.trim(),`jobs.${i}.title`,`${n}：沒寫職稱`);
+  R(j.from.trim()&&j.to.trim(),`jobs.${i}.from`,`${n}：起訖時間沒寫完`);R(j.did.trim(),`jobs.${i}.did`,`${n}：沒寫做了什麼`);
+  dc(j.from,j.to,`jobs.${i}.from`,n);if(ym(j.to)?.now)nowN++;
+  if(j.did.trim()){const L=lines(j.did);
+   if(!/[0-9０-９一二兩三四五六七八九十百千萬]/.test(j.did))add(1,`jobs.${i}.did`,`${n}：沒有數字，想想看多少件、多少人、多久`);
+   if(/(負責|協助)[^\n，。]{0,8}(工作|事務|業務)(?=$|[\n，。、])/m.test(j.did))add(1,`jobs.${i}.did`,`${n}：「負責某某工作」太空，改寫成你實際做的事`);
+   if(L.length>6)add(1,`jobs.${i}.did`,`${n}：寫了 ${L.length} 行，挑最重要的 3 到 5 行`);
+   else if(L.some(x=>x.length>45))add(1,`jobs.${i}.did`,`${n}：有一行太長，拆成兩件事`)}}
+ if(nowN>1)add(1,'jobs.0.to','有兩份以上的工作都寫「迄今」，再看一次');
+ if(s.who==='exam'){R(s.gap.trim(),'gap','還沒說明準備考試的這段時間');R(s.gFrom.trim()&&s.gTo.trim(),'gFrom','準備考試的起訖時間沒寫完');
+  if(/沒(有)?考上|落榜|考不上/.test(s.gap))add(1,'gap','不用寫沒考上，寫你學到什麼、現在可以上班');
+  if(/不(會)?再考|放棄考試/.test(s.gap))add(1,'gap','「不再考」做得到再寫，不確定就不要寫');
+  if(s.gap.trim()&&!/到職|上班|工作/.test(s.gap))add(1,'gap','最後補一句什麼時候可以上班')}
+ if(s.gap.trim()||s.gFrom.trim()||s.gTo.trim())dc(s.gFrom,s.gTo,'gFrom',s.who==='exam'?'準備考試的時間':'空白期');
+ const hs=holes();if(hs.length&&!s.gap.trim())add(1,'gFrom',`有一段 ${dfmt(hs[0][1]-hs[0][0]+1)}沒寫到，建議在空白期說明`);
+ if(!s.sum.trim())add(1,'sum','開頭三行還沒寫，這是對方第一眼看的地方');else if(s.sum.length>150)add(1,'sum','開頭有點長，留三行就好');
+ if(!s.city.trim())add(1,'city','居住地沒寫，對方不知道你通勤方不方便');
+ if(!s.start.trim())add(1,'start','可到職日沒寫，人資通常會想知道');
+ for(const[p,t]of[['sum',s.sum],['gap',s.gap],['cert',s.cert],['skill',s.skill],['a1',s.a1],['a2',s.a2],['a3',s.a3],['a4',s.a4],['start',s.start],['pay',s.pay],...s.jobs.map((j,i)=>[`jobs.${i}.did`,j.did])]){
+  if(t.includes('＿'))add(2,p,'還有 ＿＿ 沒填，不適用就整句刪掉');
+  const m=t.match(/認真負責|抗壓性[高強佳]|學習能力強|吃苦耐勞|積極進取|樂觀開朗|活潑外向|善於溝通/);if(m)add(1,p,`「${m[0]}」每個人都寫，換成一件做過的事`)}
+ const an=autoLen();if(an>800)add(1,'a1',`自傳約 ${an} 字，建議刪到 600 字內`);
+ items.sort((a,b)=>b[0]-a[0]);return{items,tot,done:tot-miss}}
+function side(r){const m=r.items.filter(x=>x[0]===2).length;
+ $('ckT').textContent=m?`印之前，還有 ${m} 件一定要補`:r.items.length?'可以印了，還能更好的地方':'都寫好了，可以印';
+ $('progN').textContent=`一定要寫的，完成 ${r.done}／${r.tot}`;$('progBar').style.width=(100*r.done/Math.max(1,r.tot))+'%';
+ $('ck').innerHTML=r.items.map(([l,p,t])=>`<li><button type="button" data-go="${esc(p)}"><span class="tag t${l}">${l===2?'要補':'建議'}</span><span>${esc(t)}</span></button></li>`).join('')}
+const SECS=()=>{const w=S.who,N={jobs:w==='fresh'?'經驗':'經歷',gap:w==='exam'?'準備考試':'空白期',edu:'學歷'};return[['who','身分'],['contact','聯絡'],['sum','開頭'],...FO().map(k=>[k,N[k]]),['cert','證照專長'],['auto','自傳'],0,['ad','對照職缺'],['mail','投遞信'],['iv','面試']]};
+let lastSteps='';
+function steps(r){const by={};for(const[l,p]of r.items){const k=SEC(p);if(k)(by[k]=by[k]||[0,0])[l===2?0:1]++}
+ const has={who:1,contact:S.name.trim()||S.phone.trim(),sum:S.sum.trim(),jobs:S.jobs.some(j=>j.co.trim()||j.did.trim()),gap:S.gap.trim(),edu:S.edus.some(e=>e.sch.trim()),cert:S.cert.trim()||S.skill.trim(),auto:autoText(),ad:S.ad.text.trim(),mail:S.ad.co.trim(),iv:Object.values(S.iv).some(x=>x.trim())};
+ const h=SECS().map(x=>{if(!x)return'<b></b>';const[k,n]=x,b=by[k],st=b&&b[0]?'need':has[k]&&b&&b[1]?'tip':has[k]?'ok':'';return `<a href="#sec-${k}"${st?` class="${st}"`:''}>${n}${st==='need'?`<i>${b[0]}</i>`:st==='tip'?`<i>${b[1]}</i>`:st==='ok'?'<i>✓</i>':''}</a>`}).join('');
+ if(h!==lastSteps){$('steps').innerHTML=h;lastSteps=h}}
+
+/* 對照職缺 */
+const resumeText=()=>[S.want,S.sum,S.gap,S.cert,S.skill,S.a1,S.a2,S.a3,S.a4,...S.jobs.flatMap(j=>[j.co,j.title,j.did]),...S.edus.flatMap(e=>[e.sch,e.dept])].join('\n');
+function req(t){const o={};for(const k of REQ){const m=t.match(new RegExp('^[ \\t]*'+k+'[ \\t]*[：:]?[ \\t]*(?:\\n[ \\t]*)*([^\\n]{1,100})','m'));if(m){const v=m[1].trim();if(v&&!REQ.includes(v))o[k]=v}}return o}
+function adRes(){const t=S.ad.text.trim();if(!t)return '';
+ const mine=resumeText(),low=mine.toLowerCase(),rq=req(t),rows=[];
+ if(rq['工作經歷']){const m=rq['工作經歷'].match(/(\d+)\s*年以上/),n=expM();rows.push(['工作經歷',rq['工作經歷'],n?'合計約 '+dfmt(n):'還沒寫工作經歷',!!(m&&n<+m[1]*12)])}
+ if(rq['學歷要求']){const e=S.edus.filter(x=>x.sch.trim()||x.dept.trim()).map(x=>[x.sch.trim(),x.dept.trim(),x.st].filter(Boolean).join(' ')).join('；');rows.push(['學歷要求',rq['學歷要求'],e||'還沒寫學歷',!e])}
+ if(rq['科系要求'])rows.push(['科系要求',rq['科系要求'],S.edus.map(x=>x.dept.trim()).filter(Boolean).join('、')||'還沒寫科系',false]);
+ if(rq['語文條件']){const e=lines(S.cert+'\n'+S.skill).filter(x=>/英文(?!打字)|英語|日文|日語|日檢|韓|多益|toeic|托福|toefl|ielts|jlpt|英檢/i.test(x)).join('、');const fr=/不拘/.test(rq['語文條件']);rows.push(['語文條件',rq['語文條件'],e||(fr?'不拘，不寫也可以':'還沒寫語言能力'),!e&&!fr])}
+ if(rq['具備駕照']){const e=lines(S.cert).filter(x=>/駕照|駕駛/.test(x)).join('、');const fr=/不拘/.test(rq['具備駕照']);rows.push(['具備駕照',rq['具備駕照'],e||(fr?'不拘，不寫也可以':'還沒寫駕照'),!e&&!fr])}
+ if(rq['工作待遇'])rows.push(['工作待遇',rq['工作待遇'],S.pay.trim()?'寫了：'+S.pay.trim():'希望待遇可以不寫，要寫就寫在這個範圍內',false]);
+ const tt=t.replace(/https?:\/\/\S+|[\w.+-]+@[\w.-]+/g,' ').replace(new RegExp(REQ.join('|'),'g'),' ');
+ const found=KW.filter(k=>k[1].test(tt)),hv=found.filter(k=>(k[4]||k[1]).test(mine)),ms=found.filter(k=>!(k[4]||k[1]).test(mine));
+ const em=new Map();for(const x of tt.match(/[A-Za-z][A-Za-z0-9+#]*(?:\.[A-Za-z0-9+#]+)*/g)||[]){const l=x.toLowerCase();if(x.length>1&&!STOP.has(l)&&!em.has(l)&&!KW.some(k=>k[1].test(x)))em.set(l,x)}
+ const en=[...em.values()].slice(0,16),enH=en.filter(x=>low.includes(x.toLowerCase())),enM=en.filter(x=>!low.includes(x.toLowerCase()));
+ if(!found.length&&!en.length&&!rows.length)return '<p class="note">還沒找到可以比對的重點。試試從「工作內容」一路複製到「條件要求」。</p>';
+ const hard=ms.filter(k=>k[2]!=='soft'),soft=ms.filter(k=>k[2]==='soft');
+ let h=`<p class="note">職缺提到的 ${found.length+en.length} 個重點，你的履歷寫到 ${hv.length+enH.length} 個。</p>`;
+ if(rows.length)h+='<div class="kwh">條件要求</div>'+rows.map(([k,v,m,w])=>`<div class="rq"><b>${k}</b><span>職缺：${esc(v)}</span><span class="me${w?' warn':''}">你：${esc(m)}</span></div>`).join('');
+ if(hard.length||enM.length)h+=`<div class="kwh">職缺有提到，你還沒寫</div><p class="note">真的會、真的做過的才加。按一下會幫你在適合的地方開頭。</p><div class="kws">${hard.map(k=>`<button type="button" class="kw miss" data-kw="${esc(k[0])}">＋ ${esc(k[0])}</button>`).join('')}${enM.map(x=>`<button type="button" class="kw miss" data-en="${esc(x)}">＋ ${esc(x)}</button>`).join('')}</div>`;
+ if(soft.length)h+=`<div class="kwh">職缺想要的特質</div><p class="note">不要只寫形容詞。在自傳寫一件你真的做過的事，讓人看得出來。</p><div class="kws">${soft.map(k=>`<button type="button" class="kw soft" data-soft="${esc(k[0])}">${esc(k[0])}：寫一件事證明</button>`).join('')}</div>`;
+ if(hv.length||enH.length)h+=`<div class="kwh">你已經寫到</div><div class="kws">${[...hv.map(k=>k[0]),...enH].map(x=>`<span class="kw ok">✓ ${esc(x)}</span>`).join('')}</div>`;
+ if(S.want.trim()&&!t.includes(S.want.trim()))h+=`<p class="note">職缺內容裡找不到「${esc(S.want.trim())}」這幾個字。應徵職務最好照職缺上的名稱寫。</p>`;
+ return h}
+function kwAdd(t,text,name){const p=t==='did'?'jobs.0.did':t,el=$(fid(p));if(!el)return;const v=el.value;el.value=v+(v&&!v.endsWith('\n')?'\n':'')+text;set(p,el.value);upd();go(p);
+ setTimeout(()=>{const i=el.value.indexOf('＿＿',v.length);if(i>=0)el.setSelectionRange(i,i+2)},80);
+ toast(`「${name}」加進${{did:'最近一份工作',skill:'會用的工具',cert:'證照'}[t]}了。把 ＿＿ 換成你的，沒做過就刪掉。`)}
+
+/* 投遞信 */
+const fileName=()=>('履歷_'+(S.name.trim()||'姓名')+(S.want.trim()?'_'+S.want.trim():'')).replace(/[\\/:*?"<>|\s]+/g,'');
+const sents=(t,n)=>((t||'').trim().match(/[^。！？!?\n]+[。！？!?]?/g)||[]).slice(0,n).join('').trim();
+function mail(){const s=S,nm=s.name.trim()||'＿＿',w=s.want.trim()||'＿＿',co=s.ad.co.trim(),hi=s.ad.hi.trim()||'人資部門',src=s.ad.src.trim()||'104 人力銀行',st=s.start.trim().replace(/[。.]+$/,''),sp=/^[A-Za-z0-9]/.test(src)?' ':'',stp=st?(/到職|上班/.test(st)?`，${st}`:`，可到職時間：${st}`):'';
+ const pitch=sents(s.sum,2)||'＿＿（用一兩句說你做過什麼、最拿手什麼，可以直接用履歷的開頭三行）';
+ return{sub:`應徵【${w}】－${nm}`,body:`${hi}您好：\n\n我是${nm}，在${sp}${src}看到${co||'貴公司'}徵求「${w}」，想應徵這個職位。\n\n${pitch}\n\n附件是我的履歷${stp}。方便的話，期待有機會與您面談，謝謝您撥空閱讀。\n\n敬祝　商祺\n\n${nm}\n手機：${s.phone.trim()||'＿＿'}\nEmail：${s.mail.trim()||'＿＿'}`,fn:fileName()+'.pdf'}}
+function mailRes(){const m=mail();return `<div class="mailbox"><div class="mrow"><b>主旨</b><span>${esc(m.sub)}</span><button type="button" data-copy="sub">複製主旨</button></div><pre class="mbody">${esc(m.body)}</pre></div><div class="acts"><button type="button" data-copy="body">複製內文</button><button type="button" data-copy="fn">複製檔名</button><span>附件檔名：${esc(m.fn)}</span></div><ul class="tips"><li>主旨照這個格式寫，人資一眼就知道你應徵什麼。</li><li>不要只附檔案、內文空白。</li><li>按「列印／存成 PDF」，印表機選「另存為 PDF」，檔名改成上面那個。</li><li>寄出前先寄一封給自己，確認附件打得開。</li><li>用 104 應徵時，「應徵信」也可以貼這段內文。</li></ul>`}
+
+/* 文字版、給 AI 的指令（不含姓名、電話、Email、居住地） */
+function txt(anon){const s=S,o=[],H=t=>o.push('','【'+t+'】');
+ if(anon){if(s.want.trim())o.push('應徵職務：'+s.want.trim())}
+ else{o.push([s.name.trim()||'（姓名）',s.want.trim()&&'應徵：'+s.want.trim()].filter(Boolean).join('｜'));const c=[s.phone.trim()&&'手機：'+s.phone.trim(),s.mail.trim()&&'Email：'+s.mail.trim(),s.city.trim()&&'居住地：'+s.city.trim()].filter(Boolean).join('｜');if(c)o.push(c)}
+ const x=[s.start.trim()&&'可到職：'+s.start.trim(),s.pay.trim()&&'希望待遇：'+s.pay.trim(),s.mil.trim()&&'兵役：'+s.mil.trim()].filter(Boolean).join('｜');if(x)o.push(x);
+ const P={sum:()=>{if(s.sum.trim()){H('簡介');o.push(s.sum.trim())}},
+  gap:()=>{if(s.gap.trim()){H('近期說明');o.push([s.who==='exam'?'準備國家考試':'職涯間隔',spanT(s.gFrom,s.gTo)].filter(Boolean).join('　'),s.gap.trim())}},
+  jobs:()=>{const u=s.jobs.filter(j=>j.co.trim()||j.title.trim()||j.did.trim());if(!u.length)return;H(s.who==='fresh'?'實務經驗':'工作經歷');u.forEach((j,i)=>{if(i)o.push('');o.push([j.co.trim(),j.title.trim(),spanT(j.from,j.to)].filter(Boolean).join('　'));lines(j.did).forEach(l=>o.push('・'+l))})},
+  edu:()=>{const u=s.edus.filter(e=>e.sch.trim()||e.dept.trim());if(!u.length)return;H('學歷');u.forEach(e=>o.push([e.sch.trim(),e.dept.trim()+'（'+e.st+'）',spanT(e.from,e.to)].filter(Boolean).join('　')))},
+  skill:()=>{const l=lines(s.skill);if(l.length){H('專長');l.forEach(v=>o.push('・'+v))}},
+  cert:()=>{const l=lines(s.cert);if(l.length){H('證照與語言');l.forEach(v=>o.push('・'+v))}},
+  auto:()=>{const a=autoText();if(a){H('自傳');o.push(a)}}};
+ ['sum',...order(),'skill','cert','auto'].forEach(k=>P[k]());return o.join('\n').trim()}
+const AIH='你是台灣企業的人資主管，請用繁體中文、台灣常用的說法回答。';
+const RULE='規則：只用我提供的事實，不要編造經歷、數字或成果。需要數字但我沒提供的地方，用「＿＿」標出來，最後列出你想問我的問題，讓我補上。';
+function aiP(k){const w=S.want.trim(),W=w?`我要應徵的職務：${w}\n`:'';
+ if(k.startsWith('job:')){const j=S.jobs[+k.slice(4)]||blankJob();return `${AIH}\n請幫我改寫履歷裡一段工作經歷的「工作內容」，讓它更具體、看得出成果。\n${RULE}\n格式：一行寫一件事，每行 30 字以內，總共 3 到 5 行。\n\n${W}這份工作：${[j.co.trim(),j.title.trim()].filter(Boolean).join('／')||'（未填）'}　${spanT(j.from,j.to)}\n原本的內容：\n${j.did.trim()||'（還沒寫。請先問我 5 個問題，幫我想出可以寫的內容。）'}`}
+ if(k==='sum')return `${AIH}\n請幫我寫履歷最上面的「簡介」，三行以內：做過多久的什麼、最拿手的一件事、想做什麼。\n${RULE}\n請給我兩個版本。\n\n【我的履歷】\n${txt(true)}`;
+ if(k==='gap')return `${AIH}\n請幫我改寫履歷上的空白期說明，兩到三句，簡短、正面、誠實。\n${RULE}\n也不要幫我承諾我沒說會做到的事，例如「不再考試」。\n\n${W}${S.who==='exam'?'這段時間我在準備國家考試。\n':''}時間：${spanT(S.gFrom,S.gTo)||'（未填）'}\n原本的內容：\n${S.gap.trim()||'（還沒寫）'}`;
+ if(k==='auto')return `${AIH}\n請幫我把下面的自傳順稿，讓它更通順好讀。\n${RULE}\n保留每一件事，不要加新的經歷，總長 600 字以內，分成 3 到 4 段。\n\n${W}【自傳】\n${autoText()||'（還沒寫）'}`;
+ if(k==='iv')return `${AIH}\n請你當${S.ad.co.trim()||'這間公司'}的面試官，我要應徵「${w||'這個職位'}」。請根據我的履歷，一次只問我一個問題，等我回答後，告訴我哪裡可以更好，再問下一題。總共問 5 題${S.who==='exam'?'，其中一題要問我準備國家考試的這段時間，以及之後還會不會繼續考':''}。\n\n【我的履歷】\n${txt(true)}`;
+ return `${AIH}\n下面是我的履歷${S.ad.text.trim()?'和我要應徵的職缺':''}。請挑出最該修改的 5 個地方，每一個說明原因和建議寫法。不要整份重寫，也不要編造我的經歷。\n\n【我的履歷】\n${txt(true)}${S.ad.text.trim()?`\n\n【職缺內容】\n${S.ad.text.trim().slice(0,4000)}`:''}`}
+
+/* 畫面更新 */
+function pick(){$('pick').innerHTML=Object.entries(TPL).map(([k,[n,g]])=>`<button type="button" class="tp" data-tpl="${k}" aria-pressed="${S.tpl===k}"><svg viewBox="0 0 24 32" aria-hidden="true"><rect width="24" height="32" fill="#fff" stroke="#C3CDD7"/>${g}</svg>${n}</button>`).join('')+Object.entries(COL).map(([k,[n,c]])=>`<button type="button" class="co" data-col="${k}" aria-label="${n}" title="${n}" aria-pressed="${S.color===k}"><i style="background:${c}"></i></button>`).join('')+`<span class="df">日期<button type="button" data-roc="0" aria-pressed="${!S.roc}">西元</button><button type="button" data-roc="1" aria-pressed="${S.roc}">民國</button></span>`}
+const dlabel=x=>{const l=x.label.trim()||'未命名',w=x.s.want.trim();return w&&!l.includes(w)?`${l}｜${w}`:l};
+let lastDocs='';
+function docs(){const h=D.list.map(x=>`<option value="${esc(x.id)}"${x.id===D.cur?' selected':''}>${esc(dlabel(x))}</option>`).join('');if(h!==lastDocs){$('docSel').innerHTML=h;lastDocs=h}
+ for(const i of['docSel','bDup','bRen','bDel'])$(i).disabled=smp}
+function live(){
+ S.jobs.forEach((j,i)=>{const el=$('dur-'+i);if(!el)return;const a=ym(j.from),b=ym(j.to);let t='',bad=false;
+  if(a?.bad||b?.bad){t='日期看不懂，請寫成 2021/03 或民國 110/03';bad=true}
+  else if(a&&b&&!a.now&&a.m){const n=me(b)-mi(a)+1;if(n>0)t='共 '+dfmt(n);else{t='結束比開始早，再看一次';bad=true}}
+  el.textContent=t;el.className='dur'+(bad?' bad':'')});
+ const g=$('gapAuto');if(g){const hs=holes();g.innerHTML=hs.length?`<div class="auto"><b>${hs.length>1?`有 ${hs.length} 段`:'有一段'}超過半年沒寫到</b>${hs.map(([a,b,t])=>`<div><span>${fmI(a)} 到 ${t?'現在':fmI(b)}，共 ${dfmt(b-a+1)}</span><button type="button" class="mini" data-hole="${a}:${t?'now':b}">用這段</button></div>`).join('')}<p>面試時通常會被問。挑最明顯的一段寫在下面就好。</p></div>`:''}
+ const an=$('autoN');if(an){const n=autoLen();an.textContent=n?`自傳目前約 ${n} 字，300 到 600 字最剛好`:''}
+ const ao=$('adOut');if(ao)ao.innerHTML=adRes();
+ const mo=$('mailOut');if(mo)mo.innerHTML=mailRes()}
+let warned=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){if(!warned){warned=true;ask('這個瀏覽器沒辦法自動儲存。關掉之前，請按「更多 → 備份成檔案」，把資料存成檔案。','知道了')}}}
+function upd(){save();const r=check();sheet();side(r);steps(r);live();docs()}
+function all(){form();$('banner').hidden=!smp;$('bSample').hidden=smp;pick();upd()}
+
+/* 照片：拖拉、放大，裁成兩吋大頭照（3.5×4.5） */
+const imgFor=new WeakMap();
+function loadImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=()=>{URL.revokeObjectURL(u);rej(0)};im.src=u})}
+function workCanvas(im){const k=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c}
+function cropPhoto(src){return new Promise(res=>{
+ const d=$('crop'),box=$('cropBox'),cv=$('cropCv'),zr=$('cropZ'),x=cv.getContext('2d'),iw=src.width,ih=src.height,pts=new Map();
+ let W=0,H=0,dpr=1,z=1,ox=0,oy=0,pinch=null,fin=false;
+ const base=()=>Math.max(W/iw,H/ih);
+ const clamp=()=>{const s=base()*z,mx=Math.max(0,(iw*s-W)/2),my=Math.max(0,(ih*s-H)/2);ox=Math.min(mx,Math.max(-mx,ox));oy=Math.min(my,Math.max(-my,oy))};
+ const draw=()=>{if(!W)return;const s=base()*z,dw=iw*s,dh=ih*s;x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(src,W/2+ox-dw/2,H/2+oy-dh/2,dw,dh);
+  x.save();x.setLineDash([6,5]);x.lineWidth=2;x.strokeStyle='rgba(255,255,255,.95)';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=3;x.beginPath();x.ellipse(W/2,H*.42,W*.29,H*.29,0,0,Math.PI*2);x.stroke();x.restore()};
+ const size=()=>{const r=box.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;dpr=Math.min(3,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);clamp();draw()};
+ const zoomTo=(nz,cx=W/2,cy=H/2)=>{nz=Math.min(4,Math.max(1,nz));const r=nz/z;ox=(ox-(cx-W/2))*r+(cx-W/2);oy=(oy-(cy-H/2))*r+(cy-H/2);z=nz;zr.value=String(z);clamp();draw()};
+ const mid=()=>{const v=[...pts.values()];return{x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2}};
+ box.onpointerdown=e=>{box.setPointerCapture?.(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z}}e.preventDefault()};
+ box.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;
+  if(pts.size===1){ox+=e.clientX-p.x;oy+=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;clamp();draw();return}
+  const m0=mid();p.x=e.clientX;p.y=e.clientY;const[a,b]=[...pts.values()],m=mid(),r=box.getBoundingClientRect();ox+=m.x-m0.x;oy+=m.y-m0.y;
+  if(pinch&&pinch.d>0)zoomTo(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,m.x-r.left,m.y-r.top);else{clamp();draw()}};
+ box.onpointerup=box.onpointercancel=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null};
+ box.onwheel=e=>{e.preventDefault();const r=box.getBoundingClientRect();zoomTo(z*Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)};
+ box.onkeydown=e=>{const k=e.key,st=e.shiftKey?20:6;if(k==='+'||k==='=')zoomTo(z*1.08);else if(k==='-'||k==='_')zoomTo(z/1.08);else{if(k==='ArrowLeft')ox-=st;else if(k==='ArrowRight')ox+=st;else if(k==='ArrowUp')oy-=st;else if(k==='ArrowDown')oy+=st;else return;clamp();draw()}e.preventDefault()};
+ zr.oninput=()=>zoomTo(+zr.value);
+ const done=v=>{if(fin)return;fin=true;removeEventListener('resize',size);res(v);if(d.open)d.close()};
+ $('cropMid').onclick=()=>{z=1;ox=0;oy=0;zr.value='1';clamp();draw()};
+ $('cropNo').onclick=()=>done(null);
+ $('cropOk').onclick=()=>{const OW=416,OH=536,c=document.createElement('canvas'),k=OW/W,s=base()*z*k,dw=iw*s,dh=ih*s;c.width=OW;c.height=OH;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,OW,OH);g.drawImage(src,OW/2+ox*k-dw/2,OH/2+oy*k-dh/2,dw,dh);done(c.toDataURL('image/jpeg',.9))};
+ d.onclose=()=>done(null);addEventListener('resize',size);zr.value='1';
+ d.showModal();requestAnimationFrame(()=>{size();box.focus()})})}
+
+/* 小工具 */
+function ask(t,y,n,o={}){const d=$('dlg');if(d.open)d.close('n');return new Promise(res=>{const inp=$('dIn'),ta=$('dTa');$('dT').textContent=t;$('dY').textContent=y;$('dN').textContent=n||'';$('dN').hidden=!n;
+ inp.hidden=o.input==null;inp.value=o.input??'';ta.hidden=o.show==null;ta.value=o.show??'';d.returnValue='';
+ d.onclose=()=>{const ok=d.returnValue==='y';res(o.input!=null?(ok?inp.value:null):ok)};
+ $('dY').onclick=()=>d.close('y');$('dN').onclick=()=>d.close('n');inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();d.close('y')}};
+ d.showModal();if(o.input!=null){inp.focus();inp.select()}else if(o.show!=null){ta.focus();ta.select()}})}
+let tt;
+function toast(m,undo){const e=$('toast');e.innerHTML=`<span>${esc(m)}</span>${undo?'<button type="button" id="tUndo">復原</button>':''}`;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{e.hidden=true},undo?8000:4200);
+ if(undo)$('tUndo').onclick=ev=>{ev.stopPropagation();e.hidden=true;undo()}}
+async function copy(t,msg){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+ if(!ok)try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}catch(e){}
+ if(ok)toast(msg||'已複製');else ask('沒辦法自動複製，請手動選取下面的文字複製：','知道了','',{show:t})}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
+function view(v){document.body.dataset.v=v;fit();scrollTo(0,0)}
+function go(p){if(!p)return;document.body.dataset.v='form';const el=$(fid(p));if(!el)return;const dt=el.closest('details');if(dt)dt.open=true;
+ setTimeout(()=>{el.closest('.f')?.scrollIntoView({block:'center'});el.focus({preventScroll:true})},30)}
+function addText(p,t){const el=$(fid(p));if(!el)return;if(t.includes('{Y}')){const y=Math.floor(expM()/12);t=t.replace('{Y}',y?y+' 年':'＿＿年')}
+ const v=el.value,multi=/\.did$|^(cert|skill)$/.test(p);el.value=v+(v&&multi&&!v.endsWith('\n')?'\n':'')+t;set(p,el.value);upd();el.focus();const i=el.value.indexOf('＿＿',v.length);if(i>=0)el.setSelectionRange(i,i+2)}
+async function print_(){const m=check().items.filter(x=>x[0]===2);
+ if(m.length&&!await ask(`還有 ${m.length} 件一定要補：\n${m.slice(0,5).map(x=>'・'+x[2]).join('\n')}${m.length>5?'\n……':''}`,'還是要印','先去補')){go(m[0][1]);return}
+ const t=document.title;document.title=fileName();addEventListener('afterprint',()=>{document.title=t},{once:true});window.print()}
+const ymd=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+
+/* 範例（人物、公司、學校都是虛構的） */
+const SAMPLE_AD=['行政專員','範例物流股份有限公司','工作內容','1. 公文收發、登記與歸檔','2. 協助請購、核銷單據整理','3. 部門會議紀錄與資料彙整','4. 接聽電話與訪客接待','職務類別','行政助理','工作待遇','月薪 32,000~36,000 元','上班地點','台北市內湖區','條件要求','工作經歷','1年以上','學歷要求','專科、大學','科系要求','不拘','語文條件','不拘','擅長工具','Excel、Word、PowerPoint','工作技能','文書處理、資料登錄','具備駕照','不拘','其他條件','1. 中打每分鐘 50 字以上','2. 細心、具溝通協調能力'].join('\n');
+const SAMPLE={...blank(),who:'exam',name:'林予安',want:'行政專員',phone:'0912-345-678',mail:'yuan.lin@example.com',city:'台北市士林區',start:'可立即到職',pay:'依公司規定',
+ photo:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 134"><path fill="#DCE6EE" d="M0 0h104v134H0z"/><path fill="#5D6977" d="M8 134c0-30 18-42 44-42s44 12 44 42z"/><path fill="#fff" d="M40 92h24L52 112z"/><path fill="#EBC9AE" d="M43 74h18v20l-9 8-9-8z"/><ellipse cx="52" cy="56" rx="21" ry="26" fill="#F3D6BF"/><path fill="#2E2A2B" d="M29 60c-4-30 8-40 23-40s27 10 23 40c-3-14-9-20-14-22-8 6-22 6-28 6-2 4-3 9-4 16z"/></svg>'),
+ sum:'四年電信客服與行政經驗，熟悉帳務爭議處理與 Excel 報表。準備國考期間熟悉公文與行政法規，希望擔任行政專員。',
+ jobs:[{co:'晴川電信',title:'客服專員',from:'2020/03',to:'2024/06',kind:'service',did:'每日處理約 60 通來電，以帳單與合約問題為主\n整理 30 則常見問題給新人，減少重複詢問主管\n帶過 4 位新人，教系統操作與客訴應對'},{co:'和禾文具',title:'門市人員',from:'2018/07',to:'2020/02',kind:'shop',did:'3 人班別，負責收銀、開關店與每月盤點\n管理約 800 項商品的進貨與上架'}],
+ gFrom:'2024/07',gTo:'迄今',gap:'全職準備國家考試（一般行政），熟悉行政程序法、公文格式與長時間自主規劃。考試已告一段落，可立即到職。',
+ edus:[{sch:'範例科技大學',dept:'企業管理系',from:'2014/09',to:'2018/06',st:'畢業'}],
+ cert:'電腦軟體應用乙級技術士（2019）\n普通小型車駕照',skill:'Excel：樞紐分析、VLOOKUP，每月製作客訴統計表\nWord：公文與會議紀錄排版\n中文打字每分鐘 60 字',
+ a1:'在晴川電信的四年，我除了接電話，也負責每月的客訴統計表。主管每個月開會，用的就是這份表。',a2:'剛接手時，每個人記錄問題的寫法都不同，統計要花兩天。我把問題分成 12 類，做成下拉選單，後來半天就能完成。',a3:'職缺提到需要整理歷年文件並建立檔案，這和我當時做的事很接近，我知道第一步要先把分類定下來。',
+ ad:{text:SAMPLE_AD,co:'範例物流',hi:'人資部門',src:'104 人力銀行'},iv:{exam1:'考試已經告一段落了。準備期間學到的行政法規和公文格式，我會用在這份工作上。'}};
+
+/* 事件 */
+document.addEventListener('input',e=>{const p=e.target.dataset?.p;if(!p)return;set(p,e.target.value);if(/\.(kind|st)$/.test(p)){form();$(fid(p))?.focus()}upd()});
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('a[href^="#sec-"]');if(a){e.preventDefault();const t=$(a.getAttribute('href').slice(1));if(t){document.body.dataset.v='form';t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}return}
+ if(!e.target.closest('.more'))document.querySelectorAll('.more[open]').forEach(x=>{x.open=false});
+ const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,id=b.id;
+ if(b.closest('.more .menu'))b.closest('details').open=false;
+ if(d.who){S.who=d.who;all();document.querySelector(`[data-who=${d.who}]`)?.focus()}
+ else if(d.add)addText(d.add,d.t);
+ else if(d.go!==undefined)go(d.go);
+ else if(d.mv){const[i,k]=d.mv.split(':').map(Number),j=i+k;if(S.jobs[j]){[S.jobs[i],S.jobs[j]]=[S.jobs[j],S.jobs[i]];all();(document.querySelector(`[data-mv="${j}:${k}"]:not(:disabled)`)||document.querySelector(`[data-mv="${j}:${-k}"]`))?.focus()}}
+ else if(d.del!==undefined){const i=+d.del,j=S.jobs[i];S.jobs.splice(i,1);if(!S.jobs.length)S.jobs.push(blankJob());all();if([j.co,j.title,j.did].some(x=>x.trim()))toast(`刪除了「${j.co.trim()||j.title.trim()||'一筆經歷'}」`,()=>{if(S.jobs.length===1&&!hasJob(S.jobs[0]))S.jobs=[j];else S.jobs.splice(i,0,j);all()})}
+ else if(d.edel!==undefined){const i=+d.edel,x=S.edus[i];S.edus.splice(i,1);if(!S.edus.length)S.edus.push(blankEdu());all();toast('刪除了一筆學歷',()=>{S.edus.splice(i,0,x);all()})}
+ else if(d.hole){const[x,y]=d.hole.split(':');S.gFrom=fmI(+x);S.gTo=y==='now'?'迄今':fmI(+y);all();go('gap')}
+ else if(d.kw){const k=KW.find(x=>x[0]===d.kw);if(k)kwAdd(k[2],k[3],k[0])}
+ else if(d.en)kwAdd('skill',d.en+'：＿＿',d.en);
+ else if(d.soft){go('a2');toast(`職缺提到「${d.soft}」。在自傳寫一件你真的做過、看得出${d.soft}的事，比寫形容詞有用。`)}
+ else if(d.copy){const m=mail(),t={sub:m.sub,body:m.body,fn:m.fn,auto:autoText()}[d.copy];if(t)copy(t,{sub:'已複製主旨',body:'已複製內文',fn:'已複製檔名',auto:'已複製自傳，可以貼到 104 的自傳欄'}[d.copy]);else toast('還沒有內容可以複製')}
+ else if(d.ai)copy(aiP(d.ai),'已複製給 AI 的指令。貼到你常用的 AI（ChatGPT、Gemini、Claude 都可以），改好再貼回來。指令裡沒有你的姓名、電話和 Email。');
+ else if(d.tpl||d.col||d.roc){const f=o=>{if(d.tpl)o.tpl=d.tpl;else if(d.col)o.color=d.col;else o.roc=d.roc==='1'};f(S);if(smp)f(cur().s);pick();upd();document.querySelector(d.tpl?`[data-tpl=${d.tpl}]`:d.col?`[data-col=${d.col}]`:`[data-roc="${d.roc}"]`)?.focus()}
+ else if(d.v)view(d.v);
+ else if(id==='addJob'){S.jobs.push({...blankJob(),kind:S.who==='fresh'?'club':'office'});all();$(fid(`jobs.${S.jobs.length-1}.co`))?.focus()}
+ else if(id==='addEdu'){if(S.edus.length<3){S.edus.push(blankEdu());all();$(fid(`edus.${S.edus.length-1}.sch`))?.focus()}}
+ else if(id==='bPhoto')$('fPhoto').click();
+ else if(id==='bNoPhoto'){S.photo='';imgFor.delete(S);all()}
+ else if(id==='bRecrop'){const src=imgFor.get(S);if(src){const u=await cropPhoto(src);if(u){S.photo=u;all()}}}
+ else if(id==='bPrint'||id==='bPrint2')print_();
+ else if(id==='bTxt')copy(txt(false),'已複製文字版，可以貼到 104、1111 或其他網站的履歷欄位');
+ else if(id==='bSample'){smp=true;S={...clone(SAMPLE),tpl:S.tpl,color:S.color,roc:S.roc};all();if(innerWidth<=900)view('pv');else scrollTo(0,0)}
+ else if(id==='bBack'){smp=false;S=cur().s;all()}
+ else if(id==='bDup'){const c=cur(),x=newDoc(clone(c.s),(c.label.trim()||'我的履歷')+'（複製）');D.list.splice(D.list.indexOf(c)+1,0,x);D.cur=x.id;S=x.s;all();toast('複製好了。接下來改的是新的這份，原本那份不會變。')}
+ else if(id==='bRen'){const c=cur(),v=await ask('這份履歷要叫什麼名字？\n例如「行政版」「客服版」，方便你分辨。','改好了','取消',{input:c.label});if(v!=null){c.label=v.trim().slice(0,30);save();docs()}}
+ else if(id==='bDel'){const c=cur();if(await ask(`要刪除「${dlabel(c)}」嗎？\n刪了就找不回來，除非你有備份。`,'刪除','先不要')){const i=D.list.indexOf(c);D.list.splice(i,1);if(!D.list.length)D.list.push(newDoc(blank(),'我的履歷'));D.cur=D.list[Math.min(i,D.list.length-1)].id;S=cur().s;all();toast('刪除了')}}
+ else if(id==='bSave')dl(`白紙履歷備份_${ymd()}.json`,JSON.stringify(D),'application/json');
+ else if(id==='bLoad')$('fLoad').click();
+ else if(id==='bClear'){if(await ask(`要清空這台電腦上的白紙履歷嗎？\n${D.list.length} 份履歷都會刪掉，刪了就找不回來。`,'全部清空','先不要')){D=cleanStore(null);smp=false;S=cur().s;all();try{localStorage.removeItem(KEY);localStorage.removeItem(OLD)}catch(x){}toast('清空了，這台電腦上已經沒有你的履歷資料')}}
+});
+$('docSel').addEventListener('change',e=>{const x=D.list.find(y=>y.id===e.target.value);if(!x)return;D.cur=x.id;S=x.s;all();toast(`現在編輯的是「${dlabel(x)}」`)});
+document.addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;
+ if(e.target.id==='fPhoto'){const who=S;let src=null;try{src=workCanvas(await loadImg(f))}catch(x){ask('這張照片打不開，換一張 JPG 或 PNG 試試。','知道了')}
+  if(src){const u=await cropPhoto(src);if(u&&S===who){S.photo=u;imgFor.set(S,src);all()}}}
+ if(e.target.id==='fLoad'){try{const d=JSON.parse(await f.text());
+  if(Array.isArray(d?.list)&&d.list.length){if(await ask(`這個備份有 ${d.list.length} 份履歷。\n讀回後，這台電腦上現在的 ${D.list.length} 份會被換掉。`,'讀回','先不要')){D=cleanStore(d);smp=false;S=cur().s;all();toast('讀回好了')}}
+  else if(Array.isArray(d?.jobs)){const x=newDoc(clean(d),'讀回的履歷');D.list.push(x);D.cur=x.id;smp=false;S=x.s;all();toast('讀回好了，加成一份新的履歷')}
+  else throw 0}catch(x){ask('這不是白紙履歷的備份檔。','知道了')}}
+ e.target.value=''});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.more[open]').forEach(x=>{x.open=false})});
+
+/* 開始 */
+try{const a=localStorage.getItem(KEY),b=localStorage.getItem(OLD);D=cleanStore(a?JSON.parse(a):b?JSON.parse(b):null)}catch(e){D=cleanStore(null)}
+S=cur().s;
+const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header.top').offsetHeight+'px');
+hh();addEventListener('resize',hh);
+new ResizeObserver(()=>fit()).observe($('fit'));
+document.fonts?.ready.then(()=>{hh();fit()});
+all();
+}
+
+</script>
+<script>
+/* 配色選單：名字和顏色跟白紙六法的「風格」一樣，共用 localStorage 的 skin（同一個網域，六法也會跟著換）；沒選過就是原本的晨光自習室 */
+(function () {
+  var SKINS = [
+    { id: 'morning', name: '晨光自習室', desc: '明亮的新式圖書館（預設）', sw: ['#F3F6F9', '#2F6FA8', '#D8BE98', '#E0592A'] },
+    { id: 'auto', name: '自動切換', desc: '白天晨光、晚上夜讀', sw: ['#F3F6F9', '#2F6FA8', '#14110D', '#F2A640'] },
+    { id: 'night', name: '夜讀館', desc: '深色木頭與暖黃檯燈', sw: ['#14110D', '#8FC09D', '#6B4A2E', '#F2A640'] },
+    { id: 'kraft', name: '牛皮紙書房', desc: '牛皮紙、鋼筆墨與舊書香', sw: ['#E8DAC0', '#3F5E52', '#B8925F', '#A8432F'] },
+    { id: 'ink', name: '墨白極簡', desc: '黑白分明，只留一抹朱紅', sw: ['#F6F6F3', '#1A1A1A', '#D8D8D4', '#C8102E'] },
+    { id: 'matcha', name: '抹茶和室', desc: '和紙米白、抹茶綠與朱紅印', sw: ['#F2F0E4', '#5E7D3E', '#C9B48A', '#C0533A'] },
+    { id: 'xmas', name: '聖誕小屋', desc: '雪白、松綠、聖誕紅與金色燈串', sw: ['#F7F3EC', '#1F6B45', '#C9A24A', '#C62D3A'] },
+    { id: 'cny', name: '新春書齋', desc: '紅紙春聯、金色點綴的新年喜氣', sw: ['#FBF2E6', '#B3262D', '#D4A72C', '#2A1C17'] }
+  ];
+  var TC = { night: '#14110D', kraft: '#3F5E52', ink: '#1A1A1A', matcha: '#5E7D3E', xmas: '#1F6B45', cny: '#B3262D' };
+  var K = 'skin', P = 'skin-before-xmas', r = document.documentElement, btn = document.getElementById('skBtn'), pop = document.getElementById('skPop'),
+      meta = document.querySelector('meta[name=theme-color]'), m0 = meta && meta.content;
+  function get() { try { var k = localStorage.getItem(K); return SKINS.some(function (x) { return x.id === k; }) ? k : 'morning'; } catch (e) { return 'morning'; } }
+  try {   // 之前在首頁按 🎄 換成聖誕的，現在聖誕期間會自動換，先把原本的風格放回去，過了期間才會回到它
+    var hx = BZ_HOLI.info();
+    if (hx && hx.skin === 'xmas' && localStorage.getItem(K) === 'xmas' && localStorage.getItem(P)) { var pv = localStorage.getItem(P); if (pv === 'morning') localStorage.removeItem(K); else localStorage.setItem(K, pv); localStorage.removeItem(P); }
+  } catch (e) {}
+  function apply() {
+    var hh = BZ_HOLI.active(), s = hh ? hh.skin : get(), h = new Date().getHours(), k = s === 'auto' ? (h >= 6 && h < 18 ? 'morning' : 'night') : s;
+    var hn = pop && pop.querySelector('.sk-holi'); if (hn) { hn.textContent = BZ_HOLI.note(); hn.hidden = !hn.textContent; }
+    if (k === 'morning') delete r.dataset.skin; else r.dataset.skin = k;
+    if (meta) meta.content = TC[k] || m0;
+    if (pop) pop.querySelectorAll('.skin').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-k') === s)); });
+  }
+  function set(k) {
+    try {
+      var cur = localStorage.getItem(K);
+      if (!BZ_HOLI.picked(k)) { apply(); return; }   // 節日期間點節日風格：照節日走，不改掉他原本的風格
+      if (k === 'xmas' && cur && cur !== 'xmas') localStorage.setItem(P, cur); else localStorage.removeItem(P);  // 首頁的 🎄 開關關掉時會換回這個
+      if (k === 'morning') localStorage.removeItem(K); else localStorage.setItem(K, k);
+    } catch (e) {}
+    apply();
+  }
+  function sw(c) { return '<span class="sw" style="background:' + c[0] + '"><i style="left:7px;width:38%;background:' + c[1] + '"></i><i style="left:calc(38% + 12px);width:22%;background:' + c[2] + '"></i><i style="right:7px;width:12%;background:' + c[3] + '"></i></span>'; }
+  pop.innerHTML = '<div class="skpop-h"><b>配色</b><button type="button" class="skpop-x" aria-label="關閉">✕</button></div>' +
+    '<p>跟白紙六法的「風格」同一套，選了會記在這台裝置，白紙六法、技檢、打字也會跟著換。</p><p class="sk-holi" hidden></p>' +
+    '<div class="skins" role="radiogroup" aria-label="配色">' + SKINS.map(function (x) {
+      return '<button type="button" class="skin" role="radio" data-k="' + x.id + '" aria-checked="false">' + sw(x.sw) + '<b>' + x.name + '</b><small>' + x.desc + '</small></button>';
+    }).join('') + '</div>';
+  function open(v) {
+    if (v) { var hd = document.querySelector('header.top'), br = btn.getBoundingClientRect(); pop.style.setProperty('--skt', ((hd ? hd.getBoundingClientRect().bottom : 52) + 8) + 'px'); pop.style.right = Math.max(12, Math.round(innerWidth - br.right)) + 'px'; }
+    pop.hidden = !v; btn.setAttribute('aria-expanded', String(v));
+    if (v) { var c = pop.querySelector('.skin[aria-checked=true]'); if (c) c.focus(); }
+  }
+  btn.onclick = function (e) { e.stopPropagation(); open(pop.hidden); };
+  pop.onclick = function (e) {
+    e.stopPropagation();
+    var b = e.target.closest('.skin'); if (b) set(b.getAttribute('data-k'));
+    if (e.target.closest('.skpop-x')) { open(false); btn.focus(); }
+  };
+  document.addEventListener('click', function () { if (!pop.hidden) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { open(false); btn.focus(); } }, true);
+  addEventListener('storage', function (e) { if (e.key === K || e.key === BZ_HOLI.key) apply(); });
+  setInterval(apply, 10 * 60 * 1000);   // 開著過夜也會照日期換
+  apply();
+})();
+</script>
+<script>
+/* ==BZ-BIG-JS-START== */
+/* 大字高對比：在右上角 🎨 配色選單最上面的「大字畫面」選黑底黃字或白底黑字。
+   記在這台裝置（localStorage 的 bz-big），跟白紙打字同一套，同網域的白紙各站一起換。 */
+(function () {
+  var K = 'bz-big', r = document.documentElement;
+  function get() { try { var v = localStorage.getItem(K); return v === 'dark' || v === 'light' ? v : ''; } catch (e) { return ''; } }
+  function last() { try { return localStorage.getItem(K + '-last') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } }
+  var NAMES = { '': '一般', dark: '黑底黃字', light: '白底黑字' };
+  function apply() {
+    var v = get();
+    if (v) r.setAttribute('data-big', v); else r.removeAttribute('data-big');
+    document.querySelectorAll('.bg-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(!!v));
+      b.title = v ? '關掉大字高對比（現在是' + NAMES[v] + '）' : '大字高對比：字放大、黑底黃字';
+    });
+    document.querySelectorAll('.bzbig-opts button').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-big-v') === v)); });
+  }
+  function set(v) {
+    try { if (v) { localStorage.setItem(K, v); localStorage.setItem(K + '-last', v); } else localStorage.setItem(K, ''); } catch (e) {}
+    apply();
+  }
+  if (!window.BZ_BIG) window.BZ_BIG = { get: get, set: set };
+  function row() {
+    var d = document.createElement('div');
+    d.className = 'bzbig-row';
+    d.innerHTML = '<b>👁 大字畫面</b><small>看字吃力時用：字放大、對比拉到最高。記在這台裝置，白紙各站一起換。</small>' +
+      '<div class="bzbig-opts" role="radiogroup" aria-label="大字畫面">' +
+      '<button type="button" role="radio" data-big-v="">一般</button>' +
+      '<button type="button" role="radio" data-big-v="dark" class="bz-d">黑底黃字</button>' +
+      '<button type="button" role="radio" data-big-v="light" class="bz-l">白底黑字</button></div>';
+    return d;
+  }
+  var busy = false;
+  function place() {
+    if (busy) return; busy = true;
+    try {
+      document.querySelectorAll('.skpop').forEach(function (p) {
+        if (!p.querySelector('.skins,.wd-skins') || p.querySelector('.bzbig-row')) return;
+        var h = p.querySelector('.skpop-h');
+        if (h) {
+          var hb = h.querySelector('b');
+          if (hb && hb.textContent.trim() === '配色') hb.textContent = '配色・大字';
+          h.parentNode.insertBefore(row(), h.nextSibling);
+        } else p.insertBefore(row(), p.firstChild);
+      });
+      apply();
+    } finally { busy = false; }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.bg-btn, .bzbig-opts button');
+    if (!t) return;
+    if (t.classList.contains('bg-btn')) set(get() ? '' : last());
+    else { e.stopPropagation(); set(t.getAttribute('data-big-v') || ''); }
+  }, true);
+  place();
+  new MutationObserver(function () { place(); }).observe(document.body, { childList: true, subtree: true });
+  addEventListener('storage', function (e) { if (e.key === K) apply(); });
+})();
+/* ==BZ-BIG-JS-END== */
+</script>
+</body>
+</html>
