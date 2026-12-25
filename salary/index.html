@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>公務人員薪資試算｜高普初考、警察、司法特考起薪與年薪，比大學新鮮人、準備幾年還划算</title>
-<meta name="description" content="公務人員每月實領試算：初考、普考、高考三級各職系與警察、消防、司法、調查局、關務、民航特考的起薪、加給、公保健保退撫、年終考績、116 年調薪估算，並和國營事業、公股銀行、台北捷運、大學新鮮人、勞工比較，照你的條件算準備幾年還划算。">
+<meta name="description" content="公務人員每月實領試算：初考、普考、高考三級各職系與警察、消防、司法、調查局、關務、民航特考的起薪、加給、公保健保退撫、年終考績、116 年調薪估算，並和國營事業、公股銀行、台北捷運、一般上班族比較，算 60、65 歲退休可以領多少、準備幾年還划算。">
 <link rel="canonical" href="https://keigo733-nn.github.io/salary/">
 <meta property="og:title" content="公務人員薪資試算｜高普初考、警察、司法特考起薪與年薪，比大學新鮮人、準備幾年還划算">
-<meta property="og:description" content="公務人員每月實領試算：初考、普考、高考三級各職系與警察、消防、司法、調查局、關務、民航特考的起薪、加給、公保健保退撫、年終考績、116 年調薪估算，並和國營事業、公股銀行、台北捷運、大學新鮮人、勞工比較，照你的條件算準備幾年還划算。">
+<meta property="og:description" content="公務人員每月實領試算：初考、普考、高考三級各職系與警察、消防、司法、調查局、關務、民航特考的起薪、加給、公保健保退撫、年終考績、116 年調薪估算，並和國營事業、公股銀行、台北捷運、一般上班族比較，算 60、65 歲退休可以領多少、準備幾年還划算。">
 <meta property="og:url" content="https://keigo733-nn.github.io/salary/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="白紙系列">
@@ -605,6 +605,26 @@
     #qtSum table.smt td:nth-child(n+2){white-space:nowrap}
   }
   @media (min-width:900px){ #qt .qbox .qgrp:nth-child(3){grid-column:1 / -1} }
+  /* 退休可以領多少：現在幾歲 × 60／65 歲退休 */
+  #qtRetCard{border:1px solid var(--line);border-radius:16px;padding:12px 14px 10px;margin:8px 0 12px;background:var(--row)}
+  #qtRetCard[hidden]{display:none!important}
+  #qtRetCard .rch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+  #qtRetCard .rch b{font-size:1.05rem}
+  #qtRetCard .rch .qseg button{padding:6px 12px;min-height:36px}
+  #qtRetCard .rcs{margin:4px 0 6px;font-size:.84rem;color:var(--muted)}
+  #qtRetCard table.rct{display:table!important;table-layout:fixed;width:100%;border-collapse:collapse;font-size:.95rem;margin:0}
+  #qtRetCard table.rct thead{display:table-header-group!important} #qtRetCard table.rct tbody{display:table-row-group!important} #qtRetCard table.rct tr{display:table-row!important}
+  #qtRetCard table.rct th,#qtRetCard table.rct td{display:table-cell!important;position:static!important;width:auto!important;padding:7px 6px!important;border-bottom:1px solid var(--line);text-align:right!important;vertical-align:top;background:none;font-size:.95rem!important}
+  #qtRetCard table.rct th{font-size:.82rem!important;color:var(--muted);font-weight:600}
+  #qtRetCard table.rct th:first-child,#qtRetCard table.rct td:first-child{text-align:left!important;padding-left:0!important}
+  #qtRetCard table.rct td:first-child{font-weight:600}
+  #qtRetCard table.rct td small span{white-space:nowrap}
+  #qtRetCard table.rct td b{display:block;font-size:1.12rem;color:var(--accent);white-space:nowrap}
+  #qtRetCard table.rct td small{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+  #qtRetCard table.rct tr:last-child td{border-bottom:0}
+  #qtRetCard table.rct tr.base td b{color:var(--text)}
+  @media(max-width:640px){#qt .rtm.capt,#qt tr.qr td.pp.np{display:none!important}}
+  #qtRetCard .rcf{margin:6px 0 0;font-size:.78rem;line-height:1.6;color:var(--muted)}
 </style>
 <div class="card" id="qt">
   <h2>一張表比完：考上公職，到底領多少？</h2>
@@ -615,7 +635,7 @@
     <div class="qgrp"><div class="qgh">① 你的情況</div><div class="qgi">
       <label class="qin">現在（或以前）的月薪<input type="number" id="qtMine" inputmode="numeric" step="500" min="0" placeholder="例如 38000"></label>
       <label class="qin">年終幾個月<input type="number" id="qtBonus" class="s" inputmode="decimal" step="0.5" min="0" max="24" placeholder="3"></label>
-      <label class="qin">現在幾歲<input type="number" id="qtAge" class="s" inputmode="numeric" value="22" min="18" max="55"></label>
+      <label class="qin">現在幾歲<input type="number" id="qtAge" class="s" inputmode="numeric" value="30" min="18" max="55"></label>
       <label class="qin">幾歲退休<input type="number" id="qtRet" class="s" inputmode="numeric" value="65" min="50" max="65"></label>
     </div></div>
     <div class="qgrp"><div class="qgh">② 如果去考</div><div class="qgi">
@@ -636,16 +656,17 @@
       <label class="qin">外地幾年<input type="number" id="qtRentY" class="s" inputmode="numeric" min="1" max="20" placeholder="3"></label>
     </div></div>
   </div>
+  <div id="qtRetCard" hidden></div>
   <div class="qbar">
     <div class="qseg six" id="qtFilter"><button type="button" data-f="all" class="on">全部</button><button type="button" data-f="civ">公職</button><button type="button" data-f="sys">各職系</button><button type="button" data-f="soe">國營・銀行</button><button type="button" data-f="lab">民間</button><button type="button" data-f="cross">跨職業</button></div>
     <div class="qseg" id="qtYear"><button type="button" data-y="now" class="on">115 年</button><button type="button" data-y="116">116 年（加薪後）</button></div>
-    <label class="qsortm">排序<select id="qtSortSel"><option value="group">分類（公職／國營／民間）</option><option value="y1">第 1 年年收</option><option value="y10">第 10 年年收</option><option value="net">每月實領</option><option value="ret">退休金</option><option value="prep">幾年內考上還划算</option><option value="gain">考上後多賺最多</option></select></label>
+    <label class="qsortm">排序<select id="qtSortSel"><option value="group">分類（公職／國營／民間）</option><option value="y1">第 1 年年收</option><option value="y10">第 10 年年收</option><option value="net">每月實領</option><option value="ret">退休一次領</option><option value="prep">幾年內考上還划算</option><option value="gain">考上後多賺最多</option></select></label>
   </div>
   <p class="qtip" id="qtTip"></p>
   <div class="tw">
     <table>
       <thead><tr>
-        <th><span class="vh">勾選比較</span></th><th data-sort="group" class="tl">職位</th><th data-sort="month">月薪<small>扣前</small></th><th data-sort="net">每月實領</th><th class="hsm" data-sort="y1">第 1 年<small>年收</small></th><th data-sort="y10">第 10 年<small>年收</small></th><th data-sort="ret">退休金<small>今天的錢</small></th><th data-sort="prep">幾年內考上<small>還划算（今天的錢）</small></th>
+        <th><span class="vh">勾選比較</span></th><th data-sort="group" class="tl">職位</th><th data-sort="month">月薪<small>扣前</small></th><th data-sort="net">每月實領</th><th class="hsm" data-sort="y1">第 1 年<small>年收</small></th><th data-sort="y10">第 10 年<small>年收</small></th><th data-sort="ret" id="qtRetTh">65 歲退休領<small>今天的錢</small></th><th data-sort="prep">幾年內考上<small>還划算（今天的錢）</small></th>
       </tr></thead>
       <tbody id="qtBody"></tbody>
     </table>
@@ -657,7 +678,7 @@
   </div>
   <p class="qnote" id="qtNote"></p>
   <p class="qfb">數字有誤、或你是現職的公務員、老師、軍人、護理師，覺得哪裡跟實際不一樣？<a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">到 Yellow🚶思考路徑 頻道留言告訴我</a>。</p>
-  <div id="qtShotFoot"><b>Yellow🚶思考路徑</b>　公職薪資一張表比完　keigo733-nn.github.io/salary<div id="qtShotLine"></div><div>累計＝每年實領＋退休帳戶＋退休後到 85 歲的年金，換算成今天的錢；公職考績每 4 年 1 次乙等。算法與資料來源見網站。</div></div>
+  <div id="qtShotFoot"><b>Yellow🚶思考路徑</b>　公職薪資一張表比完　keigo733-nn.github.io/salary<div id="qtShotLine"></div><div>多、少多少＝做到退休的實領薪水＋退休一次領，換算成今天的錢（之後每月領的年金沒算進去）；公職考績每 4 年 1 次乙等。算法與資料來源見網站。</div></div>
   <div id="qtShotBar" data-html2canvas-ignore="true"><button type="button" id="qtShotDl">⬇ 下載圖片</button><button type="button" id="qtShotExit">✕ 離開</button></div>
   <div id="qtImgBox" hidden data-html2canvas-ignore="true"><div class="ib"><p>手機請<b>長按圖片</b>選「儲存影像」；電腦已自動下載。</p><img id="qtImg" alt="薪資比較表圖片"><button type="button" id="qtImgClose">關閉</button></div></div>
   <div class="qhome">
@@ -842,7 +863,7 @@
       <p class="plain">分三段看：考上之後一路領到退休、準備考試和直接工作哪個划算、以你的條件多晚開始準備還划算。沒有通用的年齡分界：同樣年紀，月薪、準備方式、升官速度不同，答案就不同。只算錢，不算興趣和穩定。</p>
 <div id="ageMine"></div>
   <div class="inner">
-    <p class="plain hidden" id="jobNoteAge"></p>
+    <p class="plain hidden" id="jobNoteAge" data-nofold></p>
     <h3 id="cmpTop">並排比一比（最多 5 種）</h3>
     <p class="cmphow">每一欄都可以放任何公職（高普初、各種特考、護理師、社工師、教師、軍人）或任何一般工作，混著比、順序隨你排。用「＋ 加一欄」加，◀ ▶ 換位置，✕ 拿掉；最下面「跟第 1 欄比」用最左邊那一欄當基準。</p>
     <div class="colpick" id="colPick"></div>
@@ -851,7 +872,7 @@
     <p class="note">寫「上面選的」那一欄會跟著你在最上面選的考試或特考換；下面「考試」改了也會跟著換，下面「準備考試 vs 直接工作」也用它。一般工作分兩種：剛畢業的起薪，和全體員工平均薪資（含資深的人，欄上會寫「平均薪資」，不是起薪，只能當大概參考）；外商查無公開資料。勞工欄的加薪、獎金和勞退自提都用下面「同時期的一般勞工薪資」的設定。</p>
     <h3>考上之後一路算到退休（設定）</h3>
     <div class="row">
-      <div><label for="tlAge">考上（開始上班）的年齡</label><input type="number" id="tlAge" value="25" min="18" max="64"></div>
+      <div><label for="tlAge">考上（開始上班）的年齡</label><input type="number" id="tlAge" value="32" min="18" max="64"></div>
       <div><label for="tlExam">考試（並排比較「上面選的」那一欄）</label>
         <select id="tlExam"><option value="初">初考（委一）</option><option value="普">普考（委三）</option><option value="高" selected>高考三級（薦六）</option></select></div>
     </div>
@@ -885,7 +906,7 @@
       <div><label for="ltBonus">勞工年終與獎金（月數）</label><input type="number" id="ltBonus" step="0.5" min="0" max="12"></div>
       <div><label for="ltSelf">勞退自提（%）</label><input type="number" id="ltSelf" value="0" step="1" min="0" max="6"></div>
     </div>
-    <p class="note">預設值：大學畢業初任 36,000 元（勞動部 114 年）；每年加薪 2.65%（主計總處經常性薪資 110～114 年平均）；獎金 3 個月（主計總處全年總薪資中位數 ÷ 經常性薪資中位數 ≈ 15.1 個月推算）。每一段都依當時月薪套勞保投保級距與勞退提繳工資。</p>
+    <p class="note">預設值：在首頁填的月薪；沒填就用同年齡上班族的全年薪資中位數換算（主計總處 114 年），至少是大學畢業初任 36,000 元（勞動部 114 年）；每年加薪 2.65%（主計總處經常性薪資 110～114 年平均）；獎金 3 個月（主計總處全年總薪資中位數 ÷ 經常性薪資中位數 ≈ 15.1 個月推算）。每一段都依當時月薪套勞保投保級距與勞退提繳工資。</p>
     <div id="tlOut" style="margin-top:6px"></div>
     <div class="warnbox">警察、消防與各特考有自己的俸表與加給，國營、銀行、捷運的晉薪沒有公開，這些欄位的長期數字都是估的，只能當參考。年金也是估計，實際以公保、勞保主管機關核定為準。</div>
   </div>
@@ -893,7 +914,7 @@
     <h3>準備考試 vs 直接工作</h3>
     <p class="note" style="margin-top:0">用上面「準備幾年還划算」的考試、退休年齡、報酬率、調薪和勞工薪資設定。每個數字都可以改。</p>
     <div class="row">
-      <div><label for="evAge">開始準備的年齡</label><input type="number" id="evAge" value="22" min="18" max="63"></div>
+      <div><label for="evAge">開始準備的年齡</label><input type="number" id="evAge" value="30" min="18" max="63"></div>
       <div><label for="evTries">最多考幾次（每年一次）</label><input type="number" id="evTries" value="3" min="1" max="10"></div>
     </div>
     <div class="row">
@@ -915,7 +936,7 @@
       <div><label for="evCost">準備期間一年花費（補習、書）</label><input type="number" id="evCost" value="0" step="1000" min="0"></div>
     </div>
     <div class="row">
-      <div><label for="evWork">幾歲開始工作（大學畢業）</label><input type="number" id="evWork" value="22" min="15" max="60"></div>
+      <div><label for="evWork">上面的勞工月薪，是幾歲時領的</label><input type="number" id="evWork" value="22" min="15" max="60"></div>
       <div></div>
     </div>
     <p class="note">把握是你自己估的（預設 30% 只是起點），你對自己的準備狀況最清楚。開始準備前已經在工作的人，「直接工作」的月薪照年齡算：起薪 × 主計總處 114 年各年齡薪資中位數的比例（例如 30 歲約是 22 歲的 1.27 倍）；之後每年照勞工加薪幅度成長。都沒考上的話回去工作，月薪照準備前的水準、加上那幾年薪水行情的漲幅算，少了的是那幾年的年資加薪。</p>
@@ -1017,7 +1038,7 @@
       <li>台北捷運：年終約 1 個月，加上考核和績效獎金，公司說全年最高 16.4 個月，表裡用 4.4 個月。</li>
     </ul>
     <div class="warnbox">
-      <b>「十年後」為什麼是估的：</b>國營事業多是「薪點制」（月薪 = 薪點 × 折合率），各公司的薪點表、折合率和晉級後的金額沒有官方公開版本，所以第 10 年和退休是用一般勞工的加薪速度估的，算不出「幾年到頂」。官方公開的長期數字只有兩個：經濟部說表現優良者第 5 年最高約 65,000 元；台鐵說每年依考核晉薪一級。
+      <b>「十年後」為什麼是估的：</b>國營事業多是「薪點制」（月薪 = 薪點 × 折合率），各公司的薪點表、折合率和晉級後的金額沒有官方公開版本，所以第 10 年和退休是照年資、用一般勞工剛出社會後的加薪速度估的（幾歲考上都一樣），算不出「幾年到頂」。官方公開的只有：經濟部說表現優良者第 5 年最高約 65,000 元；台電、中油、台糖、台水和台鐵都是每年依考核晉一級。
     </div>
   </div>
     </div>
@@ -1256,7 +1277,7 @@
       <ul class="note">
         <li>其他專業加給表（醫事、三等書記官、調查局、關務等）請選「自己填金額」。</li>
         <li>警察人員俸表的晉級路徑：這裡用一般公務人員俸表近似。</li>
-        <li>勞保老年年金用「每年投保薪資最高的 5 年」近似「最高 60 個月」；公保養老年金：個人專戶制每年資 1.3%（10 年平均保俸），年資最多 40 年（有 112.6.30 以前公保年資者 35 年），加保滿 15 年 65 歲、滿 20 年 60 歲、滿 30 年 55 歲起月領。退休帳戶（個人專戶、勞退）改成月領，是用同一個年報酬率從開始領那年攤到 85 歲的估算（勞退 60 歲才能領），實際依領取方式與當時的年金生命表。</li>
+        <li>勞保老年年金用「每年投保薪資最高的 5 年」近似「最高 60 個月」；公保養老年金：個人專戶制每年資 1.3%（10 年平均保俸），年資最多 40 年（有 112.6.30 以前公保年資者 35 年），加保滿 15 年 65 歲、滿 20 年 60 歲、滿 30 年 55 歲起月領。退休帳戶（個人專戶、勞退）以退休那天一次領來算；想改成月領，是用同一個年報酬率、分 20 年領完的估算（勞退 60 歲才能領），實際依領取方式與當時的年金生命表。</li>
         <li>國營事業實際的薪點表和晉級：沒有公開，長期薪水只能用一般勞工的加薪速度估。</li>
         <li>所得稅扣繳、福利互助金、工會費、伙食費、加班費、休假補助、婚喪生育補助等，因各機關不同沒有算。</li>
       </ul>
@@ -1442,7 +1463,11 @@ var DATA = {
      src:'勞動部勞工保險局 老年年金給付', url:'https://www.bli.gov.tw/0101502.html', when:'修法時', v:{a:0.00775, add:3000, b:0.0155, age:65}},
     {k:'gbPension', label:'公保養老年金：個人專戶制（112.7.1 以後初任）每 1 年加保年資給「10 年平均保俸」1.3%，年資上限 40 年（112.6.30 以前有公保年資者 35 年），滿 15 年 65 歲、滿 20 年 60 歲、滿 30 年 55 歲起月領；適用退撫基金（確定給付制）的人，公保是一次養老給付', eff:'112.7.1', src:'公教人員保險法第 16 條',
      url:'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=S0070001', when:'修法時', v:{rate:0.013, capF:40, capA:35, payYears:20, min:0.0075, max:0.013}},
-    {k:'ageProf', label:'114 年各年齡全年總薪資中位數（本國籍全時員工）：未滿 25 歲 45.8 萬、25～29 歲 55.3 萬、30～39 歲 62.5 萬、40～49 歲 66.0 萬、50～64 歲 61.6 萬。「準備幾年還划算」用它當勞工照年齡成長的比例（45 歲以後不再成長）', eff:'114 年',
+    {k:'retCap', label:'危勞職務提早屆齡退休：警員、巡佐、小隊長、消防隊員、法警 59 歲，巡官、分隊長、監所管理員，移民署專勤隊、收容所、國境隊的科員、助理員、辦事員 60 歲（一般公務人員 65 歲）；屆齡退休、公保滿 15 年就能月領（公保法第 18 條）', eff:'113.7.12 更新', src:'銓敘部「各主管機關危勞職務彙整表」',
+     url:'https://ws.mocs.gov.tw/001/Upload/OldFile/manager/FileUpload/1350-6032/Documents/1130712%E5%90%84%E4%B8%BB%E7%AE%A1%E6%A9%9F%E9%97%9C%E5%8D%B1%E5%8B%9E%E8%81%B7%E5%8B%99%E5%BD%99%E6%95%B4%E8%A1%A8.pdf', when:'有調整時', v:{first:59, second:60}},
+    {k:'soeStep', label:'國營晉薪看年資：經濟部所屬事業（台電、中油、台糖、台水）年度考核甲等、乙等都晉一級，到無級可晉為止', eff:'現行', src:'經濟部所屬事業機構人員考核辦法第 9 條',
+     url:'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0120005', when:'修法時', v:{step:1}},
+    {k:'ageProf', label:'114 年各年齡全年總薪資中位數（本國籍全時員工）：未滿 25 歲 45.8 萬、25～29 歲 55.3 萬、30～39 歲 62.5 萬、40～49 歲 66.0 萬、50～64 歲 61.6 萬。用它當上班族照年齡（國營、新鮮人照年資）加薪的比例（45 歲以後不再成長）', eff:'114 年',
      src:'行政院主計總處 115.11.30「114 年工業及服務業受僱員工全年總薪資中位數及分布統計結果」表 5', url:'https://www.stat.gov.tw/News_Content.aspx?n=2716&s=236912', when:'每年 11 月底',
      v:[[23,45.8],[27,55.3],[34.5,62.5],[44.5,66.0]]},
     {k:'minWage', label:'最低工資：115 年每月 29,500 元、每小時 196 元；116 年 1 月 1 日起每月 30,900 元、每小時 205 元', eff:'116.1.1',
@@ -1720,10 +1745,26 @@ function liPension(avg, yrs){
 }
 /* 公保養老年金從幾歲開始領：年資滿 30 年 55 歲、滿 20 年 60 歲、滿 15 年 65 歲（公教人員保險法第 16 條第 3 項） */
 function gbFrom(yrs, R){ return yrs>=30 ? Math.max(55,R) : yrs>=20 ? Math.max(60,R) : Math.max(65,R); }
-/* 勞退 60 歲才能領：提早離開職場的人，帳戶先放著生利息，再從 60 歲攤到 85 歲 */
-function laborAccMonthly(acc, retPct, R){ var a=Math.max(60,R); return annuityMonthly(acc*Math.pow(1+(Number(retPct)||0)/100, a-R), retPct, PV_END-a); }
-/* 退休帳戶改月領：用同一個年報酬率，從開始領那一年攤到 85 歲的估算（years 沒給就是 65～85 歲共 20 年） */
-var PV_END=85;
+/* 勞退 60 歲才能領：提早離開職場的人，帳戶先放著生利息，60 歲再領 */
+function laborAccAt(acc, retPct, R){ return acc*Math.pow(1+(Number(retPct)||0)/100, Math.max(60,R)-R); }
+/* 退休金以「退休那天一次領多少」為主；想把帳戶改成月領，用同一個年報酬率、分 20 年領完來估 */
+var DRAW_YRS=20;
+/* 「起薪」那幾欄（國營、銀行、新鮮人）看年資：不管幾歲開始做，都照剛出社會的人（22 歲起）的加薪速度；你自己的工作才照你的年齡 */
+var ENTRY_AGE=22;
+/* 危勞職務屆齡退休比 65 歲早：警員、消防隊員、法警 59 歲；巡官、分隊長、監所管理員、移民署專勤隊／收容所／國境隊 60 歲（RET_VOL：可以自願退休的年齡）。
+   海巡特考的偵查員、技士、辦事員沒有列入（列入的是海巡隊的小隊長、隊員、分隊長） */
+var RET_CAP={'sp:p4':59,'sp:f4':59,'sp:jBail':59,'sp:p3':60,'sp:f3':60,'sp:jJail':60,'sp:im3':60,'sp:im4':60}, RET_VOL={'sp:p4':50,'sp:f4':50,'sp:jBail':50,'sp:p3':55,'sp:f3':55,'sp:jJail':51,'sp:im3':55,'sp:im4':55};
+/* 危勞職務屆齡退休、公保滿 15 年：不受 55／60／65 歲限制，退休就能月領（公保法第 18 條） */
+function capGb(gb, yrs, cap){ return gb && yrs>=15 ? ext(gb,{from:Math.min(gb.from,cap)}) : gb; }
+/* 屆齡退休比 R 早的路：專戶在 cap 歲就領到；之後到 R 歲只有公保年金，不算再去工作 */
+function capRows(rows, acc, gb, cap, R){
+  var out=rows.slice(); out.push({age:cap, annual:acc, tx:0, pen:1});
+  if(gb) for(var a=Math.max(cap,gb.from);a<R;a++) out.push({age:a, annual:gb.v*12*pvf(a-gb.from), tx:0, pen:1});
+  return out;
+}
+/* 逐年資料（可能同一歲有好幾筆）→ 依年齡加總成一條路 */
+function yearSum(rows, S, R){ var v=[], x=[], i; for(i=0;i<R-S;i++){ v.push(0); x.push(0); }
+  rows.forEach(function(w){ var j=w.age-S; if(j>=0&&j<v.length){ v[j]+=w.annual; if(!w.pen) x[j]+=w.tx!==undefined?w.tx:w.annual; } }); return {v:v, x:x}; }
 function annuityMonthly(acc, retPct, years){
   var n=(Number(years)>0?Number(years):D.gbPension.payYears)*12, i=(Number(retPct)||0)/100/12;
   if(!(acc>0)) return 0; return rnd(i>0 ? acc*i/(1-Math.pow(1+i,-n)) : acc/n);
@@ -1856,7 +1897,7 @@ function civilCareer(c){
   }
   var last10=bases.slice(-10), avg=last10.length?rnd(last10.reduce(function(s,x){return s+x;},0)/last10.length):0, yrs=rows.length-trN;
   var P=D.gbPension, pen=c.o&&c.o.pension, cap=pen==='newA'?P.capA:P.capF, gbv=((pen==='newF'||pen==='newA')&&yrs>=15)?rnd(avg*Math.min(yrs,cap)*P.rate):null;
-  return {rows:rows, cum:cum, cumGross:cumGross, acc:rnd(acc), years:yrs, topAge:topAge, total:cum+rnd(acc), accMonthly:annuityMonthly(acc, c.ret, PV_END-c.retireAge),
+  return {rows:rows, cum:cum, cumGross:cumGross, acc:rnd(acc), years:yrs, topAge:topAge, total:cum+rnd(acc), accMonthly:annuityMonthly(acc, c.ret, DRAW_YRS),
     gb: gbv ? {avg:avg, yrs:Math.min(yrs,cap), cap:cap, lo:gbv, hi:gbv, v:gbv, from:gbFrom(yrs,c.retireAge)} : null, gbOnce: pen==='old'};
 }
 
@@ -1877,7 +1918,7 @@ function teachCareer(edu, c){
   }
   var last10=bases.slice(-10), avg=last10.length?rnd(last10.reduce(function(s,x){return s+x;},0)/last10.length):0, yrs=rows.length, P=D.gbPension, tv=yrs>=15?rnd(avg*Math.min(yrs,P.capF)*P.rate):0;
   return {rows:rows, cum:cum, cumGross:cumGross, acc:rnd(acc), years:yrs, topAge:topAge, total:cum+rnd(acc),
-    accMonthly:annuityMonthly(acc, c.ret, PV_END-c.retireAge),
+    accMonthly:annuityMonthly(acc, c.ret, DRAW_YRS),
     gb: tv ? {avg:avg, yrs:Math.min(yrs,P.capF), cap:P.capF, lo:tv, hi:tv, v:tv, from:gbFrom(yrs,c.retireAge)} : null};
 }
 
@@ -1887,15 +1928,18 @@ function teachCareer(edu, c){
 var PV_INF=0.016;
 function pvf(i){ return Math.pow(1+PV_INF, i); }
 function taxYear(annual, i){ if(window.QT_TAX===false || !(annual>0)) return 0; var real=annual/pvf(i); try{ var tc=taxCalc({sal1:real}); return Math.max(0, (tc.pick&&tc.pick.tax)||0)*pvf(i); }catch(e){ return 0; } }
-/* 一條路逐年（第 i 年＝S+i 歲）的實領 → 扣稅後換成今天的錢；acc 退休時帳戶、mon 每月年金（從 from 歲領到 85 歲）、tx 每年要課稅的薪資。
-   公保、勞保年金依法會隨物價調整（累計 5% 就檢討或調整），所以開始領以後購買力當成不變 */
-function pvPath(path, S, R, acc, mon, tx, from){
-  var pv=0, cum=[], fr=from||Math.max(65,R);
+/* 一條路逐年（第 i 年＝S+i 歲）的實領 → 扣稅後換成今天的錢；acc＝退休那天一次領的帳戶；tx＝每年要課稅的薪資。
+   只算到退休（60 或 65 歲）為止：退休後每月領的公保、勞保年金另外列，不往後推幾十年 */
+function pvPath(path, S, R, acc, tx){
+  var pv=0, cum=[];
   for(var i=0;i<path.length;i++){ var v=path[i]||0; v-=taxYear(tx&&tx[i]!==undefined?tx[i]:v,i); pv+=v/pvf(i); cum.push(pv); }
-  pv+=(acc||0)/pvf(R-S); var end=pv;
-  pv+=(mon||0)*12*Math.max(0,PV_END-fr)/pvf(fr-S);
-  return {pv:pv, cum:cum, end:end};
+  pv+=(acc||0)/pvf(R-S);
+  return {pv:pv, cum:cum};
 }
+/* 各年齡全年薪資中位數（萬），中間的年齡按比例內插 */
+function profAt(x){ var P=D.ageProf; if(x<=P[0][0]) return P[0][1];
+  for(var i=1;i<P.length;i++) if(x<=P[i][0]) return P[i-1][1]+(P[i][1]-P[i-1][1])*(x-P[i-1][0])/(P[i][0]-P[i-1][0]);
+  return P[P.length-1][1]; }
 function evaluate(e){
   var p=Math.min(Math.max(Number(e.p)||0,0),1), M=Math.max(1,Math.min(10,Math.round(Number(e.tries)||1)));
   var R=e.retireAge, S=e.prepAge;
@@ -1911,22 +1955,22 @@ function evaluate(e){
   for(var k=1;k<=M+1;k++){
     var pass = k<=M, prob = pass ? q*p : q;  // 第 k 次考上；k=M+1 代表都沒上
     var years = pass ? k : M;
-    var startAge = S+years, total = 0, path=[], txs=[], acc=0, mon=0, from=0;
+    var startAge = S+years, total = 0, path=[], txs=[], acc=0;
     for(var a=S;a<Math.min(startAge,R);a++){ path.push(prepNet*pvf(a-S)); txs.push((Number(e.prepIncome)||0)*12*pvf(a-S)); }
     if(startAge<R){
       var car = pass ? civilCareer({exam:e.exam, spec:e.spec, startAge:startAge, delay:years, retireAge:R, ret:e.ret, raise:e.raise, promoEvery:e.promoEvery, route:e.route, merit:e.merit, o:e.o, cap:e.cap, chiefAt:e.chiefAt})
                      : laborCareer(ext(LM,{lag:years}), startAge, R, e.ret, LYR);
       car.rows.forEach(function(x){ path.push(x.annual); txs.push(x.tx); });
-      acc=car.acc; mon=pass?(car.gb?car.gb.v:0):(car.liPension?car.liPension.v:0); from=pass&&car.gb?car.gb.from:Math.max(65,R);
+      acc=car.acc;
       if(pass && e.train){ var tc=trainCost(e.exam, e.o, R-startAge, e.ret), tq=Math.pow(1+(Number(e.raise)||0)/100, years); path[years] -= tc.cash*tq; acc -= (tc.total-tc.cash)*tq; }
     }
-    var pp=pvPath(path, S, R, acc, mon, txs, from); total=pp.pv;
+    var pp=pvPath(path, S, R, acc, txs); total=pp.pv;
     branches.push({k:k, pass:pass, prob:prob, startAge:startAge, total:total, path:path, cum:pp.cum});
     ev += prob*total;
     if(pass) q*=(1-p);
   }
   // 逐年累計（期望值）與直接工作比，找回本年齡
-  var Bp=pvPath(B.rows.map(function(x){return x.annual;}), S, R, B.acc, B.liPension?B.liPension.v:0, B.rows.map(function(x){return x.tx;}));
+  var Bp=pvPath(B.rows.map(function(x){return x.annual;}), S, R, B.acc, B.rows.map(function(x){return x.tx;}));
   var n=R-S, even=null, prev=null;
   for(var i=0;i<n;i++){
     var cumE=0; branches.forEach(function(b){ cumE+=b.prob*(b.cum[Math.min(i,b.cum.length-1)]||0); });
@@ -2429,6 +2473,7 @@ function minWageNow(){ return (state.year==='116'||state.year==='117')?D.minWage
 function laborName(lm){
   if(lm.mode==='stages') return {name:'一般勞工（分段月薪）', sub:'照上面填的階段'};
   var w=Number(lm.w0)||0; if(window.QT_MINE && window.QT_MINE===w) return {name:'你填的工作', sub:'月薪 '+nf(w)+'，'+growTxt(lm)};
+  if(window.QT_BASE && window.QT_BASE.w===w && w>D.fresh.u) return {name:window.QT_BASE.nm, sub:'月薪 '+nf(w)+'，'+growTxt(lm)};
   var hit=colJobs().filter(function(j){return j.m===w;});
   var nm = hit.length===1 ? hit[0].n : (w===D.minWage.m115||w===D.minWage.m116 ? '領最低工資的全職工作' : '一般勞工');
   return {name:nm, sub:'起薪 '+nf(w)+'，'+growTxt(lm)};
@@ -2455,7 +2500,7 @@ function specOf(k){
 }
 /* 加薪方式跟首頁大表同一個設定：預設照年齡成長＋每年 x%，首頁選「每年固定」就只加 x% */
 function labAge(){ return window.QT_LAB!=='flat'; }
-function growTxt(lm){ return (labAge()?'照年齡加薪＋每年 ':'每年加 ')+lm.growth+'%'; }
+function growTxt(lm,entry){ return (labAge()?(entry?'照年資加薪＋每年 ':'照年齡加薪＋每年 '):'每年加 ')+lm.growth+'%'; }
 var MIL_KEY={'m:o':'m:少尉','m:n':'m:下士','m:s':'m:二兵'};
 /* 一欄的資料：kind civ／lab（顏色）；type exam、spec、teach、mil、lab、avg、none */
 function colInfo(k, lm, ci){
@@ -2475,9 +2520,9 @@ function colInfo(k, lm, ci){
   if(mk && window.QT_MIL) return {kind:'civ', type:'mil', k:mk, key:mk, rank:k.slice(2), full:mk, tag:'軍人', name:{'m:o':'志願役軍官（少尉起）','m:n':'志願役士官（下士起）','m:s':'志願士兵（二兵起）'}[mk], sub:'照升官路線做到退伍，再去一般工作'};
   if(k.indexOf('m:')===0 && MILR[k.slice(2)]) return {kind:'civ', type:'mil', k:k, key:k, rank:k.slice(2), tag:'軍人', name:'志願役 '+MILR[k.slice(2)].n, sub:'只算第一年'};
   if(k==='labor'){ var n=laborName(lm); return {kind:'lab', type:'lab', k:'labor', key:'labor', tag:'勞工', name:n.name, sub:n.sub, lm:lm}; }
-  if(k==='min'){ var w=minWageNow(); return {kind:'lab', type:'lab', k:'min', key:'min', w0:w, tag:'勞工', name:'領最低工資的全職工作', sub:'起薪 '+nf(w)+'，'+growTxt(lm)}; }
+  if(k==='min'){ var w=minWageNow(); return {kind:'lab', type:'lab', k:'min', key:'min', w0:w, tag:'勞工', name:'領最低工資的全職工作', sub:'起薪 '+nf(w)+'，'+growTxt(lm,1)}; }
   var j=jobById(k)||(window.QT_JOB?window.QT_JOB(k):null); if(!j) return null;   // QT_JOB：首頁大表才有的列（國營、上市公司、醫院護理師、民間社工、代理教師）
-  if(j.kind==='fresh') return {kind:'lab', type:'lab', k:k, key:k, w0:j.m, b:j.b, bl:j.bl, tag:j.tag||'勞工', name:j.n, sub:(j.sub||'起薪 '+nf(j.m))+'，'+growTxt(lm)};
+  if(j.kind==='fresh') return {kind:'lab', type:'lab', k:k, key:k, w0:j.m, b:j.b, bl:j.bl, tag:j.tag||'勞工', name:j.n, sub:(j.sub||'起薪 '+nf(j.m))+'，'+growTxt(lm,1)};
   if(j.kind==='ind'||j.kind==='occ'){ var bm=j.a?Math.round((j.a-12*j.m)/j.m*100)/100:lm.bonus;
     return {kind:'lab', type:'avg', k:k, key:k, w0:j.m, bm:bm, tag:j.tag||'勞工・平均薪資', name:j.n, sub:(j.sub||'全體員工平均月薪 '+nf(j.m)+'（不是起薪）')+'，每年加 '+lm.growth+'%'}; }
   if(j.kind==='none') return {kind:'lab', type:'none', k:k, key:k, tag:'勞工', name:j.n, sub:'查無公開資料'};
@@ -2538,10 +2583,10 @@ function careerInput(o){
     o:ext(o,{deps:0, year:state.year})};
 }
 function renderCareer(o){
-  var ci=careerInput(o), age=num('tlAge',25), R=ci.retireAge, lm=laborModel(), ex=EXAM[ci.exam];
+  var ci=careerInput(o), age=num('tlAge',32), R=ci.retireAge, lm=laborModel(), ex=EXAM[ci.exam];
   if(!(age>=18 && age<R)){ $('cmpOut').innerHTML='<div class="warnbox">考上年齡要在 18 歲到退休年齡之間（下面「考上的年齡」可以改）。</div>'; $('tlOut').innerHTML=''; return; }
   var A=civilCareer(ext(ci,{startAge:age, merit:'A'})), ABq=civilCareer(ext(ci,{startAge:age, merit:'AB'})), Bq=civilCareer(ext(ci,{startAge:age, merit:'B'})), Qq=civilCareer(ext(ci,{startAge:age, merit:'A3B1'}));
-  var LYR=is116(state.year)||window.QT_LY==='116'?'116':'115', aged=function(m){ return m.mode==='simple'&&labAge()?ext(m,{prof:D.ageProf, age0:age, profBase:age}):m; }, Lc=laborCareer(aged(lm), age, R, ci.ret, LYR);
+  var LYR=is116(state.year)||window.QT_LY==='116'?'116':'115', aged=function(m,entry){ var b=entry?ENTRY_AGE:age; return m.mode==='simple'&&labAge()?ext(m,{prof:D.ageProf, age0:b, profBase:b}):m; }, Lc=laborCareer(aged(lm), age, R, ci.ret, LYR);
   var steps=ladder(ex.grade).length-1;
   var cols=careerCols(ci, lm), civN=0, labN=0, base=null, r0=yearRate(ci.o);
   var res=cols.map(function(c){
@@ -2553,24 +2598,27 @@ function renderCareer(o){
       r.total=r.A.total; }
     else if(c.type==='spec'){
       if(c.spec.missing) r.na='專業加給官方未公開，算不出來';
-      else { var cs=ext(ci,{exam:c.spec.exam, spec:c.spec, startAge:age});
-        r.Q=civilCareer(ext(cs,{merit:'A3B1'})); r.A=civilCareer(ext(cs,{merit:'A'})); r.AB=civilCareer(ext(cs,{merit:'AB'})); r.B=civilCareer(ext(cs,{merit:'B'})); r.total=r.A.total; } }
+      else { var cap=RET_CAP[c.key]<R?RET_CAP[c.key]:0, cs=ext(ci,{exam:c.spec.exam, spec:c.spec, startAge:age, retireAge:cap||R}); if(cap && age>=cap-1){ r.na='這個工作 '+cap+' 歲就屆齡退休，'+age+' 歲開始太晚'; return r; } r.cap=cap;
+        r.Q=civilCareer(ext(cs,{merit:'A3B1'})); r.A=civilCareer(ext(cs,{merit:'A'})); r.AB=civilCareer(ext(cs,{merit:'AB'})); r.B=civilCareer(ext(cs,{merit:'B'})); r.total=r.A.total;
+        if(cap) ['Q','A'].forEach(function(z){ r[z]=ext(r[z],{gb:capGb(r[z].gb, r[z].rows.length, cap)}); }); } }
     else if(c.type==='teach'){ var ct=ext(ci,{startAge:age, tutor:window.QT_TUTOR||0});
       r.A=teachCareer(c.edu, ext(ct,{merit:'A'})); r.AB=teachCareer(c.edu, ext(ct,{merit:'AB'})); r.B=teachCareer(c.edu, ext(ct,{merit:'B'})); r.total=r.A.total; }
     else if(c.type==='mil'){ r.M=calcMil(c.rank, r0, ci.o.year);
-      if(c.full){ var pt=window.QT_MIL(c.full, age, R), v=[], x=[], i0; for(i0=0;i0<R-age;i0++){ v.push(0); x.push(0); }
-        pt.rows.forEach(function(w){ var j=w.age-age; if(j>=0&&j<v.length){ v[j]+=w.annual; if(!w.pen) x[j]+=w.tx!==undefined?w.tx:w.annual; } });
+      if(c.full){ var pt=window.QT_MIL(c.full, age, R), v, x;
+        var ys=yearSum(pt.rows, age, R); v=ys.v; x=ys.x;
         r.P=pt; pt.v=v; pt.x=x; pt.cum=v.reduce(function(a,b){return a+b;},0); pt.li=pt.more?pt.more.mon:0; r.total=pt.cum+pt.acc; } }
     else if(c.type==='none'){ r.na='查無公開資料'; }
-    else { r.L = c.k==='labor' ? Lc : laborCareer(c.type==='avg' ? ext(lm,{mode:'simple', w0:c.w0, bonus:c.bm}) : aged(ext(lm,{mode:'simple', w0:c.w0, bonus:c.b===undefined?lm.bonus:c.b})), age, R, ci.ret, LYR); r.total=r.L.total; }
+    else { r.L = c.k==='labor' ? Lc : laborCareer(c.type==='avg' ? ext(lm,{mode:'simple', w0:c.w0, bonus:c.bm}) : aged(ext(lm,{mode:'simple', w0:c.w0, bonus:c.b===undefined?lm.bonus:c.b}),1), age, R, ci.ret, LYR); r.total=r.L.total; }
     return r; });
-  /* 稅後、到 85 歲、換算成今天的錢（公務員每 4 年 1 次乙等）：最後兩列都用這個數字 */
-  var pvs=res.map(function(r){ if(r.P) return rnd(pvPath(r.P.v, age, R, r.P.acc, r.P.mon, r.P.x, R).pv+r.P.li*12*(PV_END-65)/pvf(65-age));
-    if(r.na || r.M || r.total===undefined) return null; var src=r.A?(r.Q||r.A):r.L, gb=r.A?src.gb:null;
-    return rnd(pvPath(src.rows.map(function(x){return x.annual;}), age, R, src.acc, r.A?(gb&&gb.v)||0:(r.L.liPension?r.L.liPension.v:0), src.rows.map(function(x){return x.tx;}), gb&&gb.from).pv); });
+  /* 稅後、做到退休、換算成今天的錢（公務員每 4 年 1 次乙等）：最後兩列都用這個數字 */
+  var pvs=res.map(function(r){ if(r.P) return rnd(pvPath(r.P.v, age, R, r.P.acc, r.P.x).pv);
+    if(r.na || r.M || r.total===undefined) return null; var src=r.A?(r.Q||r.A):r.L;
+    if(r.cap){ var yc=yearSum(capRows(src.rows, src.acc, src.gb, r.cap, R), age, R); return rnd(pvPath(yc.v, age, R, 0, yc.x).pv); }
+    return rnd(pvPath(src.rows.map(function(x){return x.annual;}), age, R, src.acc, src.rows.map(function(x){return x.tx;})).pv); });
+  var tdy=function(x,a){ return fmt(rnd(x/pvf(Math.max(0,a-age)))); };   /* a 歲時的錢 → 今天的錢 */
   var bi=-1; pvs.forEach(function(v,i){ if(bi<0 && v!==null) bi=i; }); base=bi>=0?pvs[bi]:null;
   var promo=(ci.promoEvery&&ci.promoEvery>0)||!!ci.route;
-  var h='<div class="sec">'+age+' 歲開始上班，做到 '+R+' 歲（'+(R-age)+' 年，下面可以改）</div>';
+  var h='<div class="sec">'+age+' 歲開始上班，做到 '+R+' 歲（'+(R-age)+' 年，當作今年就開始；下面可以改）</div>';
   var row=function(label,fn,cls){ return '<tr'+(cls?' class="'+cls+'"':'')+'><td class="rh">'+label+'</td>'+res.map(function(r){
     var v = r.na ? (fn===first ? {v:r.na, na:1} : {v:'—', na:1}) : fn(r), x=(typeof v==='object'&&v)?v:{v:v};
     return '<td class="c '+r.c.kind+' s'+r.s+(x.na?' na':'')+(x.cls?' '+x.cls:'')+'">'+x.v+'</td>'; }).join('')+'</tr>'; };
@@ -2583,20 +2631,19 @@ function renderCareer(o){
   var hasT=res.some(function(r){ return r.c.type==='teach'; });
   t+=row('到起敘職等年功俸最高級'+(hasT?'<small>教師：年功薪最高級</small>':''), function(r){ if(!r.A) return r.P?{v:'做到'+r.P.mc.last.rank+'退伍', na:1}:r.M?only1:{v:'—', na:1};
     return promo && r.c.type!=='teach' && !(r.c.spec&&r.c.spec.L) ? {v:'中途會升職等', na:1} : (r.A.topAge!==null ? r.A.topAge+' 歲' : {v:'退休前到不了', na:1}); });
-  t+=row('累計實領：公務員每年甲等；勞工照下面設定', function(r){ return r.A ? fmt(r.A.cum) : r.P ? fmt(r.P.cum)+'<small>服役 '+r.P.mc.years+' 年、'+r.P.mc.exit+' 歲退伍，含'+(r.P.can?'退休俸和':'')+'之後的工作</small>' : r.M ? only1 : fmt(r.L.cum); });
+  t+=row('累計實領：公務員每年甲等；勞工照下面設定', function(r){ return r.A ? fmt(r.A.cum) : r.P ? fmt(r.P.cum)+'<small>服役 '+r.P.mc.years+' 年、'+r.P.mc.exit+' 歲退伍，含'+(r.P.can?'退休俸和':r.P.mc.lump?'退伍金和':'')+'之後的工作</small>' : r.M ? only1 : fmt(r.L.cum); });
   t+=row('累計實領：一年甲等、一年乙等輪流', function(r){ return r.A ? fmt(r.AB.cum) : {v:'—', na:1}; });
   t+=row('累計實領：每年乙等', function(r){ return r.A ? fmt(r.B.cum) : {v:'—', na:1}; });
-  t+=row('退休時帳戶（估計）', function(r){ return r.A ? fmt(r.A.acc)+'<small>個人專戶</small>' : r.P ? fmt(r.P.acc)+'<small>'+(r.P.can?'':'退伍金＋')+'退伍後工作的勞退</small>' : r.M ? {v:'—', na:1} : fmt(r.L.acc)+'<small>勞退個人帳戶</small>'; });
-  t+=row('每月年金（估計）', function(r){
-    if(r.A) return r.A.gb ? fmt(r.A.gb.v)+'<small>公保養老年金，'+r.A.gb.from+' 歲起</small>' : r.A.gbOnce ? {v:'一次給付<small>退撫基金人員公保不能月領</small>', na:1} : {v:'未滿 15 年<small>不能領公保年金</small>', na:1};
-    if(r.P) return (r.P.can?fmt(r.P.mon)+'<small>退休俸（'+r.P.mc.exit+' 歲起就領，這是 '+R+' 歲時的金額）</small>':'')+(r.P.li?(r.P.can?'<br>':'')+fmt(r.P.li)+'<small>勞保老年年金，65 歲起</small>':(r.P.can?'':'未滿 20 年沒有退休俸'));
+  t+=row('<b>'+R+' 歲退休，一次領</b>（今天的錢，估）', function(r){ if(r.M && !r.P) return {v:'—', na:1};
+    if(r.P){ var ml=r.P.mc.lump, h1=ml?tdy(ml,r.P.mc.exit)+'<small>退伍金，'+r.P.mc.exit+' 歲退伍就領</small>':''; return r.P.acc||!ml ? h1+(h1?'<br>':'')+tdy(r.P.acc,R)+'<small>退伍後工作的勞退；到時帳面 '+fmt(rnd(r.P.acc))+'</small>' : h1; }
+    var x=r.A?(r.Q||r.A).acc:laborAccAt(r.L.acc, ci.ret, R), at=r.L?Math.max(60,R):(r.cap||R);
+    return tdy(x,at)+'<small>'+(r.A?'個人專戶'+(r.cap?'，'+r.cap+' 歲屆齡退休':''):'勞退帳戶'+(R<60?'，60 歲才能領':''))+'；到時帳面 '+fmt(rnd(x))+'</small>'; }, 'tot');
+  t+=row('<b>之後每月再領</b>（今天的錢，領到終身，估）', function(r){
+    if(r.A){ var g=(r.Q||r.A).gb; return g ? tdy(g.v,g.from)+'<small>公保養老年金，'+g.from+' 歲起；到時帳面 '+fmt(g.v)+'</small>' : r.A.gbOnce ? {v:'一次給付<small>退撫基金人員公保不能月領</small>', na:1} : {v:'未滿 15 年<small>不能領公保年金</small>', na:1}; }
+    if(r.P) return (r.P.can?tdy(r.P.mc.pen,r.P.mc.exit)+'<small>退休俸，'+r.P.mc.exit+' 歲退伍就開始領</small>':'')+(r.P.li?(r.P.can?'<br>':'')+tdy(r.P.li,65)+'<small>勞保老年年金，65 歲起</small>':(r.P.can?'':'未滿 20 年沒有退休俸'));
     if(r.M) return {v:'—', na:1};
-    return r.L.liPension ? fmt(r.L.liPension.v)+'<small>勞保老年年金，65 歲起</small>' : {v:'未滿 15 年<small>勞保只能一次領</small>', na:1}; });
-  t+=row('退休帳戶改成月領（估，領到 85 歲）', function(r){ return r.A ? fmt(r.A.accMonthly)+'<small>個人專戶</small>' : r.P ? fmt(laborAccMonthly(r.P.acc, ci.ret, R))+'<small>'+(r.P.can?'':'退伍金＋')+'勞退</small>' : r.M ? {v:'—', na:1} : fmt(laborAccMonthly(r.L.acc, ci.ret, R))+'<small>勞退</small>'; });
-  t+=row('65 歲以後每月合計（估）', function(r){ if(r.P) return fmt(r.P.mon+r.P.li+laborAccMonthly(r.P.acc, ci.ret, R)); if(r.M) return {v:'—', na:1};
-    return r.A ? fmt((r.A.gb?r.A.gb.v:0)+r.A.accMonthly) : fmt((r.L.liPension?r.L.liPension.v:0)+laborAccMonthly(r.L.acc, ci.ret, R)); }, 'tot');
-  t+=row('合計：累計實領＋退休帳戶（公務員用每年甲等，未換算）', function(r){ return r.total!==undefined ? fmt(r.total) : {v:'—', na:1}; });
-  t+=row('到 85 歲：稅後實領＋退休帳戶＋年金（公務員每 4 年 1 次乙等，<b>換算成今天的錢</b>）', function(r){
+    return r.L.liPension ? tdy(r.L.liPension.v,65)+'<small>勞保老年年金，65 歲起；到時帳面 '+fmt(r.L.liPension.v)+'</small>' : {v:'未滿 15 年<small>勞保只能一次領</small>', na:1}; }, 'tot');
+  t+=row('做到 '+R+' 歲總共：稅後實領＋退休一次領（公務員每 4 年 1 次乙等，<b>今天的錢</b>）', function(r){
     var v=pvs[res.indexOf(r)]; return v===null ? {v:'—', na:1} : fmt(v); }, 'tot');
   if(res.length>1 && base!==null) t+=row((bi===0?'跟第 1 欄比':'跟第 '+(bi+1)+' 欄比')+'<small>用上面那一列（今天的錢）比</small>', function(r){ var i=res.indexOf(r), v=pvs[i]; if(i===bi) return {v:'基準', na:1}; if(v===null) return {v:'—', na:1}; var d=v-base;
     return {v:(d>0?'多 ':d<0?'少 ':'')+fmt(Math.abs(d)), cls:d>0?'up':d<0?'dn':''}; }, 'dif');
@@ -2612,6 +2659,8 @@ function renderCareer(o){
   var ty=function(fn){ return res.filter(function(r){ return fn(r.c); }); };
   var sp=ty(function(c){ return c.type==='spec' && !c.spec.med && /^(x|sp:)/.test(c.k); });
   if(sp.length) h+='<div class="f">特考欄：起敘、專業加給表、警勤、危險職務或航管加給、增支照上面「其他考試」那個類科的設定（這些加給和增支不隨調薪，勤務繁重加成沒有算），之後每年晉一級，升職等照下面的設定，和一般行政同一套規則。警察、消防另有警察人員俸表，這裡用相當的俸點往上晉，長期數字只能當參考。</div>';
+  var cpd=res.filter(function(r){ return r.cap; });
+  if(cpd.length) h+='<div class="f">'+cpd.map(function(r){ return r.c.name+' '+r.cap+' 歲'; }).join('、')+'屆齡退休（危勞職務，銓敘部彙整表）：專戶那年就領；之後到 '+R+' 歲只算公保年金，沒算再去工作。</div>';
   if(ty(function(c){ return c.type==='spec' && c.spec.missing; }).length) h+='<div class="f">寫「專業加給官方未公開」的欄：這個類科的專業加給現行金額官方沒有公開，不估算。在上面「你考什麼 → 其他考試」選這個類科、填你薪資單上的專業加給，這一欄就會算。</div>';
   if(ty(function(c){ return c.k==='h:薦7'||c.k==='h:薦9'; }).length) h+='<div class="f">高考二級、一級：分別從薦任第七、第九職等本俸一級起，一般行政專業加給表（二）。</div>';
   if(ty(function(c){ return c.k==='nu'; }).length) h+='<div class="f">公職護理師：醫事人員俸表 師（三）級，本俸照薦任第六職等同俸點的俸額，專業加給表（二十四）之二 師（三）級 '+nf(P242_3)+' 元（115.7.1），每年晉一級到年功俸最高級（590 點）；'+(window.QT_NU&&window.QT_NU().next?'第 '+window.QT_NU().next.y+' 年升師（二）級是假設（要有職缺，跟首頁的升官路線走）':'升師（二）級要有職缺，沒有算')+'；夜班費沒有算。</div>';
@@ -2624,7 +2673,7 @@ function renderCareer(o){
   if(av.length){ var avB=av.filter(function(r){ return r.c.bm>0.05; });
     h+='<div class="f">平均薪資欄（不是起薪）：全體員工的平均或中位數（主計總處、公開資訊觀測站），含資深的人。這裡整個職涯都從這個月薪起算、每年加 '+lm.growth+'%。'+(avB.length?'獎金照同一份統計換算（'+avB.map(function(r){ return r.c.name.replace(/（.*?）/g,'')+' 約 '+r.c.bm+' 個月'; }).join('、')+'）。':'')+(avB.length<av.length?'上市公司的月薪是年薪中位數 ÷ 12，已經含獎金。':'')+'剛畢業的人通常領得比平均少，只能當大概參考。</div>'; }
   if(ty(function(c){ return c.type==='none'; }).length) h+='<div class="f">外商公司：主計總處、勞動部的統計沒有按是不是外商分，查無公開資料，不估算。</div>';
-  if(ty(function(c){ return c.k.indexOf('soe_')===0; }).length) h+='<div class="f">國營、銀行、捷運：起薪是簡章金額；薪點表和長期晉薪沒有公開，之後的加薪用一般勞工的成長率估。'+(function(){ var g={}, o=[]; ty(function(c){ return c.bl!==undefined; }).forEach(function(r){ if(!g[r.c.bl]){ g[r.c.bl]=[]; o.push(r.c.bl); } g[r.c.bl].push(r.c.name); }); return o.map(function(b){ return '獎金算 '+b+' 個月：'+g[b].join('、')+'。'; }).join(''); })()+'</div>';
+  if(ty(function(c){ return c.k.indexOf('soe_')===0; }).length) h+='<div class="f">國營、銀行、捷運：起薪是簡章金額；薪點表和長期晉薪沒有公開，之後的加薪照年資、用一般勞工剛出社會後的加薪速度估。'+(function(){ var g={}, o=[]; ty(function(c){ return c.bl!==undefined; }).forEach(function(r){ if(!g[r.c.bl]){ g[r.c.bl]=[]; o.push(r.c.bl); } g[r.c.bl].push(r.c.name); }); return o.map(function(b){ return '獎金算 '+b+' 個月：'+g[b].join('、')+'。'; }).join(''); })()+'</div>';
   $('cmpOut').innerHTML=h; h='';
   // 每 5 年一列（第 1 欄 vs 上面設定的勞工）
   var t='<table><thead><tr><th>年齡</th><th class="n">公務員職等俸級</th><th class="n">公務員月實領</th><th class="n">勞工月薪</th><th class="n">累計差（甲）</th></tr></thead><tbody>';
@@ -2638,7 +2687,7 @@ function renderCareer(o){
   // 效益評估
   var pOff=0.3;
   if($('evOfficial').checked) $('evP').value=(pOff*100).toFixed(2);
-  var e=ext(ci,{prepAge:num('evAge',22), tries:num('evTries',3), p:num('evP',pOff*100)/100, prepIncome:num('evIncome',0), prepCost:num('evCost',0),
+  var e=ext(ci,{prepAge:num('evAge',30), tries:num('evTries',3), p:num('evP',pOff*100)/100, prepIncome:num('evIncome',0), prepCost:num('evCost',0),
     merit:$('evMerit').value, labor:lm, workFrom:num('evWork',22), train:$('ageTrain').checked});
   if(!(e.prepAge>=18 && e.prepAge<R-1)){ $('evOut').innerHTML='<div class="warnbox">開始準備的年齡要在 18 歲到退休前 2 年之間。</div>'; $('critOut').innerHTML=''; return; }
   var ev=evaluate(e), M=Math.round(e.tries);
@@ -2646,22 +2695,22 @@ function renderCareer(o){
   var modeName={full:'全職準備，沒有收入', pt:'邊打工邊準備，每月 '+nf(e.prepIncome)+' 元（時薪 '+nf(num('evHourly',0))+' × 每週 '+nf(num('evHours',0))+' 小時）', custom:'每月收入 '+nf(e.prepIncome)+' 元'}[$('evMode').value];
   v+=kv('準備期間', modeName);
   v+=kv('考 '+M+' 次內上榜的機率', (ev.passAny*100).toFixed(1)+'%','','1 − (1 − '+(e.p*100).toFixed(2)+'%)<sup>'+M+'</sup>');
-  v+=kv('準備考試：期望累計（稅後實領＋退休帳戶＋年金，今天的錢）', fmt(ev.ev),'total');
-  v+=kv('直接工作：累計（稅後實領＋勞退＋勞保年金，今天的錢）', fmt(ev.direct),'total');
+  v+=kv('準備考試：期望累計（稅後實領＋退休一次領，今天的錢）', fmt(ev.ev),'total');
+  v+=kv('直接工作：累計（稅後實領＋勞退，今天的錢）', fmt(ev.direct),'total');
   v+=kv('期望差額', fmt(ev.diff),'total');
   v+=kv('期望累計實領（不含退休帳戶）追上直接工作的年齡', ev.breakEvenAge!==null ? ev.breakEvenAge+' 歲' : (ev.diff>=0?'一開始就沒落後':'退休前追不上'));
   var bt='<table><thead><tr><th>情況</th><th class="n">機率</th><th class="n">開始工作</th><th class="n">累計</th></tr></thead><tbody>';
   ev.branches.forEach(function(b){ bt+=tr([b.pass?'第 '+b.k+' 次考上':M+' 次都沒上，改去工作', (b.prob*100).toFixed(1)+'%', b.startAge+' 歲', fmt(b.total)]); });
   bt+='</tbody></table>';
   v+='<div class="tw" style="margin-top:8px">'+bt+'</div>';
-  v+='<p class="note">期望值 = 每種情況的累計 × 機率再加總。準備期間每年淨收入 = 月收入 × 12 − 一年補習與其他花費。已扣所得稅（單身、無扶養），含退休後到 85 歲的公保／勞保年金，全部換算成今天的錢（物價每年 1.6%）。</p>';
+  v+='<p class="note">期望值 = 每種情況的累計 × 機率再加總。準備期間每年淨收入 = 月收入 × 12 − 一年補習與其他花費。已扣所得稅（單身、無扶養），算到退休那年為止，退休後每月領的年金沒有算進來；全部換算成今天的錢（物價每年 1.6%）。</p>';
   $('evOut').innerHTML=v;
 
   // 幾歲以後不划算：每個開始準備的年齡，算「每次至少要多少上榜機率」才打平
   var same=$('ageSame').checked && lm.mode==='simple', ea=ext(e,{}), grow=$('ageGrow').value==='both';
   if(same) ea.raise=lm.growth;
   ea.ageGrow=grow; ea.route=grow?ci.route:null; ea.promoEvery=(grow&&!ci.route)?(ci.promoEvery||3):0;
-  var to=Math.min(R-5,55), from=Math.min(Math.max(18,num('evWork',22)), to), M2=Math.round(e.tries);
+  var to=Math.min(R-5,55), from=Math.max(18,Math.min(22,num('evWork',22),to)), M2=Math.round(e.tries);
   var NM={'初':'初考','普':'普考','高':'高考三級'}, hh='', cur=null;
   ['高','普','初'].forEach(function(ex){
     var cv=needCurve(ext(ea,{exam:ex}), from, to, Math.min(1,Math.max(0,num('evP',30)/100)));
@@ -2679,14 +2728,14 @@ function renderCareer(o){
   var t='<table class="need"><thead><tr><th>幾歲開始準備</th><th class="n">當時月薪</th><th class="n">一年少賺</th><th class="n">最多做幾年</th><th class="n">每次要考上的機率</th></tr></thead><tbody>';
   cur.rows.forEach(function(r){ if(r.age>50) return;
     t+=tr([r.age+' 歲', fmt(r.wage), fmt(r.lost), r.years+' 年', r.p===null?'每次都考上也追不上':pc1(r.p)+'<br><small>'+M2+' 次內 '+pc1(r.any)+'</small>'], (r.p===null||r.p>cur.ref)?'over':''); });
-  t+='</tbody></table><div class="f">'+NM[ci.exam]+'（上面「準備幾年還划算」選的考試）。當時月薪＝'+num('evWork',22)+' 歲開始工作的人，到這個年齡今年的月薪（起薪照主計總處各年齡薪資中位數的比例換算）。一年少賺＝直接工作那一年的實領＋獎金，減掉準備期間的收入。最多做幾年＝第一次就考上，做到 '+R+' 歲。紅字是比你估的把握 '+pc1(cur.ref)+' 還高的年齡。</div>';
+  t+='</tbody></table><div class="f">'+NM[ci.exam]+'（上面「準備幾年還划算」選的考試）。當時月薪＝'+(lm.mode==='simple'?num('evWork',22)+' 歲時月薪 '+nf(lm.w0)+' 元的人，換算成這個年齡的月薪（照主計總處各年齡薪資中位數的比例）':num('evWork',22)+' 歲開始工作的人，照你填的階段算')+'。一年少賺＝直接工作那一年的實領＋獎金，減掉準備期間的收入。最多做幾年＝第一次就考上，做到 '+R+' 歲。紅字是比你估的把握 '+pc1(cur.ref)+' 還高的年齡。</div>';
   var raiseTxt = same ? '公務員調薪和勞工加薪都用每年 '+lm.growth+'%' : '公務員每年調薪 '+ci.raise+'%，勞工每年加薪 '+(lm.mode==='simple'?lm.growth+'%':'照你填的階段');
   $('critOut').innerHTML=hh+'<div class="tw" style="margin-top:8px">'+t+'</div>'
-    +'<p class="note"><b>這張圖用的假設</b>（都可以在上面改）：'+num('evWork',22)+' 歲開始工作；勞工'+(lm.mode==='simple'?'起薪 '+nf(lm.w0)+' 元（預設是勞動部 114 年大學畢業初任 36,000 元），':'照你填的階段月薪，')+'獎金 '+lm.bonus+' 個月；'+raiseTxt
+    +'<p class="note"><b>這張圖用的假設</b>（都可以在上面改）：勞工'+(lm.mode==='simple'?num('evWork',22)+' 歲時月薪 '+nf(lm.w0)+' 元，':num('evWork',22)+' 歲開始工作、照你填的階段月薪，')+'獎金 '+lm.bonus+' 個月；'+raiseTxt
     +'（勞工 2.65% 是主計總處經常性薪資 110～114 年平均）'+(grow&&lm.mode==='simple'?'，再照主計總處 114 年各年齡薪資中位數的比例隨年齡成長（未滿 25 歲 45.8 萬到 40～49 歲 66.0 萬，45 歲以後不再成長）':'')
     +'；公務員從本俸一級起敘、每年晉一級、考績'+({A:'每年甲等',AB:'一甲一乙輪流',B:'每年乙等',A3B1:'每 4 年 1 次乙等'}[e.merit])+(ea.route?'、升職等照「'+ROUTE_NAME[ea.route]+'」路線':'')+(ea.promoEvery?'、每 '+ea.promoEvery+' 年升一個職等（'+(ci.cap?'最高到'+GRADE_NAME[ci.cap]:'升到同官等最高：初考、普考到委任第五職等，高考到薦任第九職等')+'）':'、不升職等')
     +'；準備期間'+{full:'全職、沒有收入',pt:'邊打工，每月 '+nf(e.prepIncome)+' 元',custom:'每月收入 '+nf(e.prepIncome)+' 元'}[$('evMode').value]+(e.prepCost?'、一年花 '+nf(e.prepCost)+' 元':'')+'；最多考 '+M2+' 次（每年一次）；工作到 '+R+' 歲。'
-    +'比的是累計實領（已扣所得稅，單身、無扶養）＋退休帳戶＋退休後到 85 歲的公保／勞保年金，全部換算成今天的錢（物價每年 1.6%），跟首頁一張表同一套算法。'
+    +'比的是累計實領（已扣所得稅，單身、無扶養）＋退休一次領的帳戶，算到退休那年為止，全部換算成今天的錢（物價每年 1.6%），跟首頁一張表同一套算法。'
     +'<br>影響最大的是兩件事：一是要不要算升遷和年資加薪（上面可以切換），二是兩邊加薪的幅度，公務員調薪低於勞工加薪越多，不划算的年齡就越早。對照曲線，看你那一歲要多少把握，再問自己有沒有。</p>';
 }
 
@@ -3091,7 +3140,7 @@ if(TAXUI) TAXUI.update();
   function fields(){ return [].filter.call(document.querySelectorAll('input[id],select[id],textarea[id]'),function(e){
     return !SKIP[e.id] && e.type!=='button' && e.type!=='file' && !e.closest('#aSave'); }); }
   function collect(){ var v={}; fields().forEach(function(e){ v[e.id]= (e.type==='checkbox'||e.type==='radio') ? (e.checked?1:0) : e.value; });
-    return {v:1, f:v, s:PS.get()}; }
+    return {v:2, f:v, s:PS.get()}; }
   var DEF=collect().f;   // 這頁一打開的預設值；分享連結只放改過的欄位
   function diff(){ var c=collect(), f={}; for(var k in c.f) if(c.f[k]!==DEF[k]) f[k]=c.f[k]; c.f=f; return c; }
   function setVals(f, fire){ fields().forEach(function(e){ if(!(e.id in f)) return;
@@ -3100,6 +3149,8 @@ if(TAXUI) TAXUI.update();
   function apply(d){
     if(!d||!d.f) return false;
     try{ var all={},k; for(k in DEF) all[k]=DEF[k]; for(k in d.f) all[k]=d.f[k];
+      /* 115.12.25 預設年齡從 22 改成 30：以前存的設定、分享連結沒寫年齡的，還是照當時的預設 */
+      if((d.v||1)<2){ var OLD={qtAge:'22', evAge:'22', tlAge:'25'}; for(k in OLD) if((k in DEF) && !(k in d.f)) all[k]=OLD[k]; }
       PS.pre(d.s||{}); setVals(d.f,true); setVals(all,false); PS.post(d.s||{}); }catch(err){ return false; }
     if(window.TAXUI) TAXUI.update();
     return true; }
@@ -3237,7 +3288,7 @@ function jobFigures(job, year){
 }
 </script>
 <script id="flowjs">
-window.FLOWCFG={"auto": "[data-h]:not(#moreBtn),[data-hp]", "subs": [["aTrain", "受訓期間領多少"], ["aAge", "準備幾年還划算・並排比 5 種"], ["aTen", "10 年後與升官"], ["aTax", "要繳多少所得稅"], ["aSelf", "自提退休金要不要"], ["aOther", "薪水以外的差別"]], "more": [["aMonth", "每月明細與一年怎麼算（甲等、乙等）"], ["aSoe", "國營事業：年終怎麼算、為什麼沒有十年後"], ["aAdv", "改職等、俸級、加給（主管、偏遠、眷屬）"], ["aSave", "存設定、分享、列印"], ["aSrc", "資料來源"]]
+window.FLOWCFG={"auto": "[data-h]:not(#moreBtn),[data-hp]", "subs": [["aTrain", "受訓期間領多少"], ["aAge", "準備幾年還划算・並排比 5 種"], ["aTen", "10 年後與升官"], ["aTax", "要繳多少所得稅"], ["aSelf", "自提退休金要不要"], ["aOther", "薪水以外的差別"]], "more": [["aMonth", "每月明細與一年怎麼算（甲等、乙等）"], ["aSoe", "國營、銀行、捷運：獎金幾個月、十年後怎麼估"], ["aAdv", "改職等、俸級、加給（主管、偏遠、眷屬）"], ["aSave", "存設定、分享、列印"], ["aSrc", "資料來源"]]
 ,onJob:function(job,y){
   var $=function(id){ return document.getElementById(id); };
   if(!this._chips){ this._chips=1;
@@ -3250,7 +3301,8 @@ window.FLOWCFG={"auto": "[data-h]:not(#moreBtn),[data-hp]", "subs": [["aTrain", 
   $('laborWage').value=f.m; $('laborSync').checked=false; this._set=true;
   nl.innerHTML='你在第 3 步選了'+nm+'，勞工月薪先帶入 '+f.m.toLocaleString('zh-TW')+' 元'+(job.kind==='ind'||job.kind==='occ'?'（全體員工平均，不是起薪）':'')+'。下面可以改。';
   nl.classList.remove('hidden');
-  if(job.kind==='fresh'||job.kind==='min'){ $('ltW0').value=f.m; $('ltStages').checked=false;
+  if(job.kind==='fresh'||job.kind==='min'){ $('ltW0').value=f.m; $('ltStages').checked=false; $('evWork').value=22;
+    if(this._init) window.QT_JOBPICK=job.id; this._init=1;   /* 在第 3 步自己選了工作，就不用首頁的月薪蓋掉 */
     na.innerHTML='勞工起薪先帶入你在第 3 步選的'+nm+' '+f.m.toLocaleString('zh-TW')+' 元。'; }
   else na.innerHTML='這裡要用的是起薪。你在第 3 步選的'+nm+'是全體員工平均（含資深的人），不是起薪，所以這裡仍用下面的起薪設定；可以點下面各行業新鮮人的起薪。';
   na.classList.remove('hidden');
@@ -3415,7 +3467,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(fold,30); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="./extra.js?v=20261224e" defer></script>
+<script src="./extra.js?v=20261225a" defer></script>
 <script id="qtjs">
 /* ===== 一張表比完：沿用上面的 calc、calcLabor、civilCareer、laborCareer，不另寫算法 ===== */
 (function(){
@@ -3630,8 +3682,9 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   }
   function labRow(key){
     var lm=laborModel();
-    if(key==='mine'){ var w=Number($('qtMine').value)||0; if(!(w>0)) return null; var lmm=LM(w,true);
-      return labCalc({key:'mine', kind:'me', name:'你現在（或以前）的工作', sub:'月薪 '+fmtN(w)+'，年終 '+lmm.bonus+' 個月，'+(labMode()==='age'?'照年齡加薪＋每年 '+lmm.growth+'%':'每年加 '+lmm.growth+'%'), w:w, fresh:true, src:'你填的月薪和年終。'}, lmm); }
+    if(key==='mine'||key==='base'){ var w=baseW(), hm=hasMine(); if(key==='mine' && !hm && w<=D.fresh.u) return null; var lmm=LM(w,hm);   /* 用新鮮人平均當基準時，表上已經有「大學畢業新鮮人」那一列 */
+      return labCalc({key:'mine', kind:'me', base0:!hm, name:hm?'你現在（或以前）的工作':'一般上班族（沒去考，繼續上班）', sub:(hm?'':baseNm().trim()+'，')+'月薪 '+fmtN(w)+'，年終 '+lmm.bonus+' 個月，'+(labMode()==='age'?'照年齡加薪＋每年 '+lmm.growth+'%':'每年加 '+lmm.growth+'%'), w:w, fresh:true,
+        src:hm?'你填的月薪和年終。':'你沒填月薪，先用主計總處 114 年各年齡全年總薪資中位數換算：'+AGE()+' 歲約 '+(profAt(AGE())).toFixed(1)+' 萬 ÷ '+(12+D.wage.bonus)+' 個月。在「改條件」填你的月薪會更準。'}, lmm); }
     var j=jobById(key); if(!j) return null;
     if(j.kind==='none') return {key:key, kind:'lab', name:j.n, sub:'查無公開資料', none:true, src:JOB_NOTE[key]||''};
     var w=j.kind==='min'?(yk()==='116'?D.minWage.m116:D.minWage.m115):j.m;
@@ -3651,7 +3704,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     var L=calcLabor(r.w, 0, 0, yk(), D.labor.occ);
     r.L=L; r.month=r.w; r.net=L.net; r.bonus=lm.bonus; r.growth=lm.growth;
     r.y1 = r.a ? r.a : r.w*(12+lm.bonus);
-    if(r.fresh){ var lz=labMode()==='age'?ext(lm,{prof:D.ageProf, age0:Number($('qtAge').value)||22, profBase:Number($('qtAge').value)||22}):lm; r.y10=laborWageAt(ext(lz,{mode:'simple', w0:r.w}),10)*(12+lm.bonus); }
+    if(r.fresh){ var ab=r.kind==='me'?AGE():ENTRY_AGE, lz=labMode()==='age'?ext(lm,{prof:D.ageProf, age0:ab, profBase:ab}):lm; r.y10=laborWageAt(ext(lz,{mode:'simple', w0:r.w}),10)*(12+lm.bonus); }
     return r;
   }
   /* 準備 N 年（沒收入）後第 N 年一定考上，到退休的累計，跟同年齡直接去上班比；回傳最多幾年還不吃虧 */
@@ -3659,28 +3712,35 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   /* 你自己的年終月數：只用在「你現在的工作」和拿你的月薪當基準的比較 */
   function qB(){ var v=$('qtBonus').value; if(v==='') return null; v=Number(v); return v>=0&&v<=24?v:null; }
   function hasMine(){ return (Number($('qtMine').value)||0)>0; }
-  function LM(w0, mine, a0){ var m=ext(laborModel(),{mode:'simple', w0:w0, offset:0, priv:1}); if(mine && qB()!==null) m.bonus=qB();
-    if(labMode()==='age'){ var s=a0||Number($('qtAge').value)||22; m.prof=D.ageProf; m.age0=s; m.profBase=s; }
+  function LM(w0, mine, a0, entry){ var m=ext(laborModel(),{mode:'simple', w0:w0, offset:0, priv:1}); if(mine && qB()!==null) m.bonus=qB();
+    if(labMode()==='age'){ var s=entry?ENTRY_AGE:(a0||AGE()); m.prof=D.ageProf; m.age0=s; m.profBase=s; }
     return m; }
-  function soeLM(w, a0, b){ var m=ext(laborModel(),{mode:'simple', w0:w, offset:0}); if(b) m.bonus=b; if(labMode()==='age'){ m.prof=D.ageProf; m.age0=a0; m.profBase=a0; } return m; }
+  function soeLM(w, b){ var m=ext(laborModel(),{mode:'simple', w0:w, offset:0}); if(b) m.bonus=b; if(labMode()==='age'){ m.prof=D.ageProf; m.age0=ENTRY_AGE; m.profBase=ENTRY_AGE; } return m; }   /* 國營晉薪看年資，幾歲考上都從新進人員的速度加起 */
   function qR(){ var v=Math.round(Number($('qtRet').value)); return (v>=50 && v<=65)?v:65; }
+  /* 考公職的人多半 25～35 歲，預設 30；從軍的年輕很多，用 22 */
+  var DEF_AGE=QV==='military'?22:30; if(QV==='military' && !(window.BZSAVE&&BZSAVE.loaded)) $('qtAge').value=DEF_AGE;
+  function AGE(){ return Number($('qtAge').value)||DEF_AGE; }
+  function PLAN(){ return Math.max(0,Math.round(Number($('qtPlan').value)||0)); }
+  /* 沒填月薪時拿什麼比：同年齡上班族的全年薪資中位數 ÷（12＋年終），至少是大學新鮮人平均；自己說還沒工作過的，用新鮮人平均 */
+  function medW(a){ return Math.max(D.fresh.u, Math.round(profAt(a)*10000/(12+D.wage.bonus)/100)*100); }
+  function newbie(){ return !!(WZ && WZ.fin && WZ.a && WZ.a.mine==='0'); }
+  function baseW(){ var m=Number($('qtMine').value)||0; return m>0?m:newbie()?D.fresh.u:medW(AGE()); }
+  function baseNm(){ return hasMine()?'你填的':baseW()>D.fresh.u?' '+AGE()+' 歲上班族中位數':'大學新鮮人平均'; }
   /* 軍人版：退伍年齡由階級與服役年限決定；qR 是退伍後二度就業做到的年齡 */
   function CI(o){ var c=ext(careerInput(o),{retireAge:qR()}); if(Q.same!==false) c.raise=laborModel().growth; return c; }
-  /* ===== 兩條路逐年比：A 直接上班；B 準備 N 年再考上。含退休帳戶、退休後到 85 歲的公保／勞保年金 ===== */
-  /* parts：每一段工作 {rows 逐年, acc 退休帳戶, mon 每月年金, from 年金幾歲起}；cost(k)：準備第 k 年的花費（今天的錢）。
-     年金依法會跟物價調整，所以開始領以後購買力當成不變。 */
+  /* ===== 兩條路逐年比：A 直接上班；B 準備 N 年再考上。算到退休（60 或 65 歲）那天為止：薪水＋退休一次領；之後每月領的年金另外列 ===== */
+  /* parts：每一段工作 {rows 逐年, acc 退休時一次領的帳戶}；cost(k)：準備第 k 年的花費（今天的錢） */
   function pathOf(S,R,parts,cost,N){
-    var ann={}, txb={}, acc=0, mons=[], f=function(a){ return Math.pow(1+INF,a-S); };
+    var ann={}, txb={}, acc=0, f=function(a){ return Math.pow(1+INF,a-S); };
     for(var a=S;a<R;a++){ ann[a]=0; txb[a]=0; }
     parts.forEach(function(p){ if(!p) return; (p.rows||[]).forEach(function(rw){ if(ann[rw.age]!==undefined){ ann[rw.age]+=rw.annual; if(!rw.pen && rw.annual>0) txb[rw.age]+=rw.tx!==undefined?rw.tx:rw.annual; } });
-      acc+=p.acc||0; if(p.mon) mons.push({v:p.mon, from:p.from||65}); });
+      acc+=p.acc||0; });
     for(a=S;a<R;a++) ann[a]-=taxYear(txb[a], a-S);
     for(var k=0;k<N;k++) if(ann[S+k]!==undefined && cost) ann[S+k]-=cost(k)*f(S+k);
     var cum={}, c=0, pv=0;
     for(a=S;a<R;a++){ c+=ann[a]; pv+=ann[a]/f(a); cum[a]=pv; }
-    var tot=c+acc; pv+=acc/f(R); var end=pv, ma=[];
-    for(a=R;a<PV_END;a++){ var x=0; mons.forEach(function(m){ if(a>=m.from) x+=m.v*12/f(m.from); }); ma.push(x); pv+=x; tot+=x*f(a); }
-    return {ann:ann, cum:cum, end:end, acc:acc, ma:ma, tot:tot, pv:pv, f:f};
+    pv+=acc/f(R);
+    return {ann:ann, cum:cum, acc:acc, tot:c+acc, pv:pv, f:f};
   }
   var MEMO={}; function memoClear(){ MEMO={}; }
   function memo(k,fn){ if(!(k in MEMO)) MEMO[k]=fn(); var v=MEMO[k]; return v?ext(v,{}):v; }
@@ -3700,19 +3760,26 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
       T.paths[0].phases.forEach(function(ph){ var t=calcTrainee(r.oo, ph); if(t.proMissing) return; sum+=t.net*ph.m; for(var q=0;q<ph.m;q++) ms.push({net:t.net, gross:t.gross, ye:t.yearEnd/12}); });
       return ms.length?{m:ms.length, net:sum/ms.length, ms:ms, label:T.paths[0].label||''}:null; });
   }
+  function capR(r,R){ var c=RET_CAP[r.key]; return c?Math.min(c,R):R; }   /* 警察、消防、移民、法警、監所管理員 59／60 歲屆齡退休 */
   function jobPart(r,a0,R,ci,o){
+    var cap=RET_CAP[r.key]; if(!cap || R<cap) return jobPart1(r,a0,R,ci,o);
+    var j=jobPart1(r,a0,cap,ext(ci,{retireAge:cap}),o), gb=capGb(j.gb, j.years, cap); j=ext(j,{can:j.years>=5, gb:gb, from:gb?gb.from:j.from});
+    return R>cap ? ext(j,{rows:capRows(j.rows, j.acc, gb, cap, R), acc:0, acc0:j.acc, cap:cap}) : j;
+  }
+  function jobPart1(r,a0,R,ci,o){
     var dl=Math.max(0,a0-(ci.S===undefined?a0:ci.S));   /* 考上前過了幾年：俸給表和薪水行情那幾年也會漲 */
     if(r.cs && r.cs.mil){ var mc=memo('MC|'+r.key+'|'+a0+'|'+R+'|'+ci.raise+'|'+Q.year+'|'+$('tlPromo').value,function(){ return milCareer(r.cs.mil,a0,R,ci,o); });
-      var rows=mc.rows.slice(), mon=0, acc=mc.lump, parts2=null;
+      var rows=mc.rows.slice(), mon=0, acc=0, parts2=null;
+      if(mc.lump){ if(mc.exit<R) rows.push({age:mc.exit, annual:mc.lump, pen:1}); else acc=mc.lump; }   /* 退伍金在退伍那年就領到 */
       if(mc.pen){ for(var a=mc.exit;a<R;a++) rows.push({age:a, annual:mc.pen*12*Math.pow(1+INF,a-mc.exit), pen:1}); mon=mc.pen*Math.pow(1+INF,R-mc.exit); }   /* 退休俸依服役條例第 39 條隨物價檢討調整 */
       if(mc.exit<R){ var mine=Number($('qtMine').value)||0, lp=labPart(ext(LM(mine>0?mine:D.fresh.u, hasMine(), mc.exit),{lag:dl+mc.exit-a0}), mc.exit, R, ci); if(lp){ rows=rows.concat(lp.rows); acc+=lp.acc; parts2=lp.mon?{rows:[], acc:0, mon:lp.mon, from:65}:null; } }
       return {rows:rows, acc:acc, mon:mon, from:R, more:parts2, can:!!mc.pen, mc:mc}; }
     if(r.cs && r.cs.teach){ var tut=Q.tutor!==false?TUTOR_FEE:0, tc=memo('TC|'+r.key+'|'+a0+'|'+R+'|'+ci.ret+'|'+ci.raise+'|'+Q.year+'|'+tut,function(){ return teachCareer(r.cs.teach, ext(ci,{startAge:a0, retireAge:R, delay:dl, tutor:tut, o:o})); });
       return {rows:tc.rows, acc:tc.acc, mon:tc.gb?tc.gb.v:0, from:tc.gb?tc.gb.from:65, gb:tc.gb, accM:tc.accMonthly, years:tc.years, can:(tc.years>=5&&R>=60)||tc.years>=25}; }
-    if(r.kind==='soe') return labPart(ext(soeLM(r.w,a0,r.b),{lag:dl}),a0,R,ci);
+    if(r.kind==='soe') return labPart(ext(soeLM(r.w,r.b),{lag:dl}),a0,R,ci);
     var T=trainOf(r), M=T?T.m:0, ns=Math.floor(M/12)+1;   /* 受訓滿 1 年以上的（警察、海巡、調查局），正式任用更晚，晉級也跟著晚 */
     var car=memo('C|'+r.key+'|'+a0+'|'+R+'|'+ci.ret+'|'+ci.raise+'|'+Q.year+'|'+$('tlPromo').value+'|'+(Q.cust[r.cs.preset||'jud']||''),function(){ return civilCareer(ext(ci,{exam:r.cs.exam, spec:r.cs.spec, startAge:a0, delay:dl, noStep:ns, merit:'A3B1', o:o})); });
-    var y=car.years, can=(y>=5 && R>=60) || y>=25, rows=car.rows, acc=car.acc;
+    var y=car.years, can=(y>=5 && R>=(RET_VOL[r.key]||60)) || y>=25, rows=car.rows, acc=car.acc;
     /* 受訓那幾個月：領津貼、年終按比例、正式任用不滿 6 個月沒有考績獎金、不存退撫 */
     if(M && rows.length){ rows=rows.slice(); var g3=1+(Number(ci.raise)||0)/100, rt=1+(Number(ci.ret)||0)/100;
       for(var i=0;i<rows.length && i*12<M;i++){ var rw=rows[i], ms=T.ms.slice(i*12,i*12+12), n=ms.length, q=Math.pow(g3,dl+i), tn=0, tg=0, ty2=0;
@@ -3721,32 +3788,31 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
         rows[i]=ext(rw,{annual:rw.annual-n*rw.net+tn+dy-cut, tx:rw.tx-n*(rw.gross-ps)+tg+dy-cut});
         acc-=n*rw.pt*Math.pow(rt,rows.length-1-i); }
       acc=rnd(acc); }
-    return {rows:rows, acc:acc, mon:car.gb?car.gb.v:0, from:car.gb?car.gb.from:65, gb:car.gb, accM:annuityMonthly(acc, ci.ret, PV_END-R), years:y, can:can};
+    return {rows:rows, acc:acc, mon:car.gb?car.gb.v:0, from:car.gb?car.gb.from:65, gb:car.gb, accM:annuityMonthly(acc, ci.ret, DRAW_YRS), years:y, can:can};
   }
   function prepPart(S,N,base,ci,pm){
     if(!(N>0)) return null;
-    if(pm==='full'){ var py=0; for(var k=0;k<N;k++) if(S+k>=25) py++; return py?{rows:[], acc:0, mon:PN_M*py*Math.pow(1+INF,65-S), from:65}:null; }   /* 全職準備繳的國民年金，65 歲起會領回來 */
+    if(pm==='full') return null;   /* 沒收入；自付的健保、國民年金在 cost 裡 */
     if(pm==='part') return labPart(ext(laborModel(),{mode:'simple', w0:partPay(), offset:0, bonus:0}),S,S+N,ci);
     var p=labPart(LM(base, hasMine(), S),S,S+N,ci); if(p) p.mon=0; return p;
   }
   function breakEven(A,B,S,N,R){
     for(var a=S+N;a<R;a++) if(B.cum[a]>=A.cum[a]) return a;
-    if(B.end>=A.end) return R;
-    var bb=B.end, aa=A.end; for(var k=0;k<B.ma.length;k++){ bb+=B.ma[k]; aa+=A.ma[k]; if(bb>=aa) return R+k; }
-    return null;
+    return B.pv>=A.pv?R:null;
   }
   /* 回傳一列在「準備 N 年、某種準備方式」下的比較 */
   function planCalc(r, base, N, pm){
     if(!((r.kind==='civ' && !r.missing) || r.kind==='soe')) return null;
     pm=pm||Q.pm;
-    var S=Number($('qtAge').value)||22, o=baseOpts(), ci=ext(CI(o),{S:S}), R=ci.retireAge;
-    if(!(S>=18 && S+N<R-1)) return null;
+    var S=AGE(), o=baseOpts(), ci=ext(CI(o),{S:S}), R=ci.retireAge;
+    if(!(S>=18 && S+N<capR(r,R)-1)) return null;
     var lmB=LM(base, hasMine(), S), hn=0, cost=function(k){ return pCost()+(pm==='full'?hniOf(S+k):0); };
     if(pm==='full') for(var hk=0;hk<N;hk++) hn+=hniOf(S+hk);
     var A=pathOf(S,R,[labPart(lmB,S,R,ci)],null,0);
     var rent=null, rm=rentM(); if(rm){ rent={rows:[], acc:0, mon:0}; for(var y=0;y<rentY() && S+N+y<R;y++) rent.rows.push({age:S+N+y, annual:-rm*12*Math.pow(1+INF,N+y)}); }
     var pp=prepPart(S,N,base,ci,pm), jb=jobPart(r,S+N,R,ci,o), B=pathOf(S,R,[pp, jb, jb&&jb.more, rent],cost,N);
-    var Fp=pm==='work'?[labPart(lmB,S,R,ci)]:[pp, labPart(ext(LM(base, hasMine(), S+N),{lag:N}),S+N,R,ci)], F=pathOf(S,R,Fp,cost,N);
+    /* 沒考上回去上班：薪水從離開時的水準接著加（少 N 年的薪水和年資），跟「準備幾年還划算」頁同一套 */
+    var Fp=pm==='work'?[labPart(lmB,S,R,ci)]:[pp, labPart(ext(lmB,{lag:N}),S+N,R,ci)], F=pathOf(S,R,Fp,cost,N);
     var gave=0; for(var k=0;k<N;k++) gave+=(A.ann[S+k]-B.ann[S+k])/A.f(S+k);
     var inc=0; if(pp) pp.rows.forEach(function(rw){ inc+=rw.annual; });
     /* 主要數字一律用「今天的錢」（物價每年 1.6% 往回換算）；名目金額留在 *Nom */
@@ -3756,7 +3822,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   function planRow(r, base){ return planCalc(r, base, Math.max(0,Math.round(Number($('qtPlan').value)||0))); }
   function prepYears(r, base){
     if(!((r.kind==='civ' && !r.missing) || r.kind==='soe')) return null;
-    var S=Number($('qtAge').value)||22, R=CI(baseOpts()).retireAge;
+    var S=AGE(), R=capR(r,CI(baseOpts()).retireAge);
     if(!(S>=18 && S<R-5)) return null;
     var n=-1;
     var am=AGE_MAX[r.key]||99, hi=Math.min(20, R-2-S, am-S);
@@ -3768,22 +3834,46 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   /* 報考年齡上限：一般警察特考（含消防）三、四等 18～37 歲（一般警察人員考試規則第 5 條）；調查特考 18～30 歲（調查局 115 年招募公告）；民航特考飛航管制 18～35 歲 */
   var AGE_MAX={'sp:p3':37,'sp:p4':37,'sp:f3':37,'sp:f4':37,'sp:inv3':30, 'sp:atc':35};
 
-  /* 從「幾歲開始」那年就上班，一路做到退休：退休帳戶、公保／勞保年金、65 歲後每月合計 */
-  function retireOf(r){
-    var S=Number($('qtAge').value)||22, o=baseOpts(), ci=ext(CI(o),{S:S}), R=ci.retireAge;
-    if(!(S>=18 && S<R-1)) return null;
-    if(r.kind==='civ' && r.cs.mil){ var jm=jobPart(r,S,R,ci,o), mc=jm.mc;
-      return {civ:1, mil:1, S:S, R:R, acc:mc.lump, accM:0, gb:null, yrs:mc.years, ret:ci.ret, canRetire:!!mc.pen, total:mc.pen, tM:today(mc.pen,mc.exit-S), exit:mc.exit, why:mc.why, mc:mc, warn:mc.pen?'':'未滿 20 年，只有退伍金'}; }
+  /* 做到 R 歲退休可以領多少：一次領＝個人專戶／勞退帳戶（lump），之後每月領＝公保／勞保年金（tM），都換成今天的錢。
+     S 現在幾歲、N 幾年後考上：公職、國營從考上那年算，民間從現在算；之前累積的勞保、勞退年資不算 */
+  function retireAt(r,S,N,R){
+    var ex=r.kind==='civ'||r.kind==='soe', a0=ex?S+N:S, o=baseOpts(), ci=ext(CI(o),{S:S, retireAge:R});
+    if(!(S>=18 && a0<capR(r,R)-1)) return null;
+    if(r.kind==='civ' && r.cs.mil){ var jm=jobPart(r,a0,R,ci,o), mc=jm.mc;
+      return {civ:1, mil:1, S:S, a0:a0, R:R, acc:mc.lump, lump:today(mc.lump,mc.exit-S), gb:null, yrs:mc.years, ret:ci.ret, canRetire:!!mc.pen, total:mc.pen, from:mc.exit, tM:today(mc.pen,mc.exit-S), exit:mc.exit, why:mc.why, mc:mc, warn:mc.pen?'':'未滿 20 年，只有退伍金'}; }
     if(r.kind==='civ'){ if(r.missing) return null;
-      var jp=jobPart(r,S,R,ci,o), can=jp.can, accM=can?jp.accM:0;
-      return {civ:1, S:S, R:R, acc:jp.acc, accM:accM, gb:jp.gb, yrs:jp.years, ret:ci.ret, canRetire:can, total:jp.mon+accM, tM:today(jp.mon,jp.from-S)+today(accM,R-S),
+      var jp=jobPart(r,a0,R,ci,o), can=jp.can;
+      if(jp.cap){ R=jp.cap; jp=ext(jp,{acc:jp.acc0}); }
+      return {civ:1, S:S, a0:a0, R:R, cap:jp.cap, capAge:RET_CAP[r.key], vol:RET_VOL[r.key], acc:jp.acc, lump:today(jp.acc,R-S), accM:can?jp.accM:0, gb:jp.gb, yrs:jp.years, ret:ci.ret, canRetire:can, total:jp.mon, from:jp.from, tM:today(jp.mon,jp.from-S),
         warn:!can?'未符合退休條件':(!jp.mon?'公保未滿 15 年，只能一次領':'')}; }
     if((r.kind==='lab'||r.kind==='me'||r.kind==='soe') && r.fresh){
-      var lm=r.kind==='soe'?soeLM(r.w,S,r.b):LM(r.w, r.kind==='me', S), L=laborCareer(lm, S, R, ci.ret, yk()), y=L.years, am=y>=15?laborAccMonthly(L.acc, ci.ret, R):0;
-      return {civ:0, S:S, R:R, acc:L.acc, accM:am, li:L.liPension, yrs:y, ret:ci.ret, total:(L.liPension?L.liPension.v:0)+am, tM:(L.liPension?today(L.liPension.v,65-S):0)+today(am,Math.max(60,R)-S), liAvg:L.liAvg,
+      var lm=r.kind==='soe'?ext(soeLM(r.w,r.b),{lag:N}):LM(r.w, r.kind==='me'&&hasMine(), S, r.kind==='lab'), L=laborCareer(lm, a0, R, ci.ret, yk()), y=L.years, am=Math.max(60,R), li=L.liPension;
+      return {civ:0, S:S, a0:a0, R:R, acc:L.acc, lump:today(laborAccAt(L.acc,ci.ret,R),am-S), accM:y>=15?annuityMonthly(laborAccAt(L.acc,ci.ret,R), ci.ret, DRAW_YRS):0, li:li, yrs:y, ret:ci.ret, total:li?li.v:0, from:65, tM:li?today(li.v,65-S):0, liAvg:L.liAvg,
         warn: y<15?'未滿 15 年：勞保、勞退都只能一次領':''}; }
     return null;
   }
+  function retireOf(r){ return retireAt(r, AGE(), PLAN(), qR()); }
+  function retMon(t){ return t.total>0?'＋'+(t.from>t.R?t.from+' 歲起':'')+'每月 '+fmtN(t.tM):'只能一次領'; }
+  /* 小表：現在 25／30／35 歲，考上後做到 60 歲或 65 歲，各可以領多少 */
+  var RC_AGES=[25,30,35], RC_NM={'t:b':'教師（學士）','t:m':'教師（碩士）','t:d':'教師（博士）','jud':'司法官','soe_moea':'台電、中油、台糖、台水'};
+  function drawRet(){
+    var box=$('qtRetCard'); if(!box) return; if(QV==='military'){ box.hidden=true; return; }
+    var S=AGE(), N=PLAN(), aim=(WZ.a||{}).aim, keys=QV==='teacher'?['t:b','t:m','高']:QV==='nurse'?['nu','sw','高']:['高','普','初'];
+    var rs=keys.map(function(k){ var r=civRow(k); return r&&!r.missing?r:null; }).filter(Boolean);
+    if(QV==='main' && aim==='jud'){ var jr=civRow('jud'); if(jr) rs.unshift(jr); }
+    if(QV==='main' && (aim==='soe'||Q.filter==='soe')) rs.unshift(soeRow(SOE[0]));
+    var me=labRow('base'); if(me) rs.push(me);
+    var ages=RC_AGES.slice(); if(ages.indexOf(S)<0){ ages.push(S); ages.sort(function(a,b){ return a-b; }); }
+    var cell=function(r,R){ var t=retireAt(r,S,N,R); return '<td>'+(t?'<b>'+wan(t.lump)+'</b><small>'+(t.total>0?'<span>＋每月 '+fmtN(t.tM)+'</span>'+(t.from>R?'<wbr><span>（'+t.from+' 歲起）</span>':''):t.warn&&!t.canRetire&&t.civ?t.warn:'只能一次領')+'</small>':'<small>—</small>')+'</td>'; };
+    box.innerHTML='<div class="rch"><b>退休可以領多少？</b><span class="qseg" role="group" aria-label="你現在幾歲">'+ages.map(function(a){ return '<button type="button" data-ra="'+a+'"'+(a===S?' class="on"':'')+'>'+a+' 歲</button>'; }).join('')+'</span></div>'
+      +'<p class="rcs">現在 '+S+' 歲，'+(N?'準備 '+N+' 年、'+(S+N)+' 歲考上':'今年就考上')+'。一次領＋之後每月領，都換算成今天的錢</p>'
+      +'<table class="rct"><thead><tr><th></th><th>60 歲退休</th><th>65 歲退休</th></tr></thead><tbody>'
+      +rs.map(function(r){ var lab=r.kind==='me';
+        return '<tr'+(lab?' class="base"':'')+'><td>'+(lab?(hasMine()?'你現在的工作':'一般上班族')+'<small>月薪 '+fmtN(r.w)+'</small>':RC_NM[r.key]||r.name.replace(/（.*?）/g,''))+'</td>'+cell(r,60)+cell(r,65)+'</tr>'; }).join('')
+      +'</tbody></table><p class="rcf">'+(QV==='teacher'?'老師、公務員':'公職')+'：一次領是個人專戶，每月領是公保年金。上班族：一次領是勞退，每月領是勞保年金，65 歲才開始。年金領到終身；之前累積的勞保、勞退沒有算。都是估算。</p>';
+    box.hidden=false;
+  }
+  $('qtRetCard').addEventListener('click',function(e){ var b=e.target.closest('[data-ra]'); if(!b) return; $('qtAge').value=b.dataset.ra; render(); });
   function rowsAll(){ memoClear();
     var out=[], civKeys=(VW.main||MAIN).concat(Q.more?(VW.more||MORE):[]);
     if(Q.filter==='cross') civKeys=CROSS_KEYS;
@@ -3798,10 +3888,10 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
       var r=labCalc({key:x.k, kind:'lab', name:x.n, sub:nt?'起薪 '+fmtN(x.m)+'＋夜班費約 '+fmtN(nt)+'／月（輪三班，估）':'起薪', w:Math.round(wE), fresh:true, src:x.src+(nt?' 夜班費照每月小夜 6、大夜 6 班估（含衛福部三班護理獎勵）。':''), prof:1}, lmX); r.pro=1; out.push(r); });
     if(Q.filter==='all'||Q.filter==='lab') LABS.forEach(function(k){ var r=labRow(k); if(r) out.push(r); });
     if(Q.filter==='lab'||(Q.filter==='all'&&Q.more)) TOPCO.forEach(function(x){ out.push(coRow(x)); });
-    var mine=Number($('qtMine').value)||0, base=mine>0?mine:D.fresh.u;
+    var mine=Number($('qtMine').value)||0, base=baseW();
     out.forEach(function(r){ r.ret=retireOf(r); if(LAZY){ r.prep=undefined; r.plan=null; } else { r.prep=prepYears(r, base); r.plan=planRow(r, base); } });
     var SV={month:function(r){return r.month;}, net:function(r){return r.net;}, y1:function(r){return r.y1;}, y10:function(r){return r.y10;},
-            ret:function(r){return r.ret?r.ret.acc:null;}, gain:function(r){return r.plan?r.plan.diff:null;}, prep:function(r){return r.prep===null||r.prep===undefined?null:(r.plan?r.prep*1e10+r.plan.diff:r.prep*1e10);}};
+            ret:function(r){return r.ret?(r.ret.mil&&r.ret.total>0?1e12+r.ret.tM:r.ret.lump):null;}, gain:function(r){return r.plan?r.plan.diff:null;}, prep:function(r){return r.prep===null||r.prep===undefined?null:(r.plan?r.prep*1e10+r.plan.diff:r.prep*1e10);}};
     var KR={me:0, civ:1, soe:2, lab:3}, grp=Q.sort==='group', f=grp?SV.month:(SV[Q.sort]||SV.y1);
     out.sort(function(a,b){ if(grp){ var ka=KR[a.kind]+(a.co?0.5:0), kb=KR[b.kind]+(b.co?0.5:0); if(ka!==kb) return ka-kb; }
       var x=f(a), y=f(b); x=(x===null||x===undefined||isNaN(x))?-Infinity:x; y=(y===null||y===undefined||isNaN(y))?-Infinity:y; return y-x; });
@@ -3812,11 +3902,11 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   function canCmp(r){ return (r.kind==='civ' && !r.missing) || r.kind==='me' || r.kind==='soe' || (r.kind==='lab' && !r.none); }
   function cmpKey(r){ return r.kind==='me'?'labor':r.key; }
   /* 給「並排比」那頁用：大表才有的列（國營、上市公司、醫院護理師、民間社工、代理教師）和同一套設定 */
-  function shareOpts(){ window.QT_LAB=labMode(); window.QT_LY=yk(); window.QT_TUTOR=Q.tutor!==false?TUTOR_FEE:0; window.QT_MINE=Number($('qtMine').value)||0; }
+  function shareOpts(){ window.QT_LAB=labMode(); window.QT_LY=yk(); window.QT_TUTOR=Q.tutor!==false?TUTOR_FEE:0; window.QT_MINE=Number($('qtMine').value)||0; window.QT_BASE={w:baseW(), nm:'一般上班族（'+baseNm().trim()+'）'}; }
   window.QT_NAME=QN;
   window.QT_NU=function(){ return civSpec('nu').spec; };
   window.QT_JOB=function(k){ var f=function(L){ for(var i=0;i<L.length;i++) if((L[i].k||L[i][0])===k) return L[i]; return null; }, x;
-    if((x=f(SOE))) return {n:x.n, m:x.m, b:soeB(x), bl:x.b, kind:'fresh', tag:(x.tag||'國營')+'（勞保）', sub:'起薪 '+fmtN(x.m-(x.al||0))+(x.al?'＋'+(x.aln||'津貼')+' '+fmtN(x.al):'')+'，晉薪沒公開、用一般勞工估'};
+    if((x=f(SOE))) return {n:x.n, m:x.m, b:soeB(x), bl:x.b, kind:'fresh', tag:(x.tag||'國營')+'（勞保）', sub:'起薪 '+fmtN(x.m-(x.al||0))+(x.al?'＋'+(x.aln||'津貼')+' '+fmtN(x.al):'')+'，薪點表沒公開'};
     if((x=f(TOPCO))) return {n:x[1], m:Math.round(x[2]/12), a:x[2], kind:'occ', tag:'上市公司', sub:'全體員工年薪中位數 '+fmtN(x[2])+'（不是起薪）'};
     if((x=f(NURSE_LABS))){ var nt=nightOf(k); return {n:x.n, m:Math.round(x.m+nt*12/(12+laborModel().bonus)), kind:'fresh', sub:'起薪 '+fmtN(x.m)+(nt?'＋夜班費約 '+fmtN(nt):'')}; }
     if(k==='t_sub'){ var o=baseOpts(), c=calcTeach(tLadder('b')[0], yearRate(o), o.year); return {n:'代理教師（學士）', m:c.gross, a:Math.round(c.gross*13.5), kind:'occ', tag:'勞工・一年一聘', sub:'月薪 '+fmtN(c.gross)+'，沒有年資加薪'}; }
@@ -3824,8 +3914,10 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   window.QT_MIL=function(k,a0,R){ var r=civRow(k), o=baseOpts(); return r&&r.cs.mil?jobPart(r,a0,R,ext(CI(o),{S:a0, retireAge:R}),o):null; };
 
   var TAPPED=false; try{ TAPPED=localStorage.getItem('qtTapped')==='1'; }catch(e){}
+  var DEF_AIM={teacher:'t:b', nurse:'nu', military:'m:o'};   /* 各版本沒回答問題時，拿哪一列當例子 */
   function tapTarget(R){
     var ok=R.rows.filter(function(r){ return r.kind==='civ' && !r.none && !r.missing; });
+    var df=ok.filter(function(r){ return r.key===DEF_AIM[QV]; })[0]; if(df) return df;
     var gao=ok.filter(function(r){ return r.key==='高'; })[0];
     if(QV==='main') return gao||ok[0]||null;
     return ok.filter(function(r){ return ['高','普','初'].indexOf(r.key)<0; })[0]||gao||ok[0]||null;  /* 教師、護理、軍人版：先示範本行的第一列 */
@@ -3833,14 +3925,15 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   function render(){
     shareOpts();
     var R=rowsAll(), h='', TT=TAPPED?null:tapTarget(R);
-    var GN={me:'你現在的工作', civ:Q.filter==='cross'?'公職、老師、軍人、護理師、社工師':Q.filter==='sys'?'高普初考各職系（本俸一樣，差在專業加給）':QV==='teacher'?'正式教師、公務員':QV==='military'?'志願役軍人、公務員':QV==='nurse'?'公職護理師、社工師、公務員':'公職（考試）', soe:'國營事業、公股銀行、捷運', lab:'民間', co:'上市公司（全體員工中位數，不是起薪）'}, lastG='';
+    var GN={me:R.mine?'你現在的工作':'比較基準', civ:Q.filter==='cross'?'公職、老師、軍人、護理師、社工師':Q.filter==='sys'?'高普初考各職系（本俸一樣，差在專業加給）':QV==='teacher'?'正式教師、公務員':QV==='military'?'志願役軍人、公務員':QV==='nurse'?'公職護理師、社工師、公務員':'公職（考試）', soe:'國營事業、公股銀行、捷運', lab:'民間', co:'上市公司（全體員工中位數，不是起薪）'}, lastG='';
     R.rows.forEach(function(r){
       var t=TAG[r.kind], open=Q.open===r.key, ck=!!Q.checked[r.key];
+      if(r.base0) t=['基準','t-me'];
       if(r.kind==='soe' && r.tag) t=[r.tag,'t-soe'];
       if(r.kind==='civ' && r.cs){ if(r.cs.teach) t=['教師','t-civ']; else if(r.cs.mil) t=['軍人','t-civ']; else if(r.key==='nu') t=['醫事','t-civ']; }
       if(Q.sort==='group'){ var gk=r.co?'co':r.kind; if(gk!==lastG){ lastG=gk; h+='<tr class="qg"><td colspan="8">'+GN[gk]+'</td></tr>'; } }
       var prep='<span class="na">—</span>';
-      var amax=AGE_MAX[r.key], Sx=Number($('qtAge').value)||22, Nx=Number($('qtPlan').value)||0;
+      var amax=AGE_MAX[r.key], Sx=AGE(), Nx=Number($('qtPlan').value)||0;
       if(r.kind==='civ'||r.kind==='soe'){ if(r.missing) prep='<span class="na">加給未公開</span>';
         else if(amax && Sx>amax) prep='<span class="yrs-no">超過報考年齡</span><small class="ev">'+amax+' 歲以下才能考</small>';
         else if(r.prep===undefined) prep='<span class="na">計算中…</span>';
@@ -3848,24 +3941,26 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
         else if(r.prep<0) prep='<span class="yrs-no">直接上班較多</span>';
         else prep='<span class="yrs-ok">'+(r.prep>=20?'20 年以上':r.prep===0?'當年就要上':r.prep+' 年內')+'</span>';
         if(r.plan){ var mo=r.plan.diff/Math.max(1,(r.plan.R-r.plan.S)*12);
-          if(amax && Sx<=amax && Sx+Nx>amax) prep+='<small class="ev" style="color:var(--bad)">'+amax+' 歲以下才能考，最多再考 '+(amax-Sx)+' 年</small>';
-          prep+='<small class="ev">'+r.plan.N+' 年考上：'+(r.plan.diff>=0?'<b class="yrs-ok">多 '+wan(r.plan.diff)+'</b>':'<b class="yrs-no">少 '+wan(-r.plan.diff)+'</b>')+'</small>'; } }
+          if(amax && Sx<=amax && Sx+Nx>amax) prep+='<small class="ev" style="color:var(--bad)">'+amax+' 歲以下才能考，'+(amax>Sx?'最多再考 '+(amax-Sx)+' 年':'今年是最後一年')+'</small>';
+          if(r.ret&&r.ret.cap) prep+='<small class="ev">'+r.ret.cap+' 歲退休後沒算再工作</small>';
+          prep+='<small class="ev">'+(r.cs&&r.cs.mil?(r.plan.N?r.plan.N+' 年後入伍：':'現在入伍：'):r.plan.N+' 年考上：')+(r.plan.diff>=0?'<b class="yrs-ok">多 '+wan(r.plan.diff)+'</b>':'<b class="yrs-no">少 '+wan(-r.plan.diff)+'</b>')+'</small>'; } }
       h+='<tr class="qr'+(open?' open':'')+(r.kind==='me'?' me':'')+'" data-k="'+r.key+'">'
         +'<td>'+(canCmp(r)?'<input type="checkbox" data-ck="'+r.key+'"'+(ck?' checked':'')+' aria-label="勾選比較 '+r.name+'">':'')+'</td>'
         +'<td class="tl"><span class="qn">'+r.name+'<span class="qtc"><span class="qtag '+t[1]+'">'+t[0]+'</span>'+(r.none||(TT&&TT.key===r.key)?'':'<span class="qchev">'+(open?'收起 ▴':'明細 ▾')+'</span>')+'</span><small>'+r.sub+'</small></span>'+(TT&&TT.key===r.key&&!r.none?'<span class="qtap">點我看領多少、扣了什麼 ▾</span>':'')+'</td>'
         +(r.none?'<td colspan="6" class="na" data-l="">查無公開資料</td>'
-          : r.missing?'<td class="na mo" data-l="月薪（扣前）">未公開</td><td class="na" data-l="每月實領">點開填</td><td class="hsm na">—</td><td class="na" data-l="第 10 年年收">—</td><td class="na" data-l="退休金（估）">—</td><td data-l="現在開始準備，幾年內考上還划算">'+prep+'</td>'
+          : r.missing?'<td class="na mo" data-l="月薪（扣前）">未公開</td><td class="na" data-l="每月實領">點開填</td><td class="hsm na">—</td><td class="na" data-l="第 10 年年收">—</td><td class="na" data-l="退休領多少">—</td><td data-l="現在開始準備，幾年內考上還划算">'+prep+'</td>'
           : '<td class="mo" data-l="月薪（扣前）">'+fmtN(r.month)+'</td><td data-l="每月實領"><b>'+fmtN(r.net)+'</b></td><td class="hsm" data-l="第 1 年年收">'+fmtN(r.y1)+'</td>'
             +'<td class="y10" data-l="第 10 年年收">'+(r.y10?fmtN(r.y10)+(r.soe?'<small class="na"> 估</small>':''):'<span class="na">'+(r.soe?'未公開':r.fresh?'—':'（平均值）')+'</span>')+'</td>'
-            +'<td class="rt" data-l="退休金（估，今天的錢）">'+(r.ret?'<span class="rta">'+(r.ret.mil?(r.ret.total>0?'退休俸':wan(today(r.ret.acc,r.ret.exit-r.ret.S))+' 退伍金'):wan(today(r.ret.acc,r.ret.R-r.ret.S)))+(r.soe?'<small class="na"> 估</small>':'')+'</span><span class="rtm">'+(r.ret.mil?(r.ret.total>0?r.ret.exit+' 歲起每月 '+fmtN(today(r.ret.total,r.ret.exit-r.ret.S)):'只有退伍金'):(r.ret.total>0?'每月 '+fmtN(r.ret.tM):'只能一次領'))+'</span>'+(r.ret.warn&&!r.ret.canRetire&&r.ret.civ&&!r.ret.mil?'<span class="rtm" style="color:var(--bad)">'+r.ret.warn+'</span>':''):'<span class="na">'+(r.soe?'未公開':'—')+'</span>')+'</td>'
-            +'<td class="pp" data-l="幾年內考上還划算">'+prep+'</td>')
+            +'<td class="rt" data-l="'+(r.ret&&r.ret.mil?'退伍領（估）':r.ret&&r.ret.cap?r.ret.cap+' 歲屆齡退休領（估）':qR()+' 歲退休領（估）')+'">'+(r.ret?'<span class="rta">'+(r.ret.mil?(r.ret.total>0?'退休俸':wan(r.ret.lump)+' 退伍金'):wan(r.ret.lump))+'</span><span class="rtm">'+(r.ret.mil?(r.ret.total>0?r.ret.exit+' 歲起每月 '+fmtN(r.ret.tM):'只有退伍金'):retMon(r.ret))+'</span>'+(r.ret.cap?'<span class="rtm capt">（'+r.ret.cap+' 歲屆齡退休）</span>':'')+(r.ret.warn&&!r.ret.canRetire&&r.ret.civ&&!r.ret.mil?'<span class="rtm" style="color:var(--bad)">'+r.ret.warn+'</span>':''):'<span class="na">'+(r.soe?'未公開':'—')+'</span>')+'</td>'
+            +'<td class="pp'+(r.kind==='civ'||r.kind==='soe'?'':' np')+'" data-l="幾年內'+(r.cs&&r.cs.mil?'入伍':'考上')+'還划算">'+prep+'</td>')
         +'</tr>';
       if(open) h+='<tr class="qd"><td colspan="8">'+detail(r)+'</td></tr>';
     });
     $('qtBody').innerHTML=h;
     $('qtTip').innerHTML=TT?'<a href="#" class="x" data-tipx>知道了 ✕</a>👆 <b>點任一列</b>，就會展開那個工作<b>每月領多少、扣了哪些錢</b>（'+(QV==='military'?'軍保':'公保')+'、健保、退撫…）和退休怎麼算。例如點 <button type="button" data-tipk="'+TT.key+'">'+TT.name+'</button> 試試。':'';
     foldDetail();
-    drawSum(R);
+    drawSum(R); drawRet();
+    var rth=$('qtRetTh'); if(rth) rth.innerHTML=(QV==='military'?'退伍領':qR()+' 歲退休領')+'<small>今天的錢</small>';
     [].forEach.call(document.querySelectorAll('#qt th[data-sort]'),function(th){ var on=th.dataset.sort===Q.sort; th.classList.toggle('sorted',on); th.setAttribute('aria-sort',on?'descending':'none'); });
     $('qtMore').textContent=Q.more?'只看常見的 ▴':(QV!=='main'?'顯示上市公司 ▾':Q.filter==='all'?'顯示全部（特考、國營、上市公司）▾':'顯示全部特考 ▾');
     $('qtMore').style.display=(QV!=='main'?Q.filter==='all':(Q.filter==='all'||Q.filter==='civ'))?'':'none';
@@ -3873,26 +3968,26 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     ['cross','sys'].forEach(function(f){ var cbx=document.querySelector('#qtFilter [data-f="'+f+'"]'); if(cbx) cbx.style.display=QV==='main'?'':'none'; });
     var n=Object.keys(Q.checked).length; $('qtCmp').disabled=n<1;
     $('qtCmp').textContent='並排比勾選的（'+n+'／5）：逐年累計、準備幾年還划算 ›';
-    var lm=laborModel(), S=Number($('qtAge').value)||22;
+    var lm=laborModel(), S=AGE(), N=PLAN();
     var yrT=Q.year==='now'?(YR_WAIT?'現在實際領的薪水（116 年加薪要等總預算三讀，通過後補發）；民間的最低工資、勞保已照 116 年':'115 年 7 月 1 日起的俸給表'):(YR_NEW?'116 年俸給表':'116 年加薪後（行政院 12/24 通過：加 4%、一般行政的加給表二併入表三），要等立法院審完預算');
     $('qtNote').innerHTML='<b>公職</b>：'+yrT+'；非主管，不含地域加給、加班費。第 1 年年收＝月薪 × 12＋年終 1.5 個月＋考績獎金。考上第 1 年通常不滿一整年，不晉級；之後每年晉一級、每 4 年 1 次乙等，升職等照「'+routeName()+'」路線，每年調薪 '+careerInput(baseOpts()).raise+'%。'
-      +'<br><b>民間</b>：年收＝月薪 × 12＋年終 '+lm.bonus+' 個月；之後'+(labMode()==='age'?'照各年齡薪資中位數的比例成長，再加每年 '+lm.growth+'%':'每年加 '+lm.growth+'%')+'。上市公司和「平均」那幾列是全體員工，不是起薪。'
-      +(VW.soe===false?'':'<br><b>國營、銀行、捷運</b>：獎金用各家自己的月數，寫在每一列。4.4 個月是規定的上限，這裡假設每年都領滿；個人考績乙等、公司沒達標的年度會比較少。晉薪沒有公開，第 10 年和退休是用一般勞工的成長估的。')
-      +'<br><b>退休金</b>：'+S+' 歲開始做這份工作、做到 '+qR()+' 歲。帳戶是退休時一次可領的總額；每月＝帳戶攤到 85 歲＋公保或勞保年金。全部換成今天的錢（物價每年 1.6%，主計總處 107～114 年平均）。'
-      +'<br><b>幾年內考上還划算</b>：從現在開始準備（'+pmText()+'），第 N 年考上、做到退休，領到 85 歲，跟直接去上班（月薪 '+fmtN(R.base)+'，'+(R.mine?'你填的':'大學新鮮人平均')+'）比，不會比較少的最大年數。準備那幾年，公職和民間的薪水都照樣調。都是估算。';
+      +'<br><b>民間</b>：年收＝月薪 × 12＋年終 '+lm.bonus+' 個月；之後'+(labMode()==='age'?'照各年齡薪資中位數的比例成長（新鮮人那幾列不管你幾歲，都從剛出社會算起），再加每年 '+lm.growth+'%':'每年加 '+lm.growth+'%')+'。上市公司和「平均」那幾列是全體員工，不是起薪。'
+      +(VW.soe===false?'':'<br><b>國營、銀行、捷運</b>：獎金用各家自己的月數，寫在每一列。4.4 個月是規定的上限，這裡假設每年都領滿；個人考績乙等、公司沒達標的年度會比較少。薪點表沒有公開，第 10 年和退休是照年資、用一般勞工剛出社會後的加薪速度估的（幾歲考上都一樣）。')
+      +'<br><b>'+qR()+' 歲退休領多少</b>：公職、國營從 '+(S+N)+' 歲考上算起，民間從現在 '+S+' 歲算起，做到 '+qR()+' 歲。一次領的是個人專戶或勞退帳戶，每月領的是公保或勞保年金（領到終身）。之前累積的勞保、勞退沒有算。都換成今天的錢（物價每年 1.6%，主計總處 107～114 年平均）。'
+      +'<br><b>幾年內考上還划算</b>：從現在開始準備（'+pmText()+'），第 N 年考上，把做到 '+qR()+' 歲的實領薪水加上退休一次領，跟繼續上班（月薪 '+fmtN(R.base)+'，'+baseNm().trim()+'）比，不會比較少的最大年數。退休以後每月領的年金沒算進去。準備那幾年，公職和民間的薪水都照樣調。都是估算。';
   }
 
-  function beText(p){ return p.be===null?'到 85 歲都追不回來':p.be<p.R?p.be+' 歲':p.be===p.R?p.R+' 歲退休時（含退休帳戶）':p.be+' 歲（靠退休後的年金）'; }
+  function beText(p){ return p.be===null?'到退休都追不回來':p.be<p.R?p.be+' 歲':p.R+' 歲退休時（含退休一次領）'; }
   function planBlock(p, r){
     var soe=r&&r.kind==='soe', cs=(r&&r.cs)||{}, up='每年調薪 '+CI(baseOpts()).raise+'%'+(Q.same!==false?'（跟民間一樣）':'');
-    var how=soe?'這些單位的晉薪沒有公開，考上後用一般勞工的成長率估。':cs.mil?'軍人照「'+routeName()+'」路線升，做到最大服役年限或年齡退伍，之後去一般工作；'+up+'。'
+    var how=soe?'這些單位的薪點表沒有公開，考上後照年資、用一般勞工剛出社會後的加薪速度估（幾歲考上都一樣）。':cs.mil?'軍人照「'+routeName()+'」路線升，做到最大服役年限或年齡退伍，之後去一般工作；'+up+'。'
       :cs.teach?'教師每學年考核晉一級，'+up+'。':cs.jud?'司法官先受訓 2 年，之後每年職務評定良好晉一級、連續 4 年良好那年晉二級，'+up+'。'
-      :'公職先受訓（津貼比正式任用低），第 1 年不晉級，之後每年晉一級、每 4 年 1 次乙等，'+up+'。';
+      :'公職先受訓（津貼比正式任用低），第 1 年不晉級，之後每年晉一級、每 4 年 1 次乙等，'+up+'。'+(capR(r,p.R)<p.R?'這個工作 '+capR(r,p.R)+' 歲就屆齡退休，之後到 '+p.R+' 歲只算公保年金，沒算再去工作。':'');
     return '<div><h4>你預計準備 '+p.N+' 年考上（'+pmText()+'）</h4><p class="qf">下面的金額都換算成<b>今天的錢</b>。</p>'
       +L('準備期間你放棄的（少賺＋花費）',wan(p.gave))
       +L('幾歲回本（累計追上直接上班）',beText(p),'t')
-      +L('現在直接去上班，到 85 歲累計',wan(p.LB))
-      +L('準備 '+p.N+' 年再考上，到 85 歲累計',wan(p.tot))
+      +L('現在直接去上班，做到 '+p.R+' 歲累計',wan(p.LB))
+      +L('準備 '+p.N+' 年再考上，'+(capR(r,p.R)<p.R?'到 ':'做到 ')+p.R+' 歲累計',wan(p.tot))
       +(p.inc?L('　其中準備期間的收入',wan(p.inc)):'')+(p.cost?L('　已扣掉準備花費','−'+wan(p.cost)):'')
       +(p.hni?L('　已扣掉全職準備自付的健保、國民年金','−'+wan(p.hni)):'')+(p.rent?L('　已扣掉分發外地多付的房租','−'+wan(p.rent)):'')
       +(p.train?L('　考上後受訓 '+p.train.m+' 個月，月領約',fmtN(p.train.net)):'')
@@ -3900,22 +3995,21 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
       +L('　不換算（未來的錢直接加總）',(p.diffNom>=0?'多 ':'少 ')+wan(Math.abs(p.diffNom)))
       +L('　平均每月（'+p.S+'～'+p.R+' 歲）',(p.diff>=0?'多 ':'少 ')+fmtN(Math.abs(p.diff)/Math.max(1,(p.R-p.S)*12)))
       +'<h4 style="margin-top:8px">如果準備 '+p.N+' 年，最後沒考上</h4>'
-      +L('回去上班，到 85 歲累計',wan(p.fail))
+      +L('回去上班，做到 '+p.R+' 歲累計',wan(p.fail))
       +L(p.fail>=p.LB?'跟直接上班一樣':'比直接上班少',p.fail>=p.LB?'—':wan(p.LB-p.fail),'m')
       +F(Q.pm==='work'?'帶職考試：沒考上也一直有在上班，只損失準備花費。':'沒考上就回去上班：薪水行情那幾年照樣漲，少掉的是準備那幾年的薪水和年資。')
-      +F('<b>怎麼算</b>：每年實領（含年終、獎金）'+(Q.tax===false?'':'扣所得稅')+'＋退休帳戶＋退休後到 85 歲的年金，換算成今天的錢（物價每年 1.6%）。'
+      +F('<b>怎麼算</b>：每年實領（含年終、獎金）'+(Q.tax===false?'':'扣所得稅')+'＋退休一次領的帳戶，算到 '+p.R+' 歲退休那天，換算成今天的錢（物價每年 1.6%）。退休以後每月領的年金沒算進去。'
         +how
-        +'民間'+(labMode()==='age'?'照各年齡薪資中位數成長，再加每年 '+laborModel().growth+'%':'每年加 '+laborModel().growth+'%')+(unempM()?'，每 10 年失業 '+unempM()+' 個月':'')+'；直接上班的月薪用你填的，沒填就用大學新鮮人平均。'
-        +'公保、勞保年金假設跟物價調；勞保投保上限（45,800）也假設跟物價調，它從 105 年就沒動過，所以這樣算對民間比較有利。'
-        +(p.pm==='full'?'全職準備自付健保每月 826 元，滿 25 歲再加國民年金 1,329 元（65 歲後領回的部分已算進去）。':''))+'</div>';
+        +'民間'+(labMode()==='age'?'照各年齡薪資中位數成長，再加每年 '+laborModel().growth+'%':'每年加 '+laborModel().growth+'%')+(unempM()?'，每 10 年失業 '+unempM()+' 個月':'')+'；直接上班的月薪用你填的，沒填就用同年齡上班族的中位數。'
+        +(p.pm==='full'?'全職準備自付健保每月 826 元，滿 25 歲再加國民年金 1,329 元（65 歲以後會領回一些，沒算進來）。':''))+'</div>';
   }
   function okL(ok,txt){ return '<div class="ql"><span>'+txt+'</span><b style="color:var('+(ok?'--good':'--bad')+')">'+(ok?'✓ 符合':'✗ 不符合')+'</b></div>'; }
   function rulesBlock(t){
     var h='<div><h4>最少要幾年才能領？（你做 '+t.yrs+' 年，'+t.R+' 歲退休）</h4>';
     if(t.civ){
-      h+=okL(t.canRetire,'退休條件：任職滿 5 年且滿 60 歲，或任職滿 25 年（65 歲屆齡退休）')
+      h+=okL(t.canRetire,'退休條件：任職滿 5 年且滿 '+(t.vol||60)+' 歲，或任職滿 25 年（'+(t.capAge?'這個工作 '+t.capAge:'65')+' 歲屆齡退休）')
         +F(t.canRetire?'個人專戶可以一次領，也可以分期領。':'不符合只能算離職：個人專戶可以申請一次領回，不能月領。')
-        +okL(t.yrs>=15,'公保年金：加保滿 15 年 65 歲、滿 20 年 60 歲、滿 30 年 55 歲起月領')
+        +okL(t.yrs>=15,'公保年金：加保滿 15 年 65 歲、滿 20 年 60 歲、滿 30 年 55 歲起月領'+(t.capAge?'；這個工作做到屆齡退休，滿 15 年就能月領':''))
         +F(t.gb?'你做 '+t.yrs+' 年，'+t.gb.from+' 歲起領。':'未滿 15 年只能領一次養老給付，不能月領。');
     } else {
       h+=okL(t.yrs>=15,'勞保老年年金：年資滿 15 年，65 歲起月領')
@@ -3925,32 +4019,31 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     }
     return h+'</div>';
   }
+  function r0k(c){ return c===59?'警員、消防隊員、法警 59 歲':'警察的巡官、消防的分隊長、監所管理員、移民署專勤隊和國境隊 60 歲'; }
   function retBlock(t){
-    var now=function(v,a){ return '　≈ 今天的 '+fmtN(today(v,a-t.S)); }, am=Math.max(60,t.R);
-    var h=rulesBlock(t)+'<div><h4>退休以後（你現在 '+t.S+' 歲，馬上開始做，'+t.R+' 歲退休，共 '+t.yrs+' 年）</h4>';
+    var h='<div><h4>'+t.R+' 歲退休可以領多少（'+(t.a0>t.S?t.a0+' 歲考上':t.S+' 歲開始')+'，做 '+t.yrs+' 年）</h4><p class="qf">大字都是<b>今天的錢</b>。</p>';
+    var draw=function(at){ return t.accM?'想改成月領，分 20 年領完的話每月約 '+fmtN(today(t.accM,at-t.S))+'。':''; };
     if(t.civ){
-      h+=L('個人專戶 退休時累積',fmtN(t.acc))+F('自己 35%＋政府 65%，每年報酬 '+t.ret+'%（估）。'+now(t.acc,t.R))
-        +L('　改成月領（'+t.R+'～85 歲）',t.canRetire?fmtN(t.accM)+'／月':'不能月領')+F(t.canRetire?now(t.accM,t.R):'')
-        +(t.gb?L('公保養老年金（'+t.gb.from+' 歲起）',fmtN(t.gb.v)+'／月')+F('最後 10 年平均本俸 '+fmtN(t.gb.avg)+' × '+t.gb.yrs+' 年 × 1.3%（最多採計 '+t.gb.cap+' 年）。'+now(t.gb.v,t.gb.from))
-              :L('公保養老年金','未滿 15 年不能月領'))
-        +L('兩筆都開始領以後，每月合計（今天的錢）',fmtN(t.tM),'t')
+      h+=L('一次領：個人專戶',wan(t.lump),'t')+F('自己 35%＋政府 65%，每年報酬 '+t.ret+'%（估）；到時帳面約 '+wan(t.acc)+'。'+(t.canRetire?draw(t.R):'不符合退休條件，只能申請一次領回。'))
+        +(t.gb?L('每月再領：公保養老年金（'+t.gb.from+' 歲起，領到終身）',fmtN(t.tM),'t')+F('最後 10 年平均本俸 '+fmtN(t.gb.avg)+' × '+t.gb.yrs+' 年 × 1.3%（最多採計 '+t.gb.cap+' 年）；到時帳面每月 '+fmtN(t.gb.v)+'。')
+              :L('每月再領：公保養老年金','未滿 15 年，不能月領'))
+        +(t.capAge?F((r0k(t.capAge))+'就要屆齡退休（危勞職務），做不到 65 歲。'):'')
         +F('112 年 7 月 1 日以後考上的人沒有「月退俸」，取代它的就是這兩筆。');
     } else {
-      h+=L('勞退帳戶 退休時累積',fmtN(t.acc))+F('雇主 6%，每年報酬 '+t.ret+'%（估），60 歲起可領。'+now(t.acc,t.R))
-        +L('　改成月領（'+am+'～85 歲）',t.yrs>=15?fmtN(t.accM)+'／月':'只能一次領')+F(t.yrs>=15?now(t.accM,am):'')
-        +(t.li?L('勞保老年年金（65 歲起）',fmtN(t.li.v)+'／月')+F(t.li.F+'。'+now(t.li.v,65)):L('勞保老年年金','未滿 15 年只能一次領'))
-        +L('兩筆都開始領以後，每月合計（今天的錢）',fmtN(t.tM),'t')
-        +(t.li?F('假設勞保投保薪資上限（45,800）以後跟著物價調；它從 105 年 5 月就沒調過，如果一直不調，勞保年金會比這裡少很多。'):'');
+      h+=L('一次領：勞退帳戶',wan(t.lump),'t')+F('雇主 6%，每年報酬 '+t.ret+'%（估），60 歲起可領；到時帳面約 '+wan(t.acc)+'。'+draw(Math.max(60,t.R)))
+        +(t.li?L('每月再領：勞保老年年金（65 歲起，領到終身）',fmtN(t.tM),'t')+F(t.li.F+'；到時帳面每月 '+fmtN(t.li.v)+'。')+F('假設勞保投保薪資上限（45,800）以後跟著物價調；它從 105 年 5 月就沒調過，如果一直不調，勞保年金會比這裡少很多。')
+              :L('每月再領：勞保老年年金','未滿 15 年，只能一次領'));
     }
-    return h+'</div>';
+    return h+'</div>'+rulesBlock(t);
   }
   /* 點開的明細：每月應發、扣掉的錢直接看；其他段落收起來，標題旁顯示重點數字 */
   var QDS_OPEN={};
   function foldDetail(){
     var g=document.querySelector('#qtBody tr.qd .qdg'); if(!g) return;
+    [].slice.call(g.children).forEach(function(b){ var h=b.firstElementChild; if(h && h.tagName==='H4' && /^退伍（|歲退休可以領多少/.test(h.textContent) && g.children[2] && g.children[2]!==b) g.insertBefore(b,g.children[2]); });   /* 退休領多少排在「每月扣掉」後面 */
     [].slice.call(g.children).forEach(function(b,i){
       var h=b.firstElementChild; if(!h || h.tagName!=='H4') return;
-      var t=h.textContent; if(i<2 || /^每月應發|^每月扣掉/.test(t)) return;
+      var t=h.textContent; if(i<2 || /^每月應發|^每月扣掉|^退伍（|歲退休可以領多少/.test(t)) return;
       var key=t.replace(/[（(][\s\S]*$/,'');
       var hs=[].slice.call(b.querySelectorAll('h4')), tt=hs.map(function(x){ return x.textContent.replace(/[（(][\s\S]*$/,'').replace(/[？?]$/,''); }).join('・');
       var d=document.createElement('details'); d.className='qds'; if(QDS_OPEN[key]) d.open=true;
@@ -3967,7 +4060,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
       h+='<div><h4>每月應發（第 1 個月）</h4>'+L('本俸（'+c.rank+'一級）',fmtN(c.pay))+L('專業加給',fmtN(c.pro))+L('志願役加給',fmtN(c.vol))+L('應發',fmtN(c.gross),'t')+F('不含戰鬥、地域、主官（管）加給，這些看單位。')+'</div>'
         +'<div><h4>每月扣掉的錢</h4>'+L('軍保（自付 35%）','−'+fmtN(c.ins),'m')+L('健保（本人）','−'+fmtN(c.nhi),'m')+L('退撫基金（自付 35%）','−'+fmtN(c.pf),'m')+L('每月實領',fmtN(c.net),'t')+'</div>'
         +'<div><h4>一年</h4>'+L('第 1 年年收（扣前）',fmtN(r.y1),'t')+(r.y10?L('第 10 年年收',fmtN(r.y10))+F('第 10 年：'+r.r10.rank+'（俸級 '+(r.r10.step+1)+'），月薪 '+fmtN(r.r10.gross)):'')+F('年終 1.5 個月、考績獎金甲等 1 個月（每 4 年 1 次乙等），都只算本俸和專業加給，不含志願役加給。')+'</div>';
-      if(rt){ h+='<div><h4>退伍（'+rt.S+' 歲入伍，照「'+routeName()+'」路線）</h4>'+L('服役',rt.yrs+' 年，'+rt.exit+' 歲退伍')+F('退伍原因：'+rt.why)
+      if(rt){ h+='<div><h4>退伍（'+rt.a0+' 歲入伍，照「'+routeName()+'」路線）</h4>'+L('服役',rt.yrs+' 年，'+rt.exit+' 歲退伍')+F('退伍原因：'+rt.why)
           +(rt.mc.pen?L('退休俸（終身月領）',fmtN(rt.mc.pen)+'／月','t')+L('　換算成今天的錢',fmtN(today(rt.mc.pen,rt.exit-rt.S))+'／月')+F('退休俸依法隨物價檢討調整。服役滿 20 年：最後 1/5 年資平均本俸 × 2 ×〔55%＋2% ×（年資−20）〕，'+(r.cs.mil==='o'?'軍官最高 90%':'士官最高 95%')+'。退伍當月就開始領，不用等 65 歲。')
             :L('退伍金（一次）',wan(rt.mc.lump),'t')+F('未滿 20 年沒有退休俸：退伍金＝本俸 × 2 × 1.5 × 服役年數（估）。'))
           +(rt.exit<rt.R?F('退伍後到 '+rt.R+' 歲，假設去做'+(hasMine()?'你填的那份':'新鮮人平均')+'工作（二度就業），已算進比較。'):'')+'</div>'; }
@@ -4024,7 +4117,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
       +F('勞退可以自願提繳 0～6%（會從實領再扣，存進你的勞退帳戶），這裡算 0%。')+'</div>';
     h+='<div><h4>老闆另外替你出</h4>'+L('勞保＋就保 70%',fmtN(Lb.empN+Lb.empE))+L('健保 雇主負擔',fmtN(Lb.nhEmp))+L('勞退 6%（進你的勞退帳戶）',fmtN(Lb.employer6))
       +'<h4 style="margin-top:8px">一年</h4>'+(r.a?L('統計的全年總薪資（含年終、獎金）',fmtN(r.a)):L('月薪 × 12 ＋ '+(r.bl?'獎金（含年終）'+r.bl+' 個月'+(r.al?'（不含'+(r.aln||'津貼')+'）':''):'年終 '+r.bonus+' 個月'),fmtN(r.y1)))
-      +(r.y10?L('10 年後（第 10 年）年收'+(r.soe?'（估）':''),fmtN(r.y10))+F(r.soe?'薪點表沒有公開，這裡用一般勞工每年加 '+r.growth+'% 估算；實際依各公司考核晉級與調薪。':'每年加 '+r.growth+'%（行政院主計總處 110～114 年經常性薪資平均年增率）；理工科、上市公司實際成長通常比平均快。'):F('這是全體員工平均（含資深），不往後推 10 年。'))
+      +(r.y10?L('10 年後（第 10 年）年收'+(r.soe?'（估）':''),fmtN(r.y10))+F(labMode()!=='age'?'每年加 '+r.growth+'%（行政院主計總處 110～114 年經常性薪資平均年增率）。':(r.soe?'薪點表沒有公開，這裡照年資估：一般勞工剛出社會後的加薪速度':r.kind==='me'?'照你的年齡加薪':'照剛出社會的人的加薪速度')+'（主計總處各年齡薪資中位數的比例），再加每年 '+r.growth+'%（110～114 年平均年增率）。'+(r.soe?'實際依各公司考核晉級。':r.kind==='me'?'':'理工科、上市公司通常比平均快。')):F('這是全體員工平均（含資深），不往後推 10 年。'))
       +'</div>'+(r.ret?retBlock(r.ret):'')+(r.plan?planBlock(r.plan, r):'')+'</div>';
     h+='<p class="qf" style="margin-top:8px">'+r.src+(r.soe?(r.g?' 獎金是考核獎金（最高 2 個月）加績效獎金（最高 2.4 個月）：個人考績甲等才領得滿（甲等人數上限 75%），公司沒達標的年度也會縮水。一樣扣勞保、就保、健保，適用勞退新制。'
       :r.tag==='行庫'?' 扣款和退休金用勞保、就保、健保、勞退新制估。':' 一樣扣勞保、就保、健保，適用勞退新制。'):'')+'</p>';
@@ -4086,43 +4179,48 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   var SUBS2=[['aMonth','每月明細與一年怎麼算（甲等、乙等）'],['aSoe','國營、銀行、捷運：獎金幾個月、十年後怎麼估'],['aAdv','改職等、俸級、加給（主管、偏遠、眷屬）'],['aSave','存設定、分享、列印'],['aSrc','資料來源與調薪紀錄']];
   $('qtLinks').innerHTML=SUBS.filter(function(x){return $(x[0]);}).map(function(x){ return '<button type="button" data-qsub="'+x[0]+'">'+x[1]+'<small>'+x[2]+'</small></button>'; }).join('');
   $('qtLinks2').innerHTML=SUBS2.filter(function(x){return $(x[0]);}).map(function(x){ return '<button type="button" data-qsub="'+x[0]+'">'+x[1]+'</button>'; }).join('');
+  var SYNCED=''; function syncSig(){ return [AGE(),PLAN(),qR(),$('qtMine').value,$('qtBonus').value,Q.pm,Q.labUse||''].join('|'); }
+  /* 從別的分頁點進「準備幾年還划算」時，首頁的條件有改過才重新帶入，不蓋掉你在那一頁改的數字 */
+  document.addEventListener('click',function(e){ if(e.target.closest('#fsR [data-sub="aAge"]') && SYNCED!==syncSig()) syncAge(); });
   function syncAge(){ memoClear(); shareOpts();
-    var S=Number($('qtAge').value)||22, N=Math.max(0,Math.round(Number($('qtPlan').value)||0)), mine=Number($('qtMine').value)||0, set=function(id,v){ var e=$(id); if(e) e.value=v; };
-    set('evAge',S); set('tlRetire',qR()); set('tlAge',Math.min(S+N,qR()-1)); set('evIncome',Q.pm==='part'?partPay():Q.pm==='work'?(mine>0?mine:D.fresh.u):0);
-    if(mine>0){ set('evWork',S); if(Q.labUse!=='orig'){ $('ltStages').checked=false; set('ltW0',mine); if(qB()!==null) set('ltBonus',qB()); } }
+    var S=AGE(), N=PLAN(), mine=Number($('qtMine').value)||0, set=function(id,v){ var e=$(id); if(e) e.value=v; };
+    set('evAge',S); set('tlRetire',qR()); set('tlAge',Math.min(S+N,qR()-1)); set('evIncome',Q.pm==='part'?partPay():Q.pm==='work'?baseW():0);
+    if(Q.labUse!=='orig' && !window.QT_JOBPICK){ $('ltStages').checked=false; set('evWork',S); set('ltW0',baseW()); if(mine>0&&qB()!==null) set('ltBonus',qB()); }   /* 上班族那一欄跟首頁大表用同一個月薪 */
+    SYNCED=syncSig();
     labChoice();
     try{ window.render&&window.render(); }catch(e){}
     var box=$('ageMine'); if(!box) return;
-    var base=mine>0?mine:D.fresh.u, keys=Object.keys(Q.checked).filter(function(k){return k.indexOf('sp:')===0||k==='高'||k==='普'||k==='初'||k.indexOf('h:')===0||k==='jud';});
+    var base=baseW(), keys=Object.keys(Q.checked).filter(function(k){return k.indexOf('sp:')===0||k==='高'||k==='普'||k==='初'||k.indexOf('h:')===0||k==='jud';});
     if(!keys.length) keys=['高','普','初'];
     var NS=[0,1,2,3,5,8], rows=keys.map(function(k){ var r=civRow(k); if(!r||r.missing) return ''; var R0=CI(baseOpts()).retireAge;
-      var cells=NS.map(function(n){ if(S+n>=R0-1) return '<td class="n">—</td>'; var p=planRowN(r, base, n); return '<td class="n" style="color:var('+(p.diff>=0?'--good':'--bad')+')">'+(p.diff>=0?'多 ':'少 ')+wan(Math.abs(p.diff))+'</td>'; }).join('');
+      var cells=NS.map(function(n){ var p=S+n<R0-1?planRowN(r, base, n):null; if(!p) return '<td class="n">—</td>'; return '<td class="n" style="color:var('+(p.diff>=0?'--good':'--bad')+')">'+(p.diff>=0?'多 ':'少 ')+wan(Math.abs(p.diff))+'</td>'; }).join('');
       var py=prepYears(r, base); return '<tr><td style="min-width:6.5em">'+r.name+'</td>'+cells+'<td class="n"><b>'+(py===null?'—':py<0?'直接上班較多':py>=20?'20 年以上':py+' 年內')+'</b></td></tr>'; }).join('');
     box.innerHTML='<div style="background:var(--row);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0 12px">'
-      +'<b>從你的情況看</b>（跟首頁大表同步，到首頁改）<div class="f" style="margin:4px 0 6px">你現在 <b>'+S+' 歲</b>，'+(mine>0?'月薪 <b>'+fmtN(mine)+'</b>、年終 <b>'+LM(mine,true).bonus+' 個月</b>':'沒填月薪，先用大學新鮮人平均 '+fmtN(base)+'、年終 '+LM(base,false).bonus+' 個月')+'，打算做到 <b>'+qR()+' 歲</b>。</div>'
+      +'<b>從你的情況看</b>（跟首頁大表同步，到首頁改）<div class="f" style="margin:4px 0 6px">你現在 <b>'+S+' 歲</b>，'+(mine>0?'月薪 <b>'+fmtN(mine)+'</b>、年終 <b>'+LM(mine,true).bonus+' 個月</b>':'沒填月薪，先用'+baseNm()+' '+fmtN(base)+'、年終 '+LM(base,false).bonus+' 個月')+'，打算做到 <b>'+qR()+' 歲</b>。</div>'
       +'<div class="tw"><table><thead><tr><th style="min-width:6.5em">如果去考</th>'+NS.map(function(n){return '<th class="n">準備 '+n+' 年考上</th>';}).join('')+'<th class="n">最多可以準備</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
-      +'<div class="f">每一格＝準備那麼多年（'+pmText()+'）再考上，做到退休的累計實領＋退休帳戶＋退休後到 85 歲的年金，跟「繼續做你現在的工作」比多或少多少（換算成今天的錢）。要準備幾年，你自己判斷。想比其他特考，在首頁大表勾選後再進來。</div></div>';
+      +'<div class="f">每一格＝準備那麼多年（'+pmText()+'）再考上，做到 '+qR()+' 歲的累計實領＋退休一次領，跟「'+(mine>0?'繼續做你現在的工作':'繼續上班')+'」比多或少多少（今天的錢）。要準備幾年，你自己判斷。想比其他特考，在首頁大表勾選後再進來。</div></div>';
   }
   /* 「準備幾年還划算」頁：下面並排比的「一般工作」欄，選用首頁填的月薪或原本的新鮮人平均 */
   function labChoice(){
-    var na=$('jobNoteAge'); if(!na) return;
-    var mine=Number($('qtMine').value)||0, use=Q.labUse==='orig'?'orig':'mine';
-    if(!(mine>0)){ if(na.dataset.qt){ na.classList.add('hidden'); na.dataset.qt=''; } return; }
+    var na=$('jobNoteAge'); if(!na || window.QT_JOBPICK) return;
+    var mine=Number($('qtMine').value)||0, use=Q.labUse==='orig'?'orig':'mine', bw=baseW();
+    if(!(mine>0) && bw<=D.fresh.u){ na.classList.add('hidden'); na.dataset.qt=''; return; }   /* 本來就是用新鮮人平均，不用選 */
     var b=qB()!==null?qB():D.wage.bonus, cur=Number(($('ltW0')||{}).value)||0;
     na.innerHTML='<b>下面「一般工作」那一欄，要用哪個月薪？</b><span class="qlu">'
-      +'<button type="button" data-lu="mine"'+(use==='mine'?' class="on"':'')+'>用我在首頁填的 '+fmtN(mine)+'（年終 '+b+' 個月）</button>'
+      +'<button type="button" data-lu="mine"'+(use==='mine'?' class="on"':'')+'>'+(mine>0?'用我在首頁填的 '+fmtN(mine)+'（年終 '+b+' 個月）':'用'+baseNm()+' '+fmtN(bw))+'</button>'
       +'<button type="button" data-lu="orig"'+(use==='orig'?' class="on"':'')+'>用大學新鮮人平均 '+fmtN(D.fresh.u)+'</button></span>'
-      +'<small>現在用的起薪：'+fmtN(cur)+' 元。</small>';
+      +'<small>現在用的月薪：'+fmtN(cur)+' 元。</small>';
     na.dataset.qt='1'; na.classList.remove('hidden');
   }
   document.addEventListener('click',function(e){ var b=e.target.closest('#jobNoteAge [data-lu]'); if(!b) return;
     Q.labUse=b.dataset.lu; var mine=Number($('qtMine').value)||0;
     $('ltStages').checked=false;
-    if(Q.labUse==='mine' && mine>0){ $('ltW0').value=mine; if(qB()!==null) $('ltBonus').value=qB(); }
-    else { $('ltW0').value=D.fresh.u; $('ltBonus').value=D.wage.bonus; }
+    if(Q.labUse==='mine'){ $('ltW0').value=baseW(); $('ltBonus').value=mine>0&&qB()!==null?qB():D.wage.bonus; $('evWork').value=AGE(); }
+    else { $('ltW0').value=D.fresh.u; $('ltBonus').value=D.wage.bonus; $('evWork').value=22; }
+    SYNCED=syncSig();
     if(window.render) window.render(); labChoice(); });
   function planRowN(r, base, n){ var old=$('qtPlan').value; $('qtPlan').value=n; var p=planRow(r, base); $('qtPlan').value=old; return p; }
-  $('qt').addEventListener('click',function(e){ var b=e.target.closest('[data-qsub]'); if(!b) return; if(b.dataset.qsub==='aAge') syncAge();
+  $('qt').addEventListener('click',function(e){ var b=e.target.closest('[data-qsub]'); if(!b) return; if(b.dataset.qsub==='aAge'){ window.QT_JOBPICK=0; syncAge(); }
     var yb=document.querySelector('#yearChips [data-year="'+Q.year+'"]'); if(yb && !yb.classList.contains('on')) yb.click();
     if(window.BZFLOW) BZFLOW.show('r', b.dataset.qsub); });
   $('qtBackHome').onclick=function(){ if(window.BZFLOW) BZFLOW.show('home'); };
@@ -4141,17 +4239,17 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   window.addEventListener('popstate',curName);
   curName();
   $('qtCmp').onclick=function(){
-    if(EMBED){ var ks=Object.keys(Q.checked); if(!ks.length) return; window.open('./?cmp='+encodeURIComponent(ks.join(','))+'&age='+(Number($('qtAge').value)||22)+'&mine='+(Number($('qtMine').value)||0),'_blank','noopener'); return; }
-    curName(); syncAge();
+    if(EMBED){ var ks=Object.keys(Q.checked); if(!ks.length) return; window.open('./?cmp='+encodeURIComponent(ks.join(','))+'&age='+(AGE())+'&mine='+(Number($('qtMine').value)||0),'_blank','noopener'); return; }
+    curName(); window.QT_JOBPICK=0; syncAge();
     shareOpts(); var R=rowsAll(), keys=[], seen={};
     R.rows.forEach(function(r){ if(Q.checked[r.key]){ seen[r.key]=1; if(canCmp(r)) keys.push(cmpKey(r)); } });
     /* 從教師、軍人、護理師頁帶過來的，或換了篩選之後不在表上的，也要一起比 */
     Object.keys(Q.checked).forEach(function(k){ if(seen[k]) return; var c=civRow(k);
-      if(c){ if(!c.missing) keys.push(k); } else if(k==='mine'){ if(Number($('qtMine').value)>0) keys.push('labor'); } else if(jobById(k)||window.QT_JOB(k)) keys.push(k); });
+      if(c){ if(!c.missing) keys.push(k); } else if(k==='mine') keys.push('labor'); else if(jobById(k)||window.QT_JOB(k)) keys.push(k); });
     if(!keys.length) return;
-    var mine=Number($('qtMine').value)||0; if(keys.indexOf('labor')>=0 && mine>0){ $('ltW0').value=mine; $('ltStages').checked=false; }
+    var mine=Number($('qtMine').value)||0; if(keys.indexOf('labor')>=0){ $('ltW0').value=baseW(); $('ltStages').checked=false; }
     var yb=document.querySelector('#yearChips [data-year="'+Q.year+'"]'); if(yb) yb.click();
-    var a=Number($('qtAge').value)||22; if($('evAge')) $('evAge').value=a;
+    var a=AGE(); if($('evAge')) $('evAge').value=a;
     setCols(keys.slice(0,5));
     var go=document.querySelector('#fsR [data-sub="aAge"]'); if(go) go.click();
     window.scrollTo({top:0, behavior:'smooth'});
@@ -4173,7 +4271,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     {k:'mine', skipIf:function(){ return W()==='new'; }, own:'自己填', unit:'元',
      q:function(){ return {full:'沒考上的話，回去上班大概領多少？',vet:'沒考上的話，回去上班大概領多少？',back:'以前的工作月薪大約多少？',civ:'你現在的月薪（扣前）大約多少？'}[W()]||'你現在的工作，月薪大約多少？'; },
      h:function(){ return W()==='civ'?'會拿你現在的薪水跟「再考一次」比。注意：這裡把你現在的工作當一般工作算（勞保），只是概略比較。'
-       :W()==='switch'?'拿來跟考上公職比。':'拿來比「考公職」和「直接去上班」。沒有工作經驗就選第一個，會用大學新鮮人平均起薪。'; },
+       :W()==='switch'?'拿來跟考上公職比。':'拿來比「考公職」和「直接去上班」。沒有工作經驗就選第一個，會用大學新鮮人平均起薪 36,000。'; },
      o:function(){ return (W()==='switch'||W()==='civ')?MINE_O.slice(1):MINE_O; }},
     {k:'bonus', q:'那份工作的年終大約幾個月？', h:'沒有年終就選「沒有」。', skipIf:function(){ return !(Number(WZ.a.mine)>0); }, own:'自己填', unit:'個月',
      o:[['0','沒有',''],['1','1 個月',''],['1.5','1.5 個月',''],['2','2 個月',''],['3','3 個月',''],['6','6 個月以上','']]},
@@ -4189,7 +4287,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
      o:[['mid','一般','高考：第 4 年薦七、第 8 年薦八、第 12 年薦九'],['slow','卡關','地方機關、不想調動：高考停在薦七'],['fast','順利','中央部會、願意調動：高考第 9 年薦九']]},
     {k:'cost', q:'準備期間，一年大約要花多少？', h:'補習費、書、租屋都算進去。', own:'自己填', unit:'元',
      o:[['0','幾乎不花','自己讀'],['30000','約 3 萬','網課、書'],['60000','約 6 萬','補習班'],['100000','10 萬以上','補習＋租屋']]},
-    {k:'ret', q:'你打算幾歲退休？', h:'公務人員 65 歲屆齡退休；任職滿 5 年且滿 60 歲就可以申請退休。公保年金年資滿 20 年的話 60 歲就能領。',
+    {k:'ret', q:'你打算幾歲退休？', h:'公務人員 65 歲屆齡退休；任職滿 5 年且滿 60 歲就可以申請退休。公保年金年資滿 20 年的話 60 歲就能領。警察、消防 59～60 歲就屆齡。',
      o:[['65','65 歲','做到屆齡'],['60','60 歲','提早一點']]}
   ];
   if(QV==='teacher'){
@@ -4263,33 +4361,33 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   }
   function drawSum(R){
     if(!WZ.fin) return;
-    var S=Number($('qtAge').value)||22, m=Number($('qtMine').value)||0, N=Number($('qtPlan').value)||0;
+    var S=AGE(), m=Number($('qtMine').value)||0, N=Number($('qtPlan').value)||0;
     var WHO={new:'剛畢業／念書中',full:'全職考試',vet:'已經考了 '+(WZ.a.done||'好幾')+' 年',switch:'想轉職',back:'重新開始',civ:QV==='teacher'?'代理老師':'已經是公務員'};
-    var chips=[].concat(WHO[WZ.a.who]?[WHO[WZ.a.who]]:[]).concat([S+' 歲', m>0?'月薪 '+fmtN(m)+'、年終 '+LM(m,true).bonus+' 個月':'還沒工作（用新鮮人平均 '+fmtN(D.fresh.u)+'）', '預計 '+N+' 年考上', pmText(), pCost()?'一年花 '+fmtN(pCost()):'幾乎不花', '升官：'+routeName(), QV==='military'?'退伍後工作到 '+qR()+' 歲':qR()+' 歲退休'])
+    var chips=[].concat(WHO[WZ.a.who]?[WHO[WZ.a.who]]:[]).concat([S+' 歲', m>0?'月薪 '+fmtN(m)+'、年終 '+LM(m,true).bonus+' 個月':(newbie()?'還沒工作':'沒填月薪')+'（用'+baseNm()+' '+fmtN(baseW())+'）', '預計 '+N+' 年考上', pmText(), pCost()?'一年花 '+fmtN(pCost()):'幾乎不花', '升官：'+routeName(), QV==='military'?'退伍後工作到 '+qR()+' 歲':qR()+' 歲退休'])
       .concat(labMode()==='flat'?['民間每年固定加薪']:[]).concat(Q.same===false?['公職調薪 1%']:[]).concat(unempM()?['民間每 10 年失業 '+unempM()+' 個月']:[]).concat(rentM()?['分發外地房租 '+fmtN(rentM())+'×'+rentY()+' 年']:[]);
     if(QV==='main' && Q.filter==='cross'){ var cand=R.rows.filter(function(r){ return r.plan && r.kind==='civ'; }).sort(function(a,b){ return b.plan.diff-a.plan.diff; }).slice(0,3);
-      var hc=cand.length?'<p class="sh">以你的情況（準備 '+N+' 年、算到 85 歲、換算成今天的錢），比直接去上班多最多的是：'+cand.map(function(r,i){ return (i?'、':'')+'<b>'+r.name+'</b>'+(r.plan.diff>=0?'（多 '+wan(r.plan.diff)+'）':'（少 '+wan(-r.plan.diff)+'）'); }).join('')+'。<br><small>老師要先有教師證並考上教甄，護理師、社工師要先有證照，軍官要讀軍校或專業軍官班：不是每條路都能直接考，先看自己能走哪幾條。</small></p>':'';
-      $('qtSum').innerHTML='<b>你的條件</b><div class="sc">'+[S+' 歲', m>0?'月薪 '+fmtN(m):'還沒工作（用新鮮人平均）', '預計 '+N+' 年考上', pmText(), '升官：'+routeName(), qR()+' 歲退休'].map(function(c){return '<span>'+c+'</span>';}).join('')+'</div>'+hc
+      var hc=cand.length?'<p class="sh">以你的情況（準備 '+N+' 年、做到 '+qR()+' 歲、換算成今天的錢），比直接去上班多最多的是：'+cand.map(function(r,i){ return (i?'、':'')+'<b>'+r.name+'</b>'+(r.plan.diff>=0?'（多 '+wan(r.plan.diff)+'）':'（少 '+wan(-r.plan.diff)+'）'); }).join('')+'。<br><small>老師要先有教師證並考上教甄，護理師、社工師要先有證照，軍官要讀軍校或專業軍官班：不是每條路都能直接考，先看自己能走哪幾條。</small></p>':'';
+      $('qtSum').innerHTML='<b>你的條件</b><div class="sc">'+[S+' 歲', m>0?'月薪 '+fmtN(m):(newbie()?'還沒工作':'沒填月薪')+'（用'+baseNm()+'）', '預計 '+N+' 年考上', pmText(), '升官：'+routeName(), qR()+' 歲退休'].map(function(c){return '<span>'+c+'</span>';}).join('')+'</div>'+hc
         +'<div class="sb"><button type="button" id="sumEdit">'+($('qtBox').hidden?'改條件 ▾':'收起 ▴')+'</button><button type="button" id="sumRedo">重新回答</button></div>';
       return; }
-    var A=WZ.a.aim, key=QV!=='main'?A:(A==='jud'?'jud':A==='soe'?null:'高'), pick=null;
+    var A=WZ.a.aim||DEF_AIM[QV], key=QV!=='main'?A:(A==='jud'?'jud':A==='soe'?null:'高'), pick=null;
     if(key) R.rows.forEach(function(r){ if(r.key===key) pick=r; });
     if(!pick) R.rows.forEach(function(r){ if(r.key==='soe_moea' && r.plan) pick=r; });   /* 只看國營：用最多人考的經濟部聯招當代表，不挑最高薪的 */
     if(!pick) R.rows.forEach(function(r){ if(!pick && (r.kind==='soe'||r.kind==='civ') && r.plan) pick=r; });
     var h='';
     if(pick && pick.kind==='lab' && QV==='nurse'){ var gv=null; R.rows.forEach(function(r){ if(r.key===(pick.key==='s_ngo'?'sw':'nu')) gv=r; });
-      h='<p class="sh"><b>'+pick.name+'</b>起薪 '+fmtN(pick.month)+'，每月實領約 '+fmtN(pick.net)+(gv?'；考上<b>'+gv.name+'</b>是 '+fmtN(gv.month)+'，每月'+(gv.month>=pick.month?'多 ':'少 ')+fmtN(Math.abs(gv.month-pick.month))+(gv.plan?'。準備 '+N+' 年考上，到 85 歲換算成今天的錢'+(gv.plan.diff>=0?'<b class="ok">多 '+wan(gv.plan.diff)+'</b>':'<b class="no">少 '+wan(-gv.plan.diff)+'</b>'):''):'')+'。夜班費、留任獎金沒算，點開表格各列看細節。</p>'; pick=null; }
+      h='<p class="sh"><b>'+pick.name+'</b>起薪 '+fmtN(pick.month)+'，每月實領約 '+fmtN(pick.net)+(gv?'；考上<b>'+gv.name+'</b>是 '+fmtN(gv.month)+'，每月'+(gv.month>=pick.month?'多 ':'少 ')+fmtN(Math.abs(gv.month-pick.month))+(gv.plan?'。準備 '+N+' 年考上，做到 '+qR()+' 歲（今天的錢）'+(gv.plan.diff>=0?'<b class="ok">多 '+wan(gv.plan.diff)+'</b>':'<b class="no">少 '+wan(-gv.plan.diff)+'</b>'):''):'')+'。夜班費、留任獎金沒算，點開表格各列看細節。</p>'; pick=null; }
     if(pick && pick.plan && QV==='military'){ var dm=pick.plan.diff, rm=pick.ret;
-      h='<p class="sh">以你的情況，走<b>'+pick.name+'</b>（'+(N?N+' 年後':'現在')+'入伍、晉升照「'+routeName()+'」路線）：'+(rm?'服役 '+rm.yrs+' 年、'+rm.exit+' 歲退伍，'+(rm.total>0?'<b class="ok">有終身退休俸</b>（換算今天的錢每月約 '+fmtN(today(rm.total,rm.exit-rm.S))+'）':'<b class="no">未滿 20 年，只有退伍金</b>')+'；':'')
-        +'算到 85 歲（含退伍後二度就業），換算成今天的錢，比直接去上班'+(dm>=0?'<b class="ok">多 '+wan(dm)+'</b>':'<b class="no">少 '+wan(-dm)+'</b>')+'。</p>'; pick=null; }
-    if(pick && pick.plan){ var d=pick.plan.diff;
-      h='<p class="sh">以你的情況，考上<b>'+pick.name+'</b>：準備 '+N+' 年考上、做到 '+qR()+' 歲，算到 85 歲（含退休金），換算成今天的錢，比'+((WZ.a.who==='switch'||WZ.a.who==='civ')?'繼續現在的工作':'直接去上班')+(d>=0?'<b class="ok">多 '+wan(d)+'</b>':'<b class="no">少 '+wan(-d)+'</b>')
+      h='<p class="sh">以你的情況，走<b>'+pick.name+'</b>（'+(N?N+' 年後':'現在')+'入伍、晉升照「'+routeName()+'」路線）：'+(rm?'服役 '+rm.yrs+' 年、'+rm.exit+' 歲退伍，'+(rm.total>0?'<b class="ok">有終身退休俸</b>（換算今天的錢每月約 '+fmtN(rm.tM)+'）':'<b class="no">未滿 20 年，只有退伍金</b>')+'；':'')
+        +'算到 '+qR()+' 歲（含退伍後二度就業），換算成今天的錢，比直接去上班'+(dm>=0?'<b class="ok">多 '+wan(dm)+'</b>':'<b class="no">少 '+wan(-dm)+'</b>')+'。</p>'; pick=null; }
+    if(pick && pick.plan){ var d=pick.plan.diff, rt=pick.ret;
+      h='<p class="sh">以你的情況，'+(S+N)+' 歲考上<b>'+pick.name+'</b>、做到 '+qR()+' 歲，'+(rt?'退休可以<b class="ok">一次領 '+wan(rt.lump)+(rt.total>0?'、'+(rt.from>rt.R?rt.from+' 歲起':'之後')+'每月再領 '+fmtN(rt.tM):'')+'</b>（今天的錢）。':'')+'<br>薪水加上退休一次領，比'+((WZ.a.who==='switch'||WZ.a.who==='civ')?'繼續現在的工作':'直接去上班')+(d>=0?'<b class="ok">多 '+wan(d)+'</b>':'<b class="no">少 '+wan(-d)+'</b>')
         +(pick.prep!==null&&pick.prep!==undefined?'；'+(pick.prep<0?'<b class="no">直接上班比較多</b>':(pick.prep>=20?'準備 <b>20 年以上</b>都還划算':(WZ.a.who==='vet'?'最多再準備 <b>':'最多準備 <b>')+pick.prep+' 年</b>都還划算')):'')
         +(pick.plan.fail<pick.plan.LB?'。萬一沒考上，會少 '+wan(pick.plan.LB-pick.plan.fail)+'。':'。')
-        +(function(){ if(!pick||pick.kind==='lab') return ''; var mine=Number($('qtMine').value)||0, base=mine>0?mine:D.fresh.u;
+        +(function(){ if(!pick||pick.kind==='lab') return ''; var base=baseW();
             var rows=['full','part','work'].map(function(m){ var q=planCalc(pick, base, N, m); if(!q) return '';
               return '<tr'+(m===Q.pm?' class="on"':'')+'><td>'+({full:'全職準備',part:'兼職<small style="display:block">月薪 '+fmtN(partPay())+'</small>',work:'帶職考試'}[m])+'</td><td>'+wan(q.gave)+'</td><td>'+beText(q)+'</td><td style="color:var('+(q.diff>=0?'--good':'--bad')+')">'+(q.diff>=0?'多 ':'少 ')+wan(Math.abs(q.diff))+'</td></tr>'; }).join('');
-            return '<table class="smt"><thead><tr><th>準備方式</th><th>放棄的錢</th><th>幾歲回本</th><th>到 85 歲（今天的錢）</th></tr></thead><tbody>'+rows+'</tbody></table>'; })()
+            return '<table class="smt"><thead><tr><th>準備方式</th><th>放棄的錢</th><th>幾歲回本</th><th>做到 '+qR()+' 歲（今天的錢）</th></tr></thead><tbody>'+rows+'</tbody></table>'; })()
         +'<br><small>沒有通用的年齡分界：同樣年紀，月薪、準備方式、升官速度不同，答案就不同。</small>'
         +(WZ.a.who==='vet'?'<br><small>已經準備的 '+(WZ.a.done||'')+' 年拿不回來，不算進去；上面只看「從今天起再準備」值不值得。超過「最多」那個年數還沒考上，就該認真想停損。</small>':'')
         +(WZ.a.who==='civ'?'<br><small>你現在的工作是用一般工作（勞保）的算法概略比較，公務員之間轉考的年資、俸級銜接沒有算進去。</small>':'')+'</p>'; }
@@ -4300,8 +4398,8 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     if(e.target.id==='sumEdit'){ $('qtBox').hidden=!$('qtBox').hidden; render(); }
     if(e.target.id==='sumRedo'){ WZ.i=0; WZ.fin=0; WZ.a={}; wzDraw(); }
   });
-  function shotLine(){ var S=Number($('qtAge').value)||22, m=Number($('qtMine').value)||0;
-    return '條件：'+S+' 歲'+(m>0?'、月薪 '+fmtN(m)+'、年終 '+LM(m,true).bonus+' 個月':'')+'、預計準備 '+(Number($('qtPlan').value)||0)+' 年（'+pmText()+'）'+(pCost()?'、一年花 '+fmtN(pCost()):'')+'、'+qR()+' 歲退休｜'+(Q.year==='now'?'115 年':'116 年加薪後（待三讀）')+'資料'; }
+  function shotLine(){ var S=AGE(), m=Number($('qtMine').value)||0;
+    return '條件：'+S+' 歲'+(m>0?'、月薪 '+fmtN(m)+'、年終 '+LM(m,true).bonus+' 個月':'、跟月薪 '+fmtN(baseW())+' 的'+baseNm()+'比')+'、預計準備 '+(Number($('qtPlan').value)||0)+' 年（'+pmText()+'）'+(pCost()?'、一年花 '+fmtN(pCost()):'')+'、'+qR()+' 歲退休｜'+(Q.year==='now'?'115 年':'116 年加薪後（待三讀）')+'資料'; }
   $('qtShot').onclick=function(){ document.body.classList.add('qshot'); $('qtShotLine').textContent=shotLine(); window.scrollTo(0,0); if(EMBED) try{ parent.postMessage({qtTop:1}, location.origin); }catch(e){} };
   $('qtShotExit').onclick=function(){ document.body.classList.remove('qshot'); };
   /* 截圖模式：下載成圖片（html2canvas 從 cdnjs 載入，按下才載） */
@@ -4349,6 +4447,8 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
       if(window.ResizeObserver) new ResizeObserver(send).observe($('qt')); setInterval(send,1500); send(); }
   })();
   (function(){ var h=document.querySelector('#qt h2'); if(!h||h.children.length) return; var a=h.textContent.trim().split('：'); if(a.length===2) h.innerHTML='<span>'+a[0]+'：</span><span>'+a[1]+'</span>'; })();  /* 標題在手機上從冒號後換行 */
+  if(window.BZSAVE&&BZSAVE.loaded) SYNCED=syncSig();   /* 帶入存檔或分享連結的設定時，不用首頁條件蓋掉 */
+  else if(/[#&]p=aAge/.test(location.hash)) setTimeout(syncAge, 60);
   render(); LAZY=0; setTimeout(render, 30);
 })();
 </script>
