@@ -92,7 +92,7 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 104px}#view{outline:none!i
 .cd{text-align:right;white-space:nowrap;color:var(--sub);font-size:.88rem;line-height:1.4}
 .cd b{font:800 2rem/1 var(--serif);color:var(--seal);margin:0 4px}
 .exsel{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:.93rem}
-.exsel select{flex:1;max-width:260px;min-height:40px;padding:5px 10px}
+.exsel select{flex:1;max-width:230px;min-height:40px;padding:5px 10px}
 .stp{list-style:none;margin:8px 0 14px;padding:0}
 .stp li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
 .stp li:first-child{border-top:0}
@@ -252,6 +252,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 .dw h3{font:700 1rem var(--sans);margin:20px 0 6px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}
 .facts div{border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;font-size:.84rem;color:var(--sub);line-height:1.4}
+.lvs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.lvs div{padding:6px 2px;text-align:center;font-size:.8rem;color:var(--sub);line-height:1.4}.lvs div+div{border-left:1px solid var(--line)}.lvs b{display:block;font:800 1.2rem/1.3 var(--serif);color:var(--ink)}.lvs .on{background:var(--blue-soft);color:var(--blue)}.lvs .on b{color:var(--blue)}
 .facts b{display:block;font:800 1.5rem/1.2 var(--serif);color:var(--ink)}.facts .a b{color:var(--seal)}
 .dw .lk{border:0;padding:0;margin:0}.dw .lk h3{color:inherit}
 .exs{list-style:none;margin:0;padding:0}.exs li{padding:12px 0;border-top:1px solid var(--line)}.exs li:first-child{border-top:0}
@@ -261,6 +262,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 @media(max-width:760px){body:has(.dock) .toast{bottom:calc(150px + env(safe-area-inset-bottom))}}
 .toast button{white-space:nowrap;flex:none;min-height:30px;padding:0 10px;background:none;border:1px solid currentColor;border-radius:99px;font-size:.88rem}
 .doc h2{margin:26px 0 6px}.doc p,.doc li{color:var(--ink)}.doc ul{padding-left:1.25em;margin:6px 0}
+.tb{border-collapse:collapse;width:100%;max-width:420px;margin:8px 0}.tb th,.tb td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}.tb th{font-size:.88rem;color:var(--sub);font-weight:500}.tb th:first-child,.tb td:first-child{text-align:left;padding-left:0}
 .doc .num{font:800 1.5rem var(--serif);color:var(--blue)}
 footer{max-width:1080px;margin:0 auto;padding:0 16px;color:var(--sub);font-size:.88rem;line-height:1.7}
 main>footer{padding:18px 0 0;border-top:1px solid var(--line);margin-top:22px}
@@ -392,7 +394,7 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
 {
-const META={"bt": {"t": 535, "w": 298, "f": 346, "s": 481}, "vq": 7580, "tot": [1330, 535, 254], "main": 2000, "all": 3192, "qs": 2293, "zh": 412, "updated": "2026-12-26", "ver": "f35b09fceb"};
+const META={"bt": {"t": 535, "w": 298, "f": 346, "s": 481}, "vq": 7580, "tot": [1330, 535, 254, 83, 147, 208], "lv": {"5": [716, 1474, 821], "4": [940, 2259, 1256], "3": [962, 2642, 1204]}, "main": 2000, "all": 3192, "qs": 2293, "zh": 412, "updated": "2026-12-26", "ver": "d5958b8e45"};
 const $=s=>document.querySelector(s),view=$('#view'),bar=$('#bar'),dlg=$('#dlg');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-US');
@@ -403,7 +405,7 @@ const KEY='baizhi-danzi-v1';
 /* 只收認得的欄位：備份檔或舊紀錄有缺漏、被改過，也不會讓整頁壞掉 */
 const blank=()=>({v:1,ex:'gp',per:10,w:{},log:{}});
 function cleanS(d){const o=blank(),N=(x,b)=>Number.isInteger(x)&&x>=0&&x<=b,E=x=>x&&typeof x==='object'?Object.entries(x):[];d=d||{};
- if(/^[a-z]{2}$/.test(d.ex))o.ex=d.ex;if([5,10,15,20].includes(d.per))o.per=d.per;if(d.mode==='type'||d.mode==='think')o.mode=d.mode;if(N(d.bk,1e6))o.bk=d.bk;
+ if(/^[a-z]{2}$/.test(d.ex))o.ex=d.ex;if(/^[345]$/.test(d.lv))o.lv=d.lv;if([5,10,15,20].includes(d.per))o.per=d.per;if(d.mode==='type'||d.mode==='think')o.mode=d.mode;if(N(d.bk,1e6))o.bk=d.bk;
  for(const[k,r]of E(d.w)){if(!/^[a-z][a-z'-]{0,39}$/.test(k)||!r||!N(r.b,5)||!N(r.d,1e6)||!N(r.s,1e6)||!N(r.x,1e6))continue;o.w[k]={b:r.b,d:r.d,s:r.s,x:r.x};for(const f of'ukc')if(r[f])o.w[k][f]=1}
  for(const[k,l]of E(d.log))if(/^\d{4,6}$/.test(k)&&l&&N(l.n,1e5)&&N(l.r,1e5))o.log[k]={n:l.n,r:l.r};return o}
 const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1)return cleanS(s)}catch(e){}return blank()};
@@ -411,10 +413,13 @@ let S=load(),nosave=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!nosave){nosave=true;toast('這個瀏覽器存不了紀錄，關掉就會不見')}}};
 
 /* 考試：日期照白紙的考試行事曆（116 年預定日期）；g 共同科目英文、p 警察消防水警專業英文、a 全部 */
-const EX=[['gp','高普考','2027-07-02','g'],['cj','初等考試','2027-01-09','g'],['df','地方特考','2027-12-04','g'],['jc','警察特考','2027-06-12','p'],['gw','關務・身障特考','2027-04-17','g'],['ya','國安・移民特考','2027-06-12','g'],['sf','司法・調查・海巡特考','2027-08-14','g'],['wj','外交・民航・原民特考','2027-09-11','g'],['no','還沒決定','','a']];
+const L3=[['3','三等'],['4','四等'],['5','五等']];   // 這個考試有哪幾級；初考就是五等
+const EX=[['gp','高普考','2027-07-02','g',[['3','高考三級'],['4','普考']]],['cj','初等考試','2027-01-09','g'],['df','地方特考','2027-12-04','g',L3],['jc','警察特考','2027-06-12','p'],['gw','關務・身障特考','2027-04-17','g',L3],['ya','國安・移民特考','2027-06-12','g',L3],['sf','司法・調查・海巡特考','2027-08-14','g',L3],['wj','外交・民航・原民特考','2027-09-11','g',L3],['no','還沒決定','','a']];
 const ex=()=>EX.find(x=>x[0]===S.ex)||EX[0];
-const GN={g:'共同科目',p:'警察消防專業英文',a:'全部合計'},GI={g:0,p:1};
-const cnt=(w,g)=>g==='a'?w.n:w.t[GI[g]];
+/* 等級：5 初考・五等、4 普考・四等、3 高考・三等；沒選就不分 */
+const lvl=()=>{const[k,,,,L]=ex();return k==='cj'?'5':L&&L.some(x=>x[0]===S.lv)?S.lv:''};
+const GN={a:'全部合計',g:'共同科目','5':'初考・五等','4':'普考・四等','3':'高考・三等',p:'警察消防專業英文'},GI={g:0,p:1},LI={'5':0,'4':1,'3':2};
+const cnt=(w,g)=>g==='a'?w.n:g in LI?w.l[LI[g]]:w.t[GI[g]];
 
 /* 日子：用本地日期算第幾天 */
 const today=()=>{const n=new Date();return Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
@@ -428,14 +433,17 @@ const isNew=r=>!r||!r.s&&!r.k;
 const boxes=()=>{const a=[[],[],[],[],[],[]];for(const k in S.w){const r=S.w[k];if(M.has(k)&&(r.s||r.u||r.k))a[r.b].push(k)}return a};
 const pend=()=>Object.keys(S.w).filter(k=>M.has(k)&&S.w[k].c);
 const isWeak=r=>!!r&&r.b===0&&(r.s>0||r.u),isLearn=r=>!!r&&r.b===1,isOk=r=>!!r&&r.b>=2;
-const ord=()=>ex()[3]==='p'?'p':'a';   // 背的順序：一般照全部國考的次數；考警察的先排警察專業英文考過的
+const ord=()=>ex()[3]==='p'?'p':lvl()==='5'?'5':'a';   // 背的順序：一般照合計的次數；考警察的先排警察專業英文考過的；考初考、五等的先排這一級考過的
 const rank=g=>W.filter(w=>w.m).sort((a,b)=>cnt(b,g)-cnt(a,g)||b.n-a.n||b.a-a.a||(a.w<b.w?-1:1));
 let R={};const ranks=g=>R[g]||(R[g]=rank(g));
+/* 要背的順序。初考、五等：先背 400 個這一級考過的字（這一級考過的次數加重算），之後照合計次數。
+   拿 107～115 年的五等考題分三段回頭測：背前 200～300 個字，這樣排蓋到的題目比較多；400 個以後照合計比較好 */
+const plan=()=>{const o=ord();if(o!=='5')return ranks(o);if(R.d5)return R.d5;const a=ranks('a'),f=a.filter(w=>cnt(w,'5')).sort((x,y)=>y.n+4*cnt(y,'5')-x.n-4*cnt(x,'5')||y.n-x.n).slice(0,400),s=new Set(f);return R.d5=f.concat(a.filter(w=>!s.has(w)))};
 const dueList=()=>{const t=today();return Object.keys(S.w).filter(k=>M.has(k)&&(r=>r.b<5&&r.s+(r.k||0)>0&&r.d<=t)(S.w[k])).sort((a,b)=>S.w[a].d-S.w[b].d||M.get(b).n-M.get(a).n).slice(0,40)};
-const newList=n=>{const a=ranks(ord()),u=a.filter(w=>rec(w.w)?.u&&!rec(w.w).s),f=a.filter(w=>!rec(w.w));return u.concat(f).slice(0,n)};
+const newList=n=>{const a=plan(),u=a.filter(w=>rec(w.w)?.u&&!rec(w.w).s),f=a.filter(w=>!rec(w.w));return u.concat(f).slice(0,n)};
 const logd=()=>S.log[today()]||(S.log[today()]={n:0,r:0});
 const leftNew=()=>Math.max(0,S.per-(S.log[today()]?.n||0));
-function cover(g){const i={a:0,g:1,p:2}[g],tot=META.tot[i];let ok=0,l=0;for(const w of W)if(w.v){const r=rec(w.w);if(isOk(r))ok+=w.v[i];else if(isLearn(r))l+=w.v[i]}return{ok:ok/tot*100,l:l/tot*100,tot}}
+function cover(g){const i={a:0,g:1,p:2,'5':3,'4':4,'3':5}[g],tot=META.tot[i];let ok=0,l=0;for(const w of W)if(w.v){const r=rec(w.w);if(isOk(r))ok+=w.v[i];else if(isLearn(r))l+=w.v[i]}return{ok:ok/tot*100,l:l/tot*100,tot}}
 
 /* ===== 小零件 ===== */
 const segs=g=>g.split(' / ').map(x=>{const m=x.match(/^([a-z]+\.)\s*(.*)$/);return m?[m[1],m[2]]:['',x]});
@@ -474,28 +482,28 @@ const foot=()=>`<footer>白紙單字是「白紙系列」的一員：<a href="ht
 
 /* ===== 今天 ===== */
 function home(){
- const[,en,ed,g]=ex(),o=ord(),t=today(),due=dueList(),ln=leftNew(),pd=pend().length,lg=S.log[t]||{n:0,r:0},A=ranks(o),c=cover(g),days=ed?dnum(ed)-t:null;
+ const[ek,en,ed,g,EL]=ex(),lv=lvl(),o=ord(),t=today(),due=dueList(),ln=leftNew(),pd=pend().length,lg=S.log[t]||{n:0,r:0},A=plan(),T=ranks(o==='a'&&lv?lv:o),tg=o==='a'&&lv?lv:o,c=cover(lv||g),days=ed?dnum(ed)-t:null;
  const seen=A.filter(w=>rec(w.w)).length,rest=A.length-seen,can=days>0?Math.min(rest,days*S.per):0,B=boxes(),weak=B[0].sort((a,b)=>M.get(b).n-M.get(a).n);
  const feat=A[t%24],qn=ln+pd,done=!due.length&&!qn;
  const mins=Math.max(1,Math.round((due.length*9+ln*16+qn*18)/60));
  view.innerHTML=`<div class="home">
  <div class="hero wide"><h1><span>每個單字，</span><span>都看得到它考過幾次。</span></h1><p>從考選部 101～115 年的英文考古題算出來。先翻單字卡認字，再用考過的真題確認你真的會。</p></div>
  <section class="card today"><div class="hd"><h2>今天的份</h2>${days>0?`<div class="cd">${esc(en)}（預定 ${md(dnum(ed))}）<br>還有<b>${days}</b>天</div>`:''}</div>
- <label class="exsel">我要考<select id="exSel">${EX.map(x=>`<option value="${x[0]}"${x[0]===S.ex?' selected':''}>${esc(x[1])}</option>`).join('')}</select></label>
+ <label class="exsel">我要考<select id="exSel">${EX.map(x=>`<option value="${x[0]}"${x[0]===S.ex?' selected':''}>${esc(x[1])}</option>`).join('')}</select>${EL?`<select id="lvSel" aria-label="哪一級">${[['','哪一級？'],...EL].map(([k,n])=>`<option value="${k}"${k===lv?' selected':''}>${n}</option>`).join('')}</select>`:''}</label>
  <ol class="stp"><li><span class="no${due.length?'':' ok'}">${due.length?1:'✓'}</span><div><b>到期的卡片</b><small>${due.length?'看看隔了幾天還認不認得':lg.r?'今天到期的都翻完了':'今天還沒有到期的卡片'}</small></div><span class="n">${due.length} 張</span></li>
  <li><span class="no${ln?'':' ok'}">${ln?2:'✓'}</span><div><b>新卡</b><small>${ln?'先想意思再翻面，不認得的等一下再出現':'今天的新卡翻完了'}</small></div><span class="n">${ln?ln+' 張':lg.n+' 張'}</span></li>
  <li><span class="no${qn?'':' ok'}">${qn?3:'✓'}</span><div><b>真題</b><small>${qn?'剛認得的字，用考過的題目確認':'新卡的真題都做完了'}</small></div><span class="n">${qn} 題</span></li></ol>
  ${done?`<button type="button" class="go" data-act="more">再拿 5 張新卡</button>`:`<button type="button" class="main go" data-act="start">▶ 開始今天的份</button><p class="sub" style="margin-top:8px">大約 ${mins} 分鐘，做到一半可以先停。</p>`}
  <div class="per" role="group" aria-label="一天幾張新卡"><span>一天新卡</span>${[5,10,15,20].map(n=>`<button type="button" data-per="${n}" aria-pressed="${n===S.per}">${n}</button>`).join('')}</div>
- ${days>0?`<p class="pace">${can>=rest?`照這個速度，考前走得完剩下的 <b>${fmt(rest)}</b> 個字。`:`照這個速度，考前可以再背 <b>${fmt(can)}</b> 個字，從考最多次的開始。`}</p>`:''}
+ ${days>0?`<p class="pace">${can>=rest?`照這個速度，考前走得完剩下的 <b>${fmt(rest)}</b> 個字。`:`照這個速度，考前可以再背 <b>${fmt(can)}</b> 個字，${lv==='5'?'先背初考、五等考過的':'從考最多次的開始'}。`}</p>`:''}
 </section>
  <div style="display:grid;gap:16px">
  <section class="card"><div class="hrow"><h2>你的卡片盒</h2><span class="sub">畢業 ${B[5].length} 個</span></div>${boxHtml()}
  <p class="sub" style="margin-top:12px">認得，往後搬一格，隔久一點再看；不認得，回到第 1 格。第 5 格也認得就畢業。</p>
  ${weak.length?`<div class="hrow" style="margin-top:14px"><b>第 1 格還不認得的</b><button type="button" data-bx="0">現在翻</button></div><div class="chips">${weak.slice(0,6).map(k=>`<button type="button" data-w="${k}">${k}</button>`).join('')}</div>`:''}</section>
  <button type="button" class="sheet" data-w="${feat.w}" aria-label="${feat.w}，考過 ${feat.n} 次，看詳細"><div class="hd"><div><div class="w" style="--l:${wl(feat.w)}">${feat.w}</div><div class="g">${gl(feat.g)}</div></div>${stamp(feat.n)}</div>${bars(feat.y)}</button></div>
- <section class="card"><div class="hrow"><h2>${o==='p'?'警察消防專業英文考最多次':'考最多次的字'}</h2><a href="#rank">看全部 ${fmt(A.length)} 個</a></div><ul class="list" style="border:0;border-radius:0;margin:0 -14px">${A.slice(0,6).map((w,i)=>row(w,i+1,o,cnt(A[0],o))).join('')}</ul></section>
- <section class="card cov"><h2>你會的字，蓋到多少考題</h2><div class="big"><b>${Math.round(c.ok)}<small>%</small></b><span class="sub">近三年${g==='a'?'':GN[g]}的 ${fmt(c.tot)} 題單字題，答案是你會的字</span></div>
+ <section class="card"><div class="hrow"><h2>${tg==='p'?'警察消防專業英文考最多次':tg==='a'?'考最多次的字':GN[tg]+'考最多次'}</h2><a href="#rank">看全部 ${fmt(T.filter(w=>cnt(w,tg)).length)} 個</a></div><ul class="list" style="border:0;border-radius:0;margin:0 -14px">${T.slice(0,6).map((w,i)=>row(w,i+1,tg,cnt(T[0],tg))).join('')}</ul></section>
+ <section class="card cov"><h2>你會的字，蓋到多少考題</h2><div class="big"><b>${Math.round(c.ok)}<small>%</small></b><span class="sub">近三年${lv?GN[lv]:g==='a'?'':GN[g]}的 ${fmt(c.tot)} 題單字題，答案是你會的字</span></div>
  <div class="meter" role="img" aria-label="會了 ${Math.round(c.ok)}%，剛認得 ${Math.round(c.l)}%"><i style="width:${c.ok}%"></i><i class="l" style="width:${c.l}%"></i></div><div class="key"><span>隔天還認得</span><span class="l">剛認得一次</span></div></section></div>
  ${foot()}`;
 }
@@ -504,10 +512,10 @@ function home(){
 const row=(w,i,g,max)=>{const r=rec(w.w),n=cnt(w,g);return`<li><button type="button" class="wr" data-w="${w.w}"><span class="r">${i}</span><span><span class="w">${w.w}${isOk(r)?'<i title="隔天還認得"></i>':isLearn(r)?'<i class="l" title="剛認得一次"></i>':isWeak(r)?'<i class="weak" title="還不認得"></i>':''}</span><span class="g">${gl1(w.g)}</span></span><span class="c"><b>${n}</b> 次<i style="--h:${Math.max(4,Math.round(n/max*100))}%"></i></span></button></li>`};
 let RK={g:null,f:'all',q:'',hide:false,n:60};
 function rankPage(){
- RK.g=RK.g||ord();RK.n=60;
+ RK.g=RK.g||(ord()==='p'?'p':lvl()||'a');RK.n=60;
  view.innerHTML=`<div class="narrow"><h1>單字排行</h1><p class="sub">照考過的次數排。點一個字，看它哪幾年考過、真題長什麼樣子。</p>
  <div class="tools"><input id="rq" type="search" placeholder="找單字或中文，例如 reduce、減少" aria-label="找單字" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(RK.q)}">
- <div class="seg" role="group" aria-label="哪一種考試">${['a','g','p'].map(k=>`<button type="button" data-rg="${k}" aria-pressed="${k===RK.g}">${GN[k]}</button>`).join('')}</div>
+ <div class="seg" role="group" aria-label="哪一種考試">${['a','5','4','3','g','p'].map(k=>`<button type="button" data-rg="${k}" aria-pressed="${k===RK.g}">${GN[k]}</button>`).join('')}</div>
  <div class="seg" role="group" aria-label="只看">${[['all','全部'],['new','還沒翻過'],['weak','不認得'],['ok','會了']].map(([k,t])=>`<button type="button" data-rf="${k}" aria-pressed="${k===RK.f}">${t}</button>`).join('')}<button type="button" data-hide aria-pressed="${RK.hide}">遮住中文</button></div></div><div id="rl"></div></div>`;
  rlist();
 }
@@ -534,10 +542,10 @@ function cardPage(){
 /* ===== 篩字 ===== */
 let SF=null;
 function sift(){
- const A=ranks(ord()),L=A.filter(w=>!rec(w.w)).slice(0,20),n=A.length-A.filter(w=>!rec(w.w)).length;
+ const A=plan(),L=A.filter(w=>!rec(w.w)).slice(0,20),n=A.length-A.filter(w=>!rec(w.w)).length;
  SF={L:L.map(w=>w.w),un:new Set()};
  view.innerHTML=`<div class="narrow"><h1>先篩一遍，只背不認得的</h1><p class="sub">點出<b>不認得的字</b>就好。沒點的先當你會，放第 4 格，一週後起用真題確認。</p>
- <div class="meter" style="margin-top:14px"><i style="width:${n/A.length*100}%"></i></div><p class="sub">看過 ${fmt(n)}／${fmt(A.length)} 個，照考過的次數往下</p>
+ <div class="meter" style="margin-top:14px"><i style="width:${n/A.length*100}%"></i></div><p class="sub">看過 ${fmt(n)}／${fmt(A.length)} 個，${lvl()==='5'?'先看初考、五等考過的':'照考過的次數往下'}</p>
  ${L.length?`<div class="sift">${L.map(w=>`<button type="button" data-sf="${w.w}" aria-pressed="false"><span class="w">${w.w}</span><small>考過 ${w.n} 次</small></button>`).join('')}</div>
  <div class="dock"><span>不認得 <b id="sn">0</b> 個</span><button type="button" class="main" data-act="sfnext">看完了，下一批 →</button></div>`:'<p class="card">2,000 個字都篩過了。</p>'}
  <p class="lst"><button type="button" class="txt" data-act="cards">先到這裡，回單字卡</button></p></div>`;
@@ -665,7 +673,7 @@ function word(k){
  const st=isNew(r)?(r?.u?'排在新卡最前面':'還沒翻過'):r.b>=5?'畢業了':r.k?`你說會了，先放第 4 格，${md(r.d)} 起用真題確認`:r.b?`在第 ${r.b+1} 格，${md(r.d)} 再看`:'在第 1 格，還不認得';
  dlg.innerHTML=`<div class="dw"><button type="button" class="cl" data-act="close" aria-label="關閉">✕</button><div class="hw">${w.w}</div><p>${w.k?`<span class="kk">[${w.k}]</span>`:''}${sayB(w.w)}</p><div style="font-size:1.1rem;margin-top:8px">${gl(w.g)}</div>
  <div class="facts"><div class="a"><b>${w.n}</b>考過（次）</div><div><b>${w.a}</b>是正確答案</div><div><b>${w.y.slice(12).reduce((a,b)=>a+b,0)}</b>近三年</div></div>${bars(w.y)}
- <p class="sub" style="margin-top:8px">共同科目 ${w.t[0]} 次・警察消防專業英文 ${w.t[1]} 次・其他 ${w.t[2]} 次</p>
+ <div class="lvs">${[['5','初考・五等'],['4','普考・四等'],['3','高考・三等'],['p','警消水警']].map(([k,n])=>`<div${k===lvl()||k==='p'&&ord()==='p'?' class="on"':''}><b>${cnt(w,k)}</b>${n}</div>`).join('')}</div>${w.l[3]?`<p class="sub" style="margin-top:6px">其他（關務英文、升官等、軍官轉任、報關人員等）${w.l[3]} 次</p>`:''}
  ${w.s?`<p class="sub">考卷上出現的樣子：${w.s.map(esc).join('、')}</p>`:''}
  ${alike(w,3)}
  ${w.f?`<h3>同一家的字</h3><div class="chips" style="margin-top:4px">${w.f.filter(x=>M.has(x)).map(x=>`<button type="button" data-w="${x}">${x}</button>`).join('')}</div>`:''}
@@ -706,6 +714,9 @@ function about(){const b=META.bt,n=Object.keys(S.w).length;
  <ul><li>算進來的：高普考、初考、地方特考和各種特考的共同科目英文，警察消防水警的專業英文，關務英文，還有升官等、報關人員、律師等考試的英文題。</li><li>沒算進來的：導遊領隊、外交特考等的「外國語」「外國文」，還有國營事業的英文題。</li><li>同一題在不同類科重複出現，只算一次。</li><li>reduce、reduced、reducing 算同一個字；reduction 是另一個字，會列在「同一家的字」。</li><li>the、go、big 這種太基本的字不列。閱讀測驗文章裡的字、片語題也不算，所以實際看到的次數只會更多。</li></ul>
  <h2>單字卡怎麼幫你認字</h2><p>先自己想一次，再翻面對答案，會比一直盯著中英對照記得牢。所以正面只有英文。</p>
  <ul><li>認得的往後搬一格，隔久一點再出現；不認得的回到第 1 格，當天就會再看到。時間會自動花在你不認得的字上。</li><li>第 1、2 格看英文想意思，第 3、5 格反過來看中文想英文，第 4 格換一題真題。第 5 格也認得就畢業。</li><li>背面會列出「長得像，別搞混」的字，不一樣的字母有標出來。這些字都在考卷選項裡出現過。</li><li>分格子的做法叫萊特納卡片盒，是德國科普作家 Sebastian Leitner 在 1972 年的書裡介紹的。隔 1、3、7、14 天，是白紙單字自己訂的。</li></ul>
+ <h2 id="lv">初考、普考、高考，差在哪裡</h2><p>字的數量和難度都不一樣。把共同科目的英文照等級拆開來看：</p>
+ <table class="tb"><tr><th>等級</th><th>單字題</th><th>考過幾個字</th></tr>${[['5','初考、五等'],['4','普考、四等'],['3','高考、三等']].map(([k,n])=>`<tr><td>${n}</td><td>${fmt(META.lv[k][0])} 題</td><td>${fmt(META.lv[k][1])} 個</td></tr>`).join('')}</table>
+ <ul><li>拆開以後，七成多的字在那一級只考過 1 次，單看一級排不出重點。所以普考、高考都照合計的次數背。</li><li>選初考或五等，前 400 個字先出這一級考過的，之後照合計。用以前的考題回頭測，背前 200 個字，大約蓋到 19% 的題，照合計是 14%；背到 500 個字以後，兩種差不多。</li><li>每個字的頁面都標出各級考過幾次，「單字排行」也可以只看某一級。</li><li>三等包含鐵路高員，四等包含員級，五等包含佐級。國營事業目前只有 92 題單字題，太少，沒有另外排。</li></ul>
  <h2>照這樣背，有沒有用</h2><p>回頭測過一次：假裝現在是 112 年底，只用 101～112 年的題目排出前 2,000 字，再拿去對後來 113～115 年的考題。</p>
  <ul><li>共同科目的 ${b.t} 題單字題，有 <b>${b.w}</b> 題的答案就在這 2,000 字裡，占 ${Math.round(b.w/b.t*100)}%。</li><li>連「同一家的字」也算，是 ${b.f} 題，占 ${Math.round(b.f/b.t*100)}%。</li><li>剩下的是很少考或第一次考的字，背單字蓋不到，要靠句子判斷。</li></ul>
  <h2>資料從哪裡來</h2><ul><li>題目和答案：考選部考畢試題，跟白紙六法同一份題庫（${META.updated} 更新）。每一題都附原試題 PDF，可以自己對。</li><li>中文解釋：白紙單字照考題的用法自己寫的，沒有用別人的字典。</li><li>例句的中文翻譯：目前寫了 ${META.zh} 句，考最多次的字優先；全部有 ${fmt(META.qs)} 句。</li><li>音標：由 CMU 發音辭典轉成 KK 音標，少數字可能跟課本標法不同。</li></ul>
@@ -740,7 +751,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  else if(d.sf){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);SF.un[on?'add':'delete'](d.sf);b.querySelector('small').innerHTML=on?gl1(M.get(d.sf).g):`考過 ${M.get(d.sf).n} 次`;$('#sn').textContent=SF.un.size}
  else if(d.rg){RK.g=d.rg;rankPage()}else if(d.rf){RK.f=d.rf;rankPage()}else if('hide'in d){RK.hide=!RK.hide;b.setAttribute('aria-pressed',RK.hide);rlist()}
  else if(d.set){const t=today();S.w[d.k]=d.set==='u'?{b:0,d:t,s:0,x:0,u:1}:{b:3,d:t+7,s:0,x:0,k:1};save();dlg.close();refresh();toast(d.set==='u'?`${d.k} 排進新卡了`:`${d.k} 放第 4 格，一週後用真題確認`)}});
-document.addEventListener('change',e=>{if(e.target.id==='exSel'){S.ex=e.target.value;RK.g=null;save();home()}});
+document.addEventListener('change',e=>{const i=e.target.id;if(i==='exSel'||i==='lvSel'){if(i==='exSel')S.ex=e.target.value;else if(e.target.value)S.lv=e.target.value;else delete S.lv;RK.g=null;save();home();if(matchMedia('(hover:hover)').matches)$('#'+i)?.focus({preventScroll:true})}});
 document.addEventListener('input',e=>{if(e.target.id==='rq'){RK.q=e.target.value;RK.n=60;rlist()}});
 document.addEventListener('keydown',e=>{if(!play||dlg.open||e.ctrlKey||e.metaKey||e.altKey||e.target.id==='ti')return;const c=play.q[play.i];
  if(isCard(c)&&c.st<2){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();c.st?judge(e.key==='ArrowRight'):flip();return}if((e.key===' '||e.key==='Enter')&&!e.target.closest('button,a,input')){e.preventDefault();flip()}return}
