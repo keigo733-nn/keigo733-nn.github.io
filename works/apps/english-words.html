@@ -14,7 +14,7 @@
    LAYOUT: book chips, unit tabs, big card, all words as small cards, sentences */
 :root{color-scheme:light dark;
 --bg:light-dark(#cfe9fb,#0f2233);--card:light-dark(#ffffff,#1b3449);--ink:light-dark(#1d2a38,#eef5fb);
---soft:light-dark(#5b6b7b,#a9bccd);--pink:light-dark(#d6195f,#ff6a9e);--sun:#ffd23f;--line:light-dark(#b7d8ef,#2a4a63);--tile:light-dark(#fff6d6,#24425a)}
+--soft:light-dark(#5b6b7b,#a9bccd);--pink:light-dark(#d6195f,#ff6a9e);--sun:#ffd23f;--line:light-dark(#b7d8ef,#2a4a63);--tile:light-dark(#fff6d6,#24425a);--ok:light-dark(#1b6b3f,#8fe3b0);--okbg:light-dark(#d8f1e1,#17402c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans TC","Fredoka",system-ui,sans-serif;overflow-x:clip}
@@ -62,14 +62,28 @@ h2{font:700 23px/1.2 "Noto Sans TC",sans-serif;margin:32px 0 12px}
 .row .en{font:600 19px/1.3 Fredoka,sans-serif}.row .c{font-size:15px;color:var(--soft)}
 .note{font-size:14px;color:var(--soft);margin-top:26px}
 .warn{display:none;background:var(--sun);color:#3a2b00;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:15px}
-@media(max-width:600px){.big{grid-template-columns:1fr;text-align:center}.play{justify-content:center}.pic{max-width:210px}}
-@media(prefers-reduced-motion:no-preference){.pic.bounce>*{animation:b .45s ease}@keyframes b{40%{transform:scale(1.12) rotate(-4deg)}}}
+.talk{display:grid;gap:8px;justify-items:start;margin-top:14px}
+.p3{font:600 17px "Noto Sans TC",sans-serif;min-height:52px;padding:0 22px;border-radius:26px;cursor:pointer;border:2px solid var(--pink);background:var(--card);color:var(--pink)}
+.p3.on{background:var(--pink);color:#fff}
+.fb{margin:0;min-height:44px;text-wrap:balance;display:flow-root;padding:9px 0;font-size:16px;line-height:26px}
+.fb.good,.fb.try,.fb.info{padding:9px 14px;border-radius:14px;background:var(--tile)}
+.fb.good{background:var(--okbg);color:var(--ok);font-weight:700}
+.hw{font:600 19px/1 Fredoka,sans-serif}
+.me,.how button{font:600 15px "Noto Sans TC",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.how{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.how button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mini{position:relative}
+.mini.done::after{content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--okbg);color:var(--ok);font:700 15px/24px "Noto Sans TC",sans-serif}
+[hidden]{display:none!important}
+@media(max-width:600px){.big{grid-template-columns:1fr;text-align:center}.play,.how{justify-content:center}.talk{justify-items:center}.pic{max-width:210px}}
+@media(prefers-reduced-motion:no-preference){.pic.bounce>*{animation:b .45s ease}@keyframes b{40%{transform:scale(1.12) rotate(-4deg)}}
+.p3.on{animation:ear 1.2s ease-in-out infinite}@keyframes ear{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--pink) 25%,transparent)}}}
 </style>
 </head>
 <body>
 <main class="band">
   <h1>國小英語單字發音</h1>
-  <p class="sub">國小一到六年級常見的英語單字和句型．點圖片或按鈕就會念出來</p>
+  <p class="sub">國小一到六年級常見的英語單字和句型．點圖片或按鈕就會念出來，按「換我念」聽聽看你念得對不對</p>
   <div class="warn" id="warn">這個瀏覽器不支援語音朗讀，請改用 Chrome、Safari 或 Edge 開啟。</div>
   <div class="vrow" id="vrow"><label for="voice">聲音</label><select id="voice"><option>載入中…</option></select><button id="test">試聽</button></div>
   <p class="lbl">選年級</p>
@@ -88,6 +102,12 @@ h2{font:700 23px/1.2 "Noto Sans TC",sans-serif;margin:32px 0 12px}
         <button class="p2" id="slow">慢慢念</button>
         <button class="p2" id="phr">念整句</button>
       </div>
+      <div class="talk">
+        <button class="p3" id="mic">🎤 換我念</button>
+        <p class="fb" id="fb" role="status"></p>
+        <button class="me" id="me" hidden>✓ 我念對了，算我過</button>
+        <div class="how" id="how" role="group" aria-label="聽你念的標準"><span>聽你念</span><button data-v="1" aria-pressed="true">寬鬆</button><button data-v="0" aria-pressed="false">嚴格</button></div>
+      </div>
     </div>
   </section>
   <div class="nav"><button id="prev">← 上一個</button><span class="count" id="count"></span><button id="next">下一個 →</button></div>
@@ -98,7 +118,7 @@ h2{font:700 23px/1.2 "Noto Sans TC",sans-serif;margin:32px 0 12px}
   <h2>句型與生活用語</h2>
   <div class="sent" id="sent"></div>
 
-  <p class="note">單字與句型依國小英語常見的主題整理，不是任何出版社的官方教材；各校進度不同，年級只是大概的參考。發音由裝置內建的美式英語語音念出；音標為 KK 音標。</p>
+  <p class="note">單字與句型依國小英語常見的主題整理，不是任何出版社的官方教材；各校進度不同，年級只是大概的參考。發音由裝置內建的美式英語語音念出；音標為 KK 音標。<br>「換我念」只能判斷念的是不是這個字，沒辦法替每個音打分數。聲音會交給瀏覽器的語音辨識處理（Safari 是 Apple、Chrome 是 Google），這個網頁不會保存錄音。</p>
 </main>
 <script>
 {
@@ -214,16 +234,16 @@ function pickVoice(){if(!ok)return;const all=speechSynthesis.getVoices();if(!all
 if(ok){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else{$('vrow').style.display='none'}
 $('voice').onchange=e=>{voice=vlist[+e.target.value]||voice;try{localStorage.setItem(VKEY,voice.voiceURI)}catch(x){}speak('Hello! How are you?')};
 $('test').onclick=()=>speak('Hello! How are you?');
-function speak(t,rate){if(!ok)return;try{speechSynthesis.cancel();const s=new SpeechSynthesisUtterance(t);s.lang=voice?voice.lang:'en-US';if(voice)s.voice=voice;s.rate=rate||0.9;speechSynthesis.speak(s)}catch(e){$('warn').style.display='block'}}
+function speak(t,rate){dropEar();if(!ok)return;try{speechSynthesis.cancel();const s=new SpeechSynthesisUtterance(t);s.lang=voice?voice.lang:'en-US';if(voice)s.voice=voice;s.rate=rate||0.9;speechSynthesis.speak(s)}catch(e){$('warn').style.display='block'}}
 try{const s=JSON.parse(localStorage.getItem('wwsel2')||'null');if(s&&B[s.b]&&B[s.b].u[s.u]){b=s.b;u=s.u}}catch(e){}
 const save=()=>{try{localStorage.setItem('wwsel2',JSON.stringify({b,u}))}catch(e){}};
 const U=()=>B[b].u[u];
 function books(){$('books').innerHTML=B.map((x,k)=>`<button aria-pressed="${k===b}" data-k="${k}">${GR[x.g]||x.g}</button>`).join('')}
 function tabs(){$('tabs').innerHTML=B[b].u.map((x,k)=>`<button role="tab" aria-selected="${k===u}" data-k="${k}">${esc(x[0])}</button>`).join('')}
 function show(){const un=U(),w=un[3][i];$('pic').innerHTML=pic(w);$('word').textContent=w[0];$('kk').textContent=w[1];$('zh').textContent=w[2];$('ex').textContent=sentence(un,w);
-  $('count').textContent=`${i+1} / ${un[3].length}`;document.querySelectorAll('.mini').forEach((m,k)=>m.setAttribute('aria-current',k===i))}
+  $('count').textContent=`${i+1} / ${un[3].length}`;document.querySelectorAll('.mini').forEach((m,k)=>m.setAttribute('aria-current',k===i));freshTalk()}
 function render(){const un=U();books();tabs();$('allh').textContent=`${GR[B[b].g]||B[b].g}．${un[1]}`;
-  $('grid').innerHTML=un[3].map((w,k)=>`<button class="mini" data-k="${k}"><i>${pic(w)}</i><b>${esc(w[0])}</b><span>${esc(w[2])}</span></button>`).join('');
+  $('grid').innerHTML=un[3].map((w,k)=>`<button class="mini${done.has(key(k))?' done':''}" data-k="${k}"><i>${pic(w)}</i><b>${esc(w[0])}</b><span>${esc(w[2])}</span></button>`).join('');
   const ps=un[4].length?un[4]:un[3].map(w=>[w[0],w[2]]);
   $('sent').innerHTML=ps.map((s,k)=>`<div class="row"><button data-k="${k}" aria-label="念出 ${esc(s[0])}">▶</button><div><div class="en">${esc(s[0])}</div><div class="c">${esc(s[1])}</div></div></div>`).join('');
   $('sent').dataset.list=JSON.stringify(ps.map(s=>s[0]));show()}
@@ -239,6 +259,117 @@ $('tabs').onclick=e=>{const t=e.target.closest('button');if(!t)return;u=+t.datas
 $('grid').onclick=e=>{const t=e.target.closest('.mini');if(!t)return;i=+t.dataset.k;show();speak(cur()[0]);bounce();$('pic').scrollIntoView({block:'nearest',behavior:'smooth'})};
 $('sent').onclick=e=>{const t=e.target.closest('button');if(!t)return;const l=JSON.parse($('sent').dataset.list);speak(l[+t.dataset.k],0.85)};
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+/* ===== 聽你念：判斷（跟快樂學習的英語發音同一套，再加上片語和數字） ===== */
+const N1='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const N10=',,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety'.split(',');
+const ORD={1:'first',2:'second',3:'third',4:'fourth',5:'fifth',10:'tenth',20:'twentieth'};
+const numW=n=>n<20?N1[n]:n<100?N10[n/10|0]+(n%10?' '+N1[n%10]:''):'one hundred';
+// 語音辨識常把 fifteen 寫成 15、first 寫成 1st，先換回單字再比
+function tok(s){return String(s).toLowerCase().replace(/(\d+)(?:st|nd|rd|th)\b/g,(m,n)=>ORD[n]||m).replace(/\d+/g,d=>+d<=100?` ${numW(+d)} `:d)
+  .replace(/\ba hundred\b/g,'one hundred').replace(/\bbbq\b/g,'barbecue').replace(/['’]/g,'').replace(/[^a-z0-9*]+/g,' ').trim().split(' ').filter(Boolean)}
+// 念起來一樣、寫法不同
+const SAME=['one won','two to too','four for fore','eight ate','nose knows','red read','blue blew','tea tee t','flower flour','steak stake','fourth forth','hour our','right write','in inn','sore soar','sun son','be bee b','bears bares','pe pee pea'].map(x=>x.split(' '));
+const same=(t,x)=>SAME.some(g=>g.includes(t)&&g.includes(x));
+// 整個詞的其他寫法（算對）／常被聽成的字（寬鬆才算）
+const ALSO={yoyo:['yo','yoyos'],usa:['us'],tv:['television']};
+const CLOSE={ears:['years'],eyes:['ice'],runnynose:['runningnose']};
+// 兩個字的音差多少：母音念歪、l/r、b/p、s/th 這類常混的算小差別，完全不同的子音算大差別
+const VOW='aeiouyAEIOU',MIX=['szTSC','lrn','bpvfw','dtT','kg','mn'];
+const swap=(x,y)=>x===y?0:VOW.includes(x)&&VOW.includes(y)||MIX.some(g=>g.includes(x)&&g.includes(y))?0.5:1.25;
+const drop=x=>VOW.includes(x)?0.5:0.75;
+function gap(a,b){let r=[0];for(let y=1;y<=b.length;y++)r[y]=r[y-1]+drop(b[y-1]);
+  for(let x=1;x<=a.length;x++){const n=[r[0]+drop(a[x-1])];for(let y=1;y<=b.length;y++)n[y]=Math.min(r[y]+drop(a[x-1]),n[y-1]+drop(b[y-1]),r[y-1]+swap(a[x-1],b[y-1]));r=n}return r[b.length]}
+// 粗略的「聽起來像」：只留大概的音
+function soundKey(w){return w.replace(/[^a-z]/g,'').replace(/^kn/,'n').replace(/^wr/,'r').replace(/^wh/,'w').replace(/ph/g,'f').replace(/ck/g,'k').replace(/igh/g,'I').replace(/th/g,'T').replace(/sh/g,'S').replace(/t?ch/g,'C')
+  .replace(/c(?=[eiy])/g,'s').replace(/[cq]/g,'k').replace(/x/g,'ks').replace(/z/g,'s')
+  .replace(/([aeiou])([^aeiouy])e$/,(m,v,c)=>v.toUpperCase()+c).replace(/ai|ay|ei|ey/g,'A').replace(/ee|ea|ie/g,'E').replace(/oa|ow|oe/g,'O').replace(/oo|ew|ue/g,'U').replace(/(.)\1/g,'$1')}
+const ending=(t,x)=>['s','es','ed'].some(e=>x===t+e||t===x+e)||(/e$/.test(t)&&x===t+'d')||(/e$/.test(x)&&t===x+'d');
+function near(t,x){if(!t||!x)return false;if(ending(t,x)||x===t+'ing')return true;const a=soundKey(t),c=soundKey(x);if(a===c)return true;
+  if(!a||!c||(a[0]!==c[0]&&!(VOW.includes(a[0])&&VOW.includes(c[0]))))return false;   // 開頭的音要對
+  const n=Math.max(a.length,c.length);return n>3&&gap(a,c)<=(n<6?0.75:n<7?1:n<10?1.25:1.75)}   // 太短的字差一個音就是別的字，不放
+// 這個網頁自己有教的字：聽成另一個教過的字（card→car、thirteen→thirty）就不算接近
+const VOC=new Set(),ENT=new Set();B.forEach(g=>g.u.forEach(un=>{un[3].forEach(w=>{const t=tok(w[0]).filter(x=>!/^(a|an|the)$/.test(x));t.forEach(x=>VOC.add(x));VOC.add(t.join(''));ENT.add(t.join(''))});un[4].forEach(s=>tok(s[0]).forEach(x=>VOC.add(x)))}));
+const other=(t,x)=>VOC.has(x)&&x!==t&&!ending(t,x)&&!same(t,x);
+// 特別容易搞混、要提醒的：thirteen／thirty 這種，還有 three／tree
+const TT=/^(thir|four|for|fif|six|seven|eigh|nine)(teen|ty)$/;
+const pair=(t,x)=>{if(t==='three'&&x==='tree')return true;const a=t.match(TT),c=x.match(TT);return !!(a&&c&&a[2]!==c[2]&&a[1].slice(0,3)===c[1].slice(0,3))};
+const ART=/^(a|an|the)$/,SOFT=/^(my|your|to|of)$/;
+const want=s=>{const t=tok(s),c=t.filter(x=>!ART.test(x));return c.length?c:t};
+function lvl(t,x){if(t===x||same(t,x))return 2;if(x.includes('*'))return x[0]===t[0]&&x.length===t.length?1:0;return near(t,x)&&!other(t,x)?1:0}
+// 2＝一樣，1＝很接近，0＝不像。片語要照順序都聽到；my、to 這種輕輕帶過的字，沒聽到算「很接近」
+function hit(T,H){let best=0;const J=T.join('');
+  for(let s=0;s<H.length;s++){let j='';for(let e=s;e<H.length&&e<s+T.length+3;e++){j+=H[e];if(j===J||(ALSO[J]||[]).includes(j))return 2;if((CLOSE[J]||[]).includes(j)||(j.length>3&&near(J,j)&&!other(J,j)))best=1}}
+  for(let s=0;s<H.length;s++){let p=s,lv=2,good=true;
+    for(let k=0;k<T.length&&good;k++){let f=-1,fl=0;for(let q=p;q<Math.min(H.length,k?p+3:p+1);q++){const l=lvl(T[k],H[q]);if(l===2){f=q;fl=2;break}if(l&&f<0){f=q;fl=1}}
+      if(f<0){if(k&&T.length>2&&SOFT.test(T[k])){lv=1;continue}good=false}else{lv=Math.min(lv,fl);p=f+1}}
+    if(good&&lv>best)best=lv;if(best===2)return 2}
+  return best}
+// 不適合給孩子看的字，聽到了也不顯示（編碼過，原始碼不直接寫出來）
+const HIDE=new Set(atob('c2V4IHNleHkgc2hpdCBiaXRjaCBiaXRjaGVzIGFzcyBhc3Nob2xlIGZ1Y2sgZnVja2luZyBmdWNrZWQgZGljayBjb2NrIHB1c3N5IGRhbW4gaGVsbCBjcmFwIHBvcm4gc2x1dCB3aG9yZSBjdW50IHBlbmlzIHZhZ2luYSB0aXRzIGJvb2JzIG5pZ2dlciBuaWdnYSBmYWcgcGlzcyByYXBlIG51ZGUgc3Vja3Mgc3VjayBzdWNrZXI=').split(' '));
+function heard(s){const t=tok(s);if(t.some(x=>x.includes('*')||HIDE.has(x)))return '';
+  for(let n=1;n<=t.length/2;n++){if(t.length%n===0&&t.every((x,k)=>x===t[k%n])){t.length=n;break}}   // 連念兩三次只顯示一次
+  return t.slice(0,7).join(' ')}
+function judge(word,alts,loose){const T=want(word),J=T.join(''),first=tok(alts[0]||'');let nearHit=null;
+  const f=hit(T,first);
+  const J1=first.filter(x=>!ART.test(x)).join('');
+  const like=f===2?null:first.find(x=>!T.includes(x)&&!(CLOSE[J]||[]).includes(x)&&T.some(t=>pair(t,x)||(near(t,x)&&other(t,x))))||(!f&&J1!==J&&ENT.has(J1)&&near(J,J1)?first.join(' '):null);
+  for(const a of alts){const h=hit(T,tok(a));if(h===2&&(loose||!like))return {pass:true,near:false,heard:heard(a)};if(h===1&&nearHit===null)nearHit=a}
+  if(loose&&nearHit!==null&&!like)return {pass:true,near:true,heard:heard(nearHit)};
+  return {pass:false,near:false,heard:heard(alts[0]||''),like:like||null}}
+
+/* ===== 聽你念：麥克風 ===== */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+const LKEY='wwloose';let loose=true;try{loose=localStorage.getItem(LKEY)!=='0'}catch(e){}
+const NOEAR='這個瀏覽器不能聽你念，請改用 Safari 或 Chrome 打開。';
+const ERR={'not-allowed':'沒有麥克風的權限。請按網址列旁邊的 aA 或鎖頭，允許使用麥克風。','service-not-allowed':'這台裝置的語音辨識沒有打開。iPad、iPhone 請到「設定 → 一般 → 鍵盤」打開「聽寫」。',
+  'no-speech':'沒有聽到聲音，再按一次，念大聲一點喔！','audio-capture':'找不到麥克風。','network':'語音辨識要連上網路才能用，連上後再試一次。'};
+let ear=null,tries=0;const done=new Set();   // done：這次打開網頁念對的字，關掉就清空
+const key=k=>[b,u,k].join('-');
+// 收下所有暫定結果，一聽到對的就結束；念完停一下，或時間到了才收
+function listen(end,isOk,long){
+  let over=false,alts=[],err=null,quiet=null,cap=null,rec=null;
+  const close=()=>{over=true;clearTimeout(quiet);clearTimeout(cap);try{rec&&rec.abort()}catch(e){}};
+  const fin=r=>{if(over)return;close();end(r)};
+  const wrap=()=>fin(alts.length?{alts}:{error:err||'no-speech'});
+  try{
+    rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=10;
+    rec.onresult=e=>{if(over)return;const now=[],seg=[];
+      for(let r=0;r<e.results.length;r++){const x=e.results[r];for(let k=0;k<x.length;k++){const t=String(x[k].transcript||'').trim();if(!t)continue;if(!k)seg.push(t);now.push(t)}}
+      if(!now.length)return;
+      alts=[...new Set([seg.join(' '),...now,...alts])];   // 片語分成幾段聽到，先接起來；最新的放最前面，舊的留著
+      if(isOk(alts)){fin({alts});return}
+      clearTimeout(quiet);quiet=setTimeout(wrap,long?2200:1400)};
+    rec.onerror=e=>{err=e.error||'error';if(/not-allowed|audio-capture/.test(err))wrap()};
+    rec.onend=wrap;rec.start();
+    cap=setTimeout(()=>{if(over)return;try{rec.stop()}catch(e){}setTimeout(wrap,1200)},long?12000:9000);
+  }catch(e){fin({error:'start'})}
+  return {isOver:()=>over,drop:close,stop:()=>{if(alts.length)wrap();else{try{rec.stop()}catch(e){}setTimeout(wrap,800)}}}}
+function tell(cls,html){const f=$('fb');f.className='fb '+cls;f.innerHTML=html}
+const hw=t=>` <b class="hw">${esc(t)}</b>`;
+function idle(){$('mic').classList.remove('on');$('mic').textContent='🎤 換我念'}
+function dropEar(){if(!ear)return;ear.drop();ear=null;idle();tell('','')}
+function freshTalk(){dropEar();tries=0;$('me').hidden=true;tell(SR?'':'info',SR?'':NOEAR)}
+function passed(html){tries=0;$('me').hidden=true;done.add(key(i));const m=document.querySelectorAll('.mini')[i];if(m)m.classList.add('done');tell('good',html);bounce()}
+function talk(){
+  if(ear){ear.stop();return}
+  if(ok)try{speechSynthesis.cancel()}catch(e){}   // 先關掉示範的聲音，免得聽到自己
+  const w=cur()[0],long=want(w).length>1;
+  $('mic').classList.add('on');$('mic').textContent='👂 我在聽…';$('me').hidden=true;
+  tell('',long?'請念出來，念完會自己判斷。':'請念出來，可以連念兩三次。');
+  const h=listen(r=>{ear=null;idle();
+    if(r.error){$('me').hidden=false;tell('info',ERR[r.error]||'沒有聽清楚，再試一次。');return}
+    const j=judge(w,r.alts,loose);
+    if(j.pass){passed((j.near?'很接近，算你過！':'念對了！')+(j.heard?'我聽到'+hw(j.heard):''));return}
+    tries++;$('me').hidden=false;
+    let m=j.like?`很接近了！可是聽起來像${hw(j.like)}，再試一次。`:j.heard?`我聽到的是${hw(j.heard)}，再試一次！`:'沒有聽清楚，再試一次。';
+    if(tries>=3){tries=0;m+='先聽一次再念。';setTimeout(()=>{if(!ear&&cur()[0]===w)speak(w,0.55)},500)}
+    tell('try',m)},a=>{const j=judge(w,a,loose);return j.pass&&!j.near},long);
+  ear=h.isOver()?null:h}
+function how(){document.querySelectorAll('#how button').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.v==='1')===loose)))}
+$('how').onclick=e=>{const t=e.target.closest('button');if(!t)return;dropEar();loose=t.dataset.v==='1';try{localStorage.setItem(LKEY,loose?'1':'0')}catch(x){}how();tell('',loose?'寬鬆：念得接近就算過。':'嚴格：要聽到一樣的字才算過。')};
+$('me').onclick=()=>{dropEar();passed('好，算你過！')};
+$('mic').onclick=talk;how();
+if(!SR)$('mic').hidden=$('how').hidden=true;
 render();
 }
 </script>
