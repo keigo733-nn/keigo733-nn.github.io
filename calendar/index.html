@@ -56,6 +56,9 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--blue);min-height:32px}
 .empty{color:var(--sub);padding:24px 0}
 footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;font-size:14px;color:var(--sub)}
 footer li{margin:4px 0}
+/* 更新紀錄 */
+.ulog summary{cursor:pointer;display:inline-block;padding:6px 0;color:inherit;text-decoration:underline;text-underline-offset:3px;list-style:none}.ulog summary::-webkit-details-marker{display:none}
+.ulog summary::after{content:" ▾"}.ulog[open] summary::after{content:" ▴"}.ulog h3{margin:10px 0 2px;font-size:1em;color:var(--ink)}.ulog ul{margin:0;padding-left:1.3em}.ulog li{margin:3px 0}
 [hidden]{display:none!important}
 /* ===== 白紙共用配色（跟首頁、六法、技檢、打字同一套，記在 localStorage 的 skin） ===== */
 :root[data-skin="night"]{color-scheme:dark;--paper:#14110D;--card:#1F1A14;--ink:#F1E6D2;--sub:#A8987F;--line:#3A3026;--blue:#8FC09D;--blue-soft:#22302A;--blue-hover:#A6D1B2;--on-accent:#1A1208;--seal:#F2A640;--seal-soft:#3D2C16;--bg-img:radial-gradient(ellipse 120% 60% at 50% -12%,rgba(242,166,64,.20),rgba(20,17,13,0) 70%)}
@@ -191,6 +194,11 @@ try{var bg=localStorage.getItem("bz-big");if(bg==="dark"||bg==="light")document.
 <p id="excl"></p>
 <ul id="srcs"></ul>
 <p>資料檔：exam-calendar-116.json，白紙各站可以共用。資料整理日 <span id="upd"></span>。</p>
+<!-- 更新紀錄：每次更新，在最上面加一段，寫考生看得懂的話；標題括號裡的日期也要改 -->
+<details class="ulog" id="log"><summary>更新紀錄（12/29）</summary>
+<h3>2026/12/29</h3><ul><li>新增這份更新紀錄</li></ul>
+<h3>2026/12/17</h3><ul><li>考試行事曆上線：116 年國考和技能檢定的報名日、考試日放在同一頁，可以依考試或月份看</li><li>點星號追蹤你要考的，倒數會放在最上面</li><li>右上角可以換配色，也可以切換大字畫面</li></ul>
+</details>
 </div></footer>
 <script>
 {

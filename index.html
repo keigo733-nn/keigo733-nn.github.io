@@ -175,6 +175,11 @@ footer .brand { display: inline-flex; align-items: center; gap: 8px; font-family
 footer .seal { width: 26px; height: 26px; font-size: .85rem; border-radius: 6px; }
 footer a { color: var(--blue); }
 footer .thanks { margin-top: 10px; line-height: 1.7; }
+/* 更新紀錄 */
+.ulog summary{cursor:pointer;display:inline-block;padding:6px 0;color:var(--blue);text-decoration:underline;text-underline-offset:3px;list-style:none}.ulog summary::-webkit-details-marker{display:none}
+.ulog summary::after{content:" ▾"}.ulog[open] summary::after{content:" ▴"}.ulog h3{margin:10px 0 2px;font-size:1em;color:var(--ink)}.ulog ul{margin:0;padding-left:1.3em}.ulog li{margin:3px 0}
+.ulog { margin: 10px auto 0; max-width: 40em; }
+.ulog h3, .ulog ul { text-align: left; }
 
 @media (max-width: 900px) {
   .sheets, .promise, .start { grid-template-columns: minmax(0, 1fr); }
@@ -577,6 +582,18 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
     <div>by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a></div>
     <div class="thanks">若覺得以上的內容，真的有幫助到您、很實用，歡迎「<a href="https://www.youtube.com/@YellowDebug?sub_confirmation=1" target="_blank" rel="noopener">訂閱</a>」我的頻道，或使用「超級感謝」支持，謝謝</div>
     <div id="fb"></div>
+    <!-- 更新紀錄：這一頁有改、或系列多了新工具時，在最上面加一段；標題括號裡的日期也要改 -->
+    <details class="ulog" id="log"><summary>更新紀錄（12/29）</summary>
+<h3>2026/12/29</h3><ul><li>白紙六法、技檢、打字、單字、薪資試算左上角的 LOGO，改成連回這一頁</li><li>新增這份更新紀錄；各個工具改了什麼，寫在它們自己的更新紀錄裡</li></ul>
+    <h3>2026/12/26</h3><ul><li>白紙單字上線：照考古題次數排好的國考英文單字卡</li></ul>
+    <h3>2026/12/24</h3><ul><li>白紙履歷上線：準備國考、需要一份工作時，照著填就能印成 PDF</li></ul>
+    <h3>2026/12/17</h3><ul><li>116 年國考＋技檢行事曆上線</li><li>🎨 配色選單裡可以切換大字畫面（黑底黃字或白底黑字）</li></ul>
+    <h3>2026/12/16</h3><ul><li>公務人員、教師、志願役軍人、護理師與社工師薪資試算上線</li></ul>
+    <h3>2026/12/15</h3><ul><li>右上角加上 🎨 配色，選過的風格，白紙六法、技檢、打字也會一起換</li><li>聖誕節和農曆新年期間，會自動換成節日風格</li></ul>
+    <h3>2026/12/10</h3><ul><li>白紙技檢、白紙打字上線</li><li>加上「白紙讀書法，照著做」</li></ul>
+    <h3>2026/12/04</h3><ul><li>加上「為什麼都叫白紙」；從 LINE 點進來時，會提醒改用手機瀏覽器開啟</li></ul>
+    <h3>2026/12/03</h3><ul><li>白紙系列首頁上線，收錄白紙書房、白紙六法、白紙手邊</li></ul>
+    </details>
   </footer>
 </div>
 

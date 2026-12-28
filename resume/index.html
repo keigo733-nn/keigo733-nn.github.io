@@ -222,6 +222,11 @@ body[data-v=form] .right,body[data-v=pv] .left{display:none}
 @media(max-width:560px){.who{grid-template-columns:1fr}section{padding:16px}.row{grid-template-columns:1fr}.rq{grid-template-columns:1fr}.intro span{display:block;margin:2px 0 0}header.top .in{padding:8px 14px}.layout,.intro,footer{padding-left:14px;padding-right:14px}}
 @media(max-width:420px){.brand small{display:none}}
 
+/* 更新紀錄 */
+.ulog summary{cursor:pointer;display:inline-block;padding:6px 0;color:var(--blue);text-decoration:underline;text-underline-offset:3px;list-style:none}.ulog summary::-webkit-details-marker{display:none}
+.ulog summary::after{content:" ▾"}.ulog[open] summary::after{content:" ▴"}.ulog h3{margin:10px 0 2px;font-size:1em;color:var(--ink)}.ulog ul{margin:0;padding-left:1.3em}.ulog li{margin:3px 0}
+.ulog{margin:0 0 6px}
+
 /* ===== 配色：跟白紙六法「風格」同一套名字和顏色；記在這台裝置（localStorage 的 skin，六法也會跟著換） ===== */
 body{background-image:var(--bg-img,none);background-repeat:no-repeat;background-attachment:fixed}
 :root[data-skin="night"]{color-scheme:dark;--paper:#14110D;--card:#1F1A14;--field:#1F1A14;--ink:#F1E6D2;--sub:#A8987F;--line:#3A3026;--blue:#8FC09D;--blue-soft:#22302A;--on-accent:#1A1208;--seal:#F2A640;--seal-soft:#3D2C16;--ok:#8FD3A0;--ok-soft:#1E2C21;--bad:#F08C7A;--bad-soft:#3A201A;--done:#5E5446;--kb:#2A231B;--ksp:#3A3026;--bg-img:radial-gradient(ellipse 120% 60% at 50% -12%,rgba(242,166,64,.20),rgba(20,17,13,0) 70%)}
@@ -346,7 +351,7 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
 </head>
 <body data-v="form">
 <header class="top"><div class="in">
-<a class="brand" href="https://keigo733-nn.github.io/" title="白紙系列首頁"><span class="blogo" aria-hidden="true"><svg width="28" height="28" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" class="lg-bg"/><path d="M9 7h12l6 6v18H9z" class="lg-paper"/><path d="M21 7v6h6" class="lg-fold"/><path d="M13 16h8M13 20h5" class="lg-line" stroke-width="2" stroke-linecap="round" opacity=".8"/><g transform="rotate(-7 26 27)"><rect x="19" y="19" width="14" height="15.5" rx="2" class="lg-seal"/><circle cx="26" cy="24.3" r="2.8" fill="#fff"/><path d="M21.4 31.9a4.6 3.9 0 0 1 9.2 0z" fill="#fff"/></g></svg></span>白紙履歷<small>by Yellow</small></a>
+<a class="brand" href="https://keigo733-nn.github.io/" target="_blank" rel="noopener" title="到白紙系列首頁（開新分頁）"><span class="blogo" aria-hidden="true"><svg width="28" height="28" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" class="lg-bg"/><path d="M9 7h12l6 6v18H9z" class="lg-paper"/><path d="M21 7v6h6" class="lg-fold"/><path d="M13 16h8M13 20h5" class="lg-line" stroke-width="2" stroke-linecap="round" opacity=".8"/><g transform="rotate(-7 26 27)"><rect x="19" y="19" width="14" height="15.5" rx="2" class="lg-seal"/><circle cx="26" cy="24.3" r="2.8" fill="#fff"/><path d="M21.4 31.9a4.6 3.9 0 0 1 9.2 0z" fill="#fff"/></g></svg></span>白紙履歷<small>by Yellow</small></a>
 <span class="sp"></span>
 <button type="button" class="hb" id="bSample">看範例</button>
 <button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色、大字畫面">🎨<span>配色</span></button>
@@ -382,6 +387,11 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
 <footer>
 <p>你填的內容只存在這台電腦的這個瀏覽器，不會送到任何地方；網站只計算瀏覽人次。換電腦前，請按「更多 → 備份成檔案」。用公用電腦的話，印完請按「更多 → 清空這台電腦的資料」。</p>
 <p>「複製給 AI」的指令不含姓名、電話和 Email，要貼到哪一個 AI 由你決定。</p>
+<!-- 更新紀錄：每次更新，在最上面加一段，寫使用者看得懂的話；標題括號裡的日期也要改 -->
+<details class="ulog" id="log"><summary>更新紀錄（12/29）</summary>
+<h3>2026/12/29</h3><ul><li>左上角的 LOGO 連到白紙系列首頁時改成開新分頁，正在寫的履歷會留在原來那一頁</li><li>新增這份更新紀錄</li></ul>
+<h3>2026/12/24</h3><ul><li>白紙履歷上線：每一格都告訴你要不要寫、寫什麼，寫完一鍵印成 PDF</li><li>可以複製成好幾份，應徵不同的工作各改各的</li><li>附上對照職缺、投遞信和面試準備三個工具</li></ul>
+</details>
 <p><a href="https://keigo733-nn.github.io/">白紙系列</a>・by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a></p>
 <p>若覺得以上的內容，真的有幫助到您、很實用，歡迎「<a href="https://www.youtube.com/@YellowDebug?sub_confirmation=1" target="_blank" rel="noopener">訂閱</a>」我的頻道，或使用「超級感謝」支持，謝謝</p>
 </footer>
