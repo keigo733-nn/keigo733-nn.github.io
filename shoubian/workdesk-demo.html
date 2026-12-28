@@ -16,6 +16,10 @@
 <meta property="og:description" content="工作的第二大腦：工作筆記、待辦、公文、核銷放在同一頁。免費、沒有廣告、不用註冊。">
 <meta property="og:url" content="https://keigo733-nn.github.io/shoubian/workdesk-demo.html">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://keigo733-nn.github.io/shoubian/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=LXGW+WenKai+TC:wght@400;700&display=swap">
 <style>
 /* ============ 工作台：設計系統 ============ */
@@ -735,6 +739,21 @@ ul.notice b { color: var(--ink); }
 .nv-chip input{margin:0}.nv-chip:has(input:not(:checked)){opacity:.55;text-decoration:line-through}
 @media (max-width:640px){.nv-row{flex-direction:column}.nv-chips{justify-content:flex-start;max-width:none}}
 [hidden]{display:none!important}
+/* 視窗裡的打勾框不要被拉成整行寬 */
+.field input[type=checkbox], .field input[type=radio] { width: auto; flex: none; padding: 0; box-shadow: none; }
+/* 深色風格的紅字調亮，才看得清楚 */
+html[data-theme="dark"] { --danger: #F0908A; }
+/* 左上角 LOGO：點了開白紙系列網站 */
+a.side-logo { text-decoration: none; cursor: pointer; transition: transform .15s; } a.side-logo:hover { transform: scale(1.06); }
+/* 手機看密碼：按眼睛後顯示在下面一行 */
+@media (max-width: 639px) { .vt.show .pw { display: block; grid-column: 1 / -1; word-break: break-all; padding: 6px 2px 0; user-select: all; } }
+/* 更新紀錄 */
+.log-day { margin-bottom: 14px; } .log-day h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.05rem; } .log-day ul { margin: 0; padding-left: 1.3em; line-height: 1.85; color: var(--ink-2); font-size: .9rem; }
+/* 列印：浮在上面的東西不要印出來；深色風格也印成白底黑字 */
+@media print {
+    .sticky-all, #stickyDock, .toast, .rem-box, .save-alert, .mobile-note, .dlg-wrap { display: none !important; }
+    html[data-theme="dark"] { color-scheme: light; --ink: #1c1c1c !important; --ink-2: #444 !important; --ink-3: #6b6b6b !important; --paper: #fff !important; --surface: #fff !important; --sunken: #fff !important; --line: #ccc !important; --line-2: #bbb !important; --primary: #24507a !important; --accent: #a8432f !important; --danger: #b3261e !important; }
+}
 
 .gw-tabs{margin-bottom:6px}.gw-src{margin:4px 0 12px}
 .gw-grid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,1.1fr);gap:14px;align-items:start}
@@ -1111,7 +1130,7 @@ const IC = {
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 /* ---------- 資料庫（IndexedDB，打不開就退回 localStorage） ---------- */
-const WD_VERSION = '1.5.1・2026-12-24';   // WD 1.5.0 PATCHED
+const WD_VERSION = '1.5.2・2026-12-29';
 const REPORT_TO = 'keigo733@gmail.com';             // 回報信寄到哪裡
 const DB = (() => {
     const NAME = 'workdesk_demo', STORE = 'kv', PREFIX = 'workdesk_demo:';   // 示範版用自己的資料庫，不會動到正式版的資料
@@ -1149,6 +1168,92 @@ const DB = (() => {
         });
     }
     const lsMark = () => { try { localStorage.setItem(PREFIX + '_fallbackAt', String(Date.now())); } catch (e) {} };
+    // ---- 每一類資料記「第幾版、哪個分頁存的」：存檔時發現別的分頁先存過，就先合併再存，不會互相蓋掉 ----
+    const ME = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);   // 這個分頁的代號
+    const known = {}; let epoch = null;                                            // epoch：清除或還原過就會換一個
+    const revOf = k => '_rev:' + k, newEpoch = () => 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const lsGet = k => { try { return JSON.parse(localStorage.getItem(PREFIX + k)); } catch (e) { return null; } };
+    const failBad = k => { if (bad.has(k)) throw Object.assign(new Error('這類資料這次打開時讀取失敗，先不存'), { name: 'ReadFailed', key: k }); };
+    async function begin() {
+        try {
+            const db = await open();
+            if (!db) { epoch = lsGet('_epoch'); if (!epoch) { epoch = newEpoch(); localStorage.setItem(PREFIX + '_epoch', JSON.stringify(epoch)); } return; }
+            const o = {}; await tx(db, 'readwrite', st => { st.get('_epoch').onsuccess = e => { o.e = e.target.result; if (!o.e) { o.e = newEpoch(); st.put(o.e, '_epoch'); } }; return null; });
+            epoch = o.e;
+        } catch (e) { epoch = null; }
+    }
+    async function load(k) {
+        for (let i = 0; i < 2; i++) {
+            const db = await open();
+            if (!db) { const r = lsGet(revOf(k)), v = localStorage.getItem(PREFIX + k); known[k] = r ? r.n : 0; return v == null ? undefined : JSON.parse(v); }
+            try {
+                const o = {};
+                const v = await tx(db, 'readonly', st => { st.get(revOf(k)).onsuccess = e => { o.r = e.target.result; }; return st.get(k); });
+                known[k] = o.r ? o.r.n : 0; return v;
+            } catch (e) { if (i) throw e; drop(db); }
+        }
+    }
+    // 存一類資料：val() 拿現在的內容；別的分頁先存過時，用 merge(資料庫裡的) 拿合併後的。都在同一次交易裡做完
+    async function swap(k, val, merge) {
+        failBad(k);
+        const mineToo = r => !r || r.by === ME || r.n === known[k];
+        for (let i = 0; i < 2; i++) {
+            const db = await open(), o = { merged: false, gone: false };
+            if (!db) {
+                if (epoch && lsGet('_epoch') !== epoch) return { gone: true };
+                const r = lsGet(revOf(k)); let v;
+                if (mineToo(r)) v = val(); else { o.merged = true; v = merge(lsGet(k)); }
+                localStorage.setItem(PREFIX + k, JSON.stringify(v)); known[k] = (r ? r.n : 0) + 1;
+                localStorage.setItem(PREFIX + revOf(k), JSON.stringify({ n: known[k], by: ME })); lsMark(); return o;
+            }
+            try {
+                await tx(db, 'readwrite', st => {
+                    const guard = fn => e => { try { fn(e.target.result); } catch (x) { o.err = x; try { st.transaction.abort(); } catch (y) {} } };
+                    st.get('_epoch').onsuccess = guard(ep => {
+                        if (epoch && ep !== epoch) { o.gone = true; return; }
+                        st.get(revOf(k)).onsuccess = guard(r => {
+                            const put = v => { o.n = (r ? r.n : 0) + 1; st.put(v, k); st.put({ n: o.n, by: ME }, revOf(k)); };
+                            if (mineToo(r)) return put(val());
+                            st.get(k).onsuccess = guard(cur => { o.merged = true; put(merge(cur)); });
+                        });
+                    });
+                    return null;
+                });
+                if (!o.gone) known[k] = o.n;
+                return o;
+            } catch (e0) { const e = o.err || e0; if (i || e.name === 'QuotaExceededError' || e.name === 'DataCloneError') throw e; drop(db); }
+        }
+    }
+    // 關分頁的那一刻：沒有時間來回確認，直接寫進去
+    function putNow(k, v) {
+        if (bad.has(k)) return;
+        try {
+            if (fb) { localStorage.setItem(PREFIX + k, JSON.stringify(v)); localStorage.setItem(PREFIX + revOf(k), JSON.stringify({ n: (known[k] || 0) + 1 + Math.random(), by: ME })); lsMark(); return; }
+            if (!cur) return;
+            const t = cur.transaction(STORE, 'readwrite'), st = t.objectStore(STORE);
+            st.put(v, k); st.put({ n: (known[k] || 0) + 1 + Math.random(), by: ME }, revOf(k)); if (t.commit) t.commit();
+        } catch (e) { console.warn('關閉前存檔失敗', k, e); }
+    }
+    // 看哪幾類被別的分頁改過
+    async function peek(ks) {
+        const db = await open(), o = {};
+        if (!db) { o._epoch = lsGet('_epoch'); ks.forEach(k => { o[k] = lsGet(revOf(k)); }); }
+        else await tx(db, 'readonly', st => { st.get('_epoch').onsuccess = e => { o._epoch = e.target.result; }; ks.forEach(k => { st.get(revOf(k)).onsuccess = e => { o[k] = e.target.result; }; }); return null; });
+        if (epoch && o._epoch !== epoch) return { gone: true, keys: [] };
+        return { keys: ks.filter(k => o[k] && o[k].by !== ME && o[k].n !== known[k]) };
+    }
+    // 還原備份：全部一起換，中間有一類存不進去就整個不換（原本的資料都還在）
+    async function putAll(all) {
+        const db = await open(), ep = newEpoch(), ks = Object.keys(all);
+        if (!db) {
+            const old = ks.map(k => [k, localStorage.getItem(PREFIX + k)]);
+            try { ks.forEach(k => { localStorage.setItem(PREFIX + k, JSON.stringify(all[k])); }); }
+            catch (e) { old.forEach(([k, v]) => { try { v === null ? localStorage.removeItem(PREFIX + k) : localStorage.setItem(PREFIX + k, v); } catch (x) {} }); throw e; }
+            ks.forEach(k => localStorage.removeItem(PREFIX + revOf(k))); localStorage.setItem(PREFIX + '_epoch', JSON.stringify(ep)); lsMark();
+        }
+        else await tx(db, 'readwrite', st => { ks.forEach(k => { st.put(all[k], k); st.put({ n: 1, by: ME }, revOf(k)); }); st.put(ep, '_epoch'); return null; });
+        epoch = ep; ks.forEach(k => { known[k] = 1; });
+    }
     async function get(k, def) {
         for (let i = 0; i < 2; i++) {
             const db = await open();
@@ -1161,7 +1266,7 @@ const DB = (() => {
         if (bad.has(k)) throw Object.assign(new Error('這類資料這次打開時讀取失敗，先不存'), { name: 'ReadFailed', key: k });
         for (let i = 0; i < 2; i++) {
             const db = await open();
-            if (!db) { localStorage.setItem(PREFIX + k, JSON.stringify(v)); lsMark(); return; }
+            if (!db) { if (v instanceof Blob) throw Object.assign(new Error('備用的地方放不了檔案'), { name: 'NoFileStore' }); localStorage.setItem(PREFIX + k, JSON.stringify(v)); lsMark(); return; }
             try { await tx(db, 'readwrite', st => st.put(v, k)); return; }
             catch (e) { if (i || e.name === 'QuotaExceededError' || e.name === 'DataCloneError') throw e; drop(db); }
         }
@@ -1175,10 +1280,11 @@ const DB = (() => {
     }
     async function clear() {
         try { Object.keys(localStorage).filter(k => k.startsWith(PREFIX)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
-        try { const db = await open(); if (db) await tx(db, 'readwrite', st => st.clear()); } catch (e) { console.warn('清除失敗', e); }
+        const ep = newEpoch(); epoch = ep; Object.keys(known).forEach(k => delete known[k]);     // 換代號：別的分頁看到就知道資料清掉了，不會把舊的寫回來
+        try { const db = await open(); if (db) await tx(db, 'readwrite', st => { st.clear(); return st.put(ep, '_epoch'); }); else localStorage.setItem(PREFIX + '_epoch', JSON.stringify(ep)); } catch (e) { console.warn('清除失敗', e); }
     }
     return {
-        get, set, del, clear, prefix: PREFIX,
+        get, set, del, clear, begin, load, swap, putNow, peek, putAll, prefix: PREFIX,
         markBad: k => bad.add(k), clearBad: () => bad.clear(), isBad: k => bad.has(k),
         get fallback() { return fb; }
     };
@@ -1206,8 +1312,12 @@ async function flushKey(k) {
     clearTimeout(saveTimers[k]); saveTimers[k] = null;
     if (!dirty.has(k)) return true;
     dirty.delete(k);
+    if (Sync.frozen) return true;
     try {
-        await DB.set(k, S[k]);
+        let snap = ''; const mine = () => { snap = JSON.stringify(S[k]); return S[k]; };
+        const r = await DB.swap(k, mine, cur => { Sync.adopt(k, cur); return mine(); });
+        if (r.gone) { Sync.reload(); return true; }
+        Sync.mark(k, snap); Sync.ping(k); if (r.merged) Sync.draw([k]);
         if (saveErr[k]) { delete saveErr[k]; if (!Object.keys(saveErr).length) SaveAlert.clear(); }
         return true;
     } catch (e) {
@@ -1217,9 +1327,9 @@ async function flushKey(k) {
     }
 }
 async function flushAll() { let ok = true; for (const k of KEYS) if (dirty.has(k)) ok = (await flushKey(k)) && ok; return ok; }
-function flushNow() { KEYS.forEach(k => { if (dirty.has(k)) flushKey(k); }); }
+function flushNow(e) { const bye = e && e.type !== 'visibilitychange'; if (Sync.frozen) return; KEYS.forEach(k => { if (dirty.has(k)) bye ? DB.putNow(k, S[k]) : flushKey(k); }); }
 // 關掉、切到別的分頁、手機切到背景時都立刻存（iPhone 的 Safari 不會觸發 beforeunload）
-window.addEventListener('beforeunload', e => { flushNow(); if (Object.keys(saveErr).length) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { flushNow(e); if (Object.keys(saveErr).length) { e.preventDefault(); e.returnValue = ''; } });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushNow(); });
 window.addEventListener('pagehide', flushNow);
 // ===== 示範資料：虛構的「雅婷」用了半年多的樣子。日期會自動往後挪，讓「今天」永遠落在資料的最後面 =====
@@ -1243,11 +1353,143 @@ function demoData() {
     const walk = x => { if (Array.isArray(x)) return x.map(walk); if (x && typeof x === 'object') { const o = {}; for (const [k, v] of Object.entries(x)) o[k] = k === 'vault' ? v : TS.has(k) && typeof v === 'number' && v ? v + ms : typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? addDays(v, off) : walk(v); return o; } return x; };
     return walk(JSON.parse(JSON.stringify(DEMO)));
 }
-async function loadDemo() { const d = demoData(); for (const k of KEYS) { S[k] = d[k]; await DB.set(k, d[k]); } }
+async function loadDemo() { const d = demoData(); KEYS.forEach(k => { S[k] = d[k]; }); await DB.putAll(Object.fromEntries(KEYS.map(k => [k, d[k]]))); }
+/* ---------- 同時開兩個分頁：改的內容會合在一起，不會後存的蓋掉先存的 ---------- */
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+function sameData(a, b) {
+    if (a === b || (a == null && b == null)) return true;
+    if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((x, i) => sameData(x, b[i]));
+    if (isObj(a) && isObj(b)) { for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if (!sameData(a[k], b[k])) return false; return true; }
+    return false;
+}
+/** 三方合併：b 是上次兩邊一樣的內容，m 是這一頁的，t 是別的分頁存的 */
+function merge3(b, m, t) {
+    if (sameData(m, t) || sameData(b, t)) return m;
+    if (sameData(b, m)) return t;
+    if (Array.isArray(m) && Array.isArray(t)) {
+        const B = Array.isArray(b) ? b : [], all = [m, t, B];
+        if (all.every(a => a.every(x => isObj(x) && x.id))) return mergeList(B, m, t);
+        if (all.every(a => a.every(x => !x || typeof x !== 'object'))) return m.filter(x => t.includes(x) || !B.includes(x)).concat(t.filter(x => !m.includes(x) && !B.includes(x)));
+        return m;
+    }
+    if (isObj(m) && isObj(t)) {
+        const B = isObj(b) ? b : {}, out = {};
+        new Set([...Object.keys(m), ...Object.keys(t)]).forEach(k => { const v = merge3(B[k], m[k], t[k]); if (v !== undefined) out[k] = v; });
+        return out;
+    }
+    return m;                                                   // 同一格兩邊都改了：以這一頁為準
+}
+function mergeList(B, m, t) {
+    const by = a => new Map(a.map(x => [x.id, x])), bm = by(B), mm = by(m), tm = by(t), out = [];
+    m.forEach(x => {
+        const y = tm.get(x.id), b = bm.get(x.id);
+        if (!y) { if (!b || !sameData(b, x)) out.push(x); return; }                 // 那邊刪掉的就拿掉；這邊新加的、改過的留著
+        out.push(merge3(b, x, y));
+        // 筆記同一頁兩邊都改了內文：兩份都留，另一份變成新的一頁
+        if (typeof x.html === 'string' && typeof y.html === 'string' && x.html !== y.html && b && b.html !== x.html && b.html !== y.html) out.push({ ...y, id: uid('p'), name: (y.name || '這一頁') + '（另一個分頁寫的）' });
+    });
+    t.forEach((y, i) => {
+        if (mm.has(y.id) || (bm.has(y.id) && sameData(bm.get(y.id), y))) return;     // 這邊刪掉的就不加回來
+        let at = out.length;
+        for (let j = i - 1; j >= 0; j--) { const p = out.findIndex(z => z.id === t[j].id); if (p >= 0) { at = p + 1; break; } }
+        if (i === 0 && t.slice(1).some(z => out.some(w => w.id === z.id))) at = 0;
+        out.splice(at, 0, y);
+    });
+    return out;
+}
+/** 把 v 的內容放進 t，盡量留住原本的物件（畫面上正在用的才不會斷掉） */
+function into(t, v) {
+    if (t === v) return t;
+    if (Array.isArray(t) && Array.isArray(v)) {
+        const by = new Map(t.filter(x => isObj(x) && x.id).map(x => [x.id, x]));
+        const out = v.map(x => isObj(x) && x.id && by.has(x.id) ? into(by.get(x.id), x) : x);
+        t.length = 0; out.forEach(x => t.push(x)); return t;
+    }
+    if (isObj(t) && isObj(v)) { Object.keys(t).forEach(k => { if (!(k in v)) delete t[k]; }); Object.keys(v).forEach(k => { t[k] = into(t[k], v[k]); }); return t; }
+    return v;
+}
+const Sync = (() => {
+    const base = {}, wait = new Set(); let bc = null, tm = null, pt = null, job = null, again = false;
+    const me = { frozen: false };
+    me.mark = (k, snap) => { base[k] = snap === undefined ? JSON.stringify(S[k]) : snap; };
+    // 別的分頁存的內容 → 跟這一頁的合在一起
+    me.adopt = (k, cur) => {
+        if (cur === undefined || cur === null) return;
+        const snap = JSON.stringify(cur), b = base[k] === undefined ? undefined : JSON.parse(base[k]);
+        if (k === 'vault') { if (sameData(b, S.vault) || !S.vault) S.vault = cur; }     // 密碼庫是加密過的，合併在解鎖後另外做
+        else S[k] = into(S[k], merge3(b, S[k], cur));
+        base[k] = snap;
+    };
+    me.ping = k => { try { if (bc) bc.postMessage(k); } catch (e) {} try { localStorage.setItem(PREFIX + '_ping', k + ':' + Date.now() + ':' + Math.random()); } catch (e) {} };
+    const hear = () => { clearTimeout(tm); tm = setTimeout(me.pull, 150); };
+    async function pullNow() {
+        const r = await DB.peek(KEYS); if (r.gone) return me.reload();
+        const got = [];
+        for (const k of r.keys) { if (DB.isBad(k)) continue; const v = await DB.load(k); me.adopt(k, v); got.push(k); }
+        if (got.includes('vault')) await vaultRefresh();
+        if (got.length) me.draw(got);
+    }
+    me.pull = () => {
+        if (me.frozen) return Promise.resolve(); if (job) { again = true; return job; }
+        return job = pullNow().catch(e => console.warn('讀別的分頁的內容失敗', e)).then(() => { job = null; if (again) { again = false; hear(); } });
+    };
+    me.reload = () => {
+        if (me.frozen) return; me.frozen = true; dirty.clear(); Object.keys(saveErr).forEach(k => delete saveErr[k]);
+        toast('資料在另一個分頁清除或還原過了，這一頁重新載入', 3000); setTimeout(() => location.reload(), 1200);
+    };
+    // 重畫：正在打字或開著視窗就先等一下，不打斷
+    const USES = { today: 'todos,lists,events,notes,leaves,settings', todo: 'todos,lists', calendar: 'todos,events,leaves', notes: 'notes', laws: 'laws', hx: 'hx', onboard: 'onboard,events', vault: 'vault', leave: 'leaves,settings', reports: 'todos,lists,events,notes,leaves,settings', settings: 'settings,meta,vault' };
+    const typing = () => { const a = document.activeElement; return !!(document.hasFocus() && a && (a.isContentEditable || (a.matches('textarea,input:not([type=checkbox]):not([type=radio])') && a.value))); };
+    function paint() {
+        clearTimeout(pt); if (!wait.size || me.frozen) return;
+        if (document.querySelector('.dlg-wrap') || typing()) { pt = setTimeout(paint, 1500); return; }
+        const ks = [...wait]; wait.clear();
+        if (ks.includes('settings')) { applyTheme(); applyNavLabels(); }
+        if (ks.includes('sticky')) Sticky.render();
+        if (ks.some(k => (USES[current] || '').split(',').includes(k))) redrawKeep(); else { updateBadges(); if (ks.includes('meta')) renderTop(); }
+    }
+    me.draw = ks => { ks.forEach(k => wait.add(k)); paint(); };
+    me.init = () => {
+        try { bc = new BroadcastChannel(PREFIX + 'sync'); bc.onmessage = hear; } catch (e) { bc = null; }
+        addEventListener('storage', e => { if (e.key === PREFIX + '_ping') hear(); });
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') me.pull(); });
+        addEventListener('focus', () => me.pull()); addEventListener('pageshow', e => { if (e.persisted) me.pull(); });
+    };
+    return me;
+})();
+// 重畫這一頁，但留住還沒送出的字（例如「新增待辦」打到一半）和捲動位置
+const DRAFTS = '#qTodo,#tdNew,#tdTime,#calQ,#lkU,#lkN,#lwIn,#lwNote,#lwOn,#lwOu,#ntag,#rpBug,#rpIdea,#vp1,#vp2,[data-sp-new]';
+function redrawKeep() {
+    const y = window.scrollY, a = document.activeElement, aid = a && a.id && a.closest('#view') ? a.id : '';
+    const keep = $$('#view input, #view textarea').filter(el => el.matches(DRAFTS) && el.value).map(el => [el.id ? '#' + el.id : '[data-sp-new]', el.value]);
+    render();
+    keep.forEach(([s, v]) => { const el = $(s, $('#view')); if (el) el.value = v; });
+    if (aid && document.hasFocus()) { const el = document.getElementById(aid); if (el) el.focus(); }
+    if (y) window.scrollTo(0, y);
+}
+/* ---------- 日期、時間欄位：邊打邊存，離開欄位才重畫（不然年份打到一半畫面就跳掉） ---------- */
+let keyEl = null, ptrDown = false, ptrT = null; const ptrQ = [];
+document.addEventListener('keydown', e => { const t = e.target; if (t.matches && t.matches('input[type=date],input[type=time],input[type=number]')) { keyEl = t; if (e.key === 'Enter' && t.closest('#view')) t.blur(); } }, true);
+['pointerdown', 'mousedown'].forEach(n => document.addEventListener(n, () => { ptrDown = true; clearTimeout(ptrT); }, true));
+const ptrUp = ms => { clearTimeout(ptrT); ptrT = setTimeout(() => { ptrDown = false; ptrQ.splice(0).forEach(f => f()); }, ms); };
+document.addEventListener('pointerup', e => ptrUp(e.pointerType === 'touch' ? 350 : 0), true);          // 手機：放開手指之後才會有「點一下」，多等一會兒
+document.addEventListener('pointercancel', () => ptrUp(0), true); document.addEventListener('click', () => ptrUp(0), true);
+const afterClick = fn => { if (ptrDown) ptrQ.push(fn); else fn(); };        // 按到一半不重畫，不然那一下會按空
+const redrawSoon = fn => { const cv = current; afterClick(() => { if (current === cv) (fn || render)(); }); };
+function softRedraw(el, fn) {
+    if (keyEl !== el || document.activeElement !== el) return redrawSoon(fn);
+    const box = el.closest('[data-edit],.lvrow,.ob-f') || el, has = box._soft; box._soft = fn; if (has) return;
+    const out = e => { if (e.relatedTarget && box.contains(e.relatedTarget)) return; box.removeEventListener('focusout', out); const f = box._soft; box._soft = null; if (f) redrawSoon(f); };
+    box.addEventListener('focusout', out);
+}
+const okYear = v => !v || v >= '1900';
+const rocFix = v => v && v < '0200' ? String(+v.slice(0, 4) + 1911) + v.slice(4) : v;      // 年份打民國的（0116），換成西元
+function dateEdit(el, set, redraw) { if (okYear(el.value)) set(el.value); softRedraw(el, () => { if (el.value && el.value < '0200') set(rocFix(el.value)); redraw(); }); }
 async function loadAll() {
+    await DB.begin();
     let any = false;
     for (const k of KEYS) {
-        let v; try { v = await DB.get(k, undefined); } catch (e) { console.error('讀取失敗', k, e); loadFailed.push(k); DB.markBad(k); continue; }
+        let v; try { v = await DB.load(k); } catch (e) { console.error('讀取失敗', k, e); loadFailed.push(k); DB.markBad(k); continue; }
         if (v !== undefined && v !== null) { S[k] = v; any = true; }
     }
     if (!any && !loadFailed.length) await loadDemo();
@@ -1262,6 +1504,7 @@ async function loadAll() {
     ['todos', 'events', 'notes', 'leaves', 'sticky', 'laws'].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; });
     S.meta = S.meta || { lastBackup: 0 };
     try { sanitizeState(); } catch (e) { console.error(e); }
+    KEYS.forEach(k => Sync.mark(k));
 }
 
 /* ---------- 風格：跟白紙六法、白紙書房同一套 ---------- */
@@ -1389,14 +1632,22 @@ function toast(msg, ms = 2200) {
     const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t);
     setTimeout(() => t.remove(), ms);
 }
-function dialog({ title, body = '', ok = '確定', cancel = '取消', danger = false, left = '', onOk, onLeft, onOpen, wide = false }) {
+// 注音選字中按 Enter、Esc 是在選字，不是送出或關掉（Safari 也認得）
+window.addEventListener('keydown', e => { if ((e.isComposing || e.keyCode === 229) && (e.key === 'Enter' || e.key === 'Escape')) e.stopImmediatePropagation(); }, true);
+const dlgTyped = w => $$('input:not([type=checkbox]):not([type=radio]):not([type=color]), textarea', w).some(el => el.value !== el.defaultValue);
+function dialog({ title, body = '', ok = '確定', cancel = '取消', danger = false, left = '', onOk, onLeft, onOpen, onClose, wide = false }) {
     const w = document.createElement('div'); w.className = 'dlg-wrap';
     w.innerHTML = `<div class="dlg" role="dialog" aria-modal="true" style="${wide ? 'width:min(680px,100%)' : ''}"><h3>${esc(title)}</h3><div class="body">${body}</div>
         <div class="acts">${left ? `<button type="button" class="btn danger left" data-a="left">${left}</button>` : ''}${cancel ? `<button type="button" class="btn" data-a="cancel">${esc(cancel)}</button>` : ''}<button type="button" class="btn primary" data-a="ok">${esc(ok)}</button></div></div>`;
-    const close = () => { w.remove(); document.removeEventListener('keydown', key); };
-    const key = e => { if (e.key === 'Escape') close(); };
+    const close = () => { if (!w.isConnected) return; w.remove(); document.removeEventListener('keydown', key); if (onClose) onClose(); };
+    const key = e => { if (e.key !== 'Escape') return; if (!w.isConnected) return document.removeEventListener('keydown', key); const all = $$('.dlg-wrap'); if (all[all.length - 1] === w) { e.stopImmediatePropagation(); close(); } };
+    let down = null; w.addEventListener('pointerdown', e => { down = e.target; });
     w.addEventListener('click', e => {
-        if (e.target === w) return close();
+        if (e.target === w) {                                   // 點視窗外面：從裡面拖出來的不算；已經打了字就先不關
+            if (down && down !== w) return;
+            if (dlgTyped(w)) return toast('打的字還沒儲存；不要的話請按「取消」');
+            return close();
+        }
         const a = e.target.closest('[data-a]'); if (!a) return;
         if (a.dataset.a === 'cancel') return close();
         if (a.dataset.a === 'left') { if (onLeft && onLeft(w) === false) return; return close(); }
@@ -1426,6 +1677,7 @@ const NOTICE_HTML = `<ul class="notice">
 </ul>`;
 function confirmDlg(title, msg, onOk, ok = '確定') { dialog({ title, body: `<p style="margin:0;color:var(--ink-2)">${esc(msg)}</p>`, ok, onOk, danger: /刪除|清除/.test(ok) }); }
 function copyText(t) {
+    clipKey++;
     try { navigator.clipboard.writeText(t).catch(() => fallbackCopy(t)); } catch (e) { fallbackCopy(t); }
 }
 function fallbackCopy(t) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); }
@@ -1443,21 +1695,25 @@ const VIEWS = [
     { id: 'vault', name: '密碼庫', icon: 'lock' },
     { id: 'leave', name: '休假', icon: 'leave' },
     { id: 'reports', name: '報表', icon: 'chart' },
-    { id: 'settings', name: '設定', icon: 'gear' }
+    { id: 'settings', name: '設定', icon: 'gear' },
+    { id: 'log', name: '更新紀錄', icon: 'note', hide: true }
 ];
 const RENDER = {};
 let current = 'today';
 function go(id, arg) {
     if (!RENDER[id]) id = 'today';
-    current = id;
+    const turn = current !== id; current = id;
     const h = '#/' + id + (arg ? '/' + encodeURIComponent(arg) : '');
-    if (location.hash !== h) history.replaceState(null, '', h);
+    if (location.hash !== h) history[turn ? 'pushState' : 'replaceState'](null, '', h);     // 換頁留一筆，按瀏覽器的上一頁才會回到剛剛那頁
     render(arg);
 }
+let lastView = '';
 function render(arg) {
-    $$('.nav-btn, .tabbar button').forEach(b => b.classList.toggle('on', b.dataset.v === current || (current !== 'today' && current !== 'todo' && current !== 'calendar' && current !== 'notes' && b.dataset.v === 'more' && b.closest('.tabbar'))));
+    if (lastView !== current) { lastView = current; window.scrollTo(0, 0); }                // 換頁從最上面開始看
+    $$('.nav-btn, .tabbar button').forEach(b => b.classList.toggle('on', b.dataset.v === current || (current !== 'today' && current !== 'todo' && current !== 'calendar' && current !== 'notes' && b.dataset.v === 'more' && b.closest('.tabbar')) || (current === 'log' && b.dataset.v === 'settings')));
     renderTop();
     const v = $('#view'); v.className = 'view'; void v.offsetWidth;
+    v.onclick = v.oninput = v.onchange = v.onkeydown = v.ondblclick = null;                 // 上一頁的按鍵設定不要留到這一頁
     try { RENDER[current](v, arg); } catch (e) { console.error(e); v.innerHTML = `<div class="empty">這個畫面出了點問題：${esc(e.message)}</div>`; }
     updateBadges();
     if (window.Grip) Grip.place();
@@ -1499,8 +1755,8 @@ function updateBadges() {
 function buildShell() {
     document.body.innerHTML = `<div class="app">
         <nav class="side" aria-label="主選單">
-            <div class="side-logo brandmark" title="白紙手邊"><svg width="38" height="38" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" class="lg-bg"/><path d="M9 7h12l6 6v18H9z" class="lg-paper"/><path d="M21 7v6h6" class="lg-fold"/><path d="M13 16h8M13 20h5" class="lg-line" stroke-width="2" stroke-linecap="round" opacity=".8"/><g transform="rotate(-7 26 27)"><rect x="19" y="19.5" width="14" height="14" rx="1.5" fill="#FEF08A"/><path d="M29 33.5l4-4v4z" fill="#E8D66A"/><path d="M22 24.5h7M22 28h4.5" class="lg-seal-s" stroke-width="2" stroke-linecap="round"/></g></svg></div>
-            ${VIEWS.filter(v => v.id !== 'settings').map(v => `<button class="nav-btn" data-v="${v.id}" title="${v.name}">${ic(v.icon)}<span>${v.name}</span></button>`).join('')}
+            <a class="side-logo brandmark" href="https://keigo733-nn.github.io/" target="_blank" rel="noopener" title="到白紙系列網站（開新分頁）" aria-label="到白紙系列網站（開新分頁）"><svg width="38" height="38" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" class="lg-bg"/><path d="M9 7h12l6 6v18H9z" class="lg-paper"/><path d="M21 7v6h6" class="lg-fold"/><path d="M13 16h8M13 20h5" class="lg-line" stroke-width="2" stroke-linecap="round" opacity=".8"/><g transform="rotate(-7 26 27)"><rect x="19" y="19.5" width="14" height="14" rx="1.5" fill="#FEF08A"/><path d="M29 33.5l4-4v4z" fill="#E8D66A"/><path d="M22 24.5h7M22 28h4.5" class="lg-seal-s" stroke-width="2" stroke-linecap="round"/></g></svg></a>
+            ${VIEWS.filter(v => v.id !== 'settings' && !v.hide).map(v => `<button class="nav-btn" data-v="${v.id}" title="${v.name}">${ic(v.icon)}<span>${v.name}</span></button>`).join('')}
             <button class="nav-btn" data-v="settings" title="設定">${ic('gear')}<span>設定</span></button>
             <button class="nav-toggle" id="navToggle" title="顯示／隱藏選單文字" aria-label="顯示或隱藏選單文字">${ic('right')}</button></nav>
         <main class="main"><header class="top" id="top"></header><div id="view"></div></main></div>
@@ -1533,12 +1789,13 @@ function buildShell() {
     window.addEventListener('hashchange', fromHash);
 }
 function moreMenu() {
-    const items = VIEWS.filter(v => !['today', 'todo', 'calendar', 'notes'].includes(v.id) && isOn(v.id));
-    dialog({ title: '更多', cancel: '', ok: '關閉', body: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${items.map(v => `<button class="btn" data-mv="${v.id}" style="justify-content:flex-start;padding:12px">${ic(v.icon)}${v.name}</button>`).join('')}</div>`,
+    const items = VIEWS.filter(v => !['today', 'todo', 'calendar', 'notes'].includes(v.id) && !v.hide && isOn(v.id));
+    dialog({ title: '更多', cancel: '', ok: '關閉', body: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${items.map(v => `<button class="btn" data-mv="${v.id}" style="justify-content:flex-start;padding:12px">${ic(v.icon)}${v.name}</button>`).join('')}<a class="btn" href="https://keigo733-nn.github.io/" target="_blank" rel="noopener" style="justify-content:flex-start;padding:12px">${ic('open')}白紙系列網站</a></div>`,
         onOpen: w => w.addEventListener('click', e => { const b = e.target.closest('[data-mv]'); if (b) { w.remove(); go(b.dataset.mv); } }) });
 }
 function fromHash() {
     const m = location.hash.match(/^#\/([a-z]+)(?:\/(.+))?/);
+    $$('.dlg-wrap').forEach(w => { if (!dlgTyped(w)) w.remove(); });
     if (m && RENDER[m[1]]) { current = m[1]; render(m[2] ? decodeURIComponent(m[2]) : undefined); } else go('today');
 }
 
@@ -1590,7 +1847,12 @@ const safeColor = x => /^#[0-9a-f]{3,8}$/i.test(String(x || '')) ? String(x) : '
 function sanitizeState() {
     const fixId = o => { if (o && typeof o === 'object' && 'id' in o && !safeId(o.id)) o.id = uid('x'); };
     ['todos', 'events', 'notes', 'leaves', 'lists'].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; S[k] = S[k].filter(o => o && typeof o === 'object'); S[k].forEach(fixId); });
-    S.lists.forEach(L => { L.color = safeColor(L.color); });
+    const okD = x => /^\d{4}-\d{2}-\d{2}$/.test(String(x || '')), dayOf = o => +o.created > 0 ? ds(new Date(+o.created)) : today(), str = x => x == null ? '' : String(x);
+    S.lists.forEach(L => { L.color = safeColor(L.color); L.name = str(L.name) || '清單'; });
+    S.leaves.forEach(l => { if (!okD(l.date)) l.date = dayOf(l); if (l.end && !okD(l.end)) l.end = ''; if (!isFinite(+l.amount)) l.amount = 0; l.type = str(l.type) || '其他'; });
+    S.events.forEach(e => { if (!okD(e.date)) e.date = dayOf(e); e.title = str(e.title); if (e.until && !okD(e.until)) e.until = ''; if (e.skip && !Array.isArray(e.skip)) delete e.skip; });
+    S.todos.forEach(t => { t.title = str(t.title); if (t.due && !okD(t.due)) t.due = ''; if (!(+t.created > 0)) t.created = Date.now(); });
+    S.notes.forEach(n => { n.title = str(n.title); if (!(+n.updated > 0)) n.updated = +n.created || Date.now(); if (n.kind === 'links' && !Array.isArray(n.links)) n.links = []; });
     if (!Array.isArray(S.laws)) S.laws = [];
     S.laws = S.laws.filter(o => o && typeof o === 'object' && o.name).map(o => ({ id: safeId(o.id) || uid('w'), name: String(o.name).slice(0, 120), p: /^[A-Z]\d{7}$/.test(o.p || '') ? o.p : '', art: /^\d{1,4}(-\d{1,3})?$/.test(o.art || '') ? o.art : '', url: o.url ? normUrl(o.url) : '', note: String(o.note || '').slice(0, 300), created: +o.created || Date.now() })).filter(o => o.p || o.url);
     if (!Array.isArray(S.sticky)) S.sticky = [];
@@ -1617,7 +1879,7 @@ function globalSearch(q) {
     const res = [];
     S.todos.forEach(t => { const s = (t.title + ' ' + (t.note || '') + ' ' + (t.steps || []).map(x => x.text).join(' ')).toLowerCase(); if (s.includes(q)) res.push({ k: '待辦', t: t.title, s: (t.done ? '已完成・' : '') + (t.due ? fmtMD(t.due) : '沒有期限'), go: () => go('todo', 'id:' + t.id) }); });
     S.events.forEach(ev => { const s = (ev.title + ' ' + (ev.note || '') + ' ' + (ev.place || '')).toLowerCase(); if (s.includes(q)) res.push({ k: '行程', t: ev.title, s: ev.date + (ev.start ? ' ' + ev.start : ''), go: () => go('calendar', ev.date) }); });
-    S.notes.forEach(n => {
+    liveNotes().forEach(n => {
         const body = n.kind === 'links' ? (n.links || []).map(l => l.title + ' ' + l.url + ' ' + (l.note || '')).join(' ') : stripHtml(noteHtmlAll(n)) + ' ' + (n.files || []).map(f => f.name).join(' ');
         const s = ((n.title || '') + ' ' + body).toLowerCase(); const i = s.indexOf(q);
         if (i >= 0) res.push({ k: n.kind === 'links' ? '連結' : '筆記', t: n.title || (n.kind === 'links' ? '連結清單' : '未命名筆記'), s: s.slice(Math.max(0, i - 12), i + 40), go: () => go('notes', n.id) });
@@ -1625,6 +1887,8 @@ function globalSearch(q) {
     (S.laws || []).forEach(x => { const t = (x.name + ' ' + (x.art || '') + ' ' + (x.note || '')).toLowerCase(); if (t.includes(q)) res.push({ k: '法規', t: x.url ? x.name : lawShort(x.name) + ' ' + artLabel(x.art), s: x.note || '', go: () => go('laws') }); });
     (S.sticky || []).forEach(st => { const s = (st.text || '').toLowerCase(); const i = s.indexOf(q); if (i >= 0) res.push({ k: '便利貼', t: (st.text || '').trim().split('\n')[0].slice(0, 40), s: s.slice(Math.max(0, i - 12), i + 40), go: () => Sticky.open(st.id) }); });
     S.leaves.forEach(l => { const s = (l.type + ' ' + (l.note || '')).toLowerCase(); if (s.includes(q)) res.push({ k: '休假', t: l.type + ' ' + l.amount + (l.unit === 'h' ? ' 小時' : ' 天'), s: l.date + (l.note ? '・' + l.note : ''), go: () => go('leave') }); });
+    if (isOn('hx')) hxData().pads.forEach(p => { const t = (p.item + ' ' + p.shop + ' ' + (p.note || '')).toLowerCase(); if (t.includes(q)) res.push({ k: '墊付', t: p.item || '（沒寫品項）', s: p.date + '・' + hxMoney(p.amt), go: () => { hxTab = 'pad'; go('hx'); } }); });
+    if (isOn('onboard')) obData().recs.forEach(r => { const t = (r.title + ' ' + (r.note || '')).toLowerCase(); if (t.includes(q)) res.push({ k: '學習', t: r.title || '（沒寫課名）', s: r.date + '・' + r.hrs + ' 小時', go: () => { obTab = 'learn'; obYear = +r.date.slice(0, 4); go('onboard'); } }); });
     pop.innerHTML = res.length ? res.slice(0, 30).map((r, i) => `<div class="sr-item${i === 0 ? ' on' : ''}" data-i="${i}"><span class="sr-kind">${r.k}</span><div><div class="sr-t">${esc(r.t)}</div><div class="sr-s">${esc(r.s)}</div></div></div>`).join('') : '<div class="hint" style="padding:12px">找不到符合的內容</div>';
     pop.classList.remove('hide');
     $$('.sr-item', pop).forEach(el => el.addEventListener('click', () => { pop.classList.add('hide'); $('#gsearch').value = ''; res[+el.dataset.i].go(); }));
@@ -1632,10 +1896,11 @@ function globalSearch(q) {
 
 /* ---------- 共用：行程展開（重複） ---------- */
 function eventOccursOn(ev, d) {
+    const rep = ev.repeat && ev.repeat !== 'none';
+    if (rep && (ev.skip || []).includes(d)) return false;        // 「只刪這一次」：第一次也可以刪
     if (ev.date === d) return true;
-    if (!ev.repeat || ev.repeat === 'none' || d < ev.date) return false;
+    if (!rep || d < ev.date) return false;
     if (ev.until && d > ev.until) return false;
-    if ((ev.skip || []).includes(d)) return false;
     const a = parseD(ev.date), b = parseD(d);
     if (ev.repeat === 'daily') return true;
     if (ev.repeat === 'weekly') return a.getDay() === b.getDay();
@@ -1654,21 +1919,31 @@ let selDay = today();
 const EV_COLORS = ['#2f6f5e', '#2d5577', '#7a4f9a', '#b0583f', '#c08a3e', '#5f6b72'];
 
 /* ---------- 待辦動作（共用） ---------- */
-function nextDue(due, rep) {
-    const d = parseD(due);
-    if (rep === 'daily') d.setDate(d.getDate() + 1);
-    else if (rep === 'weekly') d.setDate(d.getDate() + 7);
-    else if (rep === 'monthly') { const day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + 1); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); }
-    else if (rep === 'yearly') d.setFullYear(d.getFullYear() + 1);
-    return ds(d);
+// 下一次的日期：day 是原本排的那一天（每月 31 日：2 月排 28 日，3 月回到 31 日）；過期很久才打勾的，直接排到今天或以後
+function nextDue(due, rep, day) {
+    const keep = +day || parseD(due).getDate(), t = today(); let d = due;
+    for (let i = 0; i < 20000; i++) {
+        const x = parseD(d);
+        if (rep === 'daily') d = addDays(d, 1);
+        else if (rep === 'weekly') d = addDays(d, 7);
+        else if (rep === 'monthly' || rep === 'yearly') { const m = new Date(x.getFullYear() + (rep === 'yearly' ? 1 : 0), x.getMonth() + (rep === 'monthly' ? 1 : 0), 1); m.setDate(Math.min(keep, new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate())); d = ds(m); }
+        else return due;
+        if (d >= t) break;
+    }
+    return d;
 }
 function toggleTodo(id, on) {
     const t = S.todos.find(x => x.id === id); if (!t) return;
     t.done = on; t.doneAt = on ? Date.now() : null;
     if (on && t.repeat && t.repeat !== 'none' && t.due && !t.spawned) {
-        t.spawned = true;
-        S.todos.push({ ...t, id: uid('t'), done: false, doneAt: null, spawned: false, created: Date.now(), due: nextDue(t.due, t.repeat), steps: (t.steps || []).map(x => ({ ...x, id: uid('st'), done: false })) });
-        toast('已完成，下一次排在 ' + fmtMD(nextDue(t.due, t.repeat)));
+        const day = +t.rday || parseD(t.due).getDate(), due = nextDue(t.due, t.repeat, day), nid = uid('t');
+        t.spawned = true; t.spawnId = nid;
+        const n = { ...t, id: nid, done: false, doneAt: null, spawned: false, created: Date.now(), due, rday: day, steps: (t.steps || []).map(x => ({ ...x, id: uid('st'), done: false })) }; delete n.spawnId;
+        S.todos.push(n); toast('已完成，下一次排在 ' + fmtMD(due));
+    } else if (!on && t.spawnId) {                                // 打勾打錯了：剛排好的下一次還沒動過，就一起收回
+        const n = S.todos.find(x => x.id === t.spawnId);
+        if (n && !n.done && n.title === t.title && (n.note || '') === (t.note || '') && !(n.steps || []).some(x => x.done) && n.due === nextDue(t.due, t.repeat, n.rday)) { S.todos = S.todos.filter(x => x !== n); t.spawned = false; toast('下一次的也收回來了'); }
+        delete t.spawnId; if (!n) t.spawned = false;
     }
     save('todos');
 }
@@ -1695,8 +1970,8 @@ function wireTodos(root, after) {
     if (root._wtd) root.removeEventListener('change', root._wtd);      // 畫面重畫時不要重複掛
     root._wtd = e => {
         const ck = e.target.closest('.todo .ck'); if (!ck) return;
-        toggleTodo(ck.closest('.todo').dataset.tid, ck.checked);
-        setTimeout(after, ck.checked ? 260 : 0);
+        toggleTodo(ck.closest('.todo').dataset.tid, ck.checked); const cv = current;
+        setTimeout(() => { if (current === cv) after(); else updateBadges(); }, ck.checked ? 260 : 0);
     };
     root.addEventListener('change', root._wtd);
 }
@@ -1725,8 +2000,8 @@ function eventDialog(ev, presetDate, after) {
         },
         onOk: w => {
             const t = $('#ev_t', w).value.trim(); if (!t) { $('#ev_t', w).focus(); toast('請填標題'); return false; }
-            Object.assign(e, { title: t, date: $('#ev_d', w).value || e.date, allDay: $('#ev_ad', w).checked, start: $('#ev_s', w).value, end: $('#ev_e', w).value, place: $('#ev_p', w).value.trim(), note: $('#ev_n', w).value.trim(), repeat: $('#ev_r', w).value, until: $('#ev_u', w).value, remind: $('#ev_rm', w).value, color: ($('input[name=ev_c]:checked', w) || {}).value || EV_COLORS[0] });
-            if (isNew) S.events.push(e);
+            Object.assign(e, { title: t, date: rocFix($('#ev_d', w).value) || e.date, allDay: $('#ev_ad', w).checked, start: $('#ev_s', w).value, end: $('#ev_e', w).value, place: $('#ev_p', w).value.trim(), note: $('#ev_n', w).value.trim(), repeat: $('#ev_r', w).value, until: rocFix($('#ev_u', w).value), remind: $('#ev_rm', w).value, color: ($('input[name=ev_c]:checked', w) || {}).value || EV_COLORS[0] });
+            if (isNew || !S.events.includes(e)) S.events.push(e);        // 編輯到一半被另一個分頁刪掉的，照樣存起來
             save('events'); toast(isNew ? '已新增行程' : '已儲存'); after && after();
         },
         onLeft: w => {
@@ -1808,7 +2083,7 @@ function secUpcoming() {
         <div class="agenda">${rows.slice(0, 8).join('') || '<div class="hint" style="padding:6px 10px">接下來一週沒有安排。</div>'}${rows.length > 8 ? `<div class="hint" style="padding:4px 10px">⋯ 還有 ${rows.length - 8} 項</div>` : ''}</div>`;
 }
 function secNotes() {
-    const ns = S.notes.slice().sort((a, b) => (b.pinned - a.pinned) || (b.updated || 0) - (a.updated || 0)).slice(0, 5);
+    const ns = liveNotes().sort((a, b) => (b.pinned - a.pinned) || (b.updated || 0) - (a.updated || 0)).slice(0, 5);
     return `<div class="sec-h"><span class="ic">${ic('note')}</span><h3>最近的筆記</h3><span class="sp"></span><button class="btn sm ghost" data-go="notes">全部筆記</button></div>
         <div class="agenda">${ns.map(n => `<div class="ag" data-note="${n.id}"><span class="t" style="width:auto;color:var(--primary)">${ic(n.kind === 'links' ? 'link' : n.pinned ? 'pin' : 'note')}</span><div class="x"><b>${esc(n.title || (n.kind === 'links' ? '連結清單' : '未命名筆記'))}</b><small>${n.updated ? new Date(n.updated).toLocaleDateString() : ''}</small></div></div>`).join('') || '<div class="hint" style="padding:6px 10px">還沒有筆記。</div>'}</div>`;
 }
@@ -1969,17 +2244,19 @@ RENDER.todo = function (v, arg) {
         if (stepEvent(e, rr)) return;
         const k = e.target.dataset && e.target.dataset.k; if (!k) return;
         const x = S.todos.find(y => y.id === e.target.closest('[data-edit]').dataset.edit); if (!x) return;
-        x[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
-        if (k === 'title' && !x.title.trim()) return;
-        save('todos');
-        if (e.type === 'change' && k !== 'title' && k !== 'note') { rr(); updateBadges(); }
+        const val = e.target.type === 'checkbox' ? e.target.checked : e.target.value, draw = () => { rr(); updateBadges(); };
+        if (k === 'title' && !val.trim()) { if (e.type === 'change') { e.target.value = x.title; toast('待辦內容不能空白'); } return; }
+        const set = z => { x[k] = z; if (k === 'due' || k === 'repeat') delete x.rday; save('todos'); };
+        if (k === 'due') { if (e.type === 'change') dateEdit(e.target, set, draw); else if (okYear(val)) set(val); return; }
+        set(val);
+        if (e.type === 'change' && k !== 'title' && k !== 'note') softRedraw(e.target, draw);
     };
     v.onkeydown = e => stepKey(e, rr);
     wireTodos(v, () => { rr(); updateBadges(); });
     const n = $('#tdNew', v);
     n.onkeydown = e => {
         if (e.key === 'Enter' && !e.isComposing && n.value.trim()) {
-            addTodo(n.value, { due: $('#tdDue', v).value, time: $('#tdTime', v).value, list: $('#tdList', v).value, star: todoFilter === 'star' });
+            addTodo(n.value, { due: rocFix($('#tdDue', v).value), time: $('#tdTime', v).value, list: $('#tdList', v).value, star: todoFilter === 'star' });
             rr(); updateBadges(); $('#tdNew', v).focus();
         }
     };
@@ -1997,22 +2274,35 @@ function manageLists(after) {
                 if (d) { const id = d.dataset.ldel; S.lists = S.lists.filter(x => x.id !== id); S.todos.forEach(t => { if (t.list === id) t.list = ''; }); save('lists'); save('todos'); $('#lsRows', w).innerHTML = rowsH(); }
             });
         },
-        onOk: () => after && after()
+        onClose: () => { S.lists.forEach(L => { if (!L.name.trim()) { L.name = '未命名清單'; save('lists'); } }); after && after(); }
     });
 }
 
 /* ============ 行事曆 ============ */
 let calMonth = null, calSel = null;
-/* 國定假日：國曆固定日期＋農曆（瀏覽器內建農曆換算）＋清明（節氣公式）。
+/* 國定假日：國曆固定日期＋農曆（下面的農曆表）＋清明（節氣公式）。
    不含政府每年公布的補假、彈性放假。 */
 const SOLAR_HOLI = { '01-01': '元旦', '02-28': '和平紀念日', '04-04': '兒童節', '05-01': '勞動節', '09-28': '教師節', '10-10': '國慶日', '10-25': '光復節', '12-25': '行憲紀念日' };
 const LUNAR_HOLI = { '1-1': '春節', '1-2': '春節', '1-3': '春節', '5-5': '端午節', '8-15': '中秋節' };
 const LUNAR_DAY = ['', '初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十', '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'];
 const LUNAR_MON = ['', '正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '冬月', '臘月'];
+// 農曆表 109～139 年：正月初一｜每個月是大月(1)小月(0)｜閏幾月。用天文公式推算，和通用農曆表、中央氣象署春節日期核對過；表外的年份才用瀏覽器內建的
+const LUNAR_T = { 2020: '0125|0111010010101|4', 2021: '0212|011010101010|0', 2022: '0201|101011010101|0', 2023: '0122|0100110110101|2', 2024: '0210|010010110110|0', 2025: '0129|1010010101110|6', 2026: '0217|101001001110|0', 2027: '0206|110100100110|0', 2028: '0126|1110100100110|5', 2029: '0213|110101010011|0', 2030: '0203|010110101010|0', 2031: '0123|0110101101010|3', 2032: '0211|100101101101|0', 2033: '0131|0100101011101|11', 2034: '0219|010010101101|0', 2035: '0208|101001001101|0', 2036: '0128|1101001001011|6', 2037: '0215|110100100101|0', 2038: '0204|110101010010|0', 2039: '0124|1101101010100|5', 2040: '0212|101101011010|0', 2041: '0201|010101101101|0', 2042: '0122|0100101011011|2', 2043: '0210|010010011011|0', 2044: '0130|1010010010111|7', 2045: '0217|101001001011|0', 2046: '0206|101010100101|0', 2047: '0126|1011010100101|5', 2048: '0214|011011010010|0', 2049: '0202|101011011010|0', 2050: '0123|0101010110110|3' };
+const LUNAR_M = (() => {                                             // 每個農曆月的第一天
+    const L = []; Object.entries(LUNAR_T).forEach(([y, v]) => {
+        const [md, big, lp] = v.split('|'); let d = y + '-' + md.slice(0, 2) + '-' + md.slice(2), m = 0;
+        [...big].forEach((b, i) => { const leap = +lp > 0 && i === +lp; if (!leap) m++; L.push({ s: d, m, leap, n: b === '1' ? 30 : 29 }); d = addDays(d, b === '1' ? 30 : 29); });
+        L.end = d;
+    }); return L;
+})();
 let lunarFmt = null; const lunarCache = {};
 function lunarOf(d) {
     if (lunarCache[d] !== undefined) return lunarCache[d];
     let r = null;
+    if (d >= LUNAR_M[0].s && d < LUNAR_M.end) {
+        let a = 0, b = LUNAR_M.length - 1; while (a < b) { const c = (a + b + 1) >> 1; if (LUNAR_M[c].s <= d) a = c; else b = c - 1; }
+        return (lunarCache[d] = { m: LUNAR_M[a].m, d: diffDays(LUNAR_M[a].s, d) + 1, leap: LUNAR_M[a].leap });
+    }
     try {
         lunarFmt = lunarFmt || new Intl.DateTimeFormat('zh-TW-u-ca-chinese', { month: 'numeric', day: 'numeric' });
         const p = lunarFmt.formatToParts(parseD(d)); const mv = (p.find(x => x.type === 'month') || {}).value || '', dv = +((p.find(x => x.type === 'day') || {}).value);
@@ -2026,7 +2316,8 @@ function holidayOf(d) {
     if (d === qingming(+d.slice(0, 4))) return '清明節';
     const L = lunarOf(d);
     if (L && !L.leap) { const k = L.m + '-' + L.d; if (LUNAR_HOLI[k]) return LUNAR_HOLI[k]; }
-    const nx = lunarOf(addDays(d, 1)); if (nx && nx.m === 1 && nx.d === 1 && !nx.leap) return '除夕';
+    const ny = n => { const x = lunarOf(addDays(d, n)); return x && x.m === 1 && x.d === 1 && !x.leap; };
+    if (ny(1)) return '除夕'; if (d >= '2026' && ny(2)) return '小年夜';                   // 除夕前一日從 115 年起放假
     return SOLAR_HOLI[d.slice(5)] || '';
 }
 RENDER.calendar = function (v, arg) {
@@ -2064,10 +2355,9 @@ RENDER.calendar = function (v, arg) {
         if (e.target.closest('[data-newev]')) return eventDialog(null, calSel, rr);
         const ag = e.target.closest('[data-eid]'); if (ag) { const ev = S.events.find(x => x.id === ag.dataset.eid); if (ev) eventDialog(ev, calSel, rr); return; }
         const tx = e.target.closest('.todo .tx'); if (tx) return go('todo', 'id:' + tx.closest('.todo').dataset.tid);
-        if (e.target.closest('#calPrint')) window.print();
+        if (e.target.closest('#calPrint')) { document.documentElement.classList.remove('gw-printing'); window.print(); }
         if (e.target.closest('#calIcs')) icsDialog();
     };
-    v.ondblclick = e => { const c = e.target.closest('.cc'); if (c) eventDialog(null, c.dataset.d, rr); };
     wireTodos(v, () => { rr(); updateBadges(); });
     const q = $('#calQ', v); q.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing && q.value.trim()) { addTodo(q.value, { due: calSel }); rr(); updateBadges(); $('#calQ').focus(); } };
 };
@@ -2186,7 +2476,9 @@ function insertImgs(body, imgs) {
     const html = imgs.map(x => `<img data-fid="${x.id}"${x.w ? ` width="${Math.min(x.w, maxW)}"` : ''} alt="">`).join('');
     body.focus(); document.execCommand('insertHTML', false, html + '<br>');
 }
+const pruneHold = {};                                 // 剛刪掉的分頁還可以復原：圖片先留著，過了復原時間再清
 async function pruneInline(n) {                       // 內文刪掉的圖片，檔案也一起刪掉
+    if (pruneHold[n.id] > Date.now()) return;
     const used = new Set((noteHtmlAll(n).match(/data-fid="([^"]+)"/g) || []).map(x => x.slice(10, -1)));
     const gone = (n.files || []).filter(f => f.inline && !used.has(f.id)); if (!gone.length) return;
     for (const f of gone) { await DB.del('file:' + f.id); if (blobUrls[f.id]) { URL.revokeObjectURL(blobUrls[f.id]); delete blobUrls[f.id]; } }
@@ -2215,7 +2507,7 @@ function linksHtml(n) {
 }
 function wireNotes(v, n) {
     v.ondblclick = null;
-    const rr = () => RENDER.notes(v);
+    const rr = () => { if (current === 'notes') RENDER.notes(v); else save('notes'); };      // 上傳到一半換頁了，不要把筆記畫到別頁
     const touch = () => { n.updated = Date.now(); save('notes'); };
     v.onclick = e => {
         const tw = e.target.closest('[data-tw]'); if (tw) { noteOpen[tw.dataset.tw] = !noteOpen[tw.dataset.tw]; return rr(); }
@@ -2242,7 +2534,7 @@ function wireNotes(v, n) {
         if (e.target.closest('[data-lawlink]')) { const sel = getSelection().rangeCount && $('#nbody').contains(getSelection().anchorNode) ? getSelection().getRangeAt(0).cloneRange() : null; return lawInsertDialog((label, url) => { const b = $('#nbody'); b.focus(); if (sel) { getSelection().removeAllRanges(); getSelection().addRange(sel); } document.execCommand('insertHTML', false, `<a href="${esc(url)}" target="_blank" class="lawlink">${esc(label)}</a>&nbsp;`); saveBody(); }); }
         const li = e.target.closest('.nbody .chk li'); if (li && e.offsetX < 22) { li.classList.toggle('ok'); return saveBody(); }
         const a = e.target.closest('.nbody a'); if (a && (e.metaKey || e.ctrlKey)) { window.open(a.href, '_blank', 'noopener'); return; }   // noopener：外部網站不能反過來改這個分頁
-        const pgd = e.target.closest('[data-pgdel]'); if (pgd) { const pages = notePages(n), p = pages.find(x => x.id === pgd.dataset.pgdel); const pi = pages.indexOf(p); n.pages = pages.filter(x => x.id !== p.id); n.activePage = n.pages[0].id; touch(); rr(); return undoToast(`已刪除「${p.name}」這一頁`, () => { const ps = notePages(n); if (!ps.includes(p)) ps.splice(Math.min(pi, ps.length), 0, p); n.activePage = p.id; n.updated = Date.now(); save('notes'); render(); }); }
+        const pgd = e.target.closest('[data-pgdel]'); if (pgd) { const pages = notePages(n), p = pages.find(x => x.id === pgd.dataset.pgdel); const pi = pages.indexOf(p); n.pages = pages.filter(x => x.id !== p.id); n.activePage = (n.pages[pi] || n.pages[pi - 1] || n.pages[0]).id; pruneHold[n.id] = Date.now() + 7000; setTimeout(() => { if (S.notes.includes(n)) pruneInline(n); }, 7500); touch(); rr(); return undoToast(`已刪除「${p.name}」這一頁`, () => { const ps = notePages(n); if (!ps.includes(p)) ps.splice(Math.min(pi, ps.length), 0, p); n.activePage = p.id; n.updated = Date.now(); save('notes'); render(); }); }
         const pgb = e.target.closest('[data-pg]'); if (pgb) { if (n.activePage === pgb.dataset.pg) return; n.activePage = pgb.dataset.pg; save('notes'); return rr(); }
         if (e.target.closest('[data-pgadd]')) { notePreview = false; const pages = notePages(n), p = { id: uid('p'), name: '第 ' + (pages.length + 1) + ' 頁', html: '' }; pages.push(p); n.activePage = p.id; touch(); rr(); $('#nbody').focus(); return; }
         if (e.target.closest('[data-attach]')) return $('#fpick').click();
@@ -2263,7 +2555,14 @@ function wireNotes(v, n) {
     const body = $('#nbody', v);
     function saveBody() { const b = $('#nbody'); if (!b) return; const pg = notePages(n).find(p => p.id === n.activePage); pg.html = b.innerHTML.replace(/\s(?:src|class|style)="[^"]*"/g, m => /^\s(?:src|class|style)="(?:blob:|data:|imgsel)/.test(m) || /style="width/.test(m) ? '' : m).replace(/^<br>$/, ''); touch(); }
     if (body) {
-        body.oninput = saveBody;
+        // 打勾清單：在已經打勾的那一項按 Enter，新的一項是還沒打勾的
+        body.oninput = e => {
+            if (e && e.inputType === 'insertParagraph') {
+                const a = getSelection().anchorNode, li = a && (a.nodeType === 1 ? a : a.parentElement).closest('.chk li'), prev = li && li.previousElementSibling, empty = x => !x.textContent.replace(/[\u200b\s]/g, '');
+                [li, prev].forEach(x => { if (x && x.classList.contains('ok') && empty(x)) x.classList.remove('ok'); });
+            }
+            saveBody();
+        };
         body.onpaste = e => {
             const fs = Array.from(e.clipboardData.files || []), ims = fs.filter(f => /^image\//.test(f.type)), others = fs.filter(f => !/^image\//.test(f.type));
             if (fs.length) { e.preventDefault();
@@ -2417,6 +2716,9 @@ function lawFind(raw) {
 function lawParse(raw) {
     const s = String(raw || '').trim().replace(/[０-９]/g, d => '０１２３４５６７８９'.indexOf(d)).replace(/\s+/g, ' ');
     if (!s) return null;
+    // 「勞基法第38條第1項」「第102條第1項第3款」「第15條但書」：只看到第幾條，後面的項、款先拿掉
+    const cj = s.match(/^(.*?條(?:\s*(?:之|-|–)\s*[0-9一二三四五六七八九十]+)?)\s*(?:(?:第\s*)?[0-9零〇○一二三四五六七八九十]+\s*[項款目]|前段|中段|後段|本文|但書).*$/);
+    if (cj) return lawParse(cj[1]);
     const m = s.match(/^(.*?)\s*(?:第\s*|§\s*)?([0-9]+|[零〇○一二三四五六七八九十百千兩]+)\s*(?:條)?(?:\s*(?:之|-|–)\s*([0-9]+|[一二三四五六七八九十]+))?\s*(?:條)?$/);
     let lawTxt = s, art = '';
     if (m && m[1] && !/^\d/.test(m[1])) {
@@ -2531,20 +2833,34 @@ function lawInsertDialog(onPick) {
 }
 
 /* ============ 密碼庫（主密碼加密，AES-GCM＋PBKDF2） ============ */
-const Vault = { items: null, key: null, timer: null, show: {}, q: '' };
-const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const Vault = { items: null, key: null, salt: '', base: [], sealed: '', timer: null, show: {}, q: '', dlg: null };
+const b64 = buf => { const u = new Uint8Array(buf); let t = ''; for (let i = 0; i < u.length; i += 8192) t += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(t); };   // 分段轉，帳號很多也存得進去
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function deriveKey(pw, salt) {
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
 }
-async function vaultSeal() {
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, Vault.key, new TextEncoder().encode(JSON.stringify(Vault.items)));
-    S.vault = { v: 1, salt: S.vault.salt, iv: b64(iv), data: b64(ct) }; save('vault');
+async function vaultOpen(vt, key) { const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(vt.iv) }, key, unb64(vt.data)); return JSON.parse(new TextDecoder().decode(pt)); }
+// 別的分頁改過密碼庫：這一頁如果解鎖著，就把那邊的內容合進來
+async function vaultRefresh() {
+    if (!Vault.items || !Vault.key || !S.vault || !S.vault.data || S.vault.data === Vault.sealed) return;
+    try { const sealed = S.vault.data, t = await vaultOpen(S.vault, Vault.key); if (!Vault.items) return; const b = Vault.base; Vault.base = JSON.parse(JSON.stringify(t)); Vault.sealed = sealed; Vault.items = into(Vault.items, merge3(b, Vault.items, t)); }
+    catch (e) { vaultLock(); }
 }
-function vaultLock() { Vault.items = null; Vault.key = null; Vault.show = {}; clearTimeout(Vault.timer); if (current === 'vault') render(); }
+async function vaultSeal() {
+    await Sync.pull();
+    if (!Vault.items || !Vault.key) throw new Error('密碼庫已經上鎖或在另一個分頁換過了，請重新解鎖再存一次');
+    const iv = crypto.getRandomValues(new Uint8Array(12)), text = JSON.stringify(Vault.items), salt = Vault.salt;
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, Vault.key, new TextEncoder().encode(text));
+    S.vault = { v: 1, salt, iv: b64(iv), data: b64(ct) }; Vault.base = JSON.parse(text); Vault.sealed = S.vault.data; save('vault'); return flushKey('vault');
+}
+const vaultDone = (p, v) => p.then(() => { if (current === 'vault') RENDER.vault(v); }).catch(e => { console.error(e); toast('沒有存到：' + (e.message || e.name), 5000); if (current === 'vault') RENDER.vault(v); });
+function vaultLock() { Vault.items = null; Vault.key = null; Vault.show = {}; Vault.base = []; Vault.sealed = ''; clearTimeout(Vault.timer); if (Vault.dlg) { Vault.dlg.remove(); Vault.dlg = null; } if (current === 'vault') render(); }
 function vaultPoke() { clearTimeout(Vault.timer); Vault.timer = setTimeout(() => { vaultLock(); toast('密碼庫閒置 5 分鐘，已自動上鎖'); }, 5 * 60000); }
+{ let at = 0; ['keydown', 'pointerdown'].forEach(n => document.addEventListener(n, () => { if (Vault.items && (current === 'vault' || Vault.dlg) && Date.now() - at > 3000) { at = Date.now(); vaultPoke(); } }, true)); }   // 在密碼庫裡點、打字都算有在用
+// 複製密碼 30 秒後清掉剪貼簿：中間又複製了別的就不清
+let clipKey = 0; document.addEventListener('copy', () => { clipKey++; }, true);
+function copySecret(t) { copyText(t); const k = ++clipKey; setTimeout(() => { if (k === clipKey && document.hasFocus()) copyText(' '); }, 30000); }
 function genPw(n = 16) {
     const cs = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?';
     const r = crypto.getRandomValues(new Uint32Array(n)); return Array.from(r, x => cs[x % cs.length]).join('');
@@ -2559,17 +2875,19 @@ RENDER.vault = function (v) {
             ${isNew ? '<label class="field">再輸入一次<input type="password" id="vp2" autocomplete="new-password"></label>' : ''}
             <button class="btn primary" id="vgo" style="width:100%;justify-content:center;margin-top:16px;padding:10px">${isNew ? '建立' : '解鎖'}</button><div class="hint" id="verr" style="color:var(--danger);margin-top:8px"></div></div>`;
         const go1 = async () => {
-            const p1 = $('#vp1').value, err = $('#verr');
+            if (!$('#vp1')) return; const p1 = $('#vp1').value, err = $('#verr');
             if (isNew) {
                 if (p1.length < 6) return err.textContent = '主密碼至少 6 個字';
                 if (p1 !== $('#vp2').value) return err.textContent = '兩次輸入不一樣';
                 const salt = crypto.getRandomValues(new Uint8Array(16));
-                S.vault = { v: 1, salt: b64(salt) }; Vault.key = await deriveKey(p1, salt); Vault.items = []; await vaultSeal();
+                const key = await deriveKey(p1, salt); Vault.key = key; Vault.salt = b64(salt); Vault.items = []; Vault.base = []; Vault.sealed = '';
+                try { await vaultSeal(); } catch (e) { vaultLock(); toast(S.vault ? '另一個分頁剛剛建好密碼庫了，請用那組主密碼解鎖' : '沒有建立成功：' + (e.message || e.name), 5000); return; }
             } else {
-                try { Vault.key = await deriveKey(p1, unb64(S.vault.salt)); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(S.vault.iv) }, Vault.key, unb64(S.vault.data)); Vault.items = JSON.parse(new TextDecoder().decode(pt)); }
-                catch (e) { Vault.key = null; err.textContent = '主密碼不對'; $('#vp1').select(); return; }
+                const vt = S.vault;
+                try { const key = await deriveKey(p1, unb64(vt.salt)), its = await vaultOpen(vt, key); Vault.key = key; Vault.items = its; Vault.salt = vt.salt; Vault.sealed = vt.data; Vault.base = JSON.parse(JSON.stringify(its)); }
+                catch (e) { Vault.key = null; err.textContent = '主密碼不對'; const i1 = $('#vp1'); if (i1) i1.select(); return; }
             }
-            vaultPoke(); RENDER.vault(v);
+            vaultPoke(); if (current === 'vault') RENDER.vault(v);
         };
         $('#vgo').onclick = go1; v.onkeydown = e => { if (e.key === 'Enter') go1(); };
         setTimeout(() => $('#vp1') && $('#vp1').focus(), 30); return;
@@ -2579,19 +2897,19 @@ RENDER.vault = function (v) {
     const list = Vault.items.filter(x => !q || (x.name + ' ' + x.user + ' ' + (x.url || '') + ' ' + (x.note || '')).toLowerCase().includes(q)).sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
     v.innerHTML = `<div style="max-width:900px;margin:0 auto"><div class="row" style="margin-bottom:14px"><input class="inp" id="vq" placeholder="找帳號…" value="${esc(Vault.q)}" style="max-width:280px">
         <span class="top-sp"></span><button class="btn" id="vlock">${ic('lock')}上鎖</button><button class="btn primary" id="vadd">${ic('plus')}新增帳號</button></div>
-        ${list.map(x => `<div class="vt" data-vid="${x.id}"><span class="fav">${esc((x.name || '?').charAt(0).toUpperCase())}</span>
+        ${list.map(x => `<div class="vt${Vault.show[x.id] ? ' show' : ''}" data-vid="${x.id}"><span class="fav">${esc((x.name || '?').charAt(0).toUpperCase())}</span>
             <div style="min-width:0"><b>${esc(x.name)}</b><small>${esc(x.user || '')}${x.url ? '・' + esc(hostOf(x.url)) : ''}</small></div>
             <span class="pw">${Vault.show[x.id] ? esc(x.pw) : '••••••••'}</span>
             <span class="acts"><button class="icon-btn" data-va="user" title="複製帳號">${ic('copy')}</button><button class="icon-btn" data-va="pw" title="複製密碼">${ic('lock')}</button>
             <button class="icon-btn" data-va="eye" title="顯示密碼">${ic('eye')}</button>${x.url ? `<button class="icon-btn" data-va="open" title="打開網站">${ic('open')}</button>` : ''}<button class="icon-btn" data-va="edit" title="編輯">${ic('edit')}</button></span></div>`).join('')
         || `<div class="empty"><div class="ei">${ic('lock')}</div>${Vault.items.length ? '找不到符合的帳號。' : '還沒有帳號。按右上角「新增帳號」。'}</div>`}
-        <p class="hint" style="margin-top:16px">密碼用主密碼加密後才存進這台電腦；完整備份裡也是加密過的。複製的密碼 30 秒後會從剪貼簿清掉。</p></div>`;
+        <p class="hint" style="margin-top:16px">密碼用主密碼加密後才存進這台電腦；完整備份裡也是加密過的。複製的密碼 30 秒後會從剪貼簿清掉；如果那時你在別的視窗，瀏覽器不讓網頁清，貼完可以隨便再複製幾個字蓋掉。</p></div>`;
     const vq = $('#vq'); vq.oninput = () => { Vault.q = vq.value; RENDER.vault(v); const x = $('#vq'); x.focus(); x.setSelectionRange(x.value.length, x.value.length); };
     $('#vlock').onclick = vaultLock; $('#vadd').onclick = () => vaultEdit(null, v);
     v.onclick = e => {
         const b = e.target.closest('[data-va]'); if (!b) return; const x = Vault.items.find(y => y.id === b.closest('[data-vid]').dataset.vid);
         if (b.dataset.va === 'user') { copyText(x.user || ''); toast('已複製帳號'); }
-        if (b.dataset.va === 'pw') { copyText(x.pw || ''); toast('已複製密碼，30 秒後清掉'); setTimeout(() => copyText(' '), 30000); }
+        if (b.dataset.va === 'pw') { copySecret(x.pw || ''); toast('已複製密碼'); }
         if (b.dataset.va === 'eye') { Vault.show[x.id] = !Vault.show[x.id]; RENDER.vault(v); }
         if (b.dataset.va === 'open') window.open(x.url, '_blank', 'noopener');
         if (b.dataset.va === 'edit') vaultEdit(x, v);
@@ -2599,7 +2917,7 @@ RENDER.vault = function (v) {
 };
 function vaultEdit(x, v) {
     const isNew = !x; x = x || { id: uid('v'), name: '', user: '', pw: '', url: '', note: '' };
-    dialog({
+    Vault.dlg = dialog({ onClose: () => { Vault.dlg = null; },
         title: isNew ? '新增帳號' : '編輯帳號', ok: '儲存', left: isNew ? '' : '刪除',
         body: `<label class="field">名稱<input id="vn" value="${esc(x.name)}" placeholder="例：公司信箱"></label><label class="field">帳號<input id="vu" value="${esc(x.user)}" autocomplete="off"></label>
             <label class="field">密碼<span class="pwbox"><input id="vw" value="${esc(x.pw)}" autocomplete="off" class="inp"><button type="button" class="btn sm" id="vgen" title="產生一組強密碼">${ic('dice')}產生</button></span></label>
@@ -2608,21 +2926,21 @@ function vaultEdit(x, v) {
         onOk: w => {
             const name = $('#vn', w).value.trim(); if (!name) { toast('請填名稱'); return false; }
             Object.assign(x, { name, user: $('#vu', w).value.trim(), pw: $('#vw', w).value, url: normUrl($('#vl', w).value) || '', note: $('#vnote', w).value.trim() });
-            if (isNew) Vault.items.push(x); vaultSeal().then(() => RENDER.vault(v));
+            if (isNew) Vault.items.push(x); vaultDone(vaultSeal(), v);
         },
-        onLeft: () => confirmDlg('刪除帳號', `確定要刪除「${x.name}」嗎？`, () => { Vault.items = Vault.items.filter(y => y.id !== x.id); vaultSeal().then(() => RENDER.vault(v)); }, '刪除')
+        onLeft: () => confirmDlg('刪除帳號', `確定要刪除「${x.name}」嗎？`, () => { if (!Vault.items) return toast('密碼庫已經上鎖，請重新解鎖'); Vault.items = Vault.items.filter(y => y.id !== x.id); vaultDone(vaultSeal(), v); }, '刪除')
     });
 }
 
 /* ============ 休假 ============ */
 const LEAVE_TYPES = ['特休', '補休', '病假', '事假', '其他'];
 /* ---------- 依身分自動算假（參考值，實際以人事單位核定為準） ----------
-   公務人員（公保）：公務人員請假規則第 7、10 條（115 年 1 月 1 日施行版）；事假 7 日、病假 28 日（第 3 條）
+   公務人員（公保）：公務人員請假規則第 7、10 條（116 年 1 月 1 日施行版核對過，這幾條沒有改）；事假 7 日、病假 28 日（第 3 條）
    勞工（勞保）：勞動基準法第 38 條，週年制；事假 14 日、普通傷病假未住院 30 日（勞工請假規則） */
 const EMP = { gov: { name: '公務人員（公保）', leave: '休假', sick: 28, personal: 7 }, labor: { name: '勞工（勞保）', leave: '特休', sick: 30, personal: 14 } };
 const halfUp = x => { const i = Math.floor(x), r = x - i; return r === 0 ? i : r < 0.5 ? i + 0.5 : r === 0.5 ? i + 0.5 : i + 1; };   // 尾數未滿半日以半日計，超過半日以一日計
 const govSched = yrs => yrs >= 14 ? 30 : yrs >= 9 ? 28 : yrs >= 6 ? 21 : yrs >= 3 ? 14 : 7;
-const addMonths = (d, m) => { const x = new Date(d + 'T00:00:00'); x.setMonth(x.getMonth() + m); return ds(x); };
+const addMonths = (d, m) => { const [y, mo, dd] = d.split('-').map(Number), last = new Date(y, mo + m, 0).getDate(); return ds(dd <= last ? new Date(y, mo - 1 + m, dd) : new Date(y, mo + m, 1)); };   // 那個月沒有這一天，就算到月底，隔天起算
 const yrsBetween = (a, b) => { const A = new Date(a + 'T00:00:00'), B = new Date(b + 'T00:00:00'); let y = B.getFullYear() - A.getFullYear(); if (B.getMonth() < A.getMonth() || (B.getMonth() === A.getMonth() && B.getDate() < A.getDate())) y--; return y; };
 /** 公務人員：某一年可休幾天，以及怎麼算的 */
 function govLeave(y) {
@@ -2708,9 +3026,9 @@ RENDER.leave = function (v) {
             <td>${l.kind === 'earn' ? '＋' : ''}${fmtAmt(l.amount)} ${l.unit === 'h' ? '小時' : '天'}</td><td class="muted">${esc(l.note || '')}</td>
             <td style="text-align:right"><button class="icon-btn" data-ed="${l.id}" title="編輯這筆紀錄" aria-label="編輯這筆紀錄">${ic('edit')}</button></td></tr>`).join('')}</tbody></table>`
         : `<div class="empty"><div class="ei">${ic('leave')}</div>這一年還沒有休假紀錄。</div>`}</div></div>`;
-    const setLv = (k, val) => { S.settings[k] = val; save('settings'); RENDER.leave(v); };
+    const setLv = (k, val) => { S.settings[k] = val; save('settings'); redrawSoon(() => RENDER.leave(v)); };
     $('#lvT', v).onchange = e => setLv('empType', e.target.value);
-    $('#lvH', v) && ($('#lvH', v).onchange = e => setLv('hireDate', e.target.value));
+    $('#lvH', v) && ($('#lvH', v).onchange = e => dateEdit(e.target, z => { S.settings.hireDate = z; save('settings'); }, () => RENDER.leave(v)));
     $('#lvP', v) && ($('#lvP', v).onchange = e => setLv('priorYears', Math.max(0, +e.target.value || 0)));
     $('#lvM', v) && ($('#lvM', v).onchange = e => setLv('compMonths', Math.min(24, Math.max(1, +e.target.value || 12))));
     $('#lvA', v) && ($('#lvA', v).onchange = e => setLv('annualLeaveDays', Math.max(0, +e.target.value || 0)));
@@ -2734,7 +3052,7 @@ function leaveDialog(l, kind, after) {
         onOpen: w => { const sync = () => { const d = $('#ld', w).value, e = $('#le', w) && $('#le', w).value; if (d && e && e >= d && $('#lu', w).value === 'd') $('#la', w).value = diffDays(d, e) + 1; }; if ($('#le', w)) { $('#le', w).onchange = sync; $('#ld', w).onchange = sync; } },
         onOk: w => {
             const amt = parseFloat($('#la', w).value); if (!(amt > 0)) { toast('請填天數或時數'); return false; }
-            Object.assign(l, { type: earn ? '加班' : $('#lt', w).value, date: $('#ld', w).value || today(), end: $('#le', w) ? $('#le', w).value : '', amount: amt, unit: $('#lu', w).value, note: $('#ln', w).value.trim() });
+            Object.assign(l, { type: earn ? '加班' : $('#lt', w).value, date: rocFix($('#ld', w).value) || today(), end: $('#le', w) ? rocFix($('#le', w).value) : '', amount: amt, unit: $('#lu', w).value, note: $('#ln', w).value.trim() });
             if (earn) l.comp = $('#lc', w).value === 'pay' ? 'pay' : 'comp';
             if (l.end && l.end < l.date) l.end = '';
             if (isNew) S.leaves.push(l); save('leaves'); after && after();
@@ -2746,7 +3064,7 @@ function leaveDialog(l, kind, after) {
 /* ============ 報表 ============ */
 let repYear = new Date().getFullYear();
 function barChart(series, labels, colors, h = 220) {
-    const W = 760, H = h, pl = 34, pb = 26, pt = 10, n = labels.length, gw = (W - pl - 10) / n;
+    const W = 760, H = h, pl = 34, pb = 26, pt = 24, n = labels.length, gw = (W - pl - 10) / n;
     const max = Math.max(1, ...labels.map((_, i) => series.reduce((s, a) => s + a[i], 0)));
     const step = max <= 5 ? 1 : Math.ceil(max / 4);
     let g = '';
@@ -2774,9 +3092,13 @@ const GW_TYPES = { han: '函', shuhan: '書函', qian: '簽', notice: '公告' }
 const GW_SPEED = ['普通件', '速件', '最速件', '（限期公文，不填）'];
 const GW_SECRET = [['', '一般公文（不填）'], ['密', '密（一般公務機密）'], ['機密', '機密（國家機密）'], ['極機密', '極機密（國家機密）'], ['絕對機密', '絕對機密（國家機密）']];
 let gwTab = 'tpl', gwType = 'han', gwDir = 'up', gwF = { org: '', to: '', subj: '', hope: '', att: '', ref: '', desc: '', act: '', unit: '', basis: '', cc: '', speed: '', secret: '', scond: '' };
+// 正在寫的公文先記在這台電腦，重新整理、不小心關掉都還在；按「清空」才會不見
+const GW_BLANK = { ...gwF };
+try { const d = JSON.parse(localStorage.getItem(PREFIX + 'gwDraft') || 'null'); if (d && d.f && typeof d.f === 'object') { Object.keys(gwF).forEach(k => { if (typeof d.f[k] === 'string') gwF[k] = d.f[k]; }); if (GW_TYPES[d.type]) gwType = d.type; if (GW_DIR[d.dir]) gwDir = d.dir; } } catch (e) {}
+function gwKeep() { try { const { tf, ...f } = gwF; if (Object.keys(f).some(k => k !== 'hope' && f[k])) localStorage.setItem(PREFIX + 'gwDraft', JSON.stringify({ type: gwType, dir: gwDir, f })); else localStorage.removeItem(PREFIX + 'gwDraft'); } catch (e) {} }
 /** 挪抬：「鈞、大、貴」在一行中間時前面空一格；在段落開頭就不必空 */
 const gwNt = t => t.replace(/([^\n：　])(鈞|大|貴)(?=[部院府局處署會校長座])/g, '$1　$2');
-const gwCn = n => n <= 10 ? '一二三四五六七八九十'[n - 1] : n < 20 ? '十' + '一二三四五六七八九'[n - 11] : String(n);
+const gwCn = n => { const d = '一二三四五六七八九'; return n > 99 ? String(n) : (n < 10 ? '' : (n < 20 ? '' : d[Math.floor(n / 10) - 1]) + '十') + (n % 10 ? d[n % 10 - 1] : ''); };
 const gwFw = n => String(n).replace(/[0-9]/g, d => String.fromCharCode(d.charCodeAt(0) + 0xFEE0));
 /** 手冊第 16 點(四)：中文和中文裡的標點用全形；阿拉伯數字、外文字母用半形 */
 function gwNorm(s) {
@@ -2800,7 +3122,7 @@ function gwItems(txt) {
         let m;
         if ((m = x.match(/^[一二三四五六七八九十]+[、，,]\s*/))) { lv = 0; x = x.slice(m[0].length); }
         else if ((m = x.match(/^[（(][一二三四五六七八九十]+[）)]\s*/))) { lv = 1; x = x.slice(m[0].length); }
-        else if ((m = x.match(/^[0-9０-９]+[、．.]\s*/))) { lv = 2; x = x.slice(m[0].length); }
+        else if ((m = x.match(/^[0-9０-９]+(?:、|[．.](?![0-9０-９]))\s*/))) { lv = 2; x = x.slice(m[0].length); }
         else if ((m = x.match(/^[（(][0-9０-９]+[）)]\s*/))) { lv = 3; x = x.slice(m[0].length); }
         return { lv: Math.min(lv, 3), text: gwNorm(x.trim()) };
     }).filter(r => r.text);
@@ -2941,7 +3263,7 @@ const GW_TIPS = [
 ];
 function gwFit(v) {
     const w = $('.gw-paperwrap', v), p = w && $('.gw-paper', w); if (!p) return;
-    p.style.zoom = ''; const z = Math.min(1, (w.clientWidth - 2) / p.offsetWidth); p.style.zoom = z;
+    p.style.zoom = ''; const z = Math.min(1, (w.clientWidth - 22) / p.offsetWidth); p.style.zoom = z;
 }
 RENDER.gw = function (v) {
     const D = GW_DIR[gwDir];
@@ -2984,17 +3306,17 @@ RENDER.gw = function (v) {
     $$('[data-gwtf]', v).forEach(b => b.onclick = () => { gwF.tf = b.dataset.gwtf; render(); });
     if (gwTab !== 'tpl') return;
     const upd = () => { const w = $('.gw-paperwrap', v); if (w) { w.innerHTML = gwPaper(gwModel()); gwFit(v); } };
-    $$('[data-gwty]', v).forEach(b => b.onclick = () => { gwType = b.dataset.gwty; gwF.hope = ''; render(); });
-    const sel = $('#gwDir', v); if (sel) sel.onchange = () => { gwDir = sel.value; gwF.hope = ''; render(); };
-    $$('[data-gw]', v).forEach(el => el.oninput = el.onchange = () => { gwF[el.dataset.gw] = el.value; if (el.dataset.gwre && el.type !== 'text') render(); else upd(); });
-    $('#gwClear', v).onclick = () => { gwF = { tf: gwF.tf }; render(); };
+    $$('[data-gwty]', v).forEach(b => b.onclick = () => { gwType = b.dataset.gwty; gwF.hope = ''; gwKeep(); render(); });
+    const sel = $('#gwDir', v); if (sel) sel.onchange = () => { gwDir = sel.value; gwF.hope = ''; gwKeep(); render(); };
+    $$('[data-gw]', v).forEach(el => el.oninput = el.onchange = () => { gwF[el.dataset.gw] = el.value; gwKeep(); if (el.dataset.gwre && el.type !== 'text') render(); else upd(); });
+    $('#gwClear', v).onclick = () => { const old = gwF, had = Object.keys(GW_BLANK).some(k => k !== 'hope' && old[k]); gwF = { ...GW_BLANK, tf: old.tf }; gwKeep(); render(); if (had) undoToast('公文清空了', () => { gwF = old; gwKeep(); render(); }); };
     $('#gwCopy', v).onclick = () => { copyText(gwBuild()); toast('已複製，貼到公文系統再改'); };
     $('#gwPrint', v).onclick = () => {
         let box = document.getElementById('gwPrintBox'); if (!box) { box = document.createElement('div'); box.id = 'gwPrintBox'; document.body.appendChild(box); }
         box.innerHTML = gwPaper(gwModel());
         document.documentElement.classList.add('gw-printing');
         const done = () => { document.documentElement.classList.remove('gw-printing'); box.innerHTML = ''; removeEventListener('afterprint', done); };
-        addEventListener('afterprint', done); window.print(); setTimeout(done, 1500);
+        addEventListener('afterprint', done); window.print(); setTimeout(done, 60000);      // 手機的列印預覽要一點時間，太早收掉會印出空白
     };
     $('#gwNote', v).onclick = () => {
         const n = newNote('text'); n.title = `${GW_TYPES[gwType]}：${(gwF.subj || '未命名').slice(0, 30)}`;
@@ -3170,7 +3492,7 @@ RENDER.hx = function (v) {
         if (s) { e.preventDefault(); hxTab = 'law'; hxJump = s.dataset.hxsrc === 'tp2' ? 'tp1' : s.dataset.hxsrc; render(); const el = document.getElementById('hxp-' + hxJump); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); } return; }
         const ty = e.target.closest('[data-hxty]');
         if (ty) { const k = ty.dataset.hxty; d.types = d.types.includes(k) ? d.types.filter(x => x !== k) : d.types.concat(k); save('hx'); return render(); }
-        if (e.target.closest('#hxReset')) { d.ck = {}; save('hx'); toast('打勾都清掉了'); return render(); }
+        if (e.target.closest('#hxReset')) { const old = d.ck; d.ck = {}; save('hx'); render(); return undoToast('打勾都清掉了', () => { hxData().ck = old; save('hx'); render(); }); }
         if (e.target.closest('#hxAdd')) return hxPadDialog(null);
         const ed = e.target.closest('[data-hxed]'); if (ed) return hxPadDialog(d.pads.find(p => p.id === ed.dataset.hxed));
         const nx = e.target.closest('[data-hxnext]');
@@ -3188,7 +3510,7 @@ RENDER.hx = function (v) {
         }
     };
     $$('[data-hxck]', v).forEach(c => c.onchange = () => { if (c.checked) d.ck[c.dataset.hxck] = 1; else delete d.ck[c.dataset.hxck]; save('hx'); render(); });
-    const own = $('#hxOwn', v); if (own) { own.oninput = () => { d.own = own.value; save('hx'); }; own.onchange = () => render(); }
+    const own = $('#hxOwn', v); if (own) { own.oninput = () => { d.own = own.value; save('hx'); }; own.onchange = () => redrawSoon(); }
 };
 function hxPadDialog(p) {
     const d = hxData(), isNew = !p;
@@ -3205,7 +3527,7 @@ function hxPadDialog(p) {
         onOk: w => {
             const amt = Math.round(parseFloat($('#hxa', w).value));
             if (!(amt > 0)) { toast('請填金額'); return false; }
-            Object.assign(p, { date: $('#hxd', w).value || today(), amt, item: $('#hxi', w).value.trim().slice(0, 120), shop: $('#hxs', w).value.trim().slice(0, 80), doc: $('#hxo', w).value, st: $('#hxt', w).value, title: $('#hxl', w).checked, note: $('#hxn', w).value.trim().slice(0, 200) });
+            Object.assign(p, { date: rocFix($('#hxd', w).value) || today(), amt, item: $('#hxi', w).value.trim().slice(0, 120), shop: $('#hxs', w).value.trim().slice(0, 80), doc: $('#hxo', w).value, st: $('#hxt', w).value, title: $('#hxl', w).checked, note: $('#hxn', w).value.trim().slice(0, 200) });
             if (isNew) d.pads.push(p); save('hx'); render();
         },
         onLeft: () => { delUndo(d, 'pads', d.pads.find(x => x.id === p.id), 'hx', '已刪除這筆墊付紀錄', () => render()); }
@@ -3360,7 +3682,7 @@ RENDER.onboard = function (v) {
     $$('[data-obt]', v).forEach(b => b.onclick = () => { obTab = b.dataset.obt; render(); });
     v.onclick = e => {
         const k = e.target.closest('[data-obk]'); if (k) { d.kind = k.dataset.obk; save('onboard'); return render(); }
-        if (e.target.closest('#obReset')) { d.ck = {}; save('onboard'); toast('打勾都清掉了'); return render(); }
+        if (e.target.closest('#obReset')) { const old = d.ck; d.ck = {}; save('onboard'); render(); return undoToast('打勾都清掉了', () => { obData().ck = old; save('onboard'); render(); }); }
         if (e.target.closest('#obCal')) {
             const L = obDates(d); let n = 0;
             L.forEach(([key, name, dt]) => {
@@ -3379,12 +3701,12 @@ RENDER.onboard = function (v) {
         }
     };
     $$('[data-obck]', v).forEach(c => c.onchange = () => { if (c.checked) d.ck[c.dataset.obck] = 1; else delete d.ck[c.dataset.obck]; save('onboard'); render(); });
-    const day = $('#obDay', v); if (day) day.onchange = () => { d.day = day.value; save('onboard'); render(); };
+    const day = $('#obDay', v); if (day) day.onchange = () => dateEdit(day, z => { d.day = z; save('onboard'); }, () => render());
     const mon = $('#obMon', v); if (mon) mon.onchange = () => { d.mon = +mon.value; save('onboard'); render(); };
-    const own = $('#obOwn', v); if (own) { own.oninput = () => { d.own = own.value; save('onboard'); }; own.onchange = () => render(); }
+    const own = $('#obOwn', v); if (own) { own.oninput = () => { d.own = own.value; save('onboard'); }; own.onchange = () => redrawSoon(); }
     const yr = $('#obYr', v); if (yr) yr.onchange = () => { obYear = +yr.value; render(); };
-    const xt = $('#obExtra', v); if (xt) { xt.oninput = () => { d.extra = xt.value; save('onboard'); }; xt.onchange = () => render(); }
-    const du = $('#obDue', v); if (du) du.onchange = () => { const m = du.value.trim().match(/^(\d{1,2})[-/](\d{1,2})$/); if (m && +m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= 31) { d.due = pad(+m[1]) + '-' + pad(+m[2]); save('onboard'); } else toast('請寫成 月-日，例如 09-30'); render(); };
+    const xt = $('#obExtra', v); if (xt) { xt.oninput = () => { d.extra = xt.value; save('onboard'); }; xt.onchange = () => redrawSoon(); }
+    const du = $('#obDue', v); if (du) du.onchange = () => { const m = du.value.trim().match(/^(\d{1,2})[-/](\d{1,2})$/); if (m && +m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= 31) { d.due = pad(+m[1]) + '-' + pad(+m[2]); save('onboard'); } else toast('請寫成 月-日，例如 09-30'); redrawSoon(); };
 };
 function obRecDialog(r) {
     const d = obData(), isNew = !r;
@@ -3402,7 +3724,7 @@ function obRecDialog(r) {
         onOk: w => {
             const hrs = Math.round(parseFloat($('#obh', w).value) * 10) / 10;
             if (!(hrs > 0)) { toast('請填時數'); return false; }
-            Object.assign(r, { title: $('#obt', w).value.trim().slice(0, 120), date: $('#obd', w).value || today(), hrs, cat: $('#obc', w).value, from: $('#obf', w).value, reg: $('#obr', w).checked, note: $('#obn', w).value.trim().slice(0, 200) });
+            Object.assign(r, { title: $('#obt', w).value.trim().slice(0, 120), date: rocFix($('#obd', w).value) || today(), hrs, cat: $('#obc', w).value, from: $('#obf', w).value, reg: $('#obr', w).checked, note: $('#obn', w).value.trim().slice(0, 200) });
             if (isNew) d.recs.push(r);
             obYear = +r.date.slice(0, 4); save('onboard'); render();
         },
@@ -3417,6 +3739,7 @@ function obSanitize() {
     d.recs = d.recs.filter(o => o && typeof o === 'object').map(o => ({ id: safeId(o.id) || uid('ob'), date: /^\d{4}-\d{2}-\d{2}$/.test(o.date || '') ? o.date : today(), title: String(o.title || '').slice(0, 120), hrs: Math.max(0, Math.min(200, Math.round((+o.hrs || 0) * 10) / 10)), cat: OB_CAT[o.cat] ? o.cat : 'oth', from: OB_FROM[o.from] ? o.from : 'o', reg: !!o.reg, note: String(o.note || '').slice(0, 200) }));
 }
 RENDER.reports = function (v) {
+    const repName = repYear === new Date().getFullYear() ? '今年' : repYear + ' 年';
     const y = String(repYear), M = Array.from({ length: 12 }, (_, i) => i + 1 + '月');
     const byM = (arr, f) => M.map((_, i) => arr.filter(x => { const d = f(x); return d && d.slice(0, 7) === y + '-' + pad(i + 1); }).length);
     const doneTodos = S.todos.filter(t => t.done && t.doneAt), doneM = byM(doneTodos, t => ds(new Date(t.doneAt)));
@@ -3431,7 +3754,7 @@ RENDER.reports = function (v) {
     const pri = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#2f5d4e', acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#c08a3e';
     v.innerHTML = `<div style="max-width:1000px;margin:0 auto">
         <div class="row" style="margin-bottom:14px"><button class="icon-btn" data-y="-1" title="前一年" aria-label="前一年">${ic('left')}</button><b class="serif" style="font-size:1.2rem">${y} 年</b><button class="icon-btn" data-y="1" title="下一年" aria-label="下一年">${ic('right')}</button></div>
-        <div class="kpis"><div class="card kpi"><span>今年完成的待辦</span><b>${sum(doneM)}<small>件</small></b></div><div class="card kpi"><span>今年的行程</span><b>${sum(evM)}<small>個</small></b></div>
+        <div class="kpis"><div class="card kpi"><span>${repName}完成的待辦</span><b>${sum(doneM)}<small>件</small></b></div><div class="card kpi"><span>${repName}的行程</span><b>${sum(evM)}<small>個</small></b></div>
             <div class="card kpi"><span>目前未完成</span><b>${open.length}<small>件${od ? `・<span style="color:var(--danger)">逾期 ${od}</span>` : ''}</small></b></div><div class="card kpi"><span>筆記</span><b>${liveNotes().length}<small>則・${words.toLocaleString()} 字</small></b></div></div>
         <div class="card" style="margin-bottom:16px"><div class="card-h"><span class="ic">${ic('todo')}</span><h3>每月待辦</h3></div>${barChart([doneM], M, [pri])}
             <div class="legend"><span><i style="background:${pri}"></i>完成</span><span class="muted">新增 ${sum(addM)} 件・完成率 ${sum(addM) ? Math.round(sum(doneM) / sum(addM) * 100) : 0}%</span></div></div>
@@ -3447,7 +3770,7 @@ RENDER.reports = function (v) {
         }
     };
 };
-function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 
 /* ============ 設定、備份 ============ */
 RENDER.settings = function (v) {
@@ -3486,15 +3809,16 @@ RENDER.settings = function (v) {
             <p class="hint" style="margin-top:0">白紙手邊<b>不會連到任何網站</b>，所以回報是用你自己的郵件軟體寄出：填好按「寫信」，會打開一封寫好的信，確認後按寄出就好。想附截圖，就在信裡加附件。</p>
             <label class="field">遇到的問題<textarea class="inp" id="rpBug" rows="3" placeholder="例：在哪一頁、按了什麼、發生什麼事"></textarea></label>
             <label class="field">想要的功能<textarea class="inp" id="rpIdea" rows="2" placeholder="例：希望行程可以…"></textarea></label>
-            <div class="row"><button class="btn primary" id="rpMail">${ic('note')}寫信回報</button><button class="btn" id="rpCopy">複製內容</button><span class="hint">版本 ${WD_VERSION}</span></div></div>
+            <div class="row"><button class="btn primary" id="rpMail">${ic('note')}寫信回報</button><button class="btn" id="rpCopy">複製內容</button><span class="hint">版本 ${WD_VERSION}・<a href="#/log">更新紀錄（${LOG[0][0].slice(5)}）</a></span></div></div>
         <div class="card"><div class="card-h"><span class="ic">${ic('book')}</span><h3>白紙系列</h3></div>
-            <p class="hint" style="margin-top:0">白紙手邊和白紙書房、<a href="https://keigo733-nn.github.io/study-system/" target="_blank" rel="noopener">白紙六法</a>是同一系列。<a href="https://keigo733-nn.github.io/" target="_blank" rel="noopener">看看白紙系列 →</a><br>想知道公職的起薪和實領？<a href="https://keigo733-nn.github.io/salary/" target="_blank" rel="noopener">公職薪資試算 →</a><br>by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a></p></div>
+            <p class="hint" style="margin-top:0">白紙手邊和白紙書房、<a href="https://keigo733-nn.github.io/study-system/" target="_blank" rel="noopener">白紙六法</a>是同一系列。<a href="https://keigo733-nn.github.io/" target="_blank" rel="noopener">看看白紙系列 →</a><br>想知道公職的起薪和實領？<a href="https://keigo733-nn.github.io/salary/" target="_blank" rel="noopener">公職薪資試算 →</a><br>手邊每次改了什麼：<a href="#/log">更新紀錄（${LOG[0][0].slice(5)}）→</a><br>by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a></p></div>
         <div class="card"><div class="card-h"><span class="ic">${ic('download')}</span><h3>備份與資料</h3></div>
             <p class="hint" style="margin-top:0">資料只存在<b>這台電腦的這個瀏覽器</b>裡。換電腦、清除瀏覽器資料前，請先備份。<br>目前：${counts}<br>上次備份：${S.meta.lastBackup ? new Date(S.meta.lastBackup).toLocaleString() : '還沒有'}</p>
             <div class="row"><button class="btn primary" id="bk">${ic('download')}下載完整備份</button><button class="btn" id="rs">${ic('upload')}從備份還原</button><input type="file" id="rsf" accept=".json,application/json" hidden></div>
             <div class="set-row" style="margin-top:12px"><div><b>清除全部資料</b><small>會刪掉這台電腦上的所有內容，不能復原</small></div><button class="btn danger sm" id="wipe">清除</button></div></div></div>`;
     const rr = () => { applyTheme(); RENDER.settings(v); renderTop(); };
-    v.oninput = e => { const k = e.target.dataset.s; if (!k) return; st[k] = e.target.type === 'number' || k === 'stripDays' ? +e.target.value : e.target.value; save('settings'); applyTheme(); if (k === 'appName' || k === 'subtitle') { renderTop(); } if (k === 'empType') rr(); if (['hireDate', 'priorYears', 'compMonths', 'empType'].includes(k)) lvPreview(); };
+    v.onchange = e => { const t = e.target; if (t.dataset.s === 'hireDate') dateEdit(t, z => { st.hireDate = z; save('settings'); }, rr); };
+    v.oninput = e => { const k = e.target.dataset.s; if (!k || (k === 'hireDate' && !okYear(e.target.value))) return; st[k] = e.target.type === 'number' || k === 'stripDays' ? +e.target.value : e.target.value; save('settings'); applyTheme(); if (k === 'appName' || k === 'subtitle') { renderTop(); } if (k === 'empType') rr(); if (['hireDate', 'priorYears', 'compMonths', 'empType'].includes(k)) lvPreview(); };
     const lvPreview = () => { const el = $('#lvPrev', v); if (!el) return; if (!st.hireDate) { el.textContent = '填好到職日，就會顯示今年可以休幾天。'; return; }
         const y = new Date().getFullYear(), b = leaveBalance(y); el.innerHTML = `<b>${y} 年：${EMP[st.empType].leave} ${fmtAmt(b.annual)} 天</b>${b.period ? `（${b.period[0].replace(/-/g, '/')}～${b.period[1].replace(/-/g, '/')}）` : ''}・事假 ${EMP[st.empType].personal} 天・病假 ${EMP[st.empType].sick} 天<br>${esc(b.why || '')}。這是依法規算的參考值，實際以人事單位核定為準。`; };
     lvPreview();
@@ -3513,7 +3837,7 @@ RENDER.settings = function (v) {
         }
         if (e.target.closest('#bk')) return exportBackup().then(rr);
         if (e.target.closest('#rs')) return $('#rsf').click();
-        if (e.target.closest('#wipe')) return dialog({ title: '清除全部資料', body: '<p style="margin:0;color:var(--ink-2)">所有待辦、行程、筆記、休假、密碼庫都會刪掉，<b>不能復原</b>。<br>確定的話，請在下面輸入「清除」。</p><input class="inp" id="wc">', ok: '清除全部', onOk: w => { if ($('#wc', w).value.trim() !== '清除') { toast('請輸入「清除」'); return false; } DB.clear().then(() => location.reload()); } });
+        if (e.target.closest('#wipe')) return dialog({ title: '清除全部資料', body: '<p style="margin:0;color:var(--ink-2)">所有待辦、行程、筆記、休假、密碼庫都會刪掉，<b>不能復原</b>。<br>確定的話，請在下面輸入「清除」。</p><input class="inp" id="wc">', ok: '清除全部', onOk: w => { if ($('#wc', w).value.trim() !== '清除') { toast('請輸入「清除」'); return false; } Sync.frozen = true; dirty.clear(); DB.clear().then(() => { Sync.ping('all'); location.reload(); }); } });
     };
     wireRemSettings(v, rr);
     $('#navLbl').onchange = e => { st.navLabels = e.target.checked; save('settings'); applyNavLabels(); };
@@ -3524,28 +3848,91 @@ RENDER.settings = function (v) {
     });
     $('#handFont').onchange = e => { st.handFont = e.target.checked; save('settings'); applyTheme(); };
     $('#setIcs').onclick = icsDialog;
-    $('#demoReset').onclick = () => confirmDlg('重設示範資料', '你在示範版裡改過的東西都會恢復成原本的樣子。', async () => { Vault.key = null; Vault.items = null; await DB.clear(); await loadDemo(); S.meta.welcomed = true; await DB.set('meta', S.meta); location.reload(); }, '重設');
+    $('#demoReset').onclick = () => confirmDlg('重設示範資料', '你在示範版裡改過的東西都會恢復成原本的樣子。', async () => { Vault.key = null; Vault.items = null; Sync.frozen = true; dirty.clear(); await DB.clear(); await loadDemo(); S.meta.welcomed = true; await DB.set('meta', S.meta); Sync.ping('all'); location.reload(); }, '重設');
     $('#rsf').onchange = e => { const f = e.target.files[0]; if (f) importBackup(f); e.target.value = ''; };
 };
-function importBackup(file) {
-    const r = new FileReader();
-    r.onload = () => {
-        let data; try { data = JSON.parse(r.result); } catch (e) { return toast('這不是白紙手邊的備份檔'); }
-        if (!data || data.app !== 'workdesk') return toast('這不是白紙手邊的備份檔');
-        const n = k => Array.isArray(data[k]) ? data[k].length : 0;
-        dialog({ title: '從備份還原', ok: '還原', body: `<p style="margin:0;color:var(--ink-2)">備份時間：${esc(new Date(data.exported).toLocaleString())}<br>待辦 ${n('todos')}・行程 ${n('events')}・筆記 ${n('notes')}・休假 ${n('leaves')}・附件 ${Object.keys(data.files || {}).length}<br><br><b>目前這台電腦上的資料會被備份內容取代。</b></p>`,
-            onOk: async () => {
-                for (const k of KEYS) if (data[k] !== undefined) S[k] = data[k];
-                S.settings = { ...DEFAULT_SETTINGS, ...(S.settings && typeof S.settings === 'object' ? S.settings : {}) };
-                sanitizeState();
-                DB.clearBad(); loadFailed.length = 0;
-                try { for (const k of KEYS) await DB.set(k, S[k]); } catch (e) { SaveAlert.show(KEYS, e); return; }
-                const fmeta = {}; S.notes.forEach(n => (n.files || []).forEach(f => { fmeta[f.id] = String(f.type || '').toLowerCase(); }));
-                // 附件實際的類型要和筆記上標示的一樣；對不上（可能是偽裝的網頁）就存成只能下載的檔案
-                for (const [id, url] of Object.entries(data.files || {})) { if (!safeId(id) || typeof url !== 'string' || !/^data:/.test(url)) continue; try { const raw = await (await fetch(url)).blob(); const blob = raw.type && raw.type.toLowerCase() === fmeta[id] ? raw : new Blob([raw], { type: 'application/octet-stream' }); await DB.set('file:' + id, blob); } catch (e) {} }
-                location.reload(); } });
+// 讀備份檔。附件很多、檔案很大時，瀏覽器一次讀不完，就先找到附件從哪裡開始，之後一個一個拿
+const BK_BIG = 200 * 1048576;
+async function readBackup(file, big = BK_BIG) {
+    const wrong = m => Object.assign(new Error(m), { say: m }), NOT = '這不是白紙手邊的備份檔', CUT = '這個備份檔不完整（可能沒有下載完），沒有還原';
+    const parse = t => { let d; try { d = JSON.parse(t); } catch (e) { throw wrong(/^\uFEFF?\s*\{\s*"app"\s*:\s*"workdesk"/.test(t.slice(0, 200)) ? CUT : NOT); } if (!d || d.app !== 'workdesk') throw wrong(NOT); return d; };
+    if (file.size <= big) {
+        const data = parse(await file.text()), fs = isObj(data.files) ? data.files : {};
+        return { data, ids: Object.keys(fs), file: async id => fs[id] };
+    }
+    // 內文裡的引號在備份檔裡都會寫成 \"，所以這一串只會出現在附件開始的地方
+    const KEY = ',"files":{', STEP = 32 * 1048576, dec = new TextDecoder('latin1'), at = {};
+    const bytes = async (a, b) => dec.decode(await file.slice(a, b).arrayBuffer());
+    let pos = -1; for (let i = 0; i < file.size && pos < 0; i += STEP) { const p = (await bytes(i, i + STEP + KEY.length)).indexOf(KEY); if (p >= 0) pos = i + p; }
+    if (pos < 0) throw wrong(/"app"\s*:\s*"workdesk"/.test(await bytes(0, 200)) ? CUT : NOT);
+    const data = parse(await file.slice(0, pos).text() + '}');
+    let i = pos + KEY.length;                                       // 從這裡開始是  "代號":"data:…",  一直到最後的 }}
+    for (;;) {
+        const h = await bytes(i, i + 200), m = h.match(/^\s*(,?)\s*"([^"]*)"\s*:\s*(null|")/);
+        if (!m) { if (!/^\s*\}\s*\}\s*$/.test(h)) throw wrong(CUT); break; }
+        const a = i + m[0].length; if (m[3] === 'null') { i = a; continue; }
+        let end = -1; for (let j = a; j < file.size && end < 0; j += STEP) { const p = (await bytes(j, j + STEP)).indexOf('"'); if (p >= 0) end = j + p; }
+        if (end < 0) throw wrong(CUT);
+        at[m[2]] = [a, end]; i = end + 1;
+    }
+    return { data, ids: Object.keys(at), file: id => bytes(at[id][0], at[id][1]) };
+}
+function busyBox(text) {
+    const w = document.createElement('div'); w.className = 'dlg-wrap'; w.setAttribute('role', 'status');
+    w.innerHTML = '<div class="dlg"><h3 style="margin:0"></h3><p class="hint" style="margin:8px 0 0">先不要關掉這個分頁</p></div>';
+    const say = t => { w.querySelector('h3').textContent = t; }; say(text); document.body.appendChild(w);
+    return { say, close: () => w.remove() };
+}
+async function importBackup(file) {
+    let bk; const wait = busyBox('正在讀備份檔…');
+    try { bk = await readBackup(file); } catch (e) { console.error(e); return toast(e.say || '這個備份檔讀不出來（' + (e.name || '錯誤') + '），沒有還原', 5000); } finally { wait.close(); }
+    const data = bk.data, n = k => Array.isArray(data[k]) ? data[k].length : 0, when = new Date(data.exported);
+    dialog({ title: '從備份還原', ok: '還原', body: `<p style="margin:0;color:var(--ink-2)">備份時間：${isNaN(when) ? '沒有記錄' : esc(when.toLocaleString())}<br>待辦 ${n('todos')}・行程 ${n('events')}・筆記 ${n('notes')}・休假 ${n('leaves')}・附件 ${bk.ids.length}<br><br><b>目前這台電腦上的資料會被備份內容取代。</b></p>`,
+        onOk: () => { doRestore(bk); } });
+}
+// 還原：附件先存，存得進去才把資料整個換過去；中間出錯，原本的資料都還在
+async function doRestore(bk) {
+    const box = busyBox('正在還原…'), old = {}, added = []; KEYS.forEach(k => { old[k] = S[k]; });
+    await flushAll(); Sync.frozen = true; dirty.clear();
+    const back = async msg => {
+        KEYS.forEach(k => { S[k] = old[k]; }); for (const id of added) await DB.del('file:' + id);
+        Sync.frozen = false; box.close(); applyTheme(); render(); if (msg) toast(msg, 6000);
     };
-    r.readAsText(file);
+    try {
+        KEYS.forEach(k => { if (bk.data[k] !== undefined && bk.data[k] !== null) S[k] = bk.data[k]; else if (k === 'vault' && bk.data[k] === null) S[k] = null; });
+        S.settings = { ...DEFAULT_SETTINGS, ...(isObj(S.settings) ? S.settings : {}) };
+        ['todos', 'events', 'notes', 'leaves', 'sticky', 'laws', 'lists'].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; });
+        ['meta', 'hx', 'onboard'].forEach(k => { if (!isObj(S[k])) S[k] = {}; });
+        sanitizeState();
+        const fmeta = {}; S.notes.forEach(n => (n.files || []).forEach(f => { fmeta[f.id] = String(f.type || '').toLowerCase(); }));
+        let bad = 0, full = false, i = 0;
+        for (const id of bk.ids) {
+            box.say(`正在還原…附件 ${++i}／${bk.ids.length}`);
+            if (!safeId(id)) continue;
+            try {
+                const url = await bk.file(id); if (typeof url !== 'string' || !/^data:/.test(url)) { bad++; continue; }
+                const raw = dataBlob(url);
+                // 附件實際的類型要和筆記上標示的一樣；對不上（可能是偽裝的網頁）就存成只能下載的檔案
+                const blob = raw.type && raw.type.toLowerCase() === fmeta[id] ? raw : new Blob([raw], { type: 'application/octet-stream' });
+                const had = await DB.get('file:' + id, null).catch(() => null); if (had instanceof Blob) continue;      // 這台已經有同一個附件
+                await DB.set('file:' + id, blob); added.push(id);
+            } catch (e) { bad++; if (e.name === 'QuotaExceededError') full = true; console.warn('附件還原失敗', id, e); }
+        }
+        const finish = async () => {
+            try { await DB.putAll(Object.fromEntries(KEYS.map(k => [k, S[k]]))); }
+            catch (e) { console.error('還原失敗', e); return back(`沒有還原，原本的資料都還在（${e.name === 'QuotaExceededError' ? '儲存空間不夠' : e.name || '錯誤'}）`); }
+            Sync.ping('all'); location.reload();
+        };
+        if (!bad) return finish();
+        box.close(); let go = false;
+        dialog({ title: '有附件存不進去', ok: '照樣還原', cancel: '先不還原', body: `<p style="margin:0;color:var(--ink-2)">${bk.ids.length} 個附件裡有 ${bad} 個存不進去${full ? '（儲存空間不夠）' : ''}。<br>照樣還原的話，文字資料都會回來，只少這 ${bad} 個附件；備份檔請留著。</p>`,
+            onOk: () => { go = true; finish(); }, onClose: () => { if (!go) back('沒有還原，原本的資料都還在'); } });
+    } catch (e) { console.error('還原失敗', e); return back('沒有還原，原本的資料都還在（' + (e.message || e.name) + '）'); }
+}
+// 備份檔裡的附件（data:…;base64,…）轉回檔案
+function dataBlob(url) {
+    const c = url.indexOf(','), head = url.slice(5, c), type = head.split(';')[0].trim(), s = /;base64/i.test(head) ? atob(url.slice(c + 1).replace(/\s/g, '')) : decodeURIComponent(url.slice(c + 1));
+    const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Blob([u], { type });
 }
 
 /* ============ 通知與提醒 ============
@@ -3589,9 +3976,15 @@ function beep() {
         [0, .18].forEach((t, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = i ? 880 : 660; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.0001, ac.currentTime + t); g.gain.exponentialRampToValueAtTime(.12, ac.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + t + .35); o.start(ac.currentTime + t); o.stop(ac.currentTime + t + .4); });
     } catch (e) {}
 }
+// 看過的行程、待辦提醒記在這台電腦，重新整理後不會同一則又跳一次
+function remSeen(key, put) {
+    if (!/^(ev|td):/.test(key)) return false;
+    try { const K = PREFIX + 'remSeen', d = today(); let o = JSON.parse(localStorage.getItem(K) || '{}'); if (o.d !== d) o = { d, k: {} }; if (o.k[key]) return true; if (put) { o.k[key] = 1; localStorage.setItem(K, JSON.stringify(o)); } } catch (e) {}
+    return false;
+}
 function remind({ key, icon, title, body, go: target, snooze = true }) {
     if (Rem.fired[key]) return; Rem.fired[key] = Date.now();
-    const c = remCfg();
+    const c = remCfg(); if (remSeen(key, document.visibilityState === 'visible' || notifPerm() === 'granted')) return;
     if (notifPerm() === 'granted' && document.visibilityState !== 'visible') {
         try { const n = new Notification(title, { body, tag: key, silent: !c.sound }); n.onclick = () => { window.focus(); if (target) go(target); n.close(); }; } catch (e) {}
     }
@@ -3708,7 +4101,7 @@ function buildIcs(opt) {
         const E = ['BEGIN:VEVENT', 'UID:' + ev.id + '@workdesk', 'DTSTAMP:' + stamp, 'SUMMARY:' + icsEsc(ev.title)];
         if (ev.allDay || !ev.start) E.push('DTSTART;VALUE=DATE:' + icsD(ev.date), 'DTEND;VALUE=DATE:' + icsD(addDays(ev.date, 1)));
         else { E.push('DTSTART;TZID=Asia/Taipei:' + icsDT(ev.date, ev.start)); E.push('DTEND;TZID=Asia/Taipei:' + icsDT(ev.date, ev.end && ev.end > ev.start ? ev.end : (pad(Math.min(23, +ev.start.slice(0, 2) + 1)) + ev.start.slice(2)))); }
-        if (rep) E.push('RRULE:FREQ=' + RR[ev.repeat] + (ev.until ? ';UNTIL=' + icsD(ev.until) + 'T235959' : ''));
+        if (rep) E.push('RRULE:FREQ=' + RR[ev.repeat] + (ev.until ? ';UNTIL=' + icsD(ev.until) + (ev.allDay || !ev.start ? '' : 'T155959Z') : ''));
         (ev.skip || []).forEach(sd => E.push(ev.allDay || !ev.start ? 'EXDATE;VALUE=DATE:' + icsD(sd) : 'EXDATE;TZID=Asia/Taipei:' + icsDT(sd, ev.start)));
         if (ev.place) E.push('LOCATION:' + icsEsc(ev.place));
         if (ev.note) E.push('DESCRIPTION:' + icsEsc(ev.note));
@@ -3751,12 +4144,12 @@ function icsDialog() {
    內容、位置、大小、顏色都存在 S.sticky，會跟著完整備份一起備份。 */
 const STICKY_COLORS = ['#fef08a', '#fbcfe8', '#bfdbfe', '#bbf7d0', '#fed7aa', '#e9d5ff'];
 const Sticky = (() => {
-    let layer, dock, fab, allBtn, saveT = null, topZ = 1, wasNarrow = false;
+    let layer, dock, fab, allBtn, topZ = 1, wasNarrow = false;
     const W = 220, H = 190;
     const narrow = () => innerWidth < 640;
     const opened = new Set();                     // 手機上這次打開來看的便利貼（手機預設全部收起，不會改到電腦上的狀態）
     const isMin = s => narrow() ? !opened.has(s.id) : !!s.min;
-    const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(() => save('sticky'), 300); };
+    const saveSoon = () => save('sticky');
     const clamp = s => {
         const w = Math.min(s.w || W, innerWidth - 16), h = Math.min(s.h || H, innerHeight - 16);
         s.x = Math.max(8, Math.min(s.x, innerWidth - w - 8)); s.y = Math.max(8, Math.min(s.y, innerHeight - h - (innerWidth < 640 ? 96 : 8)));
@@ -3807,7 +4200,11 @@ const Sticky = (() => {
     }
     const find = d => S.sticky.find(x => x.id === d.dataset.sid);
     function remove(s) { S.sticky = S.sticky.filter(x => x.id !== s.id); save('sticky'); const d = $(`.sticky[data-sid="${s.id}"]`); if (d) d.remove(); ui(); }
-    function split(text) { const lines = String(text || '').trim().split('\n'); return { first: lines[0].trim().slice(0, 80) || '便利貼', rest: lines.slice(1).join('\n').trim() }; }
+    function split(text) {
+        const all = String(text || '').trim(), lines = all.split('\n'), f = lines[0].trim();
+        if (f.length > 80) return { first: f.slice(0, 60) + '…', rest: all };      // 第一行很長：標題放前面，全文放備註，一個字都不少
+        return { first: lines[0].trim().slice(0, 80) || '便利貼', rest: lines.slice(1).join('\n').trim() };
+    }
     function act(kind, d) {
         const s = find(d); if (!s) return;
         s.text = $('.st-t', d).value;
@@ -3915,7 +4312,7 @@ const SaveAlert = (() => {
     function clear() { clearTimeout(timer); if (el) { el.remove(); el = null; toast('剛剛沒存到的資料，已經補存好了'); } }
     return { show, clear, name, get on() { return !!el; } };
 })();
-function fileSaveErr(e) { toast(e && e.name === 'QuotaExceededError' ? '儲存空間不夠，圖片或附件存不進去。可以先刪掉一些大的附件' : '圖片或附件存不進去（' + ((e && e.name) || '錯誤') + '）', 4500); }
+function fileSaveErr(e) { toast(e && e.name === 'NoFileStore' ? '這次瀏覽器的資料庫打不開，圖片和附件存不進去。請關掉瀏覽器重開再試' : e && e.name === 'QuotaExceededError' ? '儲存空間不夠，圖片或附件存不進去。可以先刪掉一些大的附件' : '圖片或附件存不進去（' + ((e && e.name) || '錯誤') + '）', 4500); }
 /* ---------- 請瀏覽器保留資料：空間吃緊時不要自動清掉 ---------- */
 const Persist = {
     state: 'na',
@@ -3929,26 +4326,30 @@ const Persist = {
 };
 /* ---------- 備份：下載和自動備份共用 ---------- */
 async function buildBackup() {
+    await Sync.pull(); if (Sync.frozen) throw new Error('資料在另一個分頁換過了，重新載入後再備份');
     await flushAll();
     const data = { app: 'workdesk', version: 1, exported: new Date().toISOString() };
     KEYS.forEach(k => data[k] = S[k]);
-    data.files = {}; let miss = 0;
+    // 一段一段放，附件很多也不會因為太長而失敗
+    const parts = [JSON.stringify(data).slice(0, -1), ',"files":{']; let miss = 0, first = true;
     for (const n of S.notes) for (const f of n.files || []) {
         let b = null; try { b = await DB.get('file:' + f.id, null); } catch (e) {}
-        if (!b) { miss++; continue; }
-        data.files[f.id] = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(b); });
+        const url = b instanceof Blob ? await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(b); }) : null;
+        if (!url) { miss++; continue; }
+        parts.push(new Blob([(first ? '' : ',') + JSON.stringify(f.id) + ':' + JSON.stringify(url)])); first = false;
     }
+    parts.push('}}');
     const d = new Date();
-    return { name: `白紙手邊備份_${ds(d)}_${pad(d.getHours())}${pad(d.getMinutes())}.json`, text: JSON.stringify(data), miss };
+    return { name: `白紙手邊備份_${ds(d)}_${pad(d.getHours())}${pad(d.getMinutes())}.json`, blob: new Blob(parts, { type: 'application/json' }), miss };
 }
 async function exportBackup(sure) {
     if (loadFailed.length && !sure) {
         const names = [...new Set(loadFailed)].map(k => SaveAlert.name(k)).join('、');
         return confirmDlg('這次有資料沒讀到', `「${names}」打開時讀取失敗，現在下載的備份裡，這幾類會是空的。之前下載的備份檔請先留著、不要刪。還是要下載嗎？`, () => exportBackup(true), '還是下載');
     }
-    const b = await buildBackup();
-    download(b.name, b.text, 'application/json');
-    S.meta.lastBackup = Date.now(); save('meta'); toast(b.miss ? `備份已下載（有 ${b.miss} 個附件讀不到）` : '備份已下載');
+    let b; try { b = await buildBackup(); } catch (e) { console.error(e); return toast('備份沒有成功：' + (e.message || e.name), 5000); }
+    download(b.name, b.blob, 'application/json');
+    S.meta.lastBackup = Date.now(); save('meta'); toast(b.miss ? `備份已下載（有 ${b.miss} 個附件讀不到）` : '備份已下載', b.miss ? 4500 : 2200);
 }
 /* ---------- 自動備份到資料夾（電腦版 Chrome、Edge）：每天打開時存一份，保留最近 14 份 ---------- */
 const AutoBk = (() => {
@@ -3975,7 +4376,7 @@ const AutoBk = (() => {
             if (!(await perm(ask))) { state = 'tap'; renderTop(); if (current === 'settings') render(); return; }
             const b = await buildBackup();
             const fh = await dir.getFileHandle(PFX + ds(new Date()) + '.json', { create: true });
-            const w = await fh.createWritable(); await w.write(b.text); await w.close();
+            const w = await fh.createWritable(); await w.write(b.blob); await w.close();
             S.meta.autoBackupAt = S.meta.lastBackup = Date.now(); save('meta'); state = 'on';
             try { const names = []; for await (const [n, h] of dir.entries()) if (h.kind === 'file' && n.startsWith(PFX) && n.endsWith('.json')) names.push(n); names.sort(); for (const n of names.slice(0, Math.max(0, names.length - KEEP))) await dir.removeEntry(n); } catch (e) {}
             renderTop(); if (current === 'settings') render();
@@ -4119,6 +4520,40 @@ function postBoot() {
         if (at) dialog({ title: '提醒：上次曾改用備用儲存', cancel: '', ok: '知道了', body: `${P}${esc(new Date(at).toLocaleString())} 左右，瀏覽器的資料庫打不開，那段時間的修改存在備用的地方，所以現在可能看不到。<br>如果那段時間有下載備份，可以到「設定」用備份還原。</p>` }); }
 }
 
+/* ============ 更新紀錄（跟白紙技檢、白紙打字同一種樣子；新的加在最上面） ============ */
+const LOG = [
+    ['2026/12/29', ['同時開兩個分頁也不會互相蓋掉：在哪一頁改的都會合在一起',
+        '修正 116 年春節標晚一天：除夕是 2/5、初一是 2/6（119 年也一起修正），並補上小年夜',
+        '還原備份更安全：有東西存不進去會先告訴你，原本的資料不會被換掉；附件很多的備份也存得了、還原得了',
+        '密碼庫：帳號很多筆也存得進去；正在打字時不會突然上鎖；手機按 👁 看得到密碼',
+        '筆記：刪掉的分頁按「復原」，圖片也會一起回來；回收桶裡的筆記不會再出現在首頁和搜尋',
+        '待辦：日期可以用鍵盤慢慢打；每月 31 日的重複待辦不會越跑越前面；打勾打錯再取消，不會多出一筆',
+        '行事曆：重複行程的第一次也可以單獨刪掉；點兩下只會開一個視窗',
+        '便利貼轉成待辦時，很長的字不會被切掉',
+        '視窗裡選字拖到外面放開不會把視窗關掉；打的字還沒存，點旁邊也不會不見；注音選字時按 Esc 不會關掉視窗',
+        '法規：打「勞基法第38條第1項」也認得；公文：打到一半重新整理還在，小數點的數字不會被吃掉，第二十項之後的編號寫對',
+        '搜尋也找得到墊付紀錄和學習紀錄；換頁會從最上面開始看，按瀏覽器的上一頁會回到剛剛那頁',
+        '左上角的 LOGO 點了會開白紙系列網站（開新分頁，正在寫的東西不會動到）',
+        '新增這頁更新紀錄']],
+    ['2026/12/24', ['便利貼可以收合起來；刪掉的東西 6 秒內可以復原',
+        '資料沒存到會跳提醒；可以選一個資料夾，每天自動存一份備份（電腦版 Chrome、Edge）',
+        '筆記新增 5 種範本；待辦可以拆成小步驟；按 ? 看快捷鍵；設定頁改成兩欄',
+        '法規認得六法新收的 38 部施行細則和規則，用簡稱也找得到']],
+    ['2026/12/19', ['新增筆記、連結的按鈕更明顯']],
+    ['2026/12/18', ['筆記可以切換「編輯」和「預覽」']],
+    ['2026/12/17', ['新增「新人報到」：報到清單、訓練日子、終身學習時數', '「大字畫面」併進 🎨 配色選單，頂端只留一個配色按鈕']],
+    ['2026/12/16', ['設定頁加上公職薪資試算的入口']],
+    ['2026/12/15', ['新增「核銷」：送件前檢核表、墊付紀錄',
+        '新增 🎨 配色選單，跟白紙六法同一套風格；聖誕節和農曆新年期間自動換成節日風格',
+        '公文照文書處理手冊的格式排：密等及解密條件、公文紙版面、分項縮格',
+        '備份裡的附件照實際的類型打開']],
+    ['2026/12/03', ['白紙手邊上線：今天、待辦、行事曆、筆記、法規、公文、密碼庫、休假、報表和便利貼']]
+];
+RENDER.log = function (v) {
+    v.innerHTML = `<div style="max-width:760px"><p class="hint" style="margin:0 0 12px">白紙手邊每次改了什麼，新的在最上面。你用的是 ${WD_VERSION.split('・')[0]} 版。</p>
+        ${LOG.map(([d, xs]) => `<div class="card log-day"><h3>${esc(d)}</h3><ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+};
+
 /* ============ 啟動 ============ */
 (async function boot() {
     await loadAll();
@@ -4130,6 +4565,7 @@ function postBoot() {
     remStart();
     Sticky.init();
     window.__rerender = () => render();
+    Sync.init();
     fromHash();
     // 手機打開時，最上面提醒一次：建議用電腦
     const isPhone = (window.matchMedia && matchMedia('(max-width: 760px)').matches) || /iPhone|iPod|Android.+Mobile/i.test(navigator.userAgent);
@@ -4143,7 +4579,14 @@ function postBoot() {
         S.meta.welcomed = true; save('meta');
         dialog({ title: '白紙手邊・示範版', cancel: '', ok: '開始逛逛', body: `<div class="brand-tag">事情記在這裡，腦袋留給想事情</div><div style="background:var(--tint);border-radius:12px;padding:10px 14px;margin-bottom:12px;color:var(--ink);line-height:1.8">這是<b>示範版</b>：裡面是虛構人物「雅婷」（行銷企劃）用了半年多的樣子——待辦、行程、會議紀錄、休假、報表都有。<br>可以隨便點、隨便改，「設定」裡可以一鍵重設。密碼庫主密碼：<b>demo1234</b>。</div><div style="color:var(--ink-2);line-height:1.9">這是你上班的<b>第二大腦</b>：事情不用硬記在腦袋裡，<b>記下來</b>、要用時<b>找得到</b>、時間到了<b>會提醒你</b>。所有東西都在這一個檔案裡：<br>・<b>今天</b>：上面是接下來幾天，下面是這一天的行程和待辦<br>・<b>待辦、行事曆、筆記、法規、公文、核銷、密碼庫、休假、報表</b>在左邊（用不到的可以在「設定」收起來）<br>・按 <b>Ctrl／⌘ + K</b> 可以搜尋全部內容<br>・右下角的黃色小方塊是<b>便利貼</b>（或按 Alt＋S），接電話時隨手記，之後再轉成待辦或筆記<br>・<b>法規</b>：把工作常翻的條文存起來，點一下就看最新版<br>・久坐、喝水、待辦、行程提醒可以在「設定」打開</div><div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><b style="color:var(--ink)">第一週只要做這三件事</b>${FIRSTWEEK_HTML}</div><div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><b style="color:var(--ink)">開始前請先看完這幾點</b>${NOTICE_HTML}<div class="hint">之後在「設定」可以再看一次。</div></div>`, wide: true });
     }
-    setInterval(() => { if (current === 'today' && !document.querySelector('.dlg-wrap') && !document.activeElement.matches('input,textarea')) { const t = today(); if (t !== boot.day) { boot.day = t; selDay = t; render(); } } }, 60000);
+    // 開著過夜：到了新的一天，畫面自動換成新的「今天」（游標停在空白的輸入框也會換）
+    const newDay = () => {
+        const t = today(), was = boot.day, a = document.activeElement;
+        if (t === was || document.querySelector('.dlg-wrap') || (['today', 'todo', 'calendar'].includes(current) && a && a.matches('input,textarea') && a.value && a.type !== 'checkbox')) return;
+        boot.day = t; if (selDay === was) selDay = t; if (calSel === was) { calSel = t; calMonth = t.slice(0, 7); }
+        if (['today', 'todo', 'calendar', 'leave', 'onboard', 'reports'].includes(current)) redrawKeep(); else { updateBadges(); renderTop(); }
+    };
+    setInterval(newDay, 30000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') newDay(); });
     boot.day = today();
     postBoot();
 })();
