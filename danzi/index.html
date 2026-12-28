@@ -9,6 +9,10 @@
 <meta property="og:description" content="照考古題次數排出 2,000 字，先翻單字卡認字，再用真題確認。免費、不用註冊。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://keigo733-nn.github.io/danzi/">
+<meta property="og:image" content="https://keigo733-nn.github.io/danzi/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://keigo733-nn.github.io/danzi/">
 <meta name="theme-color" content="#F3F6F9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232F6FA8'/%3E%3Cpath d='M9 7h12l6 6v18H9z' fill='%23fff'/%3E%3Cpath d='M21 7v6h6' fill='%23CBDBE9'/%3E%3Cpath d='M13 16h8M13 20h5' stroke='%232F6FA8' stroke-width='2' stroke-linecap='round' opacity='.8'/%3E%3Cg transform='rotate(-7 26 27)'%3E%3Crect x='17.5' y='20' width='17' height='13.5' rx='2.4' fill='%23E0592A'/%3E%3Cpath d='M20 30.6l2.7-7.4 2.7 7.4M21 28.2h3.4M31.6 25.9v4.7M31.6 28.3a2 2.3 0 1 1-4 0 2 2.3 0 0 1 4 0z' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E">
@@ -93,6 +97,7 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 104px}#view{outline:none!i
 .cd b{font:800 2rem/1 var(--serif);color:var(--seal);margin:0 4px}
 .exsel{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:.93rem}
 .exsel select{flex:1;max-width:230px;min-height:40px;padding:5px 10px}
+:root[data-big] .exsel{flex-wrap:wrap}:root[data-big] .exsel select{flex:1 1 40%}
 .stp{list-style:none;margin:8px 0 14px;padding:0}
 .stp li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
 .stp li:first-child{border-top:0}
@@ -152,7 +157,7 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 104px}#view{outline:none!i
 .wr .c{font-size:.86rem;text-align:right;font-variant-numeric:tabular-nums;color:var(--sub)}
 .wr .c b{font-size:1.05rem;color:var(--ink)}
 .wr .c i{display:block;height:5px;border-radius:9px;background:var(--blue);margin:3px 0 0 auto;width:var(--h)}
-.hideg .wr .g{color:transparent;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 13px) center/100% 9px no-repeat;max-width:9em}
+.hideg .wr .g{color:transparent;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 13px) center/100% 9px no-repeat;max-width:9em}.hideg .wr .pos{visibility:hidden}
 .more{display:block;width:100%;margin-top:12px}
 
 /* 篩字 */
@@ -233,8 +238,8 @@ body.play main{overflow-x:clip}@supports not (overflow:clip){body.play{overflow-
 .lk .w{font:700 1.12rem/1.4 var(--serif);overflow-wrap:anywhere}.lk .w u{text-decoration:none;color:var(--seal);border-bottom:2px solid currentColor}
 .lk .g{color:var(--sub);font-size:.92rem;line-height:1.5}
 @media(max-height:700px){.bf .lk button:nth-of-type(n+3){display:none}}
-.sw{position:absolute;top:22px;z-index:3;border:3px solid;border-radius:12px;padding:1px 14px;font:800 1.45rem/1.5 var(--serif);background:var(--card);opacity:0;pointer-events:none}
-.sw.y{left:18px;color:var(--ok);transform:rotate(-8deg)}.sw.n{right:30px;color:var(--bad);transform:rotate(8deg)}
+.fc .sw{position:absolute;top:22px;z-index:3;border:3px solid;border-radius:12px;padding:1px 14px;font:800 1.45rem/1.5 var(--serif);background:var(--card);opacity:0;pointer-events:none}
+.fc .sw.y{left:18px;color:var(--ok);transform:rotate(-8deg)}.fc .sw.n{right:30px;color:var(--bad);transform:rotate(8deg)}
 .fc[data-dir=r] .sw.y,.fc[data-dir=l] .sw.n{opacity:var(--o,0)}
 .pl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:24px 0 0;font-size:.92rem;color:var(--sub)}
 .pl span:nth-child(2){text-align:center;font-size:.88rem}.pl .n,.pl .y{border-radius:99px;padding:1px 12px;white-space:nowrap}
@@ -394,7 +399,7 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
 {
-const META={"bt": {"t": 535, "w": 298, "f": 346, "s": 481}, "vq": 7580, "tot": [1330, 535, 254, 83, 147, 208], "lv": {"5": [716, 1474, 821], "4": [940, 2259, 1256], "3": [962, 2642, 1204]}, "main": 2000, "all": 3192, "qs": 2293, "zh": 412, "updated": "2026-12-26", "ver": "d5958b8e45"};
+const META={"bt": {"t": 535, "w": 298, "f": 345, "s": 481}, "vq": 7580, "tot": [1330, 535, 254, 83, 147, 208], "lv": {"5": [716, 1474, 823], "4": [940, 2259, 1260], "3": [962, 2642, 1208]}, "main": 2000, "all": 3202, "qs": 2294, "zh": 413, "updated": "2026-12-26", "ver": "66bfa1f494"};
 const $=s=>document.querySelector(s),view=$('#view'),bar=$('#bar'),dlg=$('#dlg');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-US');
@@ -413,8 +418,8 @@ let S=load(),nosave=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!nosave){nosave=true;toast('這個瀏覽器存不了紀錄，關掉就會不見')}}};
 
 /* 考試：日期照白紙的考試行事曆（116 年預定日期）；g 共同科目英文、p 警察消防水警專業英文、a 全部 */
-const L3=[['3','三等'],['4','四等'],['5','五等']];   // 這個考試有哪幾級；初考就是五等
-const EX=[['gp','高普考','2027-07-02','g',[['3','高考三級'],['4','普考']]],['cj','初等考試','2027-01-09','g'],['df','地方特考','2027-12-04','g',L3],['jc','警察特考','2027-06-12','p'],['gw','關務・身障特考','2027-04-17','g',L3],['ya','國安・移民特考','2027-06-12','g',L3],['sf','司法・調查・海巡特考','2027-08-14','g',L3],['wj','外交・民航・原民特考','2027-09-11','g',L3],['no','還沒決定','','a']];
+const L3=[['3','三等'],['4','四等'],['5','五等']];   // 這個考試有哪幾級；初考就是五等。第三格有日期的，那一級考的日子不一樣
+const EX=[['gp','高普考','2027-07-02','g',[['3','高考三級','2027-07-04'],['4','普考']]],['cj','初等考試','2027-01-09','g'],['df','地方特考','2027-12-04','g',L3],['jc','警察特考','2027-06-12','p'],['gw','關務・身障特考','2027-04-17','g',L3],['ya','國安・移民特考','2027-06-12','g',L3],['sf','司法・調查・海巡特考','2027-08-14','g',L3],['wj','外交・民航・原民特考','2027-09-11','g',L3],['no','還沒決定','','a']];
 const ex=()=>EX.find(x=>x[0]===S.ex)||EX[0];
 /* 等級：5 初考・五等、4 普考・四等、3 高考・三等；沒選就不分 */
 const lvl=()=>{const[k,,,,L]=ex();return k==='cj'?'5':L&&L.some(x=>x[0]===S.lv)?S.lv:''};
@@ -472,6 +477,8 @@ document.querySelectorAll('[data-nav]').forEach(n=>{n.innerHTML=NAV.map(([h,t,p]
 const PG={home,card:cardPage,sift,rank:rankPage,about,data:about},TAB={sift:'card',data:'about'};
 function route(){if(!W.length)return;const h=location.hash.slice(1),k=PG[h]?h:'home';play=null;document.body.classList.remove('play');bar.hidden=true;document.querySelectorAll('[data-nav] a').forEach(a=>a.hash==='#'+(TAB[k]||k)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));PG[k]();scrollTo(0,0);if(k==='data')$('#rec').scrollIntoView()}
 addEventListener('hashchange',route);
+/* 練到一半按手機的「上一頁」：回到剛剛那頁，不會離開網站。翻過的都已經存了 */
+addEventListener('popstate',()=>{if(play||view.querySelector('.fin')){if(dlg.open)dlg.close();route()}});
 const goto=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 
 /* ===== 頁尾：跟白紙技檢、白紙打字同一套 ===== */
@@ -482,7 +489,7 @@ const foot=()=>`<footer>白紙單字是「白紙系列」的一員：<a href="ht
 
 /* ===== 今天 ===== */
 function home(){
- const[ek,en,ed,g,EL]=ex(),lv=lvl(),o=ord(),t=today(),due=dueList(),ln=leftNew(),pd=pend().length,lg=S.log[t]||{n:0,r:0},A=plan(),T=ranks(o==='a'&&lv?lv:o),tg=o==='a'&&lv?lv:o,c=cover(lv||g),days=ed?dnum(ed)-t:null;
+ const[ek,e1,e2,g,EL]=ex(),lv=lvl(),lx=EL?.find(x=>x[0]===lv&&x[2]),en=lx?lx[1]:e1,ed=lx?lx[2]:e2,o=ord(),t=today(),due=dueList(),ln=leftNew(),pd=pend().length,lg=S.log[t]||{n:0,r:0},A=plan(),T=ranks(o==='a'&&lv?lv:o),tg=o==='a'&&lv?lv:o,c=cover(lv||g),days=ed?dnum(ed)-t:null;
  const seen=A.filter(w=>rec(w.w)).length,rest=A.length-seen,can=days>0?Math.min(rest,days*S.per):0,B=boxes(),weak=B[0].sort((a,b)=>M.get(b).n-M.get(a).n);
  const feat=A[t%24],qn=ln+pd,done=!due.length&&!qn;
  const mins=Math.max(1,Math.round((due.length*9+ln*16+qn*18)/60));
@@ -525,7 +532,7 @@ function rlist(){
  else L=A.filter(w=>cnt(w,RK.g)>0);
  L=L.filter(w=>{const r=rec(w.w);return RK.f==='all'||RK.f==='new'&&!r||RK.f==='weak'&&isWeak(r)||RK.f==='ok'&&isOk(r)});
  const max=cnt(A[0],RK.g);
- $('#rl').innerHTML=L.length?`<p class="sub" style="margin:0 0 8px">${fmt(L.length)} 個字</p><ul class="list${RK.hide?' hideg':''}">${L.slice(0,RK.n).map(w=>row(w,idx.get(w.w)||'・',RK.g,max)).join('')}</ul>${L.length>RK.n?'<button type="button" class="more" data-act="rmore">再看 60 個</button>':''}`:`<p class="card sub">${q?'找不到這個字。考古題的單字選項裡可能沒出現過。':RK.f==='ok'?'還沒有。隔天還認得的字會出現在這裡。':'目前沒有。'}</p>`;
+ $('#rl').innerHTML=L.length?`<p class="sub" style="margin:0 0 8px">${fmt(L.length)} 個字</p><ul class="list${RK.hide?' hideg':''}">${L.slice(0,RK.n).map(w=>row(w,idx.get(w.w)||'・',RK.g,max)).join('')}</ul>${L.length>RK.n?'<button type="button" class="more" data-act="rmore">再看 60 個</button>':''}`:`<p class="card sub">${q?'找不到這個字。這裡只列考古題選項裡常考的字，太基本的、很少考的沒有列，不一定是沒考過。':RK.f==='ok'?'還沒有。隔天還認得的字會出現在這裡。':'目前沒有。'}</p>`;
 }
 
 /* ===== 單字卡 ===== */
@@ -559,7 +566,7 @@ const kindOf=w=>{const r=rec(w.w);return isNew(r)||r.b<2?'flip':r.b===3?'mc2':'w
 function card(w,k,o){const c=Object.assign({w,k},o),q=w.q||[],s=rec(w.w)?.s||0;if(k==='mc'||k==='mc2'){if(q.length)c.q=Q[k==='mc'||q.length<2?q[0]:q[1+s%(q.length-1)]];c.k=q.length?'mc':'pick'}else c.q=q.length?Q[q.find(i=>Q[i].z)??q[s%q.length]]:null;return c}
 /* 一疊卡：到期的 → 新卡 → 剛認得的字各做一題真題 */
 const pack=(due,nw,owe=[])=>{const a=due.map(k=>card(M.get(k),kindOf(M.get(k)))),n=nw.map(w=>card(w,'flip')),q=[...new Set([...owe,...nw.map(w=>w.w)])];return a.concat(n,q.map(k=>card(M.get(k),'mc',{chk:1})))};
-function start(cards,title){if(!cards.length){toast('這裡現在沒有卡片');return}play={q:cards,i:0,yn:[0,0],bad:new Set(),done:new Set(),title,nw:0,rv:0,h:[],mv:''};document.body.classList.add('play');show()}
+function start(cards,title){if(!cards.length){toast('這裡現在沒有卡片');return}play={q:cards,i:0,yn:[0,0],bad:new Set(),done:new Set(),title,nw:0,rv:0,h:[],mv:''};if(!history.state?.play)history.pushState({play:1},'');document.body.classList.add('play');show()}
 const isCard=c=>c.k==='flip'||c.k==='write'&&c.m!=='type';
 /* 認得之後會到第幾格 */
 const toBox=c=>{const r=rec(c.w.w);return c.free||c.chk?Math.max(1,r?.b||0):c.retry||isNew(r)?1:Math.min(5,r.b+1)};
@@ -609,7 +616,7 @@ function grade(c,ok){
 }
 /* 退回上一張：把那張卡的紀錄、今天的次數、後面的順序都還原 */
 function undo(){const P=play,h=P.h.pop();if(!h)return;P.i=h.i;P.q=h.q;if(h.r)S.w[h.w]=JSON.parse(h.r);else delete S.w[h.w];S.log[h.t]=JSON.parse(h.l);P.bad=new Set(h.bad);P.done=new Set(h.done);P.nw=h.nw;P.rv=h.rv;P.yn=h.yn;P.mv=h.mv;save()}
-const again=c=>(c.tries||0)<3?'放回第 1 格，等一下再看一次':'放回第 1 格，明天再來一次';
+const again=c=>(c.tries||0)<3?'放回第 1 格，等一下再看一次':'放回第 1 格，晚一點再翻一次';
 function answer(i){
  const c=play.q[play.i];if(c.st)return;c.st=1;const pick=c.k==='pick',right=pick?c.o.indexOf(c.w):c.q.a,ok=i===right;grade(c,ok);
  const ops=view.querySelectorAll('.op');
@@ -731,7 +738,7 @@ const ACT={start(){start(pack(dueList(),newList(leftNew()),pend()),'今天的份
 more(){start(pack([],newList(5)),'這 5 張翻完了')},new10(){start(pack([],newList(10)),'這 10 張翻完了')},
 mix(){const L=boxes().slice(0,5).flat().sort(()=>Math.random()-.5).slice(0,20);start(loose(L),'這疊翻完了')},
 hint(){const c=play.q[play.i];$('#hint').innerHTML=`<p class="sen">${sFull(c.q)}</p>`},cards(){goto('card')},undo(){undo();show()},
-home(){goto('home')},quit(){route()},dunno(){answer(-1)},next,flip,
+home(){history.state?.play&&/^(#home)?$/.test(location.hash)?history.back():goto('home')},quit(){history.state?.play?history.back():route()},dunno(){answer(-1)},next,flip,
 yes(){judge(true)},no(){judge(false)},guess(){const c=play.q[play.i];undo();grade(c,false);next()},
 mode(){S.mode=play.q[play.i].m==='type'?'think':'type';save();show()},close(){dlg.close()},sfnext:sfNext,rmore(){RK.n+=60;const y=scrollY;rlist();scrollTo(0,y)},
 backup(){if(INAPP){ask(`在 ${INAPP} 裡沒辦法下載`,`<p style="margin-top:8px">你現在是在 ${INAPP} 裡打開的，紀錄也比較容易不見。請按右上角的選單，改用 Safari 或 Chrome 開啟，在那邊練。</p>`,[['知道了','',1]]);return}
