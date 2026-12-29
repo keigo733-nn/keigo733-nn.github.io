@@ -144,6 +144,17 @@ body.cshot #cshotBar{display:flex;gap:8px;position:fixed;right:12px;bottom:12px;
   header.top a.kick{display:inline-flex;align-items:center;gap:8px;min-height:32px;text-decoration:none}header.top a.kick svg{flex:none}header.top a.kick:hover span{text-decoration:underline;text-underline-offset:3px}header.top a.kick:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
   header.top .sk-btn{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:.8rem;line-height:1.5;cursor:pointer}
   header.top .sk-btn:hover,header.top .sk-btn[aria-expanded="true"]{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.6)}
+  /* 列印：不管選哪個配色，印出來都是白底黑字；表格不截掉 */
+  @media print{
+    :root,html[data-skin]{--bg:#fff!important;--card:#fff!important;--text:#000!important;--muted:#333!important;--line:#bbb!important;--row:#f6f6f6!important;--accent:#000!important;--accent-soft:#f2f2f2!important;--brand:#fff!important;--brand2:#fff!important;--hi:#000!important;--hi-soft:#f6f6f6!important;--kick:#333!important;--good:#0b5a2e!important;--warn:#7a4a00!important;--bad:#a01818!important;--on-accent:#000!important;--civ:#000!important;--civ-soft:#f2f2f2!important;--lab:#000!important;--lab-soft:#f6f6f6!important;color-scheme:light!important}
+    html,body{background:#fff!important;color:#000!important}
+    html[data-skin] .warnbox,.warnbox,html[data-skin] .tag,.tag{background:#f6f6f6!important;color:#000!important;border-color:#bbb!important}
+    header.top,header.top *{color:#000!important}
+    .tw{overflow:visible!important}
+    #qtEmbed,#fsR .multi,#fsR .yrcap,#qtBackHome{display:none!important}
+    #cwiz,#lv,.row2,label[for=q],#q,.pick,.sk-btn,#cshotBar,#cshotFoot{display:none!important}
+    .item{break-inside:avoid}
+  }
 </style>
 </head>
 <body>
@@ -274,6 +285,7 @@ function render(){
   var L=D[st.lv].filter(function(x){return x.sit>=st.min&&(!st.q||(x.n+x.opt+(x.subj||[]).join('')).indexOf(st.q)>=0)&&(!st.grp||GRP[st.grp].re.test(x.n));});
   var k=st.sort;L.sort(function(a,b){
     if(k==='bar')return a.bar-b.bar; if(k==='rate')return (b.rate==null?-1:b.rate)-(a.rate==null?-1:a.rate);
+    if(k==='pay'){ var P=function(x){ return x.sp?Math.max(x.pay,x.sp.v):x.pay; }; return P(b)-P(a)||b.adm-a.adm; }
     return (b[k]||0)-(a[k]||0);});
   var mx=Math.max.apply(null,L.map(function(x){return x.rate||0}).concat([1]));
   document.getElementById('sum').innerHTML=LVN[st.lv]+'：顯示 '+L.length+' 個類科（全部 '+D[st.lv].length+' 個）'+(st.grp?'，只看「'+GRP[st.grp].n+'」 <button type="button" class="cbtn" id="grpClear">看全部科系</button>':'');
@@ -388,6 +400,6 @@ render();
   mark();
 })();
 </script>
-<script src="./extra.js?v=20261229a" defer></script>
+<script src="./extra.js?v=20261229b" defer></script>
 </body>
 </html>

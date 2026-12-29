@@ -289,6 +289,18 @@
   .skin .sw i{position:absolute;bottom:7px;height:10px;border-radius:3px}
   .skin b{font-size:.86rem}.skin small{font-size:.7rem;color:var(--muted);line-height:1.35}
   @media print{ .sk-btn,.skpop{display:none} }
+  @media screen and (max-width:640px){
+    .acc .tw table:not(.cmpt) th:not(.n),.acc .tw table:not(.cmpt) td:not(.n){min-width:4.6em}
+  }
+  /* 列印：不管選哪個配色，印出來都是白底黑字；表格不截掉 */
+  @media print{
+    :root,html[data-skin]{--bg:#fff!important;--card:#fff!important;--text:#000!important;--muted:#333!important;--line:#bbb!important;--row:#f6f6f6!important;--accent:#000!important;--accent-soft:#f2f2f2!important;--brand:#fff!important;--brand2:#fff!important;--hi:#000!important;--hi-soft:#f6f6f6!important;--kick:#333!important;--good:#0b5a2e!important;--warn:#7a4a00!important;--bad:#a01818!important;--on-accent:#000!important;--civ:#000!important;--civ-soft:#f2f2f2!important;--lab:#000!important;--lab-soft:#f6f6f6!important;color-scheme:light!important}
+    html,body{background:#fff!important;color:#000!important}
+    html[data-skin] .warnbox,.warnbox,html[data-skin] .tag,.tag{background:#f6f6f6!important;color:#000!important;border-color:#bbb!important}
+    header.top,header.top *{color:#000!important}
+    .tw{overflow:visible!important}
+    #qtEmbed,#fsR .multi,#fsR .yrcap,#qtBackHome{display:none!important}
+  }
 </style>
 </head>
 <body>
@@ -309,7 +321,7 @@
       if(e.data.qtReady){ sendQt();
         /* 調薪三讀後（首頁 YEAR_AUTO 的 confirmed 改成 true），這一頁的預設年度跟著換 */
         var yb=e.data.qtYear&&document.querySelector('#yearChips [data-year="'+e.data.qtYear+'"]');
-        if(yb){ var tg=yb.querySelector('.tag'); if(tg){ tg.className='tag ok'; tg.textContent='已公告'; }
+        if(yb){ LAB116=false; var tg=yb.querySelector('.tag'); if(tg){ tg.className='tag ok'; tg.textContent='已公告'; }
           if(!((window.BZSAVE&&BZSAVE.loaded)||/[#&]s=/.test(location.hash))) yb.click(); } }
       if(e.data.qtTop){ var y=f.getBoundingClientRect().top+window.scrollY-8; window.scrollTo({top:y, behavior:'smooth'}); } });
   })();
@@ -450,15 +462,15 @@
     </div>
     <div><label for="csRisk">執行風險工作費（每月）</label>
       <select id="csRisk"><option value="0">沒有</option><option value="700">700</option><option value="1000">1,000</option><option value="3000">3,000</option></select></div>
-    <p class="note">社會安全網第二期計畫的聘用社工：月支報酬 = 薪點 × 折合率，小數點以下捨去。每年考核通過晉一階（16 點），晉到資格的上限為止。資深社工、督導另有較高的薪點（督導最高到 488～520 點），這裡沒有列。</p>
+    <p class="note">社會安全網計畫的聘用社工：月支報酬 = 薪點 × 折合率，小數點以下捨去。每年考核通過晉一階（16 點），晉到資格的上限為止。資深社工、督導另有較高的薪點（督導最高到 488～520 點），這裡沒有列。</p>
   </div>
   <div class="inner box hidden" id="box-ngoSW">
     <h3>補助標準</h3>
     <div class="row">
       <div><label for="ngRole">職務</label>
-        <select id="ngRole"><option value="sw">社工人員（起薪 38,898）</option><option value="sup">社工督導（起薪 45,566）</option></select></div>
+        <select id="ngRole"><option value="sw">社工人員</option><option value="sup">社工督導</option></select></div>
       <div><label for="ngStep">年資加給（第幾階，每階 1,000）</label>
-        <select id="ngStep"><option value="0">0（新進）</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+        <select id="ngStep"><option value="0">0（新進）</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option value="8">8（116 年起）</option><option value="9">9（116 年起）</option><option value="10">10（116 年起）</option><option value="11">11（116 年起）</option><option value="12">12（116 年起）</option><option value="13">13（116 年起）</option><option value="14">14（116 年起）</option><option value="15">15（116 年起）</option></select></div>
     </div>
     <label class="check"><input type="checkbox" id="ngMaster"> 社工相關碩士（＋2,000）</label>
     <label class="check"><input type="checkbox" id="ngLic"> 社工師證書並執業登記（＋4,000）</label>
@@ -514,7 +526,7 @@
   <details class="acc" name="acc" id="aTax">
     <summary>要繳多少所得稅？（可設定扶養親屬）</summary>
     <div class="body">
-      <p class="plain">試算 115 年度（116 年 5 月報稅）的綜合所得稅，只算薪資。主管職務加給、導師費和自己提繳的退休金不用繳稅，已經先扣掉。</p>
+      <p class="plain">試算 115 年度（116 年 5 月報稅）的綜合所得稅，只算薪資。主管職務加給、導師費和自己提繳的退休金不用繳稅，已經先扣掉。116 年領的薪水（117 年 5 月報稅）也可以用：財政部 115.12.1 公告的免稅額、扣除額和級距跟 115 年度一樣。</p>
   <div class="inner">
     <div class="row">
       <div><label for="txStatus">報稅身分</label>
@@ -639,8 +651,9 @@
         <li>保護性社工認定基準（衛福部 112.5.19）、社會安全網第二期計畫核定本：保護性業務占 80% 以上的正式社工適用專業加給表（七）。</li>
         <li>社會工作人員執行風險工作費支給表（行政院 112.4.28）：700／1,000／3,000 元，不計入年終與考績獎金。</li>
         <li>衛福部社安網聘用社工薪點與折合率（114.5.1 起 144.4、保護性 148），以及 115 年各縣市簡章的薪資與雇主負擔表。</li>
-        <li>衛福部補助民間單位社會工作人員薪資作業說明（115.5.15）：起薪 38,898／45,566 元、各項加給、雇主負擔補助每月 6,000 元。</li>
-        <li>衛福部 115 年夜班護理人員獎勵：小夜 400、大夜 600 元。</li>
+        <li>衛福部「補助民間單位社會工作人員薪資制度計畫」（115.12.22 衛部救字第 1151365242 號函修正，116.1.1 起）：起薪 40,454／47,389 元、年資加給最多第 15 階、年終 1.5 個月；碩士 2,000、執照 4,000、專科 2,000、風險 1,000（專案 1,995）、雇主負擔補助每月 6,000 元不變。<a href="https://dep.mohw.gov.tw/DOSAASW/cp-4967-88875-103.html" target="_blank" rel="noopener">衛福部公告</a></li>
+        <li>115 年以前：起薪 38,898／45,566 元、年資加給最多第 7 階（衛福部作業說明 115.5.15）。</li>
+        <li>衛福部 115 年夜班護理人員獎勵：小夜 400、大夜 600 元。115 年的公告只到 115 年 12 月 31 日，116 年的還沒公布，這裡先用同樣金額。</li>
         <li>衛福部護理及健康照護司 115.12.12 公告：醫療機構設置標準三班護病比。</li>
         <li>勞保、就保、職災、健保、勞退費率與投保級距：115 年現行，116 年勞保費率 12%、最低級 30,900（與公務人員版相同的資料）。</li>
       </ul>
@@ -656,7 +669,7 @@
     <details>
       <summary>哪些是估算、哪些沒算</summary>
       <ul class="note">
-        <li>116 年：公職本俸與加給 +4%，一般行政的專業加給表（二）併入表（三）（公職社工師適用），行政院 115.12.24 通過、等立法院審完總預算；聘用社工折合率、民間社工起薪也用 +4% 估算。院聘與私立醫院的月薪不會自動調，請自己改。</li>
+        <li>116 年：公職本俸與加給 +4%，一般行政的專業加給表（二）併入表（三）（公職社工師適用），行政院 115.12.24 通過、等立法院審完總預算；聘用社工折合率也用 +4% 估算。民間社工的起薪和年資上限衛福部已經公布，116 年 1 月 1 日起就照新的，不用等總預算。院聘與私立醫院的月薪不會自動調，請自己改。</li>
         <li>院聘、私立醫院的月薪、夜班費、年終是自填，預設值只是參考。</li>
         <li>民間社工年終 1.5 個月用每月薪資計算，各機構計算基礎可能不同。</li>
         <li>沒有算所得稅、職工福利金、工會會費、伙食費、加班費、三節獎金、留任獎金與各醫院的績效獎金。</li>
@@ -671,6 +684,9 @@
 <script id="core">
 var Y117={p:1.8}; /* 117 年調薪假設 %（流程頁第 2 步設定；只在選 117 年時用） */
 function is116(y){ return y==='116'||y==='117'; }
+/* 勞保、健保、最低工資 116 年 1 月 1 日就上路，不等公務員加薪的總預算；加薪三讀後「115 年」變成去年，才改回 115 年的費率 */
+var LAB116=new Date()>=new Date(2027,0,1);
+function labYr(y){ return is116(y)||LAB116?'116':'115'; }
 function rf(y){ return y==='117' ? 1.04*(1+(Number(Y117.p)||0)/100) : 1.04; }
 
 /* ===== 資料 ===== */
@@ -801,7 +817,7 @@ function calc(o){
   var volPct = (o.pension!=='old') ? Math.min(Math.max(Number(o.vol)||0,0),5.25) : 0;
   var vol = volPct ? rnd(base*2*volPct/100) : 0;
   // 健保：投保金額 = 俸給總額（本俸＋各項加給），自付 30%，機關 70% × 平均眷口
-  var nh = nhiSelf(gross, deps, is116(o.year)?'116':'115');
+  var nh = nhiSelf(gross, deps, labYr(o.year));
   var nhGov = rnd(nh.grade*NHI_RATE*0.7*NHI_AVG);
   var deduct = gp+pf+vol+nh.total, net = gross-deduct;
 
@@ -865,7 +881,7 @@ function toTop(grade, o){
 }
 /* 一般受僱勞工（全時、適用勞退新制）*/
 function calcLabor(w, deps, selfPct, year, occPct){
-  var y = is116(year)?'116':'115';
+  var y = labYr(year);
   var d = Math.min(Number(deps)||0,3);
   var nr = y==='116'?0.12:0.115;            // 普通事故（已扣除就保 1%）
   var g = laborGrade(w,y);
@@ -916,8 +932,8 @@ var CSW_RANGE = {
   gen:{basic:[296,408], master:[312,424], lic:[312,456]},
   prot:{basic:[312,440], master:[328,456], lic:[328,472]}
 };
-// 衛福部補助民間單位社會工作人員薪資（114 年起起薪）
-var NGO = {sw:38898, sup:45566};
+// 衛福部補助民間單位社會工作人員薪資：114、115 年起薪；116 年 1 月 1 日起的起薪與年資上限（衛部救字第 1151365242 號函，115.12.22，不等總預算）
+var NGO = {sw:38898, sup:45566}, NGO116 = {sw:40454, sup:47389}, NGO_CAP = {'115':7, '116':15};
 
 function lmed(level){ var s=MED[level]; return s.b.concat(s.m); }
 function medStepName(level,i){ var s=MED[level]; return i<s.b.length ? '本俸'+(i+1)+'級' : '年功俸'+(i-s.b.length+1)+'級'; }
@@ -938,7 +954,7 @@ function contractRate(type, year){
   return year==='116' ? Math.round(r*1.04*10)/10 : (year==='117' ? Math.round(r*rf('117')*10)/10 : r);
 }
 function contractPay(point, rate){ return Math.floor(Math.round(point*rate*100)/100); }
-function ngoBase(role, year){ var b=NGO[role]; return year==='116' ? Math.round(b*1.04) : (year==='117' ? Math.round(b*rf('117')) : b); }
+function ngoBase(role, year){ return year==='117' ? Math.round(NGO116[role]*(1+(Number(Y117.p)||0)/100)) : (labYr(year)==='116' ? NGO116[role] : NGO[role]); }
 
 /* 勞工身分共用：gross 為應發，ins 為投保／提繳依據 */
 function laborPart(R, gross, ins, o){
@@ -965,7 +981,7 @@ function laborPart(R, gross, ins, o){
 
 /* role: govNurse, hospNurse, privNurse, govSW, contractSW, ngoSW */
 function compute(role, o){
-  var R={role:role, items:[], notes:[], ladder:null, est:is116(o.year)};
+  var R={role:role, items:[], notes:[], ladder:null, est:role==='ngoSW'?o.year==='117':is116(o.year)};
   if(role==='govNurse' || role==='govSW'){
     var pro, point=Number(o.point), risk=0, np={fee:0,mohw:0};
     if(role==='govNurse'){
@@ -1055,9 +1071,9 @@ function compute(role, o){
     return R;
   }
   if(role==='ngoSW'){
-    var rl=o.nrole==='sup'?'sup':'sw', b=ngoBase(rl,o.year), st=Math.min(Math.max(Math.round(n0(o.step)),0),7);
-    R.items.push([rl==='sup'?'社工督導 起薪':'社工人員 起薪', b, '衛福部補助標準 '+(rl==='sup'?'45,566':'38,898')+(o.year==='116'?'，× 1.04（116 年估算）':o.year==='117'?'，× 1.04 × '+(1+Y117.p/100).toFixed(3)+'（117 年假設）':'')]);
-    if(st) R.items.push(['年資加給 第 '+st+' 階', st*1000, '每階 1,000 元，最多 7 階']);
+    var rl=o.nrole==='sup'?'sup':'sw', b=ngoBase(rl,o.year), ly=labYr(o.year), cap=NGO_CAP[ly], st0=Math.max(Math.round(n0(o.step)),0), st=Math.min(st0,cap);
+    R.items.push([rl==='sup'?'社工督導 起薪':'社工人員 起薪', b, '衛福部補助標準（'+(ly==='116'?'116 年 1 月 1 日起':'115 年')+'）'+(o.year==='117'?'，再 × '+(1+Y117.p/100).toFixed(3)+'（117 年假設）':'')]);
+    if(st) R.items.push(['年資加給 第 '+st+' 階', st*1000, '每階 1,000 元，'+(ly==='116'?'116 年起最多 15 階':'115 年最多 7 階，116 年 1 月 1 日起最多 15 階')+(st0>cap?'；你選的第 '+st0+' 階要 116 年起才有':'')]);
     if(o.master) R.items.push(['碩士加給', 2000, '社工相關碩士以上']);
     if(o.lic) R.items.push(['社工師證照加給', 4000, '領有社工師證書並執業登記']);
     if(o.spec) R.items.push(['專科社工師加給', 2000, '專科社會工作師']);
@@ -1067,12 +1083,12 @@ function compute(role, o){
     R.emp.push(['（政府補助機構負擔保費，每人每月）', -6000, '衛福部補助雇主應負擔勞健保費、勞退 6,000 元，錢給機構，不是給你']);
     R.empCost2 = R.empCost-6000;
     var ye3=rnd(g*1.5);
-    R.annual=[['每月應發 × 12', g*12, nf(g)+' × 12'],['年終獎金 1.5 個月', ye3, nf(g)+' × 1.5（估算：社家署寫年終 1.5 個月，計算基礎依機構）']];
+    R.annual=[['每月應發 × 12', g*12, nf(g)+' × 12'],['年終獎金 1.5 個月', ye3, nf(g)+' × 1.5（1 月 31 日前到職、12 月 1 日還在職；之後才到職的照月數比例）']];
     R.annualSum=g*12+ye3;
     R.ladder=[];
-    for(var s2=st;s2<=7;s2++){
+    for(var s2=st;s2<=15;s2++){   // 之後每年都是 116 年以後，上限用 15 階
       var gg=g+(s2-st)*1000, lb2=calcLabor(gg,o.deps,o.selfPct,is116(o.year)?'116':'115');
-      R.ladder.push({y:s2-st+1, step:'第 '+s2+' 階', gross:gg, net:gg-lb2.li-lb2.nhi-lb2.selfP, top:s2===7});
+      R.ladder.push({y:s2-st+1, step:'第 '+s2+' 階', gross:gg, net:gg-lb2.li-lb2.nhi-lb2.selfP, top:s2===15});
     }
     return R;
   }
@@ -1170,7 +1186,7 @@ function render(){
     hospNurse:'院聘與私立醫院的調薪各院不同，沒有公開的通用規則，所以這裡不算。',
     privNurse:'院聘與私立醫院的調薪各院不同，沒有公開的通用規則，所以這裡不算。',
     contractSW:'考核通過每年晉一階（16 點），晉到你的資格上限。不含風險工作費以外的加給。',
-    ngoSW:'年資加給每年 1,000 元，最多 7 階。實際晉階依機構考核。'
+    ngoSW:'年資加給每年晉一階、每階 1,000 元，116 年 1 月 1 日起最多到第 15 階（115 年以前最多第 7 階）。要考核通過才晉階。113 年 1 月就已經第 7 階、之後每年考核都通過的，116 年是第 10 階。'
   };
   $('ladderNote').textContent=ln[S.role];
   if(R.ladder){
@@ -1225,8 +1241,8 @@ function setYear(y){
   document.querySelectorAll('#yearChips .chip').forEach(function(b){ b.classList.toggle('on', b.dataset.year===y); });
   $('yearNote').textContent = y==='117' ? '117 年是假設：116 年估算再加你在第 2 步填的調幅（'+Y117.p+'%），公職本俸與加給、聘用社工折合率、民間社工起薪都照這個比例；勞保、健保用 116 年。117 年還沒有任何調薪決定。'
     : y==='116'
-    ? '116 年：公職本俸與加給 +4%、公職社工師的加給表（二）併入表（三）（行政院 115.12.24 通過，等立法院審完總預算）；聘用社工折合率、民間社工起薪用 +4% 估算；勞保費率 12%、最低投保 30,900。院聘與私立醫院月薪不會自動調，請自己改。'
-    : '115 年現行：本俸依 114.1.1 俸額表，專業加給依 115.7.1 新表，勞保普通事故費率 11.5%。';
+    ? '116 年：公職本俸與加給 +4%、公職社工師的加給表（二）併入表（三）（行政院 115.12.24 通過，等立法院審完總預算）；聘用社工折合率用 +4% 估算；民間社工起薪 40,454、督導 47,389，衛福部已公布；勞保費率 12%、最低投保 30,900。院聘與私立醫院月薪不會自動調，請自己改。'
+    : '115 年現行：本俸依 114.1.1 俸額表，專業加給依 115.7.1 新表，'+(labYr('now')==='116'?'勞保、健保已經照 116 年 1 月 1 日起的費率（勞保普通事故 12%），民間社工也照 116 年新標準。':'勞保普通事故費率 11.5%。');
   render();
 }
 document.querySelectorAll('[data-role]').forEach(function(b){ b.addEventListener('click', function(){ setRole(b.dataset.role); }); });
@@ -1411,6 +1427,7 @@ if(TAXUI) TAXUI.update();
   g('svReset').addEventListener('click',function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.href=location.pathname+location.search; });
   g('svPrint').addEventListener('click',function(){
     var ds=[].slice.call(document.querySelectorAll('details.acc')), was=ds.map(function(d){ return d.open; });
+    try{ if(window.BZFILL) window.BZFILL(); }catch(e){}
     window.PRINTING=true; ds.forEach(function(d){ d.removeAttribute('name'); d.open=true; });
     var restore=function(){ ds.forEach(function(d,i){ d.open=was[i]; d.setAttribute('name','acc'); }); setTimeout(function(){ window.PRINTING=false; },50);
       window.removeEventListener('afterprint',restore); };
@@ -1521,12 +1538,12 @@ var JOBINS=(function(){
   function nhi(w,y){ var g=NG, p=NP;
     if(y==='116'){ var m=30900; g=[m]; p=[r(m*0.0517*0.3)]; for(var i=0;i<NG.length;i++) if(NG[i]>m){ g.push(NG[i]); p.push(NP[i]); } }
     return p[pick(g,w)]; }
-  return function(w, year){ var y=(year==='116'||year==='117')?'116':'115', g=LI[y][pick(LI[y],w)];
+  return function(w, year){ var y=labYr(year), g=LI[y][pick(LI[y],w)];
     var li=r(g*RATE[y]*0.2)+r(g*0.01*0.2), nh=nhi(w,y); return {li:li, nhi:nh, net:w-li-nh}; };
 })();
 function jobFigures(job, year){
   if(!job || job.kind==='none') return null;
-  var m = job.kind==='min' ? ((year==='116'||year==='117')?30900:29500) : job.m;
+  var m = job.kind==='min' ? (labYr(year)==='116'?30900:29500) : job.m;
   var d = JOBINS(m, year), a = job.a ? job.a-12*(d.li+d.nhi) : d.net*12;
   return {m:m, net:d.net, year:a, hasAnnual:!!job.a, ded:d.li+d.nhi};
 }
@@ -1654,6 +1671,7 @@ window.FLOWCFG={"auto": "[data-role]", "subs": [["aCond", "改成你的情況（
     if(e.target.id==='moreToggle'){ var m=$('moreLinks'); m.classList.toggle('hidden'); e.target.textContent=m.classList.contains('hidden')?'更多 ▾':'更多 ▴'; } });
   $('subBack').onclick=function(){ var s=history.state; if(s && s.sub && s.n>=1){ history.back(); } else show('r'); };
 
+  window.BZFILL=renderResult;   /* 列印前先把結果卡填好 */
   /* 分頁按鈕 */
   var L=function(x,cls){ return $(x[0])?'<button type="button" class="lk'+(cls||'')+'" data-sub="'+x[0]+'">'+x[1]+'</button>':''; };
   $('links').innerHTML=C.subs.map(function(x){ return L(x); }).join('')
@@ -1684,7 +1702,7 @@ window.FLOWCFG={"auto": "[data-role]", "subs": [["aCond", "改成你的情況（
   var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(fold,30); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="./extra.js?v=20261229a" defer></script>
+<script src="./extra.js?v=20261229b" defer></script>
 <nav id="bzSalaryNav" style="max-width:1040px;margin:28px auto 40px;padding:16px 18px 0;border-top:1px solid rgba(127,127,127,.35);font-size:.95rem;line-height:1.9">
 <div style="font-weight:700">其他薪資試算</div>
 <div><a href="https://keigo733-nn.github.io/salary/">公務人員</a>・<b>護理師、社工師</b>・<a href="https://keigo733-nn.github.io/salary/teacher.html">公立中小學教師</a>・<a href="https://keigo733-nn.github.io/salary/military.html">志願役軍人</a></div>
