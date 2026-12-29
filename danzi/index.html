@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>白紙單字｜國考英文單字：每個字都看得到考過幾次，單字卡＋真題</title>
-<meta name="description" content="從考選部 101～115 年的英文考古題，算出每個單字考過幾次，照次數排出 2,000 字。先翻單字卡認字，再用考過的真題確認，不認得的會自己回來。高普考、初考、地方特考、警察特考都適用。免費、不用註冊。">
-<meta property="og:title" content="白紙單字｜國考英文單字，每個字都看得到考過幾次">
-<meta property="og:description" content="照考古題次數排出 2,000 字，先翻單字卡認字，再用真題確認。免費、不用註冊。">
+<title>國考英文單字表＋單字卡｜照考古題次數排，附歷屆試題｜白紙單字</title>
+<meta name="description" content="國考英文單字 2,000 字，照考選部 101～115 年考古題考過的次數排好。先翻單字卡認字，再用考過的歷屆試題確認，不認得的會自己回來。高普考、初考、地方特考、警察特考都適用。免費、不用註冊。">
+<meta property="og:title" content="國考英文單字表＋單字卡｜照考古題次數排，附歷屆試題｜白紙單字">
+<meta property="og:description" content="國考英文單字 2,000 字，照考古題次數排好，先翻單字卡認字，再用真題確認。免費、不用註冊。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://keigo733-nn.github.io/danzi/">
 <meta property="og:image" content="https://keigo733-nn.github.io/danzi/og.jpg">
@@ -390,7 +390,7 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
 <button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色、大字畫面">🎨<span>配色</span></button>
 </div></header>
 <div class="skpop" id="skPop" hidden role="dialog" aria-label="配色"></div>
-<main id="view" tabindex="-1"><p class="loading">正在攤開單字…</p></main>
+<main id="view" tabindex="-1"><div class="home"><div class="hero wide"><h1><span>每個單字，</span><span>都看得到它考過幾次。</span></h1><p>國考英文單字 2,000 字，照考選部 101～115 年考古題考過的次數排好。先翻單字卡認字，再用考過的真題確認你真的會。</p></div></div><p class="loading">正在攤開單字…</p></main>
 <nav class="tabs" data-nav aria-label="主選單"></nav>
 <div id="live" class="vh" aria-live="polite"></div>
 <div id="bar" class="bar" hidden></div>
@@ -489,7 +489,7 @@ const foot=()=>`<footer>白紙單字是「白紙系列」的一員：<a href="ht
 
 /* ===== 更新紀錄：每次更新，在最上面加一筆 [日期, [改了什麼…]]，寫考生看得懂的話 ===== */
 const LOG=[
- ['2026/12/29',['左上角的 LOGO 改成連到白紙系列首頁，會開新分頁，翻到一半的卡片不會中斷；要回今天的份，按選單的「今天」','新增這頁更新紀錄']],
+ ['2026/12/29',['首頁開頭寫清楚：國考英文單字 2,000 字，照考古題考過的次數排好','左上角的 LOGO 改成連到白紙系列首頁，會開新分頁，翻到一半的卡片不會中斷；要回今天的份，按選單的「今天」','新增這頁更新紀錄']],
  ['2026/12/28',['補上 8 個常考的字：overwhelm、similar、bore、advertise、warranty、moral、lease、conceited','bored、bare、founded、felling 以前被算成 bear、find、fall，現在分開算，考過幾次也一起更正','更正 192 個字的音標和一些字的中文解釋','高考三級的倒數改成 7 月 4 日','練到一半按手機的「上一頁」，會回到剛剛那頁，不會離開網站','🎨 配色選單的色塊恢復顯示']],
  ['2026/12/26',['白紙單字上線：照考古題考過的次數排好 2,000 個字，用單字卡背，再用真題確認','可以選初考、普考或高考，每個字都標出各級考過幾次；排行也可以只看某一級','背過的紀錄可以下載備份檔，換手機再讀回來']]
 ];
@@ -502,7 +502,7 @@ function home(){
  const feat=A[t%24],qn=ln+pd,done=!due.length&&!qn;
  const mins=Math.max(1,Math.round((due.length*9+ln*16+qn*18)/60));
  view.innerHTML=`<div class="home">
- <div class="hero wide"><h1><span>每個單字，</span><span>都看得到它考過幾次。</span></h1><p>從考選部 101～115 年的英文考古題算出來。先翻單字卡認字，再用考過的真題確認你真的會。</p></div>
+ <div class="hero wide"><h1><span>每個單字，</span><span>都看得到它考過幾次。</span></h1><p>國考英文單字 2,000 字，照考選部 101～115 年考古題考過的次數排好。先翻單字卡認字，再用考過的真題確認你真的會。</p></div>
  <section class="card today"><div class="hd"><h2>今天的份</h2>${days>0?`<div class="cd">${esc(en)}（預定 ${md(dnum(ed))}）<br>還有<b>${days}</b>天</div>`:''}</div>
  <label class="exsel">我要考<select id="exSel">${EX.map(x=>`<option value="${x[0]}"${x[0]===S.ex?' selected':''}>${esc(x[1])}</option>`).join('')}</select>${EL?`<select id="lvSel" aria-label="哪一級">${[['','哪一級？'],...EL].map(([k,n])=>`<option value="${k}"${k===lv?' selected':''}>${n}</option>`).join('')}</select>`:''}</label>
  <ol class="stp"><li><span class="no${due.length?'':' ok'}">${due.length?1:'✓'}</span><div><b>到期的卡片</b><small>${due.length?'看看隔了幾天還認不認得':lg.r?'今天到期的都翻完了':'今天還沒有到期的卡片'}</small></div><span class="n">${due.length} 張</span></li>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>公務員薪水試算｜公務人員薪資：高考、普考、初考、警察、司法特考起薪與每月實領</title>
-<meta name="description" content="公務人員每月實領試算：初考、普考、高考三級各職系與警察、消防、司法、調查局、關務、民航特考的起薪、加給、公保健保退撫、年終考績、116 年調薪估算，並和國營事業、公股銀行、台北捷運、一般上班族比較，算 60、65 歲退休可以領多少、準備幾年還划算。">
+<title>公務員薪水試算｜高考、普考、初考、警察薪資一張表看實領｜白紙系列</title>
+<meta name="description" content="公務員薪資一張表，看每月實領多少：初考、普考、高考三級各職系與警察、消防、司法、調查局、關務、民航特考的起薪、加給、公保健保退撫、年終考績、116 年調薪估算，並和國營事業、公股銀行、台北捷運、一般上班族比較，算 60、65 歲退休可以領多少、準備幾年還划算。">
 <link rel="canonical" href="https://keigo733-nn.github.io/salary/">
-<meta property="og:title" content="公務員薪水試算｜公務人員薪資：高考、普考、初考、警察、司法特考起薪與每月實領">
-<meta property="og:description" content="公務人員每月實領試算：初考、普考、高考三級各職系與警察、消防、司法、調查局、關務、民航特考的起薪、加給、公保健保退撫、年終考績、116 年調薪估算，並和國營事業、公股銀行、台北捷運、一般上班族比較，算 60、65 歲退休可以領多少、準備幾年還划算。">
+<meta property="og:title" content="公務員薪水試算｜高考、普考、初考、警察薪資一張表看實領｜白紙系列">
+<meta property="og:description" content="公務員薪資一張表，看每月實領多少：初考、普考、高考三級各職系與警察、消防、司法、調查局、關務、民航特考的起薪、加給、公保健保退撫、年終考績、116 年調薪估算，並和國營事業、公股銀行、台北捷運、一般上班族比較，算 60、65 歲退休可以領多少、準備幾年還划算。">
 <meta property="og:url" content="https://keigo733-nn.github.io/salary/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="白紙系列">
@@ -371,7 +371,7 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色">🎨<span>配色</span></button><a class="kick" href="https://keigo733-nn.github.io/" target="_blank" rel="noopener" title="到白紙系列首頁（開新分頁）"><svg viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect x="16" y="4" width="23" height="30" rx="3" fill="currentColor" opacity=".45" transform="rotate(14 27.5 19)"/><rect x="12" y="6" width="23" height="31" rx="3" fill="currentColor" opacity=".8" transform="rotate(7 23.5 21.5)"/><path d="M9 11h17l7 7v22a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z" fill="#fff"/><path d="M26 11v5a2 2 0 0 0 2 2h5" fill="#E0592A"/><path d="M11 24h14M11 29h17M11 34h10" stroke="#8a97a5" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>YELLOW 思考路徑・薪資試算</span></a><h1>公務人員薪資試算</h1>
+  <header class="top"><button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色">🎨<span>配色</span></button><a class="kick" href="https://keigo733-nn.github.io/" target="_blank" rel="noopener" title="到白紙系列首頁（開新分頁）"><svg viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect x="16" y="4" width="23" height="30" rx="3" fill="currentColor" opacity=".45" transform="rotate(14 27.5 19)"/><rect x="12" y="6" width="23" height="31" rx="3" fill="currentColor" opacity=".8" transform="rotate(7 23.5 21.5)"/><path d="M9 11h17l7 7v22a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z" fill="#fff"/><path d="M26 11v5a2 2 0 0 0 2 2h5" fill="#E0592A"/><path d="M11 24h14M11 29h17M11 34h10" stroke="#8a97a5" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>YELLOW 思考路徑・薪資試算</span></a><h1>公務員薪水試算</h1>
   <p class="sub">資料更新至 <b id="dataUpdated">115 年 12 月</b>，用現行公告金額。每個數字的來源在最下面。</p></header>
 
 
@@ -2424,7 +2424,7 @@ function renderPromo(o, pct){
 }
 var careerTimer=null;
 /* 一路算到退休與臨界年齡比較重，輸入停下來才算，手機上打字才不會卡 */
-function scheduleCareer(o){ clearTimeout(careerTimer); careerTimer=setTimeout(function(){ renderCareer(o); },150); }
+function scheduleCareer(o){ clearTimeout(careerTimer); careerTimer=setTimeout(function(){ if(typeof JOBS==='undefined') return scheduleCareer(o);  /* 網路慢、後面的程式還沒載完：等一下再畫 */ renderCareer(o); },150); }
 
 /* ===== 自提 ===== */
 function renderSelf(c, LY){
@@ -3499,7 +3499,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(fold,30); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="./extra.js?v=20261229b" defer></script>
+<script src="./extra.js?v=20261229c" defer></script>
 <script id="qtjs">
 /* ===== 一張表比完：沿用上面的 calc、calcLabor、civilCareer、laborCareer，不另寫算法 ===== */
 (function(){
