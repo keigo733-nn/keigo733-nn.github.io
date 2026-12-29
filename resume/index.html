@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>白紙履歷｜免費履歷產生器：每一格都告訴你該寫什麼，一鍵印成 PDF</title>
-<meta name="description" content="準備國考需要一份工作、剛畢業第一次找工作都適用。白紙履歷每一格都告訴你要不要寫、寫什麼，還會幫你對照職缺、寫投遞信、準備面試。免費、不用註冊，內容只存在你的電腦，一鍵印成 PDF。">
+<meta name="description" content="準備國考需要一份工作、剛畢業第一次找工作都適用。白紙履歷每一格都告訴你要不要寫、寫什麼，還會幫你對照職缺、寫投遞信、準備面試。免費、不用註冊，內容只存在你的裝置，一鍵印成 PDF。">
 <meta property="og:title" content="白紙履歷｜每一格都告訴你該寫什麼">
 <meta property="og:description" content="免費履歷產生器：提示每一格要不要寫、寫什麼，對照職缺、投遞信、面試準備一次完成，一鍵印成 PDF。不用註冊。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://keigo733-nn.github.io/resume/">
+<meta property="og:site_name" content="白紙系列">
+<meta property="og:image" content="https://keigo733-nn.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://keigo733-nn.github.io/resume/">
 <meta name="theme-color" content="#F3F6F9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232F6FA8'/%3E%3Cpath d='M9 7h12l6 6v18H9z' fill='%23fff'/%3E%3Cpath d='M21 7v6h6' fill='%23CBDBE9'/%3E%3Cpath d='M13 16h8M13 20h5' stroke='%232F6FA8' stroke-width='2' stroke-linecap='round' opacity='.8'/%3E%3Cg transform='rotate(-7 26 27)'%3E%3Crect x='19' y='19' width='14' height='15.5' rx='2' fill='%23E0592A'/%3E%3Ccircle cx='26' cy='24.3' r='2.8' fill='%23fff'/%3E%3Cpath d='M21.4 31.9a4.6 3.9 0 0 1 9.2 0z' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E">
@@ -157,7 +162,7 @@ details.iv .tip{margin-top:0}
 #fit{overflow:hidden}
 
 /* 履歷本體：固定白紙，不跟著配色變 */
-#sheet{position:relative;width:794px;min-height:1123px;background:#fff;padding:45px;transform-origin:0 0;box-shadow:0 0 0 1px var(--line),0 12px 30px -18px rgba(0,0,0,.35);font:14.5px/1.65 var(--sans);color:#1b2430;--c:#23527C;--s:#E8F0F7}
+#sheet{position:relative;width:794px;min-height:1123px;background:#fff;padding:45px;transform-origin:0 0;box-shadow:0 0 0 1px var(--line),0 12px 30px -18px rgba(0,0,0,.35);font:14.5px/1.65 var(--sans);color:#1b2430;overflow-wrap:anywhere;--c:#23527C;--s:#E8F0F7}
 #sheet[data-c=green]{--c:#28594B;--s:#E6F0EC}#sheet[data-c=red]{--c:#8E3B2A;--s:#F8EBE7}#sheet[data-c=gray]{--c:#333C47;--s:#ECEFF2}
 #sheet h3{font:800 34px/1.25 var(--serif);letter-spacing:.14em;margin:0}
 #sheet h4{font:800 17px/1.4 var(--serif);letter-spacing:.12em;margin:0 0 8px;color:var(--c);break-after:avoid}
@@ -210,6 +215,8 @@ dialog.crop{max-width:400px}
 .zoom input[type=range]{flex:1;min-height:36px;padding:0;border:0;background:transparent;accent-color:var(--blue)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--paper);border-radius:12px;padding:10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);width:max-content;max-width:calc(100vw - 32px);font-size:.95rem}
 .toast button{min-height:34px;padding:2px 12px;background:transparent;color:inherit;border-color:currentColor}
+.inapp{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--seal-soft);color:var(--ink);border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.6}
+.inapp span{flex:1 1 240px}.inapp a{flex:none;background:var(--blue);color:var(--on-accent);font-weight:700;text-decoration:none;border-radius:10px;padding:8px 16px}
 .mob{display:none}
 footer{max-width:1320px;margin:auto;padding:0 20px 90px;color:var(--sub);font-size:.88rem}
 footer p{margin:0 0 6px}
@@ -218,8 +225,9 @@ footer p{margin:0 0 6px}
 .mob{display:flex;gap:8px;position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:8px 14px;z-index:30}
 .mob button{flex:1;padding:6px}
 body[data-v=form] .right,body[data-v=pv] .left{display:none}
+body[data-v=form] .mob [data-v=form],body[data-v=pv] .mob [data-v=pv]{border-color:var(--blue);color:var(--blue);background:var(--blue-soft);font-weight:700}
 .toast{bottom:80px}}
-@media(max-width:560px){.who{grid-template-columns:1fr}section{padding:16px}.row{grid-template-columns:1fr}.rq{grid-template-columns:1fr}.intro span{display:block;margin:2px 0 0}header.top .in{padding:8px 14px}.layout,.intro,footer{padding-left:14px;padding-right:14px}}
+@media(max-width:560px){.docs{position:relative}.more{position:static}.more .menu{left:0;right:auto;top:calc(100% + 6px)}.who{grid-template-columns:1fr}section{padding:16px}.row{grid-template-columns:1fr}.rq{grid-template-columns:1fr}.intro span{display:block;margin:2px 0 0}header.top .in{padding:8px 14px}.layout,.intro,footer{padding-left:14px;padding-right:14px}}
 @media(max-width:420px){.brand small{display:none}}
 
 /* 更新紀錄 */
@@ -300,7 +308,7 @@ body{background-image:var(--bg-img,none);background-repeat:no-repeat;background-
 @page{size:A4;margin:12mm}
 @media print{
 body{background:#fff!important;background-image:none!important}
-header.top,.intro,footer,.left,.chk,.acts,.pick,.banner,.mob,.cut,.ph,dialog,.toast,.skpop{display:none!important}
+header.top,.inapp,.intro,footer,.left,.chk,.acts,.pick,.banner,.mob,.cut,.ph,dialog,.toast,.skpop{display:none!important}
 .layout,.right,#fit{display:block!important;position:static;max-width:none;max-height:none!important;height:auto!important;overflow:visible!important;padding:0;margin:0}
 #sheet{width:auto;min-height:0;padding:0;box-shadow:none!important;transform:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .side{min-height:271mm}}
@@ -357,7 +365,7 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
 <button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色、大字畫面">🎨<span>配色</span></button>
 </div></header>
 <div class="skpop" id="skPop" hidden role="dialog" aria-label="配色"></div>
-<p class="intro">當你準備國考，需要一份工作的時候。<b>每一格都告訴你要不要寫、寫什麼</b>，寫完一鍵印成 PDF。<span>免費・不用註冊・內容只存在這台電腦</span></p>
+<p class="intro">當你準備國考，需要一份工作的時候。<b>每一格都告訴你要不要寫、寫什麼</b>，寫完一鍵印成 PDF。<span>免費・不用註冊・內容只存在這台裝置</span></p>
 <div class="layout">
 <div class="left">
 <div class="docs">
@@ -370,7 +378,7 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
 <button type="button" id="bSave">備份成檔案</button>
 <button type="button" id="bLoad">讀回備份</button>
 <hr>
-<button type="button" id="bClear" class="danger">清空這台電腦的資料</button>
+<button type="button" id="bClear" class="danger">清空這台裝置的資料</button>
 </div></details>
 </div>
 <nav class="steps" id="steps" aria-label="跳到段落"></nav>
@@ -385,11 +393,18 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
 </div>
 </div>
 <footer>
-<p>你填的內容只存在這台電腦的這個瀏覽器，不會送到任何地方；網站只計算瀏覽人次。換電腦前，請按「更多 → 備份成檔案」。用公用電腦的話，印完請按「更多 → 清空這台電腦的資料」。</p>
+<p>你填的內容只存在這台裝置的這個瀏覽器，不會送到任何地方；網站只計算瀏覽人次。換手機或電腦前，請按「更多 → 備份成檔案」。用公用電腦的話，印完請按「更多 → 清空這台裝置的資料」。</p>
 <p>「複製給 AI」的指令不含姓名、電話和 Email，要貼到哪一個 AI 由你決定。</p>
 <!-- 更新紀錄：每次更新，在最上面加一段，寫使用者看得懂的話；標題括號裡的日期也要改 -->
 <details class="ulog" id="log"><summary>更新紀錄（12/29）</summary>
-<h3>2026/12/29</h3><ul><li>左上角的 LOGO 連到白紙系列首頁時改成開新分頁，正在寫的履歷會留在原來那一頁</li><li>新增這份更新紀錄</li></ul>
+<h3>2026/12/29</h3><ul><li>左上角的 LOGO 連到白紙系列首頁時改成開新分頁，正在寫的履歷會留在原來那一頁</li><li>新增這份更新紀錄</li>
+<li>同時開兩個分頁寫履歷，不會再互相蓋掉，兩頁都會跟上最新的內容</li>
+<li>複製給 AI 的指令，會把你寫在開頭或自傳裡的姓名、電話、Email 也一起遮掉</li>
+<li>張數和換頁的位置算得更準；很長的網址印出來不會再凸出紙外</li>
+<li>改名字時用注音選字按 Enter，視窗不會再提早關掉</li>
+<li>手機上「更多」選單不會再超出畫面</li>
+<li>日期多看得懂「現職」「11003」「１１０．３」這些寫法</li>
+<li>在 LINE 裡打開會提醒你換到手機瀏覽器，才印得出來</li></ul>
 <h3>2026/12/24</h3><ul><li>白紙履歷上線：每一格都告訴你要不要寫、寫什麼，寫完一鍵印成 PDF</li><li>可以複製成好幾份，應徵不同的工作各改各的</li><li>附上對照職缺、投遞信和面試準備三個工具</li></ul>
 </details>
 <p><a href="https://keigo733-nn.github.io/">白紙系列</a>・by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a></p>
@@ -496,7 +511,7 @@ const blank=()=>({who:'change',name:'',want:'',phone:'',mail:'',city:'',start:''
 const STR=['who','name','want','phone','mail','city','start','pay','mil','photo','sum','gFrom','gTo','gap','cert','skill','a1','a2','a3','a4','tpl','color'];
 function clean(d){const b=blank();if(!d||typeof d!=='object')return b;
  for(const k of STR)if(typeof d[k]==='string')b[k]=d[k];
- if(Array.isArray(d.jobs)&&d.jobs.length)b.jobs=d.jobs.slice(0,20).map(j=>{const n=blankJob();for(const k in n)if(typeof j?.[k]==='string')n[k]=j[k];if(!KIND[n.kind])n.kind='other';return n});
+ if(Array.isArray(d.jobs)&&d.jobs.length)b.jobs=d.jobs.slice(0,60).map(j=>{const n=blankJob();for(const k in n)if(typeof j?.[k]==='string')n[k]=j[k];if(!KIND[n.kind])n.kind='other';return n});
  if(Array.isArray(d.edus)&&d.edus.length)b.edus=d.edus.slice(0,3).map(e=>{const n=blankEdu();for(const k in n)if(typeof e?.[k]==='string')n[k]=e[k];return n});
  else if(['sch','dept','eFrom','eTo'].some(k=>typeof d[k]==='string'&&d[k].trim()))b.edus=[{sch:d.sch||'',dept:d.dept||'',from:d.eFrom||'',to:d.eTo||'',st:typeof d.eSt==='string'?d.eSt:'畢業'}];
  b.edus.forEach(e=>{if(!ES.includes(e.st))e.st='畢業'});
@@ -506,10 +521,11 @@ function clean(d){const b=blank();if(!d||typeof d!=='object')return b;
  if(!WHO[b.who])b.who='change';if(!TPL[b.tpl])b.tpl='side';if(!COL[b.color])b.color='blue';
  if(!/^data:image\/(jpeg|png);base64,[\w+/=]+$/.test(b.photo))b.photo='';
  return b}
+const MAXD=30,MAXJ=20;   // 最多幾份履歷、一份最多幾筆經歷（讀的時候放寬，不會把舊資料切掉）
 const nid=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const newDoc=(s,label)=>({id:nid(),label:label||'',s:s||blank()});
 function cleanStore(d){
- if(d&&Array.isArray(d.list)&&d.list.length){const seen=new Set(),list=d.list.slice(0,30).map(x=>{let id=typeof x?.id==='string'&&/^[\w-]{1,40}$/.test(x.id)?x.id:nid();while(seen.has(id))id=nid();seen.add(id);return{id,label:typeof x?.label==='string'?x.label.slice(0,30):'',s:clean(x?.s)}});
+ if(d&&Array.isArray(d.list)&&d.list.length){const seen=new Set(),list=d.list.slice(0,200).map(x=>{let id=typeof x?.id==='string'&&/^[\w-]{1,40}$/.test(x.id)?x.id:nid();while(seen.has(id))id=nid();seen.add(id);return{id,label:typeof x?.label==='string'?x.label.slice(0,30):'',s:clean(x?.s)}});
   return{v:2,cur:list.some(x=>x.id===d.cur)?d.cur:list[0].id,list}}
  const x=newDoc(d&&Array.isArray(d.jobs)?clean(d):blank(),'我的履歷');return{v:2,cur:x.id,list:[x]}}
 let D,S,smp=false;
@@ -522,9 +538,9 @@ const lines=t=>String(t||'').split('\n').map(x=>x.replace(/^[\s・•\-－*‧�
 
 /* 日期：西元、民國都看得懂，顯示可以切換 */
 function ym(t){t=String(t??'').trim();if(!t)return null;
- if(/^(迄今|至今|現在|目前|在職中?|now|present)$/i.test(t))return{now:1};
- const s=t.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/^民國\s*/,'').replace(/[年\.\-－–—~～／\s]/g,'/').replace(/[月日號]/g,'').replace(/\/+/g,'/').replace(/^\/|\/$/g,'');
- const m=s.match(/^(\d{2,4})(?:\/(\d{1,2}))?(?:\/\d{1,2})?$/)||s.match(/^(\d{4})(\d{2})$/);
+ if(/^(迄今|至今|今|現在|目前|現職|(仍|還|目前)?在職中?|now|present)$/i.test(t))return{now:1};
+ const s=t.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/^(民國|西元)\s*/,'').replace(/[年\.．。・\-－–—~～／\s]/g,'/').replace(/[月日號]/g,'').replace(/\/+/g,'/').replace(/^\/|\/$/g,'');
+ const m=s.match(/^(\d{2,4})(?:\/(\d{1,2}))?(?:\/\d{1,2})?$/)||s.match(/^(\d{4})(\d{2})$/)||s.match(/^(1\d{2})(\d{2})$/);
  if(!m)return{bad:1};
  let y=+m[1];const mo=m[2]?+m[2]:0;if(y<1911)y+=1911;
  if(y<1940||y>2100||mo>12)return{bad:1};
@@ -601,9 +617,16 @@ function sheet(){const s=S,ph=(v,t)=>v.trim()?esc(v.trim()):`<span class="ph">${
  sh.innerHTML=s.tpl==='side'?`<div class="side"><aside>${im}${nm}<h4>聯絡方式</h4>${kv}${s.skill.trim()?'<h4>專長</h4>'+kk(s.skill):''}${s.cert.trim()?'<h4>證照與語言</h4>'+kk(s.cert):''}</aside><div class="mn">${sum?`<div class="b sum">${sum}</div>`:''}${mid}${auto}</div></div>`
  :`<div class="${s.tpl}"><div class="hd"><div>${nm}${kv}</div>${im}</div>${B('簡介',sum)}${mid}${B('專長',li(s.skill))}${B('證照與語言',li(s.cert))}${auto}</div>`;
  fit()}
+const PH=1031;   // 一張 A4 扣掉上下邊界的高度
+function cuts(box,sh){const top=e=>{let y=0;for(let x=e;x&&x!==sh;x=x.offsetParent)y+=x.offsetTop;return y},bot=e=>top(e)+e.offsetHeight;
+ const el=[...box.querySelectorAll('.e,.hd,.k,img')].map(e=>[top(e),bot(e)]);   // 這些印的時候不會被切開，放不下就整段到下一頁
+ box.querySelectorAll('h4').forEach(h=>{const n=h.nextElementSibling,g=n&&(n.querySelector('.e')||n);if(n&&top(n)>=bot(h)-2)el.push([top(h),Math.min(bot(g),top(g)+(g.matches('.e')?1e5:48))])});   // 標題跟著下一段走
+ const end=Math.max(0,...[...box.children].map(bot),...el.map(x=>x[1])),out=[];let st=45;
+ while(end-st>PH&&out.length<40){let y=st+PH;for(let go=1;go;){go=0;for(const[t,b]of el)if(t>st+1&&t<y&&b>y&&b-t<=PH){y=t;go=1}}out.push(y);st=y}
+ return out}
 function fit(){const sh=$('sheet'),w=$('fit').clientWidth;if(!w)return;sh.querySelectorAll('.cut').forEach(e=>e.remove());
- const h=Math.max(0,...[...sh.querySelectorAll('aside>*,.mn>*,.band>*,.plain>*')].map(e=>{let y=e.offsetHeight,x=e;while(x&&x!==sh){y+=x.offsetTop;x=x.offsetParent}return y}))-45,P=1032,n=Math.max(1,Math.ceil(h/P));
- for(let i=1;i<n;i++){const c=document.createElement('div');c.className='cut';c.style.top=45+P*i+'px';c.textContent='大約從這裡換頁';sh.append(c)}
+ const cs=[...sh.querySelectorAll('aside,.mn,.band,.plain')].map(x=>cuts(x,sh)).sort((a,b)=>b.length-a.length)[0]||[],n=cs.length+1;
+ for(const y of cs){const c=document.createElement('div');c.className='cut';c.style.top=y+'px';c.textContent='大約從這裡換頁';sh.append(c)}
  const k=Math.min(1,w/794);sh.style.transform=`scale(${k})`;$('fit').style.height=sh.offsetHeight*k+'px';
  $('pages').textContent=`約 ${n} 張 A4`+(n>2?'，有點長，建議刪到 2 張內':'')}
 
@@ -713,7 +736,11 @@ function txt(anon){const s=S,o=[],H=t=>o.push('','【'+t+'】');
  ['sum',...order(),'skill','cert','auto'].forEach(k=>P[k]());return o.join('\n').trim()}
 const AIH='你是台灣企業的人資主管，請用繁體中文、台灣常用的說法回答。';
 const RULE='規則：只用我提供的事實，不要編造經歷、數字或成果。需要數字但我沒提供的地方，用「＿＿」標出來，最後列出你想問我的問題，讓我補上。';
-function aiP(k){const w=S.want.trim(),W=w?`我要應徵的職務：${w}\n`:'';
+const anonT=t=>{const n=S.name.trim(),m=S.mail.trim(),d=S.phone.replace(/\D/g,'');
+ if(m)t=t.split(m).join('（Email）');if(d.length>7)t=t.replace(new RegExp(d.split('').join('[-\\s()]*'),'g'),'（電話）');
+ if(n.length>1)t=t.split(n).join('（姓名）');return t};
+const aiP=k=>anonT(aiQ(k));
+function aiQ(k){const w=S.want.trim(),W=w?`我要應徵的職務：${w}\n`:'';
  if(k.startsWith('job:')){const j=S.jobs[+k.slice(4)]||blankJob();return `${AIH}\n請幫我改寫履歷裡一段工作經歷的「工作內容」，讓它更具體、看得出成果。\n${RULE}\n格式：一行寫一件事，每行 30 字以內，總共 3 到 5 行。\n\n${W}這份工作：${[j.co.trim(),j.title.trim()].filter(Boolean).join('／')||'（未填）'}　${spanT(j.from,j.to)}\n原本的內容：\n${j.did.trim()||'（還沒寫。請先問我 5 個問題，幫我想出可以寫的內容。）'}`}
  if(k==='sum')return `${AIH}\n請幫我寫履歷最上面的「簡介」，三行以內：做過多久的什麼、最拿手的一件事、想做什麼。\n${RULE}\n請給我兩個版本。\n\n【我的履歷】\n${txt(true)}`;
  if(k==='gap')return `${AIH}\n請幫我改寫履歷上的空白期說明，兩到三句，簡短、正面、誠實。\n${RULE}\n也不要幫我承諾我沒說會做到的事，例如「不再考試」。\n\n${W}${S.who==='exam'?'這段時間我在準備國家考試。\n':''}時間：${spanT(S.gFrom,S.gTo)||'（未填）'}\n原本的內容：\n${S.gap.trim()||'（還沒寫）'}`;
@@ -736,10 +763,20 @@ function live(){
  const an=$('autoN');if(an){const n=autoLen();an.textContent=n?`自傳目前約 ${n} 字，300 到 600 字最剛好`:''}
  const ao=$('adOut');if(ao)ao.innerHTML=adRes();
  const mo=$('mailOut');if(mo)mo.innerHTML=mailRes()}
-let warned=false;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){if(!warned){warned=true;ask('這個瀏覽器沒辦法自動儲存。關掉之前，請按「更多 → 備份成檔案」，把資料存成檔案。','知道了')}}}
-function upd(){save();const r=check();sheet();side(r);steps(r);live();docs()}
-function all(){form();$('banner').hidden=!smp;$('bSample').hidden=smp;pick();upd()}
+let warned=false,dirty=false,raw=null;   // raw：這一頁最後讀到或存進去的內容；dirty：有東西沒存進去
+function save(){const t=JSON.stringify(D);try{localStorage.setItem(KEY,t);raw=t;dirty=warned=false}catch(e){dirty=true;if(!warned){warned=true;let full=false;try{full=!!localStorage.length}catch(x){}
+ ask(full?'這台裝置留給白紙系列的空間滿了，剛才改的沒有存進去。\n請先按「更多 → 備份成檔案」，再刪掉用不到的履歷或照片。':'這個瀏覽器沒辦法自動儲存。關掉之前，請按「更多 → 備份成檔案」，把資料存成檔案。','知道了')}}}
+function upd(keep){if(!keep)save();const r=check();sheet();side(r);steps(r);live();docs()}
+function all(keep){form();$('banner').hidden=!smp;$('bSample').hidden=smp;pick();upd(keep)}
+/* 同時開兩個分頁：另一頁存了，這頁就換成最新的，才不會互相蓋掉。各頁停在自己正在改的那一份 */
+function pull(){if(dirty||!D)return;let t;try{t=localStorage.getItem(KEY)}catch(e){return}
+ if(t===raw)return;let d;try{d=cleanStore(t?JSON.parse(t):null)}catch(e){return}
+ const id=D.cur,was=dlabel(cur()),gone=!d.list.some(x=>x.id===id);raw=t;D=d;if(!gone)D.cur=id;
+ if(smp){docs();return}
+ S=cur().s;const a=document.activeElement,f=a&&a.id&&a.closest('#form')?a.id:'',p=f&&'selectionStart'in a?a.selectionStart:null,y=scrollY,op=[...document.querySelectorAll('details.iv')].map(x=>x.open);
+ all(1);document.querySelectorAll('details.iv').forEach((x,i)=>{if(op[i])x.open=true});
+ if(f&&$(f)){$(f).focus({preventScroll:true});try{if(p!=null)$(f).setSelectionRange(p,p)}catch(e){}}scrollTo(0,y);
+ if(gone&&t)toast(`「${was}」在另一個分頁刪掉了，換到「${dlabel(cur())}」`)}
 
 /* 照片：拖拉、放大，裁成兩吋大頭照（3.5×4.5） */
 const imgFor=new WeakMap();
@@ -775,7 +812,7 @@ function cropPhoto(src){return new Promise(res=>{
 function ask(t,y,n,o={}){const d=$('dlg');if(d.open)d.close('n');return new Promise(res=>{const inp=$('dIn'),ta=$('dTa');$('dT').textContent=t;$('dY').textContent=y;$('dN').textContent=n||'';$('dN').hidden=!n;
  inp.hidden=o.input==null;inp.value=o.input??'';ta.hidden=o.show==null;ta.value=o.show??'';d.returnValue='';
  d.onclose=()=>{const ok=d.returnValue==='y';res(o.input!=null?(ok?inp.value:null):ok)};
- $('dY').onclick=()=>d.close('y');$('dN').onclick=()=>d.close('n');inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();d.close('y')}};
+ $('dY').onclick=()=>d.close('y');$('dN').onclick=()=>d.close('n');inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();d.close('y')}};
  d.showModal();if(o.input!=null){inp.focus();inp.select()}else if(o.show!=null){ta.focus();ta.select()}})}
 let tt;
 function toast(m,undo){const e=$('toast');e.innerHTML=`<span>${esc(m)}</span>${undo?'<button type="button" id="tUndo">復原</button>':''}`;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{e.hidden=true},undo?8000:4200);
@@ -827,7 +864,7 @@ document.addEventListener('click',async e=>{
  else if(d.ai)copy(aiP(d.ai),'已複製給 AI 的指令。貼到你常用的 AI（ChatGPT、Gemini、Claude 都可以），改好再貼回來。指令裡沒有你的姓名、電話和 Email。');
  else if(d.tpl||d.col||d.roc){const f=o=>{if(d.tpl)o.tpl=d.tpl;else if(d.col)o.color=d.col;else o.roc=d.roc==='1'};f(S);if(smp)f(cur().s);pick();upd();document.querySelector(d.tpl?`[data-tpl=${d.tpl}]`:d.col?`[data-col=${d.col}]`:`[data-roc="${d.roc}"]`)?.focus()}
  else if(d.v)view(d.v);
- else if(id==='addJob'){S.jobs.push({...blankJob(),kind:S.who==='fresh'?'club':'office'});all();$(fid(`jobs.${S.jobs.length-1}.co`))?.focus()}
+ else if(id==='addJob'){if(S.jobs.length>=MAXJ){toast(`一份最多 ${MAXJ} 筆經歷，挑跟這份工作最接近的寫就好`);return}S.jobs.push({...blankJob(),kind:S.who==='fresh'?'club':'office'});all();$(fid(`jobs.${S.jobs.length-1}.co`))?.focus()}
  else if(id==='addEdu'){if(S.edus.length<3){S.edus.push(blankEdu());all();$(fid(`edus.${S.edus.length-1}.sch`))?.focus()}}
  else if(id==='bPhoto')$('fPhoto').click();
  else if(id==='bNoPhoto'){S.photo='';imgFor.delete(S);all()}
@@ -836,32 +873,40 @@ document.addEventListener('click',async e=>{
  else if(id==='bTxt')copy(txt(false),'已複製文字版，可以貼到 104、1111 或其他網站的履歷欄位');
  else if(id==='bSample'){smp=true;S={...clone(SAMPLE),tpl:S.tpl,color:S.color,roc:S.roc};all();if(innerWidth<=900)view('pv');else scrollTo(0,0)}
  else if(id==='bBack'){smp=false;S=cur().s;all()}
- else if(id==='bDup'){const c=cur(),x=newDoc(clone(c.s),(c.label.trim()||'我的履歷')+'（複製）');D.list.splice(D.list.indexOf(c)+1,0,x);D.cur=x.id;S=x.s;all();toast('複製好了。接下來改的是新的這份，原本那份不會變。')}
+ else if(id==='bDup'){if(D.list.length>=MAXD){toast(`最多 ${MAXD} 份，先刪掉用不到的再複製`);return}const c=cur(),x=newDoc(clone(c.s),(c.label.trim()||'我的履歷')+'（複製）');D.list.splice(D.list.indexOf(c)+1,0,x);D.cur=x.id;S=x.s;all();toast('複製好了。接下來改的是新的這份，原本那份不會變。')}
  else if(id==='bRen'){const c=cur(),v=await ask('這份履歷要叫什麼名字？\n例如「行政版」「客服版」，方便你分辨。','改好了','取消',{input:c.label});if(v!=null){c.label=v.trim().slice(0,30);save();docs()}}
  else if(id==='bDel'){const c=cur();if(await ask(`要刪除「${dlabel(c)}」嗎？\n刪了就找不回來，除非你有備份。`,'刪除','先不要')){const i=D.list.indexOf(c);D.list.splice(i,1);if(!D.list.length)D.list.push(newDoc(blank(),'我的履歷'));D.cur=D.list[Math.min(i,D.list.length-1)].id;S=cur().s;all();toast('刪除了')}}
  else if(id==='bSave')dl(`白紙履歷備份_${ymd()}.json`,JSON.stringify(D),'application/json');
  else if(id==='bLoad')$('fLoad').click();
- else if(id==='bClear'){if(await ask(`要清空這台電腦上的白紙履歷嗎？\n${D.list.length} 份履歷都會刪掉，刪了就找不回來。`,'全部清空','先不要')){D=cleanStore(null);smp=false;S=cur().s;all();try{localStorage.removeItem(KEY);localStorage.removeItem(OLD)}catch(x){}toast('清空了，這台電腦上已經沒有你的履歷資料')}}
+ else if(id==='bClear'){if(await ask(`要清空這台裝置上的白紙履歷嗎？\n${D.list.length} 份履歷都會刪掉，刪了就找不回來。`,'全部清空','先不要')){D=cleanStore(null);smp=false;S=cur().s;all();try{localStorage.removeItem(KEY);localStorage.removeItem(OLD);raw=null;dirty=false}catch(x){}toast('清空了，這台裝置上已經沒有你的履歷資料')}}
 });
 $('docSel').addEventListener('change',e=>{const x=D.list.find(y=>y.id===e.target.value);if(!x)return;D.cur=x.id;S=x.s;all();toast(`現在編輯的是「${dlabel(x)}」`)});
 document.addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;
  if(e.target.id==='fPhoto'){const who=S;let src=null;try{src=workCanvas(await loadImg(f))}catch(x){ask('這張照片打不開，換一張 JPG 或 PNG 試試。','知道了')}
   if(src){const u=await cropPhoto(src);if(u&&S===who){S.photo=u;imgFor.set(S,src);all()}}}
  if(e.target.id==='fLoad'){try{const d=JSON.parse(await f.text());
-  if(Array.isArray(d?.list)&&d.list.length){if(await ask(`這個備份有 ${d.list.length} 份履歷。\n讀回後，這台電腦上現在的 ${D.list.length} 份會被換掉。`,'讀回','先不要')){D=cleanStore(d);smp=false;S=cur().s;all();toast('讀回好了')}}
+  if(Array.isArray(d?.list)&&d.list.length){if(await ask(`這個備份有 ${d.list.length} 份履歷。\n讀回後，這台裝置上現在的 ${D.list.length} 份會被換掉。`,'讀回','先不要')){D=cleanStore(d);smp=false;S=cur().s;all();toast('讀回好了')}}
   else if(Array.isArray(d?.jobs)){const x=newDoc(clean(d),'讀回的履歷');D.list.push(x);D.cur=x.id;smp=false;S=x.s;all();toast('讀回好了，加成一份新的履歷')}
   else throw 0}catch(x){ask('這不是白紙履歷的備份檔。','知道了')}}
  e.target.value=''});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.more[open]').forEach(x=>{x.open=false})});
 
 /* 開始 */
-try{const a=localStorage.getItem(KEY),b=localStorage.getItem(OLD);D=cleanStore(a?JSON.parse(a):b?JSON.parse(b):null)}catch(e){D=cleanStore(null)}
+try{const a=localStorage.getItem(KEY),b=localStorage.getItem(OLD);raw=a;D=cleanStore(a?JSON.parse(a):b?JSON.parse(b):null)}catch(e){raw=null;D=cleanStore(null)}
 S=cur().s;
 const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header.top').offsetHeight+'px');
 hh();addEventListener('resize',hh);
 new ResizeObserver(()=>fit()).observe($('fit'));
 document.fonts?.ready.then(()=>{hh();fit()});
-all();
+all(raw?1:0);
+addEventListener('storage',e=>{if(e.key===KEY||e.key===null)pull()});
+addEventListener('focus',pull);addEventListener('pageshow',pull);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});   // 沒存進去才會問要不要離開
+/* 在 LINE、Facebook 裡打開：印不出來、備份也存不下來，先提醒換到手機瀏覽器 */
+{const ua=navigator.userAgent,app=/\bLine\//.test(ua)?'LINE':/Instagram/.test(ua)?'Instagram':/FBAN|FBAV|FB_IAB|Messenger/.test(ua)?'Facebook':'',ios=/iP(hone|ad|od)/.test(ua);
+if(app){const n=document.createElement('div'),u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');n.className='inapp';
+n.innerHTML=`<span>你現在是在 ${app} 裡打開的，這裡可能不能列印，寫好的內容也存不久。請先換到${ios?' Safari ':' Chrome '}再開始寫。</span>`+(app==='LINE'?`<a href="${esc(u.href)}">用瀏覽器開啟</a>`:`<span>按右上角 ⋯，選「${ios?'在 Safari 中開啟':'在瀏覽器中開啟'}」。</span>`);
+document.body.prepend(n)}}
 }
 
 </script>
