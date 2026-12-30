@@ -12,16 +12,17 @@
 <meta property="og:url" content="https://keigo733-nn.github.io/works/">
 <meta name="theme-color" content="#F6C300">
 <script data-goatcounter="https://keigo733.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/hei.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* 作品商店街：每個分類是一條街，每個作品是一間店 */
+  /* 字型只留頁面用得到的字；改了文字請重跑 fonts/build.py */
+  @font-face{font-family:"Works Hei";src:url(fonts/hei.woff2) format("woff2");font-weight:200 900;font-display:swap}
+  @font-face{font-family:"Works Serif";src:url(fonts/serif.woff2) format("woff2");font-weight:900;font-display:swap}
   :root{--ink:#14253A;--yellow:#F6C300;color-scheme:light}
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   html{scroll-behavior:smooth}
-  body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.7 "Chiron Hei HK","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.7 "Works Hei","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
     overflow-x:clip;-webkit-text-size-adjust:100%}
   a{color:inherit}
   a:focus-visible,button:focus-visible,.strip:focus-visible{outline:4px solid #1F5FAD;outline-offset:3px;border-radius:6px}
@@ -72,7 +73,7 @@
   .plate h2{margin:0;padding:0 30px;background:var(--c);color:#fff;font-size:34px;line-height:72px;font-weight:900;white-space:nowrap;
     border-radius:7px;outline:2px solid #fff;outline-offset:-8px}
   .plate p{margin:0;flex:1 1 110px;font-weight:500;line-height:1.6;text-wrap:pretty}
-  .serif h2,.serif .name{font-family:"Noto Serif TC","Songti TC",serif}
+  .serif h2,.serif .name{font-family:"Works Serif","Noto Serif TC","Songti TC",serif}
   .row{display:flex;align-items:flex-end;position:relative}
   .gap{height:56px}
   /* 兩個分類併在同一條街：標題上緣對齊，店面都站在同一條人行道上 */
@@ -312,7 +313,7 @@ const PROJECTS = [
     desc: "四個練功房放在一起：九九乘法、英語發音、國語聽寫、看時鐘。全頁有注音，每個孩子的進度分開記。",
     link: "apps/happy-learning.html", more: [], img: "images/near/happy.jpg", status: "ok", emoji: "✏️" },
   { cat: "親子學習", title: "國小英語單字發音",
-    desc: "國小一到六年級常見的英語單字和句型，點一下就念給你聽，可以放慢，也有 KK 音標。",
+    desc: "國小一到六年級常見的英語單字和句型，點一下就念給你聽，也有 KK 音標。按「換我念」換孩子念，會聽念得對不對。",
     link: "apps/english-words.html", more: [], img: "images/near/english.jpg", status: "ok", emoji: "🔤" },
 
   /* ---------- 運動 ---------- */
@@ -480,7 +481,7 @@ $("heroSigns").innerHTML = cats.filter(c => c.i < SPOTS.length).map(c => {
   const w = short ? 54 : 50, size = short ? 32 : Math.min(28, 112 / ch.length), step = size * 1.19, h = step * ch.length + 20;
   return `<a href="#${c.id}" aria-label="${esc(c.name)}"><path d="M${x} ${y}h${w}v${h}h${-w}z" fill="${c.color}"/>` +
     `<path d="M${x + 4} ${y + 4}h${w - 8}v${h - 8}h${8 - w}z" fill="none" stroke="#fff" stroke-width="2"/>` +
-    `<text text-anchor="middle" font-size="${size}" font-weight="900" fill="#fff"${c.serif ? ` font-family="'Noto Serif TC',serif"` : ""}>` +
+    `<text text-anchor="middle" font-size="${size}" font-weight="900" fill="#fff"${c.serif ? ` font-family="'Works Serif','Noto Serif TC',serif"` : ""}>` +
     ch.map((t, k) => `<tspan x="${x + w / 2}" y="${y + 10 + step * k + size * .92}">${esc(t)}</tspan>`).join("") + `</text></a>`;
 }).join("");
 
