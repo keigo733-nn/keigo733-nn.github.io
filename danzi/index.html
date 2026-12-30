@@ -491,11 +491,12 @@ const goto=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 const foot=()=>`<footer>白紙單字是「白紙系列」的一員：<a href="https://keigo733-nn.github.io/">白紙書房・白紙六法・白紙技檢 →</a><br>
  題目來自考選部考畢試題，中文解釋是白紙單字自己寫的。<a href="#about">「考過幾次」怎麼算</a><br>
  紀錄只存在你這個瀏覽器，換手機前記得<a href="#data">下載備份檔</a>。網站只計算匿名的瀏覽人數。・<a href="#log">更新紀錄（${LOG[0][0].slice(5)}）</a><br>
+ 📌 <a href="https://keigo733-nn.github.io/wish/?from=danzi" target="_blank" rel="noopener">許願板</a>：少了什麼、哪裡不好用，寫一張貼給館長<br>
  by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a>。覺得有用，歡迎<a href="https://www.youtube.com/@YellowDebug?sub_confirmation=1" target="_blank" rel="noopener">訂閱</a>或用「超級感謝」支持。</footer>`;
 
 /* ===== 更新紀錄：每次更新，在最上面加一筆 [日期, [改了什麼…]]，寫考生看得懂的話 ===== */
 const LOG=[
- ['2026/12/30',['修正第一次按 🔊 聽發音時，聲音沙啞怪怪的、要按第二次才正常的問題']],
+ ['2026/12/30',['每一頁最下面加上許願板：少了什麼、哪裡不好用，寫一張貼給館長','修正第一次按 🔊 聽發音時，聲音沙啞怪怪的、要按第二次才正常的問題']],
  ['2026/12/29',['首頁開頭寫清楚：國考英文單字 2,000 字，照考古題考過的次數排好','左上角的 LOGO 改成連到白紙系列首頁，會開新分頁，翻到一半的卡片不會中斷；要回今天的份，按選單的「今天」','新增這頁更新紀錄']],
  ['2026/12/28',['補上 8 個常考的字：overwhelm、similar、bore、advertise、warranty、moral、lease、conceited','bored、bare、founded、felling 以前被算成 bear、find、fall，現在分開算，考過幾次也一起更正','更正 192 個字的音標和一些字的中文解釋','高考三級的倒數改成 7 月 4 日','練到一半按手機的「上一頁」，會回到剛剛那頁，不會離開網站','🎨 配色選單的色塊恢復顯示']],
  ['2026/12/26',['白紙單字上線：照考古題考過的次數排好 2,000 個字，用單字卡背，再用真題確認','可以選初考、普考或高考，每個字都標出各級考過幾次；排行也可以只看某一級','背過的紀錄可以下載備份檔，換手機再讀回來']]

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>許願板｜白紙系列</title>
+<meta name="description" content="白紙系列少了什麼、哪裡不好用，寫一張貼給館長 Yellow。書房、六法、技檢、單字、打字、手邊、履歷、薪資試算、行事曆都貼在這裡，不用登入。">
+<meta property="og:title" content="許願板｜白紙系列">
+<meta property="og:description" content="白紙系列少了什麼、哪裡不好用，寫一張貼給館長 Yellow。書房、六法、技檢、單字、打字、手邊、履歷、薪資試算、行事曆都貼在這裡，不用登入。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keigo733-nn.github.io/wish/">
+<meta property="og:image" content="https://keigo733-nn.github.io/og.jpg">
+<link rel="canonical" href="https://keigo733-nn.github.io/wish/">
+<meta name="theme-color" content="#F3F6F9">
+<link rel="icon" type="image/svg+xml" href="../logo_baizhi.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 白紙系列共用的底：顏色、字體、按鈕（跟白紙履歷、技檢同一套） */
+:root{--paper:#F3F6F9;--card:#fff;--field:#fff;--on-accent:#fff;--ink:#19222E;--sub:#5D6977;--line:#DCE3EA;
+--blue:#2F6FA8;--blue-soft:#E3EEF8;--seal:#E0592A;--seal-soft:#FBE6DC;--ok:#2E8B57;--ok-soft:#E1F2E8;--bad:#C0392B;--bad-soft:#FBE3E0;--done:#A9B4C0;
+--serif:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;
+--sans:"Noto Sans TC","Noto Sans CJK TC",-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;
+--bg-img:linear-gradient(180deg,#DDEBF7 0,rgba(243,246,249,0) 420px)}
+@font-face{font-family:"EnQuote";src:local("Helvetica Neue"),local("Helvetica"),local("Arial"),local("Roboto"),local("Segoe UI"),local("Liberation Sans"),local("DejaVu Sans");unicode-range:U+2013-2014,U+2018-2019,U+201C-201D,U+2026}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}
+a{color:var(--blue)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 16px;touch-action:manipulation}
+@media(hover:hover){button:hover:not(:disabled){border-color:var(--blue)}}
+button.main{background:var(--blue);border-color:var(--blue);color:var(--on-accent);font-weight:700}
+@media(hover:hover){button.main:hover:not(:disabled){filter:brightness(1.08)}}
+button.txt{border:0;background:none;color:var(--blue);padding:6px 8px;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
+input,select{border:1px solid color-mix(in srgb,var(--ink) 22%,var(--card));border-radius:8px;background:var(--field);padding:8px 12px;min-height:44px}
+h1,h2{font-family:var(--serif);font-weight:800;margin:0}
+h1{font-size:clamp(1.5rem,5.4vw,2.1rem);line-height:1.35;letter-spacing:.02em}
+h2{font-size:1.2rem;line-height:1.4;letter-spacing:.04em}
+p{margin:0;text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 頁首 */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.brand{font:800 1.15rem var(--serif);text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.blogo{display:inline-flex;flex:none}.blogo svg{display:block;border-radius:7px}
+.brand small{font:500 .72rem var(--sans);color:var(--sub)}
+.topnav{margin-left:auto;display:flex;gap:4px}
+.topnav a{color:var(--sub);text-decoration:none;padding:6px 12px;border-radius:99px;font-size:.95rem}
+.topnav a:hover{color:var(--blue)}.topnav a[aria-current]{background:var(--blue-soft);color:var(--blue);font-weight:700}
+header.top .sk-btn{margin-left:0;min-height:34px}
+.tabs{display:none}
+@media(max-width:760px){
+.topnav{display:none}header.top .sk-btn{margin-left:auto}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:grid;justify-items:center;gap:1px;padding:7px 0 6px;font-size:.78rem;color:var(--sub);text-decoration:none}
+.tabs a span{display:grid;place-items:center;width:46px;height:27px;border-radius:99px}
+.tabs a[aria-current]{color:var(--blue);font-weight:700}.tabs a[aria-current] span{background:var(--blue-soft)}
+.tabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.play .tabs{display:none}}
+
+main{max-width:1080px;margin:0 auto;padding:18px 16px 104px}#view{outline:none!important}
+.narrow{max-width:680px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px 6px 18px 6px;padding:18px 20px;margin-bottom:16px}
+.sub{color:var(--sub);font-size:.93rem}
+.loading{text-align:center;color:var(--sub);padding:80px 0}
+.pos{font:600 .82em var(--serif);font-style:italic;color:var(--blue);margin-right:.35em}
+.gl{display:block}.gl+.gl{margin-top:2px}
+
+
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;z-index:60;background:var(--ink);color:var(--paper);border-radius:99px;padding:9px 18px;font-size:.95rem;max-width:calc(100vw - 32px);display:flex;gap:10px;align-items:center}
+/* ===== 許願板 ===== */
+textarea{font:inherit;color:inherit;display:block;width:100%;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--card));border-radius:8px;background:var(--field);padding:10px 12px;resize:vertical}
+main{padding-bottom:40px}
+.lead{margin:8px 0 18px}
+.card{padding:20px}
+.lb{display:block;font-weight:700;margin:0 0 6px;padding:0}
+.lb+.sub{display:block;margin:-4px 0 6px}
+.f{margin:0 0 18px}.f input[type=email]{width:100%}
+#site{width:100%}
+.to{margin:-6px 0 14px;font-size:1.05rem}.to b{font-family:var(--serif)}.to .txt{margin-left:6px;font-size:.93rem}
+.tip{background:var(--blue-soft);border-radius:10px;padding:10px 14px;font-size:.93rem;margin:0 0 18px}
+.shots{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 0}.shots:empty{display:none}
+.shots div{position:relative}.shots img{display:block;width:88px;height:88px;object-fit:cover;border:1px solid var(--line);border-radius:8px}
+.shots button{position:absolute;top:-10px;right:-10px;min-height:34px;width:34px;padding:0;border-radius:50%;line-height:1}
+.pick{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 16px;cursor:pointer}
+.pick:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
+.pick.full{opacity:.5;pointer-events:none}
+.pick input{position:absolute;width:1px;height:1px;min-height:0;opacity:0}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.go .main{min-width:9em;min-height:48px}
+.msg{color:var(--seal);font-weight:700}
+.sent{text-align:center;padding:32px 20px}.sent h2{font-size:1.4rem;margin-bottom:8px}.sent .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.sent a.btn{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;padding:6px 16px;background:var(--blue);color:var(--on-accent);font-weight:700;text-decoration:none}
+.wished{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.wished li{background:var(--card);border:1px solid var(--line);border-radius:4px 14px 4px 4px;padding:14px 16px}
+.wished span{display:block;margin-top:6px}
+.none{border:1.5px dashed var(--line);border-radius:4px 14px 4px 4px;padding:16px;margin-top:12px}
+.done{margin:28px 0 0}
+footer{max-width:680px;margin:0 auto;padding:18px 16px 48px;border-top:1px solid var(--line);color:var(--sub);font-size:.9rem;line-height:1.9}
+.ulog summary{cursor:pointer;padding:6px 0;color:var(--blue);text-decoration:underline;text-underline-offset:3px}.ulog h3{margin:8px 0 2px;font-size:1em;color:var(--ink)}.ulog ul{margin:0;padding-left:1.3em}
+.back{display:inline-block;padding:4px 0 10px}
+:root[data-big] #site,:root[data-big] textarea,:root[data-big] .pick,:root[data-big] .wished li{border-width:2px}
+/* ===== 配色：跟白紙六法「風格」同一套名字和顏色；記在這台裝置（localStorage 的 skin，六法也會跟著換） ===== */
+body{background-image:var(--bg-img,none);background-repeat:no-repeat;background-attachment:fixed}
+:root[data-skin="night"]{color-scheme:dark;--paper:#14110D;--card:#1F1A14;--field:#1F1A14;--ink:#F1E6D2;--sub:#A8987F;--line:#3A3026;--blue:#8FC09D;--blue-soft:#22302A;--on-accent:#1A1208;--seal:#F2A640;--seal-soft:#3D2C16;--ok:#8FD3A0;--ok-soft:#1E2C21;--bad:#F08C7A;--bad-soft:#3A201A;--done:#5E5446;--kb:#2A231B;--ksp:#3A3026;--bg-img:radial-gradient(ellipse 120% 60% at 50% -12%,rgba(242,166,64,.20),rgba(20,17,13,0) 70%)}
+:root[data-skin="kraft"]{--paper:#E8DAC0;--card:#F3E9D6;--field:#F3E9D6;--ink:#33281D;--sub:#76644F;--line:#D2BF9E;--blue:#3F5E52;--blue-soft:#D8DFCF;--seal:#A8432F;--seal-soft:#EED4C6;--done:#B3A184;--kb:#DCCBA8;--ksp:#CDB994;--bg-img:repeating-linear-gradient(90deg,rgba(120,90,50,.035) 0 2px,transparent 2px 7px),linear-gradient(180deg,#E0CFAE 0,rgba(232,218,192,0) 320px)}
+:root[data-skin="ink"]{--paper:#F6F6F3;--card:#FFFFFF;--field:#FFFFFF;--ink:#141414;--sub:#6B6B66;--line:#DCDCD7;--blue:#1A1A1A;--blue-soft:#ECECE8;--seal:#C8102E;--seal-soft:#F7E1E4;--done:#B5B5AF;--kb:#E8E8E4;--ksp:#DADAD5}
+:root[data-skin="matcha"]{--paper:#F2F0E4;--card:#FBFAF3;--field:#FBFAF3;--ink:#2E3326;--sub:#6E7462;--line:#DEDCC9;--blue:#5E7D3E;--blue-soft:#E3EAD3;--seal:#C0533A;--seal-soft:#F4DED4;--done:#B0B39F;--kb:#E4E2CF;--ksp:#D6D3BC;--bg-img:linear-gradient(180deg,#E6EAD6 0,rgba(242,240,228,0) 300px)}
+:root[data-skin="xmas"]{--paper:#F7F3EC;--card:#FFFDF9;--field:#FFFFFF;--ink:#1F2A22;--sub:#5E6A60;--line:#E5DCCB;--blue:#1F6B45;--blue-soft:#E0EEE4;--seal:#C62D3A;--seal-soft:#F9E0E1;--done:#B3B0A6;--kb:#ECE4D6;--ksp:#E0D6C4}
+:root[data-skin="xmas"] body{background-image:radial-gradient(circle,rgba(31,107,69,.10) 0 1.6px,transparent 2.2px),radial-gradient(circle,rgba(198,45,58,.09) 0 1.4px,transparent 2px),linear-gradient(180deg,#E2EEE5 0,rgba(247,243,236,0) 420px);background-size:44px 44px,44px 44px,100% 420px;background-position:0 0,22px 22px,0 0;background-repeat:repeat,repeat,no-repeat;background-attachment:scroll}
+:root[data-skin="xmas"] body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:50;pointer-events:none;background:repeating-linear-gradient(90deg,#C62D3A 0 16px,#FFFDF9 16px 22px,#1F6B45 22px 38px,#FFFDF9 38px 44px,#C9A24A 44px 52px,#FFFDF9 52px 58px)}
+/* 新春書齋：紅紙春聯、金色點綴（農曆新年期間自動換上，平常一樣可以選） */
+:root[data-skin="cny"]{--paper:#FBF2E6;--card:#FFFBF5;--field:#FFFFFF;--ink:#2A1C17;--sub:#73605A;--line:#EED8C3;--blue:#B3262D;--blue-soft:#F9E2DD;--seal:#9A6A0C;--seal-soft:#F8EBCB;--done:#BFAE9F;--kb:#F3E3D3;--ksp:#E8D2BE}
+:root[data-skin="cny"] body{background-image:radial-gradient(circle,rgba(212,167,44,.17) 0 1.7px,transparent 2.3px),radial-gradient(circle,rgba(179,38,45,.08) 0 1.4px,transparent 2px),linear-gradient(180deg,#F8DCCF 0,rgba(251,242,230,0) 420px);background-size:48px 48px,48px 48px,100% 420px;background-position:0 0,24px 24px,0 0;background-repeat:repeat,repeat,no-repeat;background-attachment:scroll}
+:root[data-skin="cny"] body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:50;pointer-events:none;background:repeating-linear-gradient(90deg,#B3262D 0 22px,#E3B341 22px 26px,#B3262D 26px 30px,#E3B341 30px 34px)}
+.sk-holi{background:var(--seal-soft);color:var(--ink)!important;border-radius:8px;padding:6px 9px}
+/* LOGO 跟著風格變色：底色和線條用主色、小印記用印章色，白紙在暗色風格時改成米白（跟白紙六法一樣） */
+.lg-bg{fill:var(--blue)}.lg-line{stroke:var(--blue)}.lg-paper{fill:#fff}.lg-fold{fill:color-mix(in srgb,var(--blue) 25%,#fff)}.lg-seal{fill:var(--seal)}.lg-seal-s{stroke:var(--seal)}
+.lg-back{fill:color-mix(in srgb,var(--blue) 55%,#fff)}.lg-edge{stroke:var(--ink)}.lg-rule{stroke:color-mix(in srgb,var(--blue) 22%,#fff)}
+:root[data-skin="night"] .lg-paper{fill:#E9DDC6}:root[data-skin="night"] .lg-fold{fill:#B9AC93}:root[data-skin="night"] .lg-edge{stroke:#14110D}:root[data-skin="night"] .lg-rule{stroke:#B9AC93}
+/* 右上角的「配色」按鈕與選單 */
+.sk-btn{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:3px 11px;font:inherit;font-size:.8rem;line-height:1.6;cursor:pointer}
+.sk-btn:hover,.sk-btn[aria-expanded="true"]{border-color:var(--blue);color:var(--blue)}
+@media (max-width:520px){.sk-btn span{display:none}.sk-btn{padding:3px 8px}}
+.skpop{position:fixed;z-index:40;top:var(--skt,60px);right:12px;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - var(--skt,60px) - 16px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.18);padding:12px 14px 14px}
+.skpop[hidden]{display:none}
+.skpop-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.skpop-h b{font-size:1rem}
+.skpop-x{border:0;background:none;color:var(--sub);font-size:1.2rem;line-height:1;padding:4px 6px;border-radius:8px}
+.skpop-x:hover{background:var(--blue-soft);color:var(--ink)}
+.skpop p{margin:2px 0 8px;font-size:.78rem;color:var(--sub);line-height:1.5}
+.skins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.skin{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:7px;text-align:left;display:flex;flex-direction:column;gap:4px;cursor:pointer;font:inherit}
+.skin[aria-checked=true]{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.skin .sw{height:36px;border-radius:7px;position:relative;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+.skin .sw i{position:absolute;bottom:7px;height:10px;border-radius:3px}
+.skin b{font-size:.86rem}.skin small{font-size:.7rem;color:var(--sub);line-height:1.35}
+@media print{.sk-btn,.skpop{display:none}:root[data-skin="xmas"] body::before,:root[data-skin="cny"] body::before{display:none}}
+:root[data-skin="night"] .toast{background:#F1E6D2;color:#14110D}
+
+/* ==BZ-BIG-START== */
+/* ===== 大字高對比（跟白紙打字同一套，給看字吃力的人）：字放大、對比拉到最高、焦點框很明顯；蓋過配色。
+   記在這台裝置的 localStorage「bz-big」：dark 黑底黃字、light 白底黑字。同一個網域的白紙各站一起換。 ===== */
+.bzbig-row{margin:4px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.bzbig-row>b{display:block;font-size:.95rem}
+.bzbig-row>small{display:block;color:var(--sub);font-size:.78rem;line-height:1.5;margin:2px 0 8px}
+.bzbig-opts{display:flex;gap:6px;flex-wrap:wrap}
+.bzbig-opts button{flex:1 1 0;min-width:84px;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:7px 8px;font:inherit;font-size:.85rem;cursor:pointer}
+.bzbig-opts button[aria-checked="true"]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue);font-weight:700}
+.bzbig-opts .bz-d{background:#000!important;color:#FFE24A!important;border-color:#000}
+.bzbig-opts .bz-l{background:#FFF!important;color:#000!important;border-color:#333}
+@media screen{
+:root[data-big]{font-size:125%}
+:root[data-big] body{font-size:1.1rem;line-height:1.75;background-image:none!important}
+:root[data-big] body::before{display:none!important}
+:root[data-big] *:focus-visible{outline:4px solid var(--seal)!important;outline-offset:3px!important}
+:root[data-big] a{text-decoration-thickness:2px}
+:root[data-big] .bg-btn,:root[data-big] .sk-btn{border-width:2px}
+:root[data-big="dark"]{color-scheme:dark;--paper:#000!important;--card:#000!important;--field:#0B0B0B!important;--ink:#FFF!important;--sub:#F2F2F2!important;--line:#BDBDBD!important;--blue:#FFE24A!important;--blue-soft:#2E2800!important;--on-accent:#000!important;--seal:#4FD8FF!important;--seal-soft:#00303D!important;--ok:#7CFF8A!important;--ok-soft:#0D2A12!important;--bad:#FF7A7A!important;--bad-soft:#3A0D0D!important;--done:#9A9A9A!important;--kb:#1A1A1A!important;--ksp:#333!important;--bg-img:none!important}
+:root[data-big="light"]{color-scheme:light;--paper:#FFF!important;--card:#FFF!important;--field:#FFF!important;--ink:#000!important;--sub:#1A1A1A!important;--line:#333!important;--blue:#0031B5!important;--blue-soft:#DCE6FF!important;--on-accent:#FFF!important;--seal:#B00020!important;--seal-soft:#FFE0E5!important;--ok:#006B1F!important;--ok-soft:#DFF5E4!important;--bad:#B00020!important;--bad-soft:#FFE0E5!important;--done:#666!important;--kb:#E6E6E6!important;--ksp:#CCC!important;--bg-img:none!important}
+:root[data-big="dark"] .lg-paper{fill:#FFF!important}:root[data-big="dark"] .lg-fold{fill:#BDBDBD!important}:root[data-big="dark"] .lg-edge{stroke:#000!important}:root[data-big="dark"] .lg-rule{stroke:#BDBDBD!important}
+:root[data-big] ::placeholder{color:var(--sub);opacity:1}
+}
+@media print{.bg-btn,.bzbig-row{display:none!important}}
+/* ==BZ-BIG-END== */
+@media screen{:root[data-big] .card,:root[data-big] .qc,:root[data-big] .op,:root[data-big] .list{border-width:2px}:root[data-big] main{padding-bottom:140px}:root[data-big] .wr{grid-template-columns:1.5em minmax(0,1fr) 80px}:root[data-big] :is(.face,.sheet){box-shadow:inset 0 0 0 2px var(--line)}}
+:root[data-skin="night"] :is(.sheet,.fc){filter:drop-shadow(0 0 0 var(--line)) drop-shadow(0 8px 18px rgba(0,0,0,.5))}
+:root[data-skin="night"] .toast{background:#F1E6D2;color:#14110D}
+</style>
+<script>window.goatcounter={path:"白紙許願板"}</script>
+<script data-goatcounter="https://keigo733.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+/* 白紙系列節日主題：聖誕 12/1–12/26、農曆新年從除夕前一週到元宵，期間自動換成節日風格。期間內自己選了別的風格就照他的，過了期間回到原本的風格 */
+window.BZ_HOLI = window.BZ_HOLI || (function () {
+  var CNY = { 2025: 129, 2026: 217, 2027: 206, 2028: 126, 2029: 213, 2030: 203, 2031: 123, 2032: 211, 2033: 131, 2034: 219, 2035: 208, 2036: 128, 2037: 215, 2038: 204, 2039: 124, 2040: 212, 2041: 201, 2042: 122, 2043: 210, 2044: 130, 2045: 217, 2046: 206, 2047: 126, 2048: 214, 2049: 202, 2050: 123 };   // 農曆正月初一（香港天文台、中央氣象署曆表）
+  var SK = 'skin-holiday-skip', memo = {};
+  function cny(y) {   // 這一年的正月初一；表外的年份用瀏覽器內建農曆推算
+    if (y in memo) return memo[y];
+    var v = CNY[y], r = null;
+    if (v) r = new Date(y, Math.floor(v / 100) - 1, v % 100);
+    else try {
+      var f = new Intl.DateTimeFormat('en-u-ca-chinese', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric' });
+      for (var i = 0; i < 35 && !r; i++) {
+        var d = new Date(y, 0, 19 + i, 12), p = f.formatToParts(d), m = '', dd = '';
+        for (var j = 0; j < p.length; j++) { if (p[j].type === 'month') m = p[j].value; if (p[j].type === 'day') dd = p[j].value; }
+        if (m === '1' && dd === '1') r = new Date(y, 0, 19 + i);
+      }
+    } catch (e) {}
+    return (memo[y] = r);
+  }
+  var md = function (d) { return (d.getMonth() + 1) + '/' + d.getDate(); };
+  function info(now) {   // 現在是不是節日期間
+    var d = now || new Date(), y = d.getFullYear(), t = new Date(y, d.getMonth(), d.getDate()).getTime();
+    if (d.getMonth() === 11 && d.getDate() <= 26) return { id: 'xmas-' + y, skin: 'xmas', name: '聖誕', theme: '聖誕小屋', icon: '🎄', from: '12/1', to: '12/26' };
+    var c = cny(y);
+    if (c) {
+      var s = new Date(y, c.getMonth(), c.getDate() - 8), e = new Date(y, c.getMonth(), c.getDate() + 14);
+      if (t >= s.getTime() && t <= e.getTime()) return { id: 'cny-' + y, skin: 'cny', name: '新年', theme: '新春書齋', icon: '🧧', from: md(s), to: md(e) };
+    }
+    return null;
+  }
+  function active(now) { var h = info(now); try { if (h && localStorage.getItem(SK) === h.id) return null; } catch (e) {} return h; }
+  function picked(k) {   // 他自己點了一個風格：節日期間選節日風格只是「照節日走」，不存成他的風格；選別的就這次節日先不換
+    var h = info(); if (!h) return true;
+    try { if (k === h.skin) { localStorage.removeItem(SK); return false; } localStorage.setItem(SK, h.id); } catch (e) {}
+    return true;
+  }
+  function note() { var h = info(); return h ? h.icon + ' ' + h.name + '期間（' + h.from + '–' + h.to + '）會自動換成「' + h.theme + '」；想用別的直接選，過了期間就回到你原本的風格。' : ''; }
+  return { info: info, active: active, picked: picked, note: note, cny: cny, key: SK };
+})();
+try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="auto"){var h=new Date().getHours();k=h>=6&&h<18?"morning":"night"}if(["night","kraft","ink","matcha","xmas","cny"].indexOf(k)>=0)document.documentElement.dataset.skin=k}catch(e){}</script>
+<script id="bzBigEarly">try{var bg=localStorage.getItem("bz-big");if(bg==="dark"||bg==="light")document.documentElement.setAttribute("data-big",bg)}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="brand" href="https://keigo733-nn.github.io/" target="_blank" rel="noopener" title="到白紙系列首頁（開新分頁）"><span class="blogo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" class="lg-bg"/><path d="M9 7h12l6 6v18H9z" class="lg-paper"/><path d="M21 7v6h6" class="lg-fold"/><path d="M13 16h8M13 20h5" class="lg-line" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg></span>白紙系列<small>by Yellow</small></a>
+<button class="sk-btn" id="skBtn" style="margin-left:auto" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色、大字畫面">🎨<span>配色</span></button>
+</div></header>
+<div class="skpop" id="skPop" hidden role="dialog" aria-label="配色"></div>
+<main class="narrow">
+<a class="back" id="bk" href="../"></a>
+<h1>許願板</h1>
+<p class="lead">白紙系列少了什麼、哪裡不好用，寫一張貼給館長，只有館長看得到。做得到的，做好會貼在下面。</p>
+<form class="card" id="f" novalidate>
+<p class="to" id="to" hidden>貼給 <b id="toN"></b><button type="button" class="txt" id="toX">換一個</button></p>
+<div class="f" id="ask"><label class="lb" for="site">這張要貼給哪一個？</label><select id="site"></select></div>
+<p class="tip" id="tip" hidden></p>
+<div class="f"><label class="lb" for="idea">我想要</label><textarea id="idea" rows="3" maxlength="1000"></textarea></div>
+<div class="f"><label class="lb" for="bug">我遇到問題</label><textarea id="bug" rows="3" maxlength="1000"></textarea></div>
+<div class="f"><span class="lb">截圖</span><span class="sub">選填，最多 3 張。拍之前留意畫面上有沒有不想給別人看的資料。</span>
+<label class="pick" id="pick">加入截圖<input type="file" id="file" accept="image/*" multiple></label><div class="shots" id="shots"></div></div>
+<div class="f"><label class="lb" for="email">你的 email</label><span class="sub">選填，想收到回覆再留。</span><input type="email" id="email" maxlength="120" autocomplete="email"></div>
+<div class="go"><button class="main" id="go">貼上去</button><span class="msg" id="msg" role="status"></span></div>
+<p class="sub" style="margin-top:12px">會一起附上手機或瀏覽器的型號，方便找問題。不用登入。</p>
+</form>
+<section class="card sent" id="sent" hidden tabindex="-1"><h2>貼好了，謝謝你！</h2><p id="sentP"></p><div class="acts"><a class="btn" id="bk2"></a><button type="button" id="again">再寫一張</button></div></section>
+<section class="done"><h2>已經做好的願望</h2><div id="done"></div></section>
+</main>
+<footer>
+<p>想問讀書方法或備考的事，請到<a href="../consult/" target="_blank" rel="noopener">一對一諮詢</a>。</p>
+<!-- 更新紀錄：這一頁有改時，在最上面加一段。做好的願望不寫在這裡，寫在 done.json -->
+<details class="ulog"><summary>更新紀錄（12/30）</summary><h3>2026/12/30</h3><ul><li>許願板掛上了：白紙系列每一個工具都貼在同一張板子上</li></ul></details>
+<p><a href="https://keigo733-nn.github.io/">白紙系列</a>・by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a></p>
+</footer>
+<script src="send.js?v=20261230"></script>
+<script>
+(function () {
+  var $ = function (s) { return document.getElementById(s); }, esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var Q = new URLSearchParams(location.search), H = new URLSearchParams(location.hash.slice(1)), W = window.BZWish;
+  /* 每個網站：做什麼的例子、回去的網址；tip 是送出前該先知道的事 */
+  var INFO = {
+    liufa: { u: '../study-system/', i: '例如：希望可以只練某一章的題目', b: '例如：法條頁的目錄點了沒反應', tip: '題目或答案有錯，在那一題下面按「這題有問題？回報」比較快，會自動附上是哪一題。' },
+    shufang: { u: 'https://baizhi-shufang.netlify.app/', i: '例如：希望環境音多一種聲音', b: '例如：按下結束後，結算卡沒有跳出來' },
+    jijian: { u: '../baizhi-jijian/', i: '例如：希望可以把錯題印成紙本', b: '例如：找不到我要考的職類', tip: '題目或答案有錯，在那一題下面按「這題怪怪的，回報」比較快，會自動附上是哪一題。' },
+    danzi: { u: '../danzi/', i: '例如：希望可以把單字印成紙本', b: '例如：某個字的中文解釋怪怪的，是哪一個字' },
+    typing: { u: '../baizhi-typing/', i: '例如：希望多一種練習的文章', b: '例如：用哪個輸入法、打哪一課時計分不對' },
+    shoubian: { u: '../shoubian/workdesk-demo.html', i: '例如：希望公文範本多一種函', b: '例如：在哪一頁、按了什麼、發生什麼事' },
+    resume: { u: '../resume/', i: '例如：希望多一種版面', b: '例如：印出來最後一行被切掉' },
+    salary: { u: '../salary/', i: '例如：希望加上某個類科', b: '例如：哪一頁、哪一列的數字跟你實際領的不一樣' },
+    calendar: { u: '../calendar/', i: '例如：希望加上某個考試', b: '例如：哪一場考試的日期不對' },
+    home: { u: '../', i: '例如：希望白紙系列多一個什麼樣的工具', b: '例如：首頁的哪一個按鈕點了沒反應' }
+  };
+  var from = '', ver = (Q.get('v') || '').slice(0, 40), shots = [], busy = 0;
+  var label = function (k) { return k === 'home' ? '白紙系列首頁' : W.name(k); };
+  $('site').innerHTML = '<option value="">請選擇</option>' + W.SITES.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('');
+  var site = function () { return $('site').value; };
+  function pick() {
+    var k = site(), x = INFO[k] || INFO.home;
+    $('idea').placeholder = x.i; $('bug').placeholder = x.b; $('tip').hidden = !x.tip; $('tip').textContent = x.tip || '';
+  }
+  $('site').onchange = function () { $('msg').textContent = ''; pick(); };
+  /* 從哪個工具點進來，就直接貼給哪一個，不用選；從首頁或直接打開網址才問 */
+  var home = 'home';
+  function ask(yes) { $('ask').hidden = !yes; $('to').hidden = yes; }
+  $('toX').onclick = function () { ask(true); $('site').focus(); };
+  function start(k) {
+    from = INFO[k] ? k : ''; home = from || 'home';
+    $('site').value = from; pick();
+    ask(!from || from === 'home'); if (from) $('toN').textContent = W.name(from);
+    $('bk').textContent = '← 回' + label(home); $('bk').href = $('bk2').href = INFO[home].u; $('bk2').textContent = '回' + label(home);
+    $('bk').hidden = $('bk2').hidden = home === 'shoubian';   // 手邊是電腦裡的檔案，回不去；關掉這一頁就好
+  }
+  start(Q.get('from'));
+  /* 手邊、技檢帶過來的字：放在 # 後面，沒按送出就不會離開這台裝置 */
+  if (H.get('idea')) $('idea').value = H.get('idea').slice(0, 1000);
+  if (H.get('bug')) $('bug').value = H.get('bug').slice(0, 1000);
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+
+  function draw() {
+    $('shots').innerHTML = shots.map(function (d, i) { return '<div><img src="' + d + '" alt="截圖 ' + (i + 1) + '"><button type="button" data-rm="' + i + '" aria-label="移除截圖 ' + (i + 1) + '">✕</button></div>'; }).join('');
+    $('pick').classList.toggle('full', shots.length >= 3); $('file').disabled = shots.length >= 3;
+  }
+  $('shots').onclick = function (e) { var b = e.target.closest('[data-rm]'); if (b) { shots.splice(+b.dataset.rm, 1); draw(); } };
+  $('file').onchange = async function (e) {
+    var fs = [].slice.call(e.target.files); e.target.value = ''; $('msg').textContent = '';
+    for (var i = 0; i < fs.length; i++) {
+      if (shots.length >= 3) { $('msg').textContent = '最多 3 張截圖'; break; }
+      try { if (!/^image\//.test(fs[i].type)) throw 0; var d = await W.shrink(fs[i]); if (shots.length < 3) shots.push(d); draw(); } catch (x) { $('msg').textContent = '這張圖片讀不出來，換一張試試'; }
+    }
+  };
+  $('f').onsubmit = async function (e) {
+    e.preventDefault(); if (busy) return;
+    var say = function (t, el) { $('msg').textContent = t; if (el) el.focus(); };
+    if (!site()) return say('先選要貼給哪一個', $('site'));
+    if (!$('idea').value.trim() && !$('bug').value.trim()) return say('「我想要」和「我遇到問題」至少寫一格', $('idea'));
+    busy = 1; $('go').disabled = true; $('go').textContent = '貼上去…'; $('msg').textContent = '';
+    try {
+      var r = await W.send({ site: site(), idea: $('idea').value, bug: $('bug').value, email: $('email').value, shots: shots, ver: site() === from ? ver : '' });
+      $('sentP').textContent = (r.shots ? '' : '文字送到了，但截圖沒有傳上去，可以晚點再貼一次。') + '館長會看到。做好的話，會貼在這張板子上。' + (home === 'shoubian' ? '關掉這一頁，就回到白紙手邊。' : '');
+      $('idea').value = $('bug').value = ''; shots = []; draw(); $('f').hidden = true; $('sent').hidden = false; $('sent').focus({ preventScroll: true }); scrollTo(0, 0);
+    } catch (x) { say(x.message); }
+    busy = 0; $('go').disabled = false; $('go').textContent = '貼上去';
+  };
+  $('again').onclick = function () { $('sent').hidden = true; $('f').hidden = false; $('idea').focus(); };
+  addEventListener('beforeunload', function (e) { if (!$('f').hidden && ($('idea').value.trim() || $('bug').value.trim())) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* 已經做好的願望：done.json 每筆 {"site":"typing","d":"2027/1/5","t":"做了什麼"}，新的放最上面；只放真的由考生提出的 */
+  fetch('done.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (L) {
+    L = L.filter(function (x) { return x && x.t; });
+    if (from) L = L.filter(function (x) { return x.site === from; }).concat(L.filter(function (x) { return x.site !== from; }));   // 從哪一站來的，那一站的排前面
+    $('done').innerHTML = L.length ? '<ul class="wished">' + L.map(function (x) { return '<li>' + esc(x.t) + '<span class="sub">' + esc(W.name(x.site)) + '・' + esc(x.d) + ' 做好</span></li>'; }).join('') + '</ul>' : '<p class="none sub">板子剛掛上，這裡還是空的。你的願望做好了，會第一個貼在這裡。</p>';
+  }).catch(function () { $('done').innerHTML = '<p class="none sub">清單沒有讀到，重新整理再試一次。</p>'; });
+})();
+</script>
+<script>
+/* 配色選單：名字和顏色跟白紙六法的「風格」一樣，共用 localStorage 的 skin（同一個網域，六法也會跟著換）；沒選過就是原本的晨光自習室 */
+(function () {
+  var SKINS = [
+    { id: 'morning', name: '晨光自習室', desc: '明亮的新式圖書館（預設）', sw: ['#F3F6F9', '#2F6FA8', '#D8BE98', '#E0592A'] },
+    { id: 'auto', name: '自動切換', desc: '白天晨光、晚上夜讀', sw: ['#F3F6F9', '#2F6FA8', '#14110D', '#F2A640'] },
+    { id: 'night', name: '夜讀館', desc: '深色木頭與暖黃檯燈', sw: ['#14110D', '#8FC09D', '#6B4A2E', '#F2A640'] },
+    { id: 'kraft', name: '牛皮紙書房', desc: '牛皮紙、鋼筆墨與舊書香', sw: ['#E8DAC0', '#3F5E52', '#B8925F', '#A8432F'] },
+    { id: 'ink', name: '墨白極簡', desc: '黑白分明，只留一抹朱紅', sw: ['#F6F6F3', '#1A1A1A', '#D8D8D4', '#C8102E'] },
+    { id: 'matcha', name: '抹茶和室', desc: '和紙米白、抹茶綠與朱紅印', sw: ['#F2F0E4', '#5E7D3E', '#C9B48A', '#C0533A'] },
+    { id: 'xmas', name: '聖誕小屋', desc: '雪白、松綠、聖誕紅與金色燈串', sw: ['#F7F3EC', '#1F6B45', '#C9A24A', '#C62D3A'] },
+    { id: 'cny', name: '新春書齋', desc: '紅紙春聯、金色點綴的新年喜氣', sw: ['#FBF2E6', '#B3262D', '#D4A72C', '#2A1C17'] }
+  ];
+  var TC = { night: '#14110D', kraft: '#3F5E52', ink: '#1A1A1A', matcha: '#5E7D3E', xmas: '#1F6B45', cny: '#B3262D' };
+  var K = 'skin', P = 'skin-before-xmas', r = document.documentElement, btn = document.getElementById('skBtn'), pop = document.getElementById('skPop'),
+      meta = document.querySelector('meta[name=theme-color]'), m0 = meta && meta.content;
+  function get() { try { var k = localStorage.getItem(K); return SKINS.some(function (x) { return x.id === k; }) ? k : 'morning'; } catch (e) { return 'morning'; } }
+  try {   // 之前在首頁按 🎄 換成聖誕的，現在聖誕期間會自動換，先把原本的風格放回去，過了期間才會回到它
+    var hx = BZ_HOLI.info();
+    if (hx && hx.skin === 'xmas' && localStorage.getItem(K) === 'xmas' && localStorage.getItem(P)) { var pv = localStorage.getItem(P); if (pv === 'morning') localStorage.removeItem(K); else localStorage.setItem(K, pv); localStorage.removeItem(P); }
+  } catch (e) {}
+  function apply() {
+    var hh = BZ_HOLI.active(), s = hh ? hh.skin : get(), h = new Date().getHours(), k = s === 'auto' ? (h >= 6 && h < 18 ? 'morning' : 'night') : s;
+    var hn = pop && pop.querySelector('.sk-holi'); if (hn) { hn.textContent = BZ_HOLI.note(); hn.hidden = !hn.textContent; }
+    if (k === 'morning') delete r.dataset.skin; else r.dataset.skin = k;
+    if (meta) meta.content = TC[k] || m0;
+    if (pop) pop.querySelectorAll('.skin').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-k') === s)); });
+  }
+  function set(k) {
+    try {
+      var cur = localStorage.getItem(K);
+      if (!BZ_HOLI.picked(k)) { apply(); return; }   // 節日期間點節日風格：照節日走，不改掉他原本的風格
+      if (k === 'xmas' && cur && cur !== 'xmas') localStorage.setItem(P, cur); else localStorage.removeItem(P);  // 首頁的 🎄 開關關掉時會換回這個
+      if (k === 'morning') localStorage.removeItem(K); else localStorage.setItem(K, k);
+    } catch (e) {}
+    apply();
+  }
+  function sw(c) { return '<span class="sw" style="background:' + c[0] + '"><i style="left:7px;width:38%;background:' + c[1] + '"></i><i style="left:calc(38% + 12px);width:22%;background:' + c[2] + '"></i><i style="right:7px;width:12%;background:' + c[3] + '"></i></span>'; }
+  pop.innerHTML = '<div class="skpop-h"><b>配色</b><button type="button" class="skpop-x" aria-label="關閉">✕</button></div>' +
+    '<p>跟白紙六法的「風格」同一套，選了會記在這台裝置，白紙六法、技檢、打字也會跟著換。</p><p class="sk-holi" hidden></p>' +
+    '<div class="skins" role="radiogroup" aria-label="配色">' + SKINS.map(function (x) {
+      return '<button type="button" class="skin" role="radio" data-k="' + x.id + '" aria-checked="false">' + sw(x.sw) + '<b>' + x.name + '</b><small>' + x.desc + '</small></button>';
+    }).join('') + '</div>';
+  function open(v) {
+    if (v) { var hd = document.querySelector('header.top'), br = btn.getBoundingClientRect(); pop.style.setProperty('--skt', ((hd ? hd.getBoundingClientRect().bottom : 52) + 8) + 'px'); pop.style.right = Math.max(12, Math.round(innerWidth - br.right)) + 'px'; }
+    pop.hidden = !v; btn.setAttribute('aria-expanded', String(v));
+    if (v) { var c = pop.querySelector('.skin[aria-checked=true]'); if (c) c.focus(); }
+  }
+  btn.onclick = function (e) { e.stopPropagation(); open(pop.hidden); };
+  pop.onclick = function (e) {
+    e.stopPropagation();
+    var b = e.target.closest('.skin'); if (b) set(b.getAttribute('data-k'));
+    if (e.target.closest('.skpop-x')) { open(false); btn.focus(); }
+  };
+  document.addEventListener('click', function () { if (!pop.hidden) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { open(false); btn.focus(); } }, true);
+  addEventListener('storage', function (e) { if (e.key === K || e.key === BZ_HOLI.key) apply(); });
+  setInterval(apply, 10 * 60 * 1000);   // 開著過夜也會照日期換
+  apply();
+})();
+</script>
+<script>
+/* ==BZ-BIG-JS-START== */
+/* 大字高對比：在右上角 🎨 配色選單最上面的「大字畫面」選黑底黃字或白底黑字。
+   記在這台裝置（localStorage 的 bz-big），跟白紙打字同一套，同網域的白紙各站一起換。 */
+(function () {
+  var K = 'bz-big', r = document.documentElement;
+  function get() { try { var v = localStorage.getItem(K); return v === 'dark' || v === 'light' ? v : ''; } catch (e) { return ''; } }
+  function last() { try { return localStorage.getItem(K + '-last') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } }
+  var NAMES = { '': '一般', dark: '黑底黃字', light: '白底黑字' };
+  function apply() {
+    var v = get();
+    if (v) r.setAttribute('data-big', v); else r.removeAttribute('data-big');
+    document.querySelectorAll('.bg-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(!!v));
+      b.title = v ? '關掉大字高對比（現在是' + NAMES[v] + '）' : '大字高對比：字放大、黑底黃字';
+    });
+    document.querySelectorAll('.bzbig-opts button').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-big-v') === v)); });
+  }
+  function set(v) {
+    try { if (v) { localStorage.setItem(K, v); localStorage.setItem(K + '-last', v); } else localStorage.setItem(K, ''); } catch (e) {}
+    apply();
+  }
+  if (!window.BZ_BIG) window.BZ_BIG = { get: get, set: set };
+  function row() {
+    var d = document.createElement('div');
+    d.className = 'bzbig-row';
+    d.innerHTML = '<b>👁 大字畫面</b><small>看字吃力時用：字放大、對比拉到最高。記在這台裝置，白紙各站一起換。</small>' +
+      '<div class="bzbig-opts" role="radiogroup" aria-label="大字畫面">' +
+      '<button type="button" role="radio" data-big-v="">一般</button>' +
+      '<button type="button" role="radio" data-big-v="dark" class="bz-d">黑底黃字</button>' +
+      '<button type="button" role="radio" data-big-v="light" class="bz-l">白底黑字</button></div>';
+    return d;
+  }
+  var busy = false;
+  function place() {
+    if (busy) return; busy = true;
+    try {
+      document.querySelectorAll('.skpop').forEach(function (p) {
+        if (!p.querySelector('.skins,.wd-skins') || p.querySelector('.bzbig-row')) return;
+        var h = p.querySelector('.skpop-h');
+        if (h) {
+          var hb = h.querySelector('b');
+          if (hb && hb.textContent.trim() === '配色') hb.textContent = '配色・大字';
+          h.parentNode.insertBefore(row(), h.nextSibling);
+        } else p.insertBefore(row(), p.firstChild);
+      });
+      apply();
+    } finally { busy = false; }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.bg-btn, .bzbig-opts button');
+    if (!t) return;
+    if (t.classList.contains('bg-btn')) set(get() ? '' : last());
+    else { e.stopPropagation(); set(t.getAttribute('data-big-v') || ''); }
+  }, true);
+  place();
+  new MutationObserver(function () { place(); }).observe(document.body, { childList: true, subtree: true });
+  addEventListener('storage', function (e) { if (e.key === K) apply(); });
+})();
+/* ==BZ-BIG-JS-END== */
+</script>
+</body>
+</html>

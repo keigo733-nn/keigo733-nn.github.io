@@ -1,9 +1,7 @@
-/* 薪資試算共用：長說明自動收合＋問題與回報（首頁、教師、軍人、護理社工、類科選擇器都載入這個檔） */
+/* 薪資試算共用：長說明自動收合＋許願板（首頁、教師、軍人、護理社工、類科選擇器都載入這個檔） */
 (function(){
-  var VERSION='2026-12-29c';
-  /* 回報跟白紙六法一樣用 Web3Forms 送出，自動寄到館長信箱（網頁裡只有存取金鑰，沒有信箱） */
-  var WEB3FORMS_KEY='8fd246af-b4a8-4458-82d5-edce492075ec';
-  var RPT_MAX=5;  /* 每台裝置每天最多送幾則 */
+  var VERSION='2026-12-30';
+  var WISH='../wish/';  /* 許願板：白紙系列共用一張，送出也走它的 send.js（館長信箱＋書房的館長收件匣） */
   var QS=new URLSearchParams(location.search);
   var EMBED=QS.get('embed')==='1';
   var VPAGE={teacher:'teacher.html', nurse:'nurse-social-worker.html', military:'military.html'};
@@ -77,32 +75,30 @@
   }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open']});
   addEventListener('resize',later); addEventListener('load',later); later();
 
-  /* ---------- 問題與回報 ---------- */
+  /* ---------- 許願板 ---------- */
   function topPage(){ var v=QS.get('v'); return './'+(VPAGE[v]||'')+'#qtReport'; }
   /* 表格下面那行「到頻道留言」改成連到回報區 */
-  var READY=!!WEB3FORMS_KEY;
   function fixQfb(){
-    if(!READY) return;
     var p=document.querySelector('#qt .qfb'); if(!p || p.dataset.r) return;
     p.dataset.r='1';
-    p.innerHTML='數字有誤、看不懂，或你是現職的公務員、老師、軍人、護理師，覺得哪裡跟實際不一樣？<a href="'+(EMBED?topPage():'#qtReport')+'"'+(EMBED?' target="_top"':'')+' data-rp>點這裡回報</a>，不用登入。';
+    p.innerHTML='數字有誤、看不懂，或你是現職的公務員、老師、軍人、護理師，覺得哪裡跟實際不一樣？<a href="'+(EMBED?topPage():'#qtReport')+'"'+(EMBED?' target="_top"':'')+' data-rp>貼到許願板</a>，不用登入。';
     if(!EMBED) p.querySelector('[data-rp]').addEventListener('click',function(ev){ ev.preventDefault(); openReport(); });
   }
   fixQfb();
   /* 館長廣播（嵌入的表格不顯示，外面那頁會顯示） */
   if(!EMBED){ var bj=document.createElement('script'); bj.src='./broadcast.js?v=20261222'; document.head.appendChild(bj); }
-  if(EMBED || !READY) return;  /* 嵌在其他頁裡的表格不放回報區，外面那頁有 */
+  if(EMBED) return;  /* 嵌在其他頁裡的表格不放回報區，外面那頁有 */
 
   var PAGE=document.title.replace(/[|｜].*$/,'').trim()||'薪資試算';
-  var btns='<button type="button" class="rbtn pri" id="rpSend">送出回報</button>';
-  var hint='按「送出回報」就會直接送到作者手上，不用登入、不用開郵件 App。想收到回覆，再留 Email。';
+  var btns='<button type="button" class="rbtn pri" id="rpSend">貼上去</button>';
+  var hint='只有館長看得到，不用登入。想附截圖，或看已經做好的願望，到<a href="'+WISH+'?from=salary" target="_blank" rel="noopener">白紙系列許願板</a>。';
   var box=document.createElement('section'); box.id='qtReport';
-  box.innerHTML='<details><summary>💬 問題與回報<small>數字不對、看不懂、想要什麼功能，都可以說</small></summary><div class="rb">'
-   +'<div class="rt" role="group" aria-label="回報類型">'
-   +['數字不對','看不懂','想要的功能','其他'].map(function(t,i){ return '<button type="button"'+(i===0?' class="on"':'')+'>'+t+'</button>'; }).join('')
+  box.innerHTML='<details><summary>📌 許願板<small>想要什麼功能、數字不對、看不懂，寫一張貼給館長</small></summary><div class="rb">'
+   +'<div class="rt" role="group" aria-label="哪一種">'
+   +['我想要','數字不對','看不懂','其他'].map(function(t,i){ return '<button type="button"'+(i===0?' class="on"':'')+'>'+t+'</button>'; }).join('')
    +'</div>'
    +'<label>哪個地方（可不填）<input type="text" id="rpWhere" placeholder="例：高考三級那一列的退休金、軍人版的退伍年齡"></label>'
-   +'<label>想說的話<textarea id="rpText" rows="4" placeholder="例：我是 112 年考上的高考三級，實際每月實領是 5 萬 2 千左右"></textarea></label>'
+   +'<label>想說的話<textarea id="rpText" rows="4" maxlength="600" placeholder="例：希望加上某個類科"></textarea></label>'
    +'<label>你是（可不填）<select id="rpWho"><option value="">不填</option><option>考生</option><option>現職公務員</option><option>老師</option><option>軍人</option><option>護理師、社工師</option><option>國營事業員工</option><option>家長、家人</option><option>其他</option></select></label>'
    +'<label>想收到回覆的話，留個 Email（可不填）<input type="text" id="rpEmail" inputmode="email" autocomplete="email" placeholder="你的 Email"></label>'
    +'<label class="ck"><input type="checkbox" id="rpCond" checked><span>一起附上我在表格填的條件（年齡、月薪、準備幾年…），比較好對照</span></label>'
@@ -114,6 +110,8 @@
 
   /* ---------- 更新紀錄（新的放最上面；類型：新＝新功能、數＝數字資料、修＝修正） ---------- */
   var LOG=[
+    ['115.12.30',[
+      ['新','「問題與回報」換成許願板：想要的功能、數字不對、看不懂，寫一張貼給館長。做好的願望會貼在白紙系列許願板上。']]],
     ['115.12.29',[
       ['修','每一頁的標題改成大家平常的說法：公務員薪水、老師薪水、志願役薪水、護理師和社工師薪水。算法和數字沒有變。'],
       ['數','民間社工改用衛福部 115.12.22 公布的新標準：116 年 1 月 1 日起社工人員 40,454、督導 47,389 元，年資加給從最多第 7 階改成第 15 階，年終算 1.5 個月。'],
@@ -175,9 +173,9 @@
   if(hs){ var la=document.createElement('a'); la.href='#qtLog'; la.className='loglink'; la.textContent='更新紀錄'; la.addEventListener('click',openLog); hs.appendChild(document.createTextNode(' ')); hs.appendChild(la); }
   if(location.hash==='#qtLog') setTimeout(openLog,600);
 
-  var type='數字不對';
+  var type='我想要', PH={'我想要':'例：希望加上某個類科','數字不對':'例：我是 112 年考上的高考三級，實際每月實領是 5 萬 2 千左右','看不懂':'例：「退休金換算成今天的錢」是什麼意思？','其他':''};
   [].forEach.call(box.querySelectorAll('.rt button'),function(b){
-    b.addEventListener('click',function(){ [].forEach.call(box.querySelectorAll('.rt button'),function(x){x.classList.remove('on');}); b.classList.add('on'); type=b.textContent; });
+    b.addEventListener('click',function(){ [].forEach.call(box.querySelectorAll('.rt button'),function(x){x.classList.remove('on');}); b.classList.add('on'); type=b.textContent; document.getElementById('rpText').placeholder=PH[type]; });
   });
   function openReport(){ var d=box.querySelector('details'); d.open=true; box.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(function(){ document.getElementById('rpText').focus({preventScroll:true}); },400); }
   if(location.hash==='#qtReport') setTimeout(openReport,600);
@@ -192,37 +190,30 @@
     });
     return out.join('、');
   }
-  function body(){
-    var t=document.getElementById('rpText').value.trim();
-    var w=document.getElementById('rpWhere').value.trim();
-    var who=document.getElementById('rpWho').value;
-    var lines=['【類型】'+type];
-    if(w) lines.push('【哪個地方】'+w);
-    lines.push('【內容】'+(t||'（沒寫）'));
-    if(who) lines.push('【身分】'+who);
-    if(document.getElementById('rpCond').checked){ var c=conds(); if(c) lines.push('【我填的條件】'+c); }
-    lines.push('', '頁面：'+PAGE+'（'+location.href.split('#')[0]+'）', '版本：'+VERSION, '裝置：'+navigator.userAgent);
-    return lines.join('\n');
+  function extra(){
+    var w=document.getElementById('rpWhere').value.trim(), who=document.getElementById('rpWho').value, L=[];
+    if(type!=='我想要') L.push('【類型】'+type);
+    if(w) L.push('【哪個地方】'+w.slice(0,80));
+    if(who) L.push('【身分】'+who);
+    if(document.getElementById('rpCond').checked){ var c=conds(); if(c) L.push('【我填的條件】'+c.slice(0,120)); }
+    L.push('【頁面】'+PAGE);
+    return '\n\n'+L.join('\n');
   }
+  function sender(){ return sender.p=sender.p||new Promise(function(ok,no){ var j=document.createElement('script'); j.src=WISH+'send.js?v=20261230'; j.onload=function(){ ok(window.BZWish); }; j.onerror=function(){ sender.p=null; j.remove(); no(new Error('沒有送出成功，請檢查網路後再試一次')); }; document.head.appendChild(j); }); }
   function need(){ if(!document.getElementById('rpText').value.trim()){ msg('先寫下想說的話'); document.getElementById('rpText').focus(); return false; } return true; }
   function msg(s){ var m=document.getElementById('rpMsg'); m.textContent=s; clearTimeout(msg.t); msg.t=setTimeout(function(){ m.textContent=''; },5000); }
-  function today(){ return 'qtRpt:'+new Date().toISOString().slice(0,10); }
-  function used(){ try{ return +localStorage.getItem(today())||0; }catch(e){ return 0; } }
-  function count(){ try{ localStorage.setItem(today(), used()+1); }catch(e){} }
   var sendBtn=document.getElementById('rpSend');
   sendBtn.addEventListener('click',function(){
     if(!need()) return;
-    if(used()>=RPT_MAX){ msg('今天已經送出 '+RPT_MAX+' 則回報了，謝謝你！明天可以再送'); return; }
     var email=document.getElementById('rpEmail').value.trim();
     if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg('Email 格式好像不對'); return; }
-    var data={access_key:WEB3FORMS_KEY, subject:'薪資試算回報：'+type+'（'+PAGE+'）', from_name:'薪資試算', message:body()};
-    if(email) data.replyto=email;
+    var t=document.getElementById('rpText').value.trim()+extra(), w={site:'salary', email:email, ver:VERSION};
+    w[type==='我想要'?'idea':'bug']=t;
     sendBtn.disabled=true; msg('送出中…');
-    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
-      .then(function(r){ if(!r.ok) throw 0; count();
-        document.getElementById('rpText').value=''; document.getElementById('rpWhere').value='';
-        msg('已經送出，謝謝你！'); })
-      .catch(function(){ msg('沒有送出成功，請檢查網路後再試一次'); })
+    sender().then(function(B){ return B.send(w); })
+      .then(function(){ document.getElementById('rpText').value=''; document.getElementById('rpWhere').value='';
+        msg('貼好了，謝謝你！做好的話，會貼在許願板上。'); })
+      .catch(function(e){ msg(e.message); })
       .then(function(){ sendBtn.disabled=false; });
   });
 })();

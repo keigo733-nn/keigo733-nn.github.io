@@ -580,6 +580,12 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
         <a class="st" href="consult/"><div class="q">「讀法卡住了，想找人一對一幫我找出卡點。」</div><div class="a">→ 一對一實戰諮詢</div></a>
       </div>
     </section>
+
+    <section class="band" id="wish">
+      <h3>少了哪一張？</h3>
+      <p class="lead">想要的功能、用起來卡卡的地方，寫一張貼到許願板。<b>館長每一張都會看，做得到的就做。</b></p>
+      <p class="lead"><a class="btn primary" href="wish/" target="_blank" rel="noopener">去許願板 →</a></p>
+    </section>
   </main>
 
   <footer>
@@ -588,7 +594,8 @@ try{var hh=BZ_HOLI.active(),k=hh?hh.skin:localStorage.getItem("skin");if(k==="au
     <div class="thanks">若覺得以上的內容，真的有幫助到您、很實用，歡迎「<a href="https://www.youtube.com/@YellowDebug?sub_confirmation=1" target="_blank" rel="noopener">訂閱</a>」我的頻道，或使用「超級感謝」支持，謝謝</div>
     <div id="fb"></div>
     <!-- 更新紀錄：這一頁有改、或系列多了新工具時，在最上面加一段；標題括號裡的日期也要改 -->
-    <details class="ulog" id="log"><summary>更新紀錄（12/29）</summary>
+    <details class="ulog" id="log"><summary>更新紀錄（12/30）</summary>
+<h3>2026/12/30</h3><ul><li>許願板掛上了：每一個白紙工具都有，寫的願望都貼在同一張板子</li></ul>
 <h3>2026/12/29</h3><ul><li>六法、技檢、書房的說明改成大家平常的說法：國考題庫、技能檢定、線上自習室</li><li>白紙六法、技檢、打字、單字、薪資試算左上角的 LOGO，改成連回這一頁</li><li>新增這份更新紀錄；各個工具改了什麼，寫在它們自己的更新紀錄裡</li>
 <li>上方選單加上薪資和行事曆，手機上也看得到選單，不用一路往下滑</li>
 <li>更正白紙書房的說明：閱覽室公開的還有考試類科、正在讀的科目、勳章和座位</li>
@@ -619,7 +626,7 @@ const LINKS = {
   jijian: 'https://keigo733-nn.github.io/baizhi-jijian/',   // 白紙技檢
   typing: 'https://keigo733-nn.github.io/baizhi-typing/',   // 白紙打字
   resume: 'https://keigo733-nn.github.io/resume/',          // 白紙履歷
-  feedback: ''                                 // 意見回饋的網址或 mailto:（可留空）
+  feedback: 'wish/'                            // 許願板（全系列共用一張）
 };
 /* 在 LINE、Facebook 等 App 裡打開：資料存不久、也不能加到主畫面 → 提醒換到手機瀏覽器 */
 const UA = navigator.userAgent;
@@ -646,7 +653,7 @@ box('danzi').innerHTML = btn(LINKS.danzi, '開始背單字 →', true, 'target="
 box('jijian').innerHTML = btn(LINKS.jijian, '開始練題 →', true, 'target="_blank" rel="noopener"') || '<span class="btn soon">即將推出</span>';
 box('typing').innerHTML = btn(LINKS.typing, '開始練打字 →', true, 'target="_blank" rel="noopener"') || '<span class="btn soon">即將推出</span>';
 box('resume').innerHTML = btn(LINKS.resume, '開始寫履歷 →', true, 'target="_blank" rel="noopener"') || '<span class="btn soon">即將推出</span>';
-if (LINKS.feedback) document.getElementById('fb').innerHTML = `<a href="${LINKS.feedback}" target="_blank" rel="noopener">意見回饋</a>`;
+if (LINKS.feedback) document.getElementById('fb').innerHTML = `<a href="${LINKS.feedback}" target="_blank" rel="noopener">許願板</a>`;
 </script>
 <script>
 /* 配色選單：名字和顏色跟白紙六法的「風格」一樣，共用 localStorage 的 skin（同一個網域，六法也會跟著換）；沒選過就是原本的晨光自習室 */

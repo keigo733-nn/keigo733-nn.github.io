@@ -1130,7 +1130,7 @@ const IC = {
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 /* ---------- 資料庫（IndexedDB，打不開就退回 localStorage） ---------- */
-const WD_VERSION = '1.5.3・2026-12-29';
+const WD_VERSION = '1.5.4・2026-12-30';
 const REPORT_TO = 'keigo733@gmail.com';             // 回報信寄到哪裡
 const DB = (() => {
     const NAME = 'workdesk_demo', STORE = 'kv', PREFIX = 'workdesk_demo:';   // 示範版用自己的資料庫，不會動到正式版的資料
@@ -3805,11 +3805,11 @@ RENDER.settings = function (v) {
             <div class="row"><button class="btn" id="demoReset">${ic('repeat')}重設示範資料</button></div></div>
         <div class="card"><div class="card-h"><span class="ic">${ic('check')}</span><h3>第一週怎麼用</h3></div>${FIRSTWEEK_HTML}</div>
         <div class="card"><div class="card-h"><span class="ic">${ic('book')}</span><h3>使用須知</h3></div>${NOTICE_HTML}</div>
-        <div class="card"><div class="card-h"><span class="ic">${ic('note')}</span><h3>回報問題、建議</h3></div>
-            <p class="hint" style="margin-top:0">白紙手邊<b>不會連到任何網站</b>，所以回報是用你自己的郵件軟體寄出：填好按「寫信」，會打開一封寫好的信，確認後按寄出就好。想附截圖，就在信裡加附件。</p>
-            <label class="field">遇到的問題<textarea class="inp" id="rpBug" rows="3" placeholder="例：在哪一頁、按了什麼、發生什麼事"></textarea></label>
-            <label class="field">想要的功能<textarea class="inp" id="rpIdea" rows="2" placeholder="例：希望行程可以…"></textarea></label>
-            <div class="row"><button class="btn primary" id="rpMail">${ic('note')}寫信回報</button><button class="btn" id="rpCopy">複製內容</button><span class="hint">版本 ${WD_VERSION}・<a href="#/log">更新紀錄（${LOG[0][0].slice(5)}）</a></span></div></div>
+        <div class="card"><div class="card-h"><span class="ic">${ic('note')}</span><h3>許願板</h3></div>
+            <p class="hint" style="margin-top:0">少了什麼、哪裡不好用，寫一張貼給館長。按「貼到許願板」會開新分頁到白紙系列網站，只帶著你在這裡寫的兩格，<b>在那一頁按「貼上去」才會送出</b>；待辦、筆記這些資料都不會跟著過去。</p>
+            <label class="field">我想要<textarea class="inp" id="rpIdea" rows="3" maxlength="1000" placeholder="例：希望公文範本多一種函"></textarea></label>
+            <label class="field">我遇到問題<textarea class="inp" id="rpBug" rows="3" maxlength="1000" placeholder="例：在哪一頁、按了什麼、發生什麼事"></textarea></label>
+            <div class="row"><button class="btn primary" id="rpWish">${ic('note')}貼到許願板</button><button class="btn" id="rpMail">改用寫信</button><button class="btn" id="rpCopy">複製內容</button><span class="hint">版本 ${WD_VERSION}・<a href="#/log">更新紀錄（${LOG[0][0].slice(5)}）</a></span></div></div>
         <div class="card"><div class="card-h"><span class="ic">${ic('book')}</span><h3>白紙系列</h3></div>
             <p class="hint" style="margin-top:0">白紙手邊和白紙書房、<a href="https://keigo733-nn.github.io/study-system/" target="_blank" rel="noopener">白紙六法</a>是同一系列。<a href="https://keigo733-nn.github.io/" target="_blank" rel="noopener">看看白紙系列 →</a><br>想知道公職的起薪和實領？<a href="https://keigo733-nn.github.io/salary/" target="_blank" rel="noopener">公職薪資試算 →</a><br>手邊每次改了什麼：<a href="#/log">更新紀錄（${LOG[0][0].slice(5)}）→</a><br>by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow🚶思考路徑</a></p></div>
         <div class="card"><div class="card-h"><span class="ic">${ic('download')}</span><h3>備份與資料</h3></div>
@@ -3826,11 +3826,13 @@ RENDER.settings = function (v) {
         const sk = e.target.closest('[data-skin-b]'); if (sk) { if (!window.BZ_HOLI || BZ_HOLI.picked(sk.dataset.skinB)) st.skin = sk.dataset.skinB; save('settings'); applyTheme(); return rr(); }
         const l = e.target.closest('[data-set-lay]'); if (l) { st.layout = l.dataset.setLay; save('settings'); return rr(); }
         if (e.target.closest('#resetW')) { st.homeW = 920; st.homeWA = 1160; save('settings'); toast('寬度已恢復預設'); return rr(); }
-        if (e.target.closest('#rpMail') || e.target.closest('#rpCopy')) {
+        if (e.target.closest('#rpWish') || e.target.closest('#rpMail') || e.target.closest('#rpCopy')) {
             const bug = $('#rpBug').value.trim(), idea = $('#rpIdea').value.trim();
-            if (!bug && !idea) return toast('請先寫下遇到的問題或想要的功能');
-            const subj = '白紙手邊回報：' + [bug && '問題', idea && '建議'].filter(Boolean).join('＋');
-            const body = [bug && '【遇到的問題】\n' + bug, idea && '【想要的功能】\n' + idea, '【版本】' + WD_VERSION, '【裝置】' + navigator.userAgent.slice(0, 160) + '（' + innerWidth + 'x' + innerHeight + '）', '（想附截圖的話，直接加在這封信的附件）'].filter(Boolean).join('\n\n');
+            if (!bug && !idea) return toast('「我想要」和「我遇到問題」至少寫一格');
+            if (e.target.closest('#rpWish')) {   // 寫的字放在 # 後面：不會送到網站，那一頁按「貼上去」才會送出
+                const a = document.createElement('a'); a.target = '_blank'; a.rel = 'noopener'; a.href = 'https://keigo733-nn.github.io/wish/?from=shoubian&v=' + encodeURIComponent(WD_VERSION.split('・')[0]) + '#' + new URLSearchParams({ idea, bug }); a.click(); return; }
+            const subj = '許願板｜白紙手邊：' + [idea && '許願', bug && '問題'].filter(Boolean).join('＋');
+            const body = [idea && '【我想要】\n' + idea, bug && '【遇到的問題】\n' + bug, '【版本】' + WD_VERSION, '【裝置】' + navigator.userAgent.slice(0, 160) + '（' + innerWidth + 'x' + innerHeight + '）', '（想附截圖的話，直接加在這封信的附件）'].filter(Boolean).join('\n\n');
             if (e.target.closest('#rpCopy')) { navigator.clipboard.writeText(`寄到：${REPORT_TO}\n主旨：${subj}\n\n${body}`).then(() => toast('已複製，可以貼到 LINE 或信件裡'), () => toast('無法複製')); return; }
             const a = document.createElement('a'); a.href = `mailto:${REPORT_TO}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`; a.click();
             toast('已打開郵件軟體；沒有反應的話，改按「複製內容」'); return;
@@ -4523,6 +4525,7 @@ function postBoot() {
 
 /* ============ 更新紀錄（跟白紙技檢、白紙打字同一種樣子；新的加在最上面） ============ */
 const LOG = [
+    ['2026/12/30', ['設定頁的「回報問題、建議」換成許願板：按「貼到許願板」會帶著你寫的字開新分頁，在那裡按「貼上去」才送出。不能上網的電腦，還是可以改用寫信']],
     ['2026/12/29', ['提醒跳出來時，正在看這一頁就不會改分頁的標題，切到別的分頁才會',
         '同時開兩個分頁也不會互相蓋掉：在哪一頁改的都會合在一起',
         '修正 116 年春節標晚一天：除夕是 2/5、初一是 2/6（119 年也一起修正），並補上小年夜',
