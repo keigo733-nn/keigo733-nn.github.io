@@ -411,7 +411,7 @@ const KEY='baizhi-danzi-v1';
 const blank=()=>({v:1,ex:'gp',per:10,w:{},log:{}});
 function cleanS(d){const o=blank(),N=(x,b)=>Number.isInteger(x)&&x>=0&&x<=b,E=x=>x&&typeof x==='object'?Object.entries(x):[];d=d||{};
  if(/^[a-z]{2}$/.test(d.ex))o.ex=d.ex;if(/^[345]$/.test(d.lv))o.lv=d.lv;if([5,10,15,20].includes(d.per))o.per=d.per;if(d.mode==='type'||d.mode==='think')o.mode=d.mode;if(N(d.bk,1e6))o.bk=d.bk;
- for(const[k,r]of E(d.w)){if(!/^[a-z][a-z'-]{0,39}$/.test(k)||!r||!N(r.b,5)||!N(r.d,1e6)||!N(r.s,1e6)||!N(r.x,1e6))continue;o.w[k]={b:r.b,d:r.d,s:r.s,x:r.x};for(const f of'ukc')if(r[f])o.w[k][f]=1}
+ for(const[k,r]of E(d.w)){if(!/^[a-z][a-z'-]{0,39}$/.test(k)||!r||!N(r.b,5)||!N(r.d,1e6)||!N(r.s,1e6)||!N(r.x,1e6))continue;o.w[k]={b:r.b,d:r.d,s:r.s,x:r.x};for(const f of'ukc')if(r[f])o.w[k][f]=1;const m=r.f;if(Array.isArray(m)&&m.length===3&&m[0]>0&&m[0]<=36500&&m[1]>=1&&m[1]<=10&&N(m[2],1e6))o.w[k].f=m.slice()}
  for(const[k,l]of E(d.log))if(/^\d{4,6}$/.test(k)&&l&&N(l.n,1e5)&&N(l.r,1e5))o.log[k]={n:l.n,r:l.r};return o}
 const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1)return cleanS(s)}catch(e){}return blank()};
 let S=load(),nosave=false;
@@ -431,9 +431,40 @@ const today=()=>{const n=new Date();return Math.round(Date.UTC(n.getFullYear(),n
 const md=d=>{const x=new Date(d*864e5);return x.getUTCMonth()+1+'/'+x.getUTCDate()};
 const dnum=s=>Math.round(Date.parse(s+'T00:00:00Z')/864e5);
 
-/* 卡片盒：b=0 第 1 格（還不認得）→ 1 第 2 格 隔天 → 2 第 3 格 隔 3 天 → 3 第 4 格 隔 7 天 → 4 第 5 格 隔 14 天 → 5 畢業
-   認得往後搬一格，不認得回第 1 格。記錄 {b 第幾格, d 哪天再看, s 看過幾次, x 錯幾次, u 排隊的新卡, k 自己說會了, c 還欠一題真題} */
-const IV=[0,1,3,7,14,0],BX=['不認得','隔天','隔 3 天','隔 7 天','隔 14 天'],rec=w=>S.w[w];
+/* 複習排程 FSRS-6：看每一題（每個字）以前隔多久還記得、忘過幾次，算出下次隔幾天。
+   公式和參數來自 Open Spaced Repetition 的 ts-fsrs（https://github.com/open-spaced-repetition/ts-fsrs），改寫成只用「記得／忘了」兩種結果。授權全文：
+   MIT License Copyright (c) 2026 Open Spaced Repetition Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+const FSRS = (() => {
+  const W = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, 1.6483], DEC = -0.1542, KEEP = 0.87;   // KEEP：抓在「還有 87% 機會記得」的那天再考
+  const FAC = Math.pow(0.9, 1 / DEC) - 1, MUL = (Math.pow(KEEP, 1 / DEC) - 1) / FAC, cl = (x, a, b) => Math.min(b, Math.max(a, x)), d0 = g => W[4] - Math.exp((g - 1) * W[5]) + 1;
+  const first = ok => [W[ok ? 2 : 0], cl(d0(ok ? 3 : 1), 1, 10)];                          // 第一次就記得／不記得：[s 記得多牢（天）, d 有多難（1～10）]
+  const next = (s, d, t, ok) => {                                                            // 隔了 t 天再考一次
+    const r = Math.pow(1 + FAC * t / s, DEC);
+    const s2 = ok ? s * (1 + Math.exp(W[8]) * (11 - d) * Math.pow(s, -W[9]) * (Math.exp((1 - r) * W[10]) - 1))
+      : Math.min(s, W[11] * Math.pow(d, -W[12]) * (Math.pow(s + 1, W[13]) - 1) * Math.exp((1 - r) * W[14]));
+    return [cl(s2, 0.01, 36500), cl(W[7] * d0(4) + (1 - W[7]) * (d + (ok ? 0 : 2 * W[6] * (10 - d) / 9)), 1, 10)];
+  };
+  const days = s => Math.max(1, Math.round(s * MUL));
+  /** 換排程以前的舊紀錄：從「原本排到隔幾天」和「錯過幾次」接下去算（以前同一天重複做錯也會多算，所以最多當作 2 次） */
+  const old = (gap, miss) => { let d = first(!miss)[1]; if (miss > 1) d = next(1, d, 1, false)[1]; return [gap / MUL, d]; };
+  const r2 = x => Math.round(x * 100) / 100;
+  return { first, next, days, old, pack: m => m.map(r2) };
+})();
+/* 卡片盒：b=0 第 1 格（還不認得）→ 1 第 2 格 → 2 第 3 格 3 天以上 → 3 第 4 格 7 天以上 → 4 第 5 格 14 天以上 → 5 畢業
+   隔幾天由 FSRS 算；認得就往後搬，一次最多一格，間隔還沒那麼長就先留在原格；不認得回第 1 格。
+   記錄 {b 第幾格, d 哪天再看, s 看過幾次, x 錯幾次, u 排隊的新卡, k 自己說會了, c 還欠一題真題, f [記得多牢, 多難, 上次哪天]}。沒有 f 的是以前的紀錄，照原本那格的天數接下去 */
+const IV=[0,1,3,7,14,0],BX=['不認得','1 天以上','3 天以上','7 天以上','14 天以上'],DONE=45,rec=w=>S.w[w];
+const mem=r=>r.f||[...FSRS.old(IV[r.b]||1,r.x),r.b?r.d-IV[r.b]:r.d];
+const boxOf=n=>n>=14?4:n>=7?3:n>=3?2:1;
+/* 記分之後會變怎樣：{b, d, f}；沒有變就回傳 null（真題確認答對、還沒到期先翻的，留在原格） */
+function plan1(c,ok){
+ const r=rec(c.w.w),t=today(),nw=isNew(r),stay=c.chk||c.free;let m,n;
+ if(ok&&stay&&r&&r.b)return null;
+ if(nw||!ok&&c.chk&&r.c)m=FSRS.first(ok);                                    // 第一次看到；「認得」但真題沒過，也算第一次就不認得
+ else{const[s,d,l]=mem(r),e=t-l;m=e<=0&&(ok||!r.b)?[s,d]:FSRS.next(s,d,Math.max(0,e),ok);if(ok&&e<=0)n=1}   // 今天剛忘記的，再想起來也只先隔一天
+ const f=[...FSRS.pack(m),t];if(!ok)return{b:0,d:t,f};
+ n=n||FSRS.days(m[0]);const o=nw?0:r.b;
+ return o>=3&&n>=DONE?{b:5,d:0,f}:{b:Math.min(4,o+1,boxOf(n)),d:t+n,f}}
 const isNew=r=>!r||!r.s&&!r.k;
 const boxes=()=>{const a=[[],[],[],[],[],[]];for(const k in S.w){const r=S.w[k];if(M.has(k)&&(r.s||r.u||r.k))a[r.b].push(k)}return a};
 const pend=()=>Object.keys(S.w).filter(k=>M.has(k)&&S.w[k].c);
@@ -496,7 +527,7 @@ const foot=()=>`<footer>白紙單字是「白紙系列」的一員：<a href="ht
 
 /* ===== 更新紀錄：每次更新，在最上面加一筆 [日期, [改了什麼…]]，寫考生看得懂的話 ===== */
 const LOG=[
- ['2026/12/30',['每一頁最下面加上許願板：少了什麼、哪裡不好用，寫一張貼給館長','修正第一次按 🔊 聽發音時，聲音沙啞怪怪的、要按第二次才正常的問題']],
+ ['2026/12/30',['複習改成照你記得多牢來排：第一次就認得的字隔久一點，常忘的字隔短一點，不再每個字都是 1、3、7、14 天。按「認得」之前，按鈕上看得到下次隔幾天','以前背過的紀錄、排好的日期都不變，下次翻到那張卡才開始用新的算法','每一頁最下面加上許願板：少了什麼、哪裡不好用，寫一張貼給館長','修正第一次按 🔊 聽發音時，聲音沙啞怪怪的、要按第二次才正常的問題']],
  ['2026/12/29',['首頁開頭寫清楚：國考英文單字 2,000 字，照考古題考過的次數排好','左上角的 LOGO 改成連到白紙系列首頁，會開新分頁，翻到一半的卡片不會中斷；要回今天的份，按選單的「今天」','新增這頁更新紀錄']],
  ['2026/12/28',['補上 8 個常考的字：overwhelm、similar、bore、advertise、warranty、moral、lease、conceited','bored、bare、founded、felling 以前被算成 bear、find、fall，現在分開算，考過幾次也一起更正','更正 192 個字的音標和一些字的中文解釋','高考三級的倒數改成 7 月 4 日','練到一半按手機的「上一頁」，會回到剛剛那頁，不會離開網站','🎨 配色選單的色塊恢復顯示']],
  ['2026/12/26',['白紙單字上線：照考古題考過的次數排好 2,000 個字，用單字卡背，再用真題確認','可以選初考、普考或高考，每個字都標出各級考過幾次；排行也可以只看某一級','背過的紀錄可以下載備份檔，換手機再讀回來']]
@@ -522,7 +553,7 @@ function home(){
 </section>
  <div style="display:grid;gap:16px">
  <section class="card"><div class="hrow"><h2>你的卡片盒</h2><span class="sub">畢業 ${B[5].length} 個</span></div>${boxHtml()}
- <p class="sub" style="margin-top:12px">認得，往後搬一格，隔久一點再看；不認得，回到第 1 格。第 5 格也認得就畢業。</p>
+ <p class="sub" style="margin-top:12px">認得就往後搬，隔幾天再看，照你這個字記得多牢來算；不認得，回到第 1 格。記得夠牢就畢業。</p>
  ${weak.length?`<div class="hrow" style="margin-top:14px"><b>第 1 格還不認得的</b><button type="button" data-bx="0">現在翻</button></div><div class="chips">${weak.slice(0,6).map(k=>`<button type="button" data-w="${k}">${k}</button>`).join('')}</div>`:''}</section>
  <button type="button" class="sheet" data-w="${feat.w}" aria-label="${feat.w}，考過 ${feat.n} 次，看詳細"><div class="hd"><div><div class="w" style="--l:${wl(feat.w)}">${feat.w}</div><div class="g">${gl(feat.g)}</div></div>${stamp(feat.n)}</div>${bars(feat.y)}</button></div>
  <section class="card"><div class="hrow"><h2>${tg==='p'?'警察消防專業英文考最多次':tg==='a'?'考最多次的字':GN[tg]+'考最多次'}</h2><a href="#rank">看全部 ${fmt(T.filter(w=>cnt(w,tg)).length)} 個</a></div><ul class="list" style="border:0;border-radius:0;margin:0 -14px">${T.slice(0,6).map((w,i)=>row(w,i+1,tg,cnt(T[0],tg))).join('')}</ul></section>
@@ -558,7 +589,7 @@ function cardPage(){
  <section class="card" style="margin-top:14px"><div class="hrow"><h2>你的卡片盒</h2><span class="sub">畢業 ${B[5].length} 個</span></div>${boxHtml()}
  <p class="sub" style="margin-top:12px">${n?'點一格，就翻那一格的卡片。':'盒子還是空的，先拿 10 張新卡開始。'}</p>
  <div class="dact" style="margin-top:12px">${due?'<button type="button" class="main" data-act="start">▶ 翻今天的份</button>':''}<button type="button"${due?'':' class="main"'} data-act="new10">拿 10 張新卡</button>${n>=10?'<button type="button" data-act="mix">混著翻 20 張</button>':''}</div></section>
- <section class="card"><h2>怎麼翻</h2><ol class="how"><li><span>看到英文，先在心裡說出意思，再點卡片翻面。</span></li><li><span><b>認得往右滑，不認得往左滑</b>，按下面的按鈕也可以。</span></li><li><span>不認得的，隔三張會再出現。認得的搬到第 2 格，隔天再看。</span></li><li><span>每多認得一次就往後搬一格，隔得更久。中間忘了，就回到第 1 格。</span></li></ol></section>
+ <section class="card"><h2>怎麼翻</h2><ol class="how"><li><span>看到英文，先在心裡說出意思，再點卡片翻面。</span></li><li><span><b>認得往右滑，不認得往左滑</b>，按下面的按鈕也可以。</span></li><li><span>不認得的，隔三張會再出現。認得的搬到第 2 格，過幾天再看。</span></li><li><span>每多認得一次就隔得更久。隔幾天看你這個字記得多牢：一看就會的隔很久，常忘的隔很短。中間忘了，就回到第 1 格。</span></li></ol></section>
  <section class="card"><div class="hrow"><h2>已經會不少字</h2><a href="#sift">先篩一遍</a></div><p class="sub">一次看 20 個字，點出不認得的。其他的先放第 4 格，一週後起用真題確認。</p></section></div>`;
 }
 
@@ -584,9 +615,7 @@ function card(w,k,o){const c=Object.assign({w,k},o),q=w.q||[],s=rec(w.w)?.s||0;i
 const pack=(due,nw,owe=[])=>{const a=due.map(k=>card(M.get(k),kindOf(M.get(k)))),n=nw.map(w=>card(w,'flip')),q=[...new Set([...owe,...nw.map(w=>w.w)])];return a.concat(n,q.map(k=>card(M.get(k),'mc',{chk:1})))};
 function start(cards,title){if(!cards.length){toast('這裡現在沒有卡片');return}play={q:cards,i:0,yn:[0,0],bad:new Set(),done:new Set(),title,nw:0,rv:0,h:[],mv:''};if(!history.state?.play)history.pushState({play:1},'');document.body.classList.add('play');show()}
 const isCard=c=>c.k==='flip'||c.k==='write'&&c.m!=='type';
-/* 認得之後會到第幾格 */
-const toBox=c=>{const r=rec(c.w.w);return c.free||c.chk?Math.max(1,r?.b||0):c.retry||isNew(r)?1:Math.min(5,r.b+1)};
-const where=b=>b>4?'畢業':`第 ${b+1} 格`,whenB=b=>['等一下再看','隔天再看','3 天後再看','7 天後再看','14 天後再看','不用再排'][b];
+const where=b=>b>4?'畢業':`第 ${b+1} 格`,whenB=n=>n<2?'隔天再看':n+' 天後再看';
 function deck(c){
  const P=play,w=c.w,q=c.q,r=rec(w.w),en=c.k==='flip',f=c.f||w.w,left=P.q.length-P.i-1;
  const tag=c.retry?'<span class="tag s">再看一次</span>':isNew(r)?'<span class="tag">新卡</span>':`<span class="tag s">第 ${r.b+1} 格</span>`;
@@ -617,13 +646,13 @@ function show(){
  else view.focus({preventScroll:true});
 }
 function setBar(cls,v,btn){bar.className='bar '+cls;bar.innerHTML=`<div class="in">${v?`<div class="v" aria-live="polite">${v}</div>`:''}${btn}</div>`;bar.hidden=false}
-/* 記分：認得往後搬一格；不認得回第 1 格，隔三張再出現，欠的真題排到它後面 */
+/* 記分：認得往後搬；不認得回第 1 格，隔三張再出現，欠的真題排到它後面 */
 function grade(c,ok){
- const P=play,w=c.w.w,t=today(),old=S.w[w],nw=isNew(old),L=logd(),nb=toBox(c);
+ const P=play,w=c.w.w,t=today(),old=S.w[w],nw=isNew(old),L=logd(),to=plan1(c,ok);
  P.h.push({i:P.i,q:P.q.slice(),w,t,r:old?JSON.stringify(old):'',l:JSON.stringify(L),bad:[...P.bad],done:[...P.done],nw:P.nw,rv:P.rv,yn:P.yn.slice(),mv:P.mv});
- const r=old||(S.w[w]={b:0,d:t,s:0,x:0}),stay=c.chk||c.free;
+ const r=old||(S.w[w]={b:0,d:t,s:0,x:0}),stay=c.chk||c.free;if(to)Object.assign(r,to);
  r.s++;delete r.u;delete r.k;if(c.chk)delete r.c;else if(nw)r.c=1;
- if(ok){if(!(stay&&r.b===nb)){r.b=nb;r.d=nb>4?0:t+IV[nb]}}else{r.x++;r.b=0;r.d=t}
+ if(!ok)r.x++;
  if(!P.done.has(w)){P.done.add(w);if(nw){L.n++;P.nw++}else if(!stay&&!c.retry){L.r++;P.rv++}}
  P.yn[ok?1:0]++;P.mv=`<b>${esc(w)}</b> → ${where(r.b)}`;
  if(!ok){P.bad.add(w);const later=P.q.findIndex((x,i)=>i>P.i&&x.chk&&x.w===c.w),x=later>0?P.q.splice(later,1)[0]:null;
@@ -649,7 +678,7 @@ function answer(i){
 /* 翻面、分兩疊 */
 function flip(){
  const c=play.q[play.i];if(!isCard(c)||c.st>1)return;const fi=view.querySelector('.fi'),on=fi.classList.toggle('t');
- if(on&&!c.st){c.st=1;const en=c.k==='flip',b=toBox(c);$('#live').textContent=en?'意思是'+c.w.g:'答案是 '+c.f;setBar('','',`<button type="button" class="jn" data-act="no">← ${en?'不認得':'想不出來'}<small>第 1 格，等一下再看</small></button><button type="button" class="jy" data-act="yes">${en?'認得':'想得出來'} →<small>${c.free?'留在'+where(b):b>4?'畢業，不用再排':where(b)+'，'+whenB(b)}</small></button>`)}
+ if(on&&!c.st){c.st=1;const en=c.k==='flip',p=plan1(c,true),b=p?p.b:rec(c.w.w).b;$('#live').textContent=en?'意思是'+c.w.g:'答案是 '+c.f;setBar('','',`<button type="button" class="jn" data-act="no">← ${en?'不認得':'想不出來'}<small>第 1 格，等一下再看</small></button><button type="button" class="jy" data-act="yes">${en?'認得':'想得出來'} →<small>${!p?'留在'+where(b):b>4?'畢業，不用再排':where(b)+'，'+whenB(p.d-today())}</small></button>`)}
 }
 function judge(ok){
  const P=play,c=P.q[P.i],i=P.i;if(!isCard(c)||c.st!==1)return;c.st=2;grade(c,ok);
@@ -736,7 +765,7 @@ function about(){const b=META.bt,n=Object.keys(S.w).length;
  <p style="margin-top:10px">把考選部 101～115 年的英文考卷攤開，找出四個選項都是單字的題目，一共 <span class="num">${fmt(META.vq)}</span> 題。一個字出現在一題的選項裡，就算考過 1 次。</p>
  <ul><li>算進來的：高普考、初考、地方特考和各種特考的共同科目英文，警察消防水警的專業英文，關務英文，還有升官等、報關人員、律師等考試的英文題。</li><li>沒算進來的：導遊領隊、外交特考等的「外國語」「外國文」，還有國營事業的英文題。</li><li>同一題在不同類科重複出現，只算一次。</li><li>reduce、reduced、reducing 算同一個字；reduction 是另一個字，會列在「同一家的字」。</li><li>the、go、big 這種太基本的字不列。閱讀測驗文章裡的字、片語題也不算，所以實際看到的次數只會更多。</li></ul>
  <h2>單字卡怎麼幫你認字</h2><p>先自己想一次，再翻面對答案，會比一直盯著中英對照記得牢。所以正面只有英文。</p>
- <ul><li>認得的往後搬一格，隔久一點再出現；不認得的回到第 1 格，當天就會再看到。時間會自動花在你不認得的字上。</li><li>第 1、2 格看英文想意思，第 3、5 格反過來看中文想英文，第 4 格換一題真題。第 5 格也認得就畢業。</li><li>背面會列出「長得像，別搞混」的字，不一樣的字母有標出來。這些字都在考卷選項裡出現過。</li><li>分格子的做法叫萊特納卡片盒，是德國科普作家 Sebastian Leitner 在 1972 年的書裡介紹的。隔 1、3、7、14 天，是白紙單字自己訂的。</li></ul>
+ <ul><li>認得的往後搬，隔久一點再出現；不認得的回到第 1 格，當天就會再看到。時間會自動花在你不認得的字上。</li><li>第 1、2 格看英文想意思，第 3、5 格反過來看中文想英文，第 4 格換一題真題。隔很久還認得，就畢業。</li><li>背面會列出「長得像，別搞混」的字，不一樣的字母有標出來。這些字都在考卷選項裡出現過。</li><li>分格子的做法叫萊特納卡片盒，是德國科普作家 Sebastian Leitner 在 1972 年的書裡介紹的。</li><li>下次隔幾天，是用公開的 <a href="https://github.com/open-spaced-repetition/ts-fsrs" target="_blank" rel="noopener">FSRS 複習排程</a>算的（Open Spaced Repetition 開發，MIT 授權），看你這個字之前隔多久還認得、忘過幾次。</li></ul>
  <h2 id="lv">初考、普考、高考，差在哪裡</h2><p>字的數量和難度都不一樣。把共同科目的英文照等級拆開來看：</p>
  <table class="tb"><tr><th>等級</th><th>單字題</th><th>考過幾個字</th></tr>${[['5','初考、五等'],['4','普考、四等'],['3','高考、三等']].map(([k,n])=>`<tr><td>${n}</td><td>${fmt(META.lv[k][0])} 題</td><td>${fmt(META.lv[k][1])} 個</td></tr>`).join('')}</table>
  <ul><li>拆開以後，七成多的字在那一級只考過 1 次，單看一級排不出重點。所以普考、高考都照合計的次數背。</li><li>選初考或五等，前 400 個字先出這一級考過的，之後照合計。用以前的考題回頭測，背前 200 個字，大約蓋到 19% 的題，照合計是 14%；背到 500 個字以後，兩種差不多。</li><li>每個字的頁面都標出各級考過幾次，「單字排行」也可以只看某一級。</li><li>三等包含鐵路高員，四等包含員級，五等包含佐級。國營事業目前只有 92 題單字題，太少，沒有另外排。</li></ul>
