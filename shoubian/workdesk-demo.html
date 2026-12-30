@@ -781,6 +781,7 @@ html[data-pal="xmas"] body::before{content:"";position:fixed;top:0;left:0;right:
     padding: 2.5cm 2.5cm 2.5cm 2.5cm; background: #fff; color: #111; box-shadow: 0 1px 6px rgba(0,0,0,.18);
     font-family: "GwLatin", "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", "TW-Kai", "AR PL UKai TW", "LXGW WenKai TC", serif;
     font-size: 16pt; line-height: 28pt; text-align: left; word-break: break-all;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%;   /* iPhone 會自己把字放大，公文紙不能放 */
 }
 .gw-paper small { font-size: 9pt; color: #888; font-family: var(--sans); }
 .gp-bind { position: absolute; left: 1.5cm; top: 2.5cm; bottom: 2.5cm; border-left: 1px dashed #bbb; display: flex; flex-direction: column; justify-content: space-around; }
@@ -813,7 +814,7 @@ html[data-pal="xmas"] body::before{content:"";position:fixed;top:0;left:0;right:
     html.gw-printing body > *:not(#gwPrintBox) { display: none !important; }
     html.gw-printing #gwPrintBox { display: block !important; }
     html.gw-printing body { background: #fff !important; margin: 0; }
-    html.gw-printing .gw-paper { zoom: 1 !important; box-shadow: none; margin: 0; }
+    html.gw-printing .gw-paper { transform: none !important; box-shadow: none; margin: 0; }
     html.gw-printing .gp-bind, html.gw-printing .gp-sign small { display: none !important; }
 }
 
@@ -1130,7 +1131,7 @@ const IC = {
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 /* ---------- 資料庫（IndexedDB，打不開就退回 localStorage） ---------- */
-const WD_VERSION = '1.5.5・2026-12-30';
+const WD_VERSION = '1.5.6・2026-12-30';
 const REPORT_TO = 'keigo733@gmail.com';             // 回報信寄到哪裡
 const DB = (() => {
     const NAME = 'workdesk_demo', STORE = 'kv', PREFIX = 'workdesk_demo:';   // 示範版用自己的資料庫，不會動到正式版的資料
@@ -3265,7 +3266,9 @@ const GW_TIPS = [
 ];
 function gwFit(v) {
     const w = $('.gw-paperwrap', v), p = w && $('.gw-paper', w); if (!p) return;
-    p.style.zoom = ''; const z = Math.min(1, (w.clientWidth - 22) / p.offsetWidth); p.style.zoom = z;
+    // 用 transform 整張縮小，不用 zoom：Safari 的 zoom 有最小字級，字縮不下去會疊在一起
+    p.style.transform = p.style.margin = ''; const W = p.offsetWidth, H = p.offsetHeight, z = Math.min(1, (w.clientWidth - 22) / W);
+    if (z < 1) { p.style.transformOrigin = '0 0'; p.style.transform = `scale(${z})`; p.style.margin = `0 ${-W * (1 - z)}px ${-H * (1 - z)}px 0`; }
 }
 RENDER.gw = function (v) {
     const D = GW_DIR[gwDir];
@@ -4527,7 +4530,8 @@ function postBoot() {
 
 /* ============ 更新紀錄（跟白紙技檢、白紙打字同一種樣子；新的加在最上面） ============ */
 const LOG = [
-    ['2026/12/30', ['行事曆補上政府公布的補假，115、116 年都有，116 年是 2/9、2/10、3/1、4/6、4/30、10/11、12/24、12/31。提醒設「只在上班日」的，補假那天也不會叫你',
+    ['2026/12/30', ['修正 iPhone 上公文預覽的字忽大忽小、疊在一起，現在整張照比例縮小',
+        '行事曆補上政府公布的補假，115、116 年都有，116 年是 2/9、2/10、3/1、4/6、4/30、10/11、12/24、12/31。提醒設「只在上班日」的，補假那天也不會叫你',
         '設定頁的「回報問題、建議」換成許願板：按「貼到許願板」會帶著你寫的字開新分頁，在那裡按「貼上去」才送出。不能上網的電腦，還是可以改用寫信']],
     ['2026/12/29', ['提醒跳出來時，正在看這一頁就不會改分頁的標題，切到別的分頁才會',
         '同時開兩個分頁也不會互相蓋掉：在哪一頁改的都會合在一起',
