@@ -461,7 +461,13 @@ const pdf=q=>{const[c,k,s,n]=q.u.split('|');return`https://wwwq.moex.gov.tw/exam
 const src=q=>`${q.y} 年 ${esc(q.e)}${q.c?'・克漏字':''} 第 ${q.n} 題`;
 const canSay='speechSynthesis'in window;
 const sayB=t=>canSay?`<button type="button" class="say" data-say="${esc(t)}" aria-label="唸 ${esc(t)}">🔊</button>`:'';
-function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.88;const v=speechSynthesis.getVoices().filter(x=>/^en[-_]US/i.test(x.lang));const p=v.find(x=>/premium|enhanced|natural|samantha|ava|google/i.test(x.name))||v[0];if(p)u.voice=p;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+/* 挑聲音。Chrome 的聲音清單是問了才開始載入，第一次問會是空的；沒指定聲音就唸，Mac 會用清單第一個 Albert（沙啞的搞怪聲）。
+   所以一打開網頁就先問一次，按的時候清單還沒到就等它，最多等 1.5 秒；真的只能退而求其次時，也避開這類搞怪聲 */
+const ODD=/\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|fred|ralph|junior)\b/i;
+const enVoice=()=>{const v=speechSynthesis.getVoices().filter(x=>/^en[-_]US/i.test(x.lang));return v.find(x=>/premium|enhanced|natural|samantha|ava|google/i.test(x.name))||v.find(x=>!ODD.test(x.name))||v[0]};
+let sayT,sayU;if(canSay)try{speechSynthesis.getVoices()}catch(e){}
+function say(t,n=30){clearTimeout(sayT);try{const z=speechSynthesis;if(n&&!z.getVoices().length){sayT=setTimeout(say,50,t,n-1);return}
+ const u=sayU=new SpeechSynthesisUtterance(t),p=enVoice();u.lang='en-US';u.rate=.88;if(p)u.voice=p;if(z.speaking||z.pending)z.cancel();z.speak(u)}catch(e){}}
 const bars=y=>{const m=Math.max(...y,1);return`<div class="yr" role="img" aria-label="101 到 115 年每年考的次數：${y.join('、')}">${y.map((n,i)=>`<i class="${n?i>11?'now':'':'z'}" style="--h:${n?Math.round(18+n/m*82):4}%" title="${101+i} 年 ${n} 次"></i>`).join('')}</div><div class="yrl"><span>101 年</span><span>108 年</span><span>115 年</span></div>`};
 const stamp=n=>`<span class="stamp"><span>考過</span><b>${n}</b><span>次</span></span>`;
 /* 長得像的字：把跟 a 不一樣的字母標出來 */
@@ -489,6 +495,7 @@ const foot=()=>`<footer>白紙單字是「白紙系列」的一員：<a href="ht
 
 /* ===== 更新紀錄：每次更新，在最上面加一筆 [日期, [改了什麼…]]，寫考生看得懂的話 ===== */
 const LOG=[
+ ['2026/12/30',['修正第一次按 🔊 聽發音時，聲音沙啞怪怪的、要按第二次才正常的問題']],
  ['2026/12/29',['首頁開頭寫清楚：國考英文單字 2,000 字，照考古題考過的次數排好','左上角的 LOGO 改成連到白紙系列首頁，會開新分頁，翻到一半的卡片不會中斷；要回今天的份，按選單的「今天」','新增這頁更新紀錄']],
  ['2026/12/28',['補上 8 個常考的字：overwhelm、similar、bore、advertise、warranty、moral、lease、conceited','bored、bare、founded、felling 以前被算成 bear、find、fall，現在分開算，考過幾次也一起更正','更正 192 個字的音標和一些字的中文解釋','高考三級的倒數改成 7 月 4 日','練到一半按手機的「上一頁」，會回到剛剛那頁，不會離開網站','🎨 配色選單的色塊恢復顯示']],
  ['2026/12/26',['白紙單字上線：照考古題考過的次數排好 2,000 個字，用單字卡背，再用真題確認','可以選初考、普考或高考，每個字都標出各級考過幾次；排行也可以只看某一級','背過的紀錄可以下載備份檔，換手機再讀回來']]
