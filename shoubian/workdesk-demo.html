@@ -1130,7 +1130,7 @@ const IC = {
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 /* ---------- 資料庫（IndexedDB，打不開就退回 localStorage） ---------- */
-const WD_VERSION = '1.5.4・2026-12-30';
+const WD_VERSION = '1.5.5・2026-12-30';
 const REPORT_TO = 'keigo733@gmail.com';             // 回報信寄到哪裡
 const DB = (() => {
     const NAME = 'workdesk_demo', STORE = 'kv', PREFIX = 'workdesk_demo:';   // 示範版用自己的資料庫，不會動到正式版的資料
@@ -2281,7 +2281,8 @@ function manageLists(after) {
 /* ============ 行事曆 ============ */
 let calMonth = null, calSel = null;
 /* 國定假日：國曆固定日期＋農曆（下面的農曆表）＋清明（節氣公式）。
-   不含政府每年公布的補假、彈性放假。 */
+   補假看 OFF_DAYS：照政府公布的辦公日曆，每年公布後加一行。資料：政府資料開放平臺「中華民國政府行政機關辦公日曆表」，ruyut/TaiwanCalendar 整理，CC BY 4.0。 */
+const OFF_DAYS = { 2026: '02-20 02-27 04-03 04-06 10-09 10-26', 2027: '02-09 02-10 03-01 04-06 04-30 10-11 12-24 12-31' };
 const SOLAR_HOLI = { '01-01': '元旦', '02-28': '和平紀念日', '04-04': '兒童節', '05-01': '勞動節', '09-28': '教師節', '10-10': '國慶日', '10-25': '光復節', '12-25': '行憲紀念日' };
 const LUNAR_HOLI = { '1-1': '春節', '1-2': '春節', '1-3': '春節', '5-5': '端午節', '8-15': '中秋節' };
 const LUNAR_DAY = ['', '初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十', '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'];
@@ -2318,7 +2319,7 @@ function holidayOf(d) {
     if (L && !L.leap) { const k = L.m + '-' + L.d; if (LUNAR_HOLI[k]) return LUNAR_HOLI[k]; }
     const ny = n => { const x = lunarOf(addDays(d, n)); return x && x.m === 1 && x.d === 1 && !x.leap; };
     if (ny(1)) return '除夕'; if (d >= '2026' && ny(2)) return '小年夜';                   // 除夕前一日從 115 年起放假
-    return SOLAR_HOLI[d.slice(5)] || '';
+    return SOLAR_HOLI[d.slice(5)] || ((OFF_DAYS[d.slice(0, 4)] || '').split(' ').includes(d.slice(5)) ? '補假' : '');
 }
 RENDER.calendar = function (v, arg) {
     if (arg && /^\d{4}-\d{2}-\d{2}$/.test(arg)) { calSel = arg; calMonth = arg.slice(0, 7); history.replaceState(null, '', '#/calendar'); }
@@ -2346,7 +2347,8 @@ RENDER.calendar = function (v, arg) {
         <div class="quick"><input class="inp" id="calQ" placeholder="＋ 加一件這天要做的事，按 Enter" autocomplete="off"></div></div>`;
     v.innerHTML = `<div class="cal-top"><h2>${y} 年 ${m} 月</h2><button class="icon-btn" data-ms="-1" title="上個月">${ic('left')}</button><button class="icon-btn" data-ms="1" title="下個月">${ic('right')}</button>
         <button class="btn sm" data-ms="0">今天</button><span class="top-sp"></span><button class="btn sm" id="calIcs">📱 匯出到手機日曆</button><button class="btn sm ghost" id="calPrint">列印</button></div>
-        <div class="cal-wrap"><div class="cal">${cells}</div>${side}</div>`;
+        <div class="cal-wrap"><div class="cal">${cells}</div>${side}</div>
+        <p class="hint" style="margin:10px 2px 0">補假依政府公布的 115、116 年辦公日曆，117 年起公布後再補。資料來源：政府資料開放平臺，ruyut／TaiwanCalendar 整理（CC BY 4.0）。</p>`;
     const rr = () => RENDER.calendar(v);
     v.onclick = e => {
         const ms = e.target.closest('[data-ms]');
@@ -4525,7 +4527,8 @@ function postBoot() {
 
 /* ============ 更新紀錄（跟白紙技檢、白紙打字同一種樣子；新的加在最上面） ============ */
 const LOG = [
-    ['2026/12/30', ['設定頁的「回報問題、建議」換成許願板：按「貼到許願板」會帶著你寫的字開新分頁，在那裡按「貼上去」才送出。不能上網的電腦，還是可以改用寫信']],
+    ['2026/12/30', ['行事曆補上政府公布的補假，115、116 年都有，116 年是 2/9、2/10、3/1、4/6、4/30、10/11、12/24、12/31。提醒設「只在上班日」的，補假那天也不會叫你',
+        '設定頁的「回報問題、建議」換成許願板：按「貼到許願板」會帶著你寫的字開新分頁，在那裡按「貼上去」才送出。不能上網的電腦，還是可以改用寫信']],
     ['2026/12/29', ['提醒跳出來時，正在看這一頁就不會改分頁的標題，切到別的分頁才會',
         '同時開兩個分頁也不會互相蓋掉：在哪一頁改的都會合在一起',
         '修正 116 年春節標晚一天：除夕是 2/5、初一是 2/6（119 年也一起修正），並補上小年夜',
