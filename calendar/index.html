@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>116 年國考日程表・國營、公股銀行、捷運招考・技能檢定報名日期｜白紙系列</title>
-<meta name="description" content="116 年國考、國營事業（台電、郵局、台糖、中華電信）、公股銀行、捷運招考和技能檢定的報名時間、考試日期放在同一頁。可以搜尋、追蹤倒數、加到 Google 日曆。免費、不用註冊。">
+<title>116 年考試行事曆：國考、國營、學測、會考、多益、技能檢定報名日期｜白紙系列</title>
+<meta name="description" content="116 年國考、國營（台電、郵局、台糖）、公股銀行、捷運招考、學測、分科測驗、會考、統測、多益、全民英檢和技能檢定的報名時間、考試日期放在同一頁。可以搜尋、追蹤倒數、加到 Google 日曆。免費、不用註冊。">
 <link rel="canonical" href="https://keigo733-nn.github.io/calendar/">
-<meta property="og:title" content="116 年國考日程表・國營、公股銀行、捷運招考・技能檢定報名日期｜白紙系列">
-<meta property="og:description" content="116 年國考、國營事業（台電、郵局、台糖、中華電信）、公股銀行、捷運招考和技能檢定的報名時間、考試日期放在同一頁。可以搜尋、追蹤倒數、加到 Google 日曆。免費、不用註冊。">
+<meta property="og:title" content="116 年考試行事曆：國考、國營、學測、會考、多益、技能檢定報名日期｜白紙系列">
+<meta property="og:description" content="116 年國考、國營（台電、郵局、台糖）、公股銀行、捷運招考、學測、分科測驗、會考、統測、多益、全民英檢和技能檢定的報名時間、考試日期放在同一頁。可以搜尋、追蹤倒數、加到 Google 日曆。免費、不用註冊。">
 <meta property="og:url" content="https://keigo733-nn.github.io/calendar/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="白紙系列">
@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="台灣 116 年國家考試、國營事業與公股銀行與捷運招考、教師資格考試、技術士技能檢定的報名日、考試日行事曆。可以依公務、專技、國營、銀行、捷運、技檢篩選或搜尋考試名稱，追蹤想考的考試看倒數，也能依月份看日程。手機也好讀，類似考試日程表或考試倒數。">
+<meta name="claude:search" content="台灣 116 年國家考試、國營事業與公股銀行與捷運招考、教師資格考試、學測、會考、多益、全民英檢、技術士技能檢定的報名日、考試日行事曆。可以依公務、專技、國營、銀行、捷運、技檢篩選或搜尋考試名稱，追蹤想考的考試看倒數，也能依月份看日程。手機也好讀，類似考試日程表或考試倒數。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
@@ -189,7 +189,7 @@ try{var bg=localStorage.getItem("bz-big");if(bg==="dark"||bg==="light")document.
 <header><div class="wrap">
 <div class="htop"><a class="home" href="https://keigo733-nn.github.io/">← 白紙系列首頁</a><button class="sk-btn" id="calSkin" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色、大字畫面">🎨<span>配色</span></button></div>
 <h1 id="h1">116 年考試行事曆</h1>
-<p>國考、國營、公股銀行、捷運和技能檢定的報名日、考試日，一次看。點「追蹤」選你要考的，倒數會放在最上面。日期來自各單位的官網，標「預定」的還可能調整，以考試公告為準。</p>
+<p>國考、國營招考、升學考試、多益英檢和技能檢定的報名日、考試日，一次看。點「追蹤」選你要考的，倒數會放在最上面。日期來自各單位的官網，標「預定」的還可能調整，以考試公告為準。</p>
 </div></header>
 <div class="skpop" id="skPop" hidden role="dialog" aria-label="配色與大字"></div>
 <main class="wrap">
@@ -203,11 +203,13 @@ try{var bg=localStorage.getItem("bz-big");if(bg==="dark"||bg==="light")document.
 <button class="chip" data-g="銀行" aria-pressed="false">公股銀行</button>
 <button class="chip" data-g="捷運" aria-pressed="false">捷運</button>
 <button class="chip" data-g="教師" aria-pressed="false">教師</button>
+<button class="chip" data-g="升學" aria-pressed="false">升學</button>
+<button class="chip" data-g="語言" aria-pressed="false">多益・英檢</button>
 <button class="chip" data-g="技檢" aria-pressed="false">技能檢定</button>
 <button class="chip" data-g="追蹤" aria-pressed="false">我追蹤的</button>
 </div>
 <div class="row tabs">
-<input type="search" id="q" placeholder="搜尋考試，例如 高普考、台電、丙級" aria-label="搜尋考試">
+<input type="search" id="q" placeholder="搜尋考試，例如 高普考、台電、多益" aria-label="搜尋考試">
 <div class="tl" role="tablist" aria-label="排列方式"><button class="tab" id="tExam" role="tab" aria-selected="true">依考試</button><button class="tab" id="tMonth" role="tab" aria-selected="false">依月份</button></div>
 </div>
 </div>
@@ -232,6 +234,7 @@ try{var bg=localStorage.getItem("bz-big");if(bg==="dark"||bg==="light")document.
 <h3>2026/12/31</h3><ul>
 <li>新增國營、公股銀行、捷運、教師資格考試：台電、郵局、台糖正在或快要開始報名的，都放上來了</li>
 <li>這幾類會自動到官網找新的招考，找到就放上來；還沒公告的，列出上一次大約什麼時候報名</li>
+<li>加上學測、分科測驗（以前的指考）、國中會考、統測、多益、全民英檢</li>
 <li>可以訂閱到手機行事曆，有新招考或改日期會自己更新</li></ul>
 <h3>2026/12/30</h3><ul><li>頁尾加上許願板：少了哪一場考試、日期不對，寫一張貼給館長</li></ul>
 <h3>2026/12/29</h3><ul>
@@ -256,7 +259,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const day0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};let today=day0();
 const after5=()=>new Date().getHours()>=17;   // 考選部、技檢的網路報名都是最後一天下午 5 點截止
-const GY=['國營','銀行','捷運','教師'];
+const GY=['國營','銀行','捷運','教師','升學','語言'],JOB=['國營','銀行','捷運'];   // JOB：招考，考試日叫「筆試」
 const days=s=>Math.round((pd(s)-today)/864e5);
 const wk='日一二三四五六';
 const roc=s=>{const d=pd(s);return `${d.getFullYear()-1911}/${d.getMonth()+1}/${d.getDate()}（${wk[d.getDay()]}）`};
@@ -277,7 +280,7 @@ function events(e){const L=[];
  if(e.signup?.from){L.push({d:e.signup.from,k:'報名開始',m:1});if(e.signup.to!==e.signup.from)L.push({d:e.signup.to,k:'報名截止',m:1,end:1})}
  // 分天考的（普考、高考三級）各列各的，不再多列一筆整段的「考試」
  const own=(e.stages||[]).some(s=>SPLIT.test(s.label));
- if(!own&&e.exam)L.push({d:e.exam.from,to:e.exam.to,k:e.group==='技檢'?'學科測試':GY.includes(e.group)&&e.group!=='教師'?'筆試':'考試',x:1,m:1});
+ if(!own&&e.exam)L.push({d:e.exam.from,to:e.exam.to,k:e.group==='技檢'?'學科測試':JOB.includes(e.group)?'筆試':'考試',x:1,m:1});
  (e.stages||[]).forEach(s=>{const x=SPLIT.test(s.label);L.push({d:s.from,to:s.to,k:x?s.label+' 考試':s.label,x:x?1:0,m:x?1:0})});
  if(e.result)L.push({d:e.result,k:e.group==='技檢'?'成績公告':'預定榜示',m:1});
  return L.map(v=>({...v,e}))}
@@ -292,30 +295,34 @@ function shown(){const q=norm($('#q').value).split(/[\s、,，]+/).filter(Boolea
  const L=D.exams.filter(e=>{if(!(grp==='全部'||(grp==='追蹤'?star.includes(e.id):e.group===grp||(e.also||[]).includes(grp))))return false;
   const t=norm(yr(e)+' '+e.name+' '+e.keywords.join(' ')+' '+e.group+' '+(e.stages||[]).map(s=>s.label).join(' ')),z=t.replace(/\s/g,'');
   e.hit=!!one&&z.includes(one);return q.every(w=>t.includes(w)||z.includes(w))});
- return L.some(e=>e.hit)?L.filter(e=>e.hit):L}   // 整串對得上的優先（「第 1 梯次」不要連第 2 梯次也列出來）
+ return once(L.some(e=>e.hit)?L.filter(e=>e.hit):L)}   // 整串對得上的優先（「第 1 梯次」不要連第 2 梯次也列出來）
+// 多益、英檢一年很多場：在「全部」只留每一種的下一場（正在報名的優先），點「多益・英檢」或搜尋才列全年
+function once(L){if(grp!=='全部'||$('#q').value.trim())return L;const seen={};
+ L.filter(e=>e.series&&days(e.exam.to)>=0).sort((a,b)=>(signupState(b)?.open?1:0)-(signupState(a)?.open?1:0)||(a.exam.from<b.exam.from?-1:1)).forEach(e=>{const k=e.series,o=seen[k];if(!o)seen[k]={id:e.id,n:0};else o.n++});
+ return L.filter(e=>!e.series||star.includes(e.id)||seen[e.series]?.id===e.id).map(e=>e.series&&seen[e.series]?.id===e.id?{...e,more:seen[e.series].n}:e)}
 function gcal(e,s){const x=s||e.exam,t=x.from.replace(/-/g,''),end=pd(x.to||x.from);end.setDate(end.getDate()+1);
  const u=`${end.getFullYear()}${String(end.getMonth()+1).padStart(2,'0')}${String(end.getDate()).padStart(2,'0')}`;
- return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:yr(e)+' '.repeat(GY.includes(e.group)?1:0)+(s?s.label:e.name),dates:t+'/'+u,details:(e.tentative?'預定日期，':'')+'以官方考試公告為準：'+e.source})}
+ return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:(e.group==='語言'?'':yr(e)+' '.repeat(GY.includes(e.group)?1:0))+(s?s.label:e.name),dates:t+'/'+u,details:(e.tentative?'預定日期，':'')+'以官方考試公告為準：'+e.source})}
 function liufa(e){return 'https://keigo733-nn.github.io/study-system/#settings?'+new URLSearchParams({examName:yr(e)+e.name,examDate:e.exam.from})}   // 六法靠這個名稱和日期對回同一場，不要改寫法
 const SF=/^(初等考試|高考三級暨普考|地方特考)/;   // 書房會自己從這份資料帶日期的考試
 const NONE={text:'官方還沒寫，先看公告'};
-const TAG={技檢:'技能檢定',專技:'專技人員',公務:'公務人員',國營:'國營',銀行:'公股銀行',捷運:'捷運',教師:'教師'};
+const TAG={技檢:'技能檢定',專技:'專技人員',公務:'公務人員',國營:'國營',銀行:'公股銀行',捷運:'捷運',教師:'教師',升學:'升學考試',語言:'語文檢定'};
 function card(e){const gy=GY.includes(e.group),st=signupState(e),ed=e.exam?days(e.exam.to)<0:!!e.signup&&days(e.signup.to)<-60,on=star.includes(e.id),own=(e.stages||[]).filter(s=>SPLIT.test(s.label)),more=(e.stages||[]).filter(s=>!own.includes(s));
  return `<article class="ex${ed?' past':''}" data-id="${esc(e.id)}">
  <span class="tag">${TAG[e.group]}</span><span class="tag p">${e.tentative?'預定':'已公告'}</span>${st?`<span class="tag ${st.c}">${esc(st.t)}</span>`:''}
  <h2>${esc(e.name)}</h2>
  <dl class="dates"><dt>報名</dt><dd>${rng(e.signup||(gy?NONE:null))}${e.signup?.text&&e.signup.from?`<br><span class="k">${esc(e.signup.text)}</span>`:''}</dd>
- ${(own.length?own:[{...(e.exam||NONE),label:e.group==='技檢'?'學科':gy&&e.group!=='教師'?'筆試':'考試'}]).map(s=>`<dt>${esc(s.label)}</dt><dd>${rng(s)}${!s.from||days(s.to)<0?'':`<em>${days(s.from)>0?'倒數 '+days(s.from)+' 天':s.from===s.to||days(s.from)===0?'今天':'考試期間'}</em>`}</dd>`).join('')}
+ ${(own.length?own:[{...(e.exam||NONE),label:e.group==='技檢'?'學科':JOB.includes(e.group)?'筆試':'考試'}]).map(s=>`<dt>${esc(s.label)}</dt><dd>${rng(s)}${!s.from||days(s.to)<0?'':`<em>${days(s.from)>0?'倒數 '+days(s.from)+' 天':s.from===s.to||days(s.from)===0?'今天':'考試期間'}</em>`}</dd>`).join('')}
  ${e.result?`<dt>${e.group==='技檢'?'成績':'榜示'}</dt><dd>${roc(e.result)}</dd>`:''}</dl>
  ${more.length?`<details><summary>其他日程（${more.length}）</summary><dl class="dates">${more.map(s=>`<dd class="w">${esc(s.label)}：${rng(s)}</dd>`).join('')}</dl></details>`:''}
- ${e.note?`<p class="note">${esc(e.note)}</p>`:''}${gy&&e.auto?'<p class="note">日期是程式從官網讀的，報名前請再看一次官方公告。</p>':''}
+ ${e.note?`<p class="note">${esc(e.note)}</p>`:''}${e.more?`<p class="note">今年還有 ${e.more} 場，點上面的「多益・英檢」看全部。</p>`:''}${gy&&e.auto?'<p class="note">日期是程式從官網讀的，報名前請再看一次官方公告。</p>':''}
  <div class="acts">
  <button class="star" data-id="${esc(e.id)}" aria-pressed="${on}">${on?'★ 已追蹤':'☆ 追蹤'}</button>
  ${ed||!e.exam?'':own.length?own.map(s=>`<a href="${esc(gcal(e,s))}" target="_blank" rel="noopener">${esc(s.label)}加到 Google 日曆</a>`).join(''):`<a href="${esc(gcal(e))}" target="_blank" rel="noopener">加到 Google 日曆</a>`}
- ${ed||!e.exam||e.group==='銀行'||e.group==='捷運'||e.group==='教師'?'':e.group==='技檢'?`<a href="https://keigo733-nn.github.io/baizhi-jijian/" target="_blank" rel="noopener">到白紙技檢設定倒數</a>`:`<a href="${esc(liufa(e))}" target="_blank" rel="noopener">帶到白紙六法</a>${SF.test(e.name)?'<a href="https://baizhi-shufang.netlify.app/" target="_blank" rel="noopener" title="在書房選這個考試，日期會自己帶入">到白紙書房讀書</a>':''}`}
+ ${ed||!e.exam||e.group==='銀行'||e.group==='捷運'||e.group==='教師'||e.group==='語言'?'':e.group==='升學'?(/^(學測|分科測驗|國中教育會考)/.test(e.name)?'<a href="https://baizhi-shufang.netlify.app/" target="_blank" rel="noopener">到白紙書房讀</a>':''):e.group==='技檢'?`<a href="https://keigo733-nn.github.io/baizhi-jijian/" target="_blank" rel="noopener">到白紙技檢設定倒數</a>`:`<a href="${esc(liufa(e))}" target="_blank" rel="noopener">帶到白紙六法</a>${SF.test(e.name)?'<a href="https://baizhi-shufang.netlify.app/" target="_blank" rel="noopener" title="在書房選這個考試，日期會自己帶入">到白紙書房讀書</a>':''}`}
  <a href="${esc(e.source)}" target="_blank" rel="noopener">官方來源</a>
  </div></article>`}
-function drawNext(){const pool=(star.length?D.exams.filter(e=>star.includes(e.id)):D.exams);
+function drawNext(){const pool=(star.length?D.exams.filter(e=>star.includes(e.id)):D.exams.filter(e=>grp===e.group||e.group!=='語言'));   // 沒追蹤的時候，多益、英檢不要佔掉最上面的位置
  const ev=pool.flatMap(events).filter(v=>v.m&&live(v)).sort(byDate);
  const seen=new Set(),pick=[];for(const v of ev){if(seen.has(v.e.id))continue;seen.add(v.e.id);pick.push(v);if(pick.length===3)break}
  // 正在報名的，截止日優先
@@ -331,7 +338,7 @@ function drawMonths(){const ev=shown().flatMap(events).sort(byDate);const by={},
  const html=o=>Object.entries(o).map(([k,vs])=>`<div class="month"><h2>${k}</h2>${vs.map(v=>`<div class="ev${v.x?' ex-day':''}${live(v)?'':' past'}"><time>${md(v.d)}</time><div><span class="k">${esc(v.k)}${v.to&&v.to!==v.d?'，到 '+md(v.to):''}</span><br>${esc(v.e.name)}</div></div>`).join('')}</div>`).join('');
  const no=Object.keys(old).length;
  $('#months').innerHTML=no||Object.keys(by).length?(no?`<details class="old"${Object.keys(by).length?'':' open'}><summary>看已經過去的月份</summary>${html(old)}</details>`:'')+html(by):'<p class="empty">找不到符合的考試。</p>'}
-$('#subl').innerHTML=[['gongwu','國考（公務人員）'],['zhuanji','國考（專技人員）'],['guoying','國營'],['bank','公股銀行'],['metro','捷運'],['teacher','教師'],['jijian','技能檢定']].map(([f,n])=>{const u='webcal://keigo733-nn.github.io/study-system/guoying/ics/'+f+'.ics';
+$('#subl').innerHTML=[['gongwu','國考（公務人員）'],['zhuanji','國考（專技人員）'],['guoying','國營'],['bank','公股銀行'],['metro','捷運'],['teacher','教師'],['school','升學（學測、分科、會考、統測）'],['toeic','多益'],['gept','全民英檢'],['jijian','技能檢定']].map(([f,n])=>{const u='webcal://keigo733-nn.github.io/study-system/guoying/ics/'+f+'.ics';
  return `<li><b>${n}</b><a href="${u}" aria-label="把${n}加到 iPhone 行事曆">iPhone</a><a href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(u)}" target="_blank" rel="noopener" aria-label="把${n}加到 Google 日曆">Google</a></li>`}).join('');
 // 國營、公股銀行、捷運：還沒公告新一次的，列出上一次的時間當參考
 function drawWait(){const q=norm($('#q').value).split(/[\s、,，]+/).filter(Boolean),box=$('#wait');
@@ -339,7 +346,7 @@ function drawWait(){const q=norm($('#q').value).split(/[\s、,，]+/).filter(Boo
  box.hidden=!L.length||view!=='exam';
  const sd=s=>{const d=pd(s);return `${d.getMonth()+1}/${d.getDate()}`};
  const last=w=>{const l=w.last;if(w.hint)return esc(w.hint);if(!l)return /krtc|tsn/.test(w.org)?'點名稱到官網看':'官網還沒有新的公告';const a=l.signup?.[0]||l.exam;
-  return `上一次（${pd(a).getFullYear()-1911} 年）：${l.signup?`${sd(l.signup[0])}～${sd(l.signup[1])} 報名`:''}${l.signup&&l.exam?'，':''}${l.exam?`${sd(l.exam)} 筆試`:''}`};
+  return `上一次（${pd(a).getFullYear()-1911} 年）：${l.signup?`${sd(l.signup[0])}～${sd(l.signup[1])} 報名`:''}${l.signup&&l.exam?'，':''}${l.exam?`${sd(l.exam)} ${JOB.includes(w.group)?'筆試':'考試'}`:''}${l.more?'；'+esc(l.more):''}`};
  box.innerHTML=L.length?`<h2>還沒公告的</h2><p class="note">公告出來就會自動移到上面。上一次的時間只是參考，每次不一定一樣。</p><ul>${L.map(w=>`<li><a href="${esc(w.source)}" target="_blank" rel="noopener">${esc(w.name)}</a><span>${last(w)}</span></li>`).join('')}</ul>`:'';
  if(L.length&&view==='exam'&&!shown().length)$('#list').innerHTML=''}
 function draw(){drawNext();$('#list').hidden=view!=='exam';$('#months').hidden=view!=='month';
@@ -355,7 +362,7 @@ $('#list').onclick=ev=>{const b=ev.target.closest('.star');if(!b)return;const id
  const n=document.querySelector(`.star[data-id="${id}"]`);if(n){n.focus({preventScroll:true});scrollBy({top:n.getBoundingClientRect().top-y,behavior:'instant'})}};
 // 每個年度一個檔：exam-calendar-116.json、117…；下一年度的考期大約 8 月底公布，檔案放上來這一頁就會自己接上
 function addGy(g){if(!g)return;D.exams.push(...g.exams);D.waiting=g.waiting;
- const u=$('#gyinfo');u.hidden=false;u.textContent='國營、公股銀行、捷運、教師：程式會自動到官網找新的招考，最近一次更新是 '+g.updated+'。日期由程式讀取，報名前請再看一次官方公告。'}
+ const u=$('#gyinfo');u.hidden=false;u.textContent='國營、公股銀行、捷運、教師、多益：程式會自動到官網找新的，最近一次更新是 '+g.updated+'。學測、分科測驗、會考、統測、全民英檢：依官方 116 年日程。報名前請再看一次官方公告。'}
 const FIRST=116,ry=today.getFullYear()-1911,years=[];for(let y=FIRST;y<=Math.max(FIRST,ry+(today.getMonth()>=7?1:0));y++)years.push(y);
 // 國營、公股銀行、捷運、教師：study-system 的排程每天到官網抓（tools/fetch_guoying.py）；讀不到就只顯示國考和技檢
 const gyLoad=fetch('/study-system/guoying/exams.json').then(r=>r.ok?r.json():null).catch(()=>null);
