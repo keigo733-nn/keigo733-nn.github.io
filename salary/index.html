@@ -643,6 +643,7 @@
   #qtRetCard table.rct tr:last-child td{border-bottom:0}
   #qtRetCard table.rct tr.base td b{color:var(--text)}
   @media(max-width:640px){#qt .rtm.capt,#qt tr.qr td.pp.np{display:none!important}}
+  #qt td small.trh{display:block;font-size:.74rem;font-weight:400;color:var(--muted);line-height:1.45;white-space:nowrap}
   #qtRetCard .rcf{margin:6px 0 0;font-size:.78rem;line-height:1.6;color:var(--muted)}
 </style>
 <div class="card" id="qt">
@@ -885,7 +886,7 @@
     <p class="plain hidden" id="jobNoteAge" data-nofold></p>
     <h3 id="cmpTop">並排比一比（最多 5 種）</h3>
     <p class="cmphow">每一欄都可以放任何公職（高普初、各種特考、護理師、社工師、教師、軍人）或任何一般工作，混著比、順序隨你排。用「＋ 加一欄」加，◀ ▶ 換位置，✕ 拿掉；最下面「跟第 1 欄比」用最左邊那一欄當基準。</p>
-    <p class="cmphow">這張表從開始上班那年算起，當作那年就領現在的薪水。首頁大表還多算了準備那幾年的調薪，所以兩邊的退休金會差一點。</p>
+    <p class="cmphow">這張表從開始上班那年算起，當作那年就領現在的薪水。首頁大表還多算了準備那幾年的調薪，所以兩邊的退休金會差一點。考上後受訓領津貼的那幾個月，這張表也沒有算。</p>
     <div class="colpick" id="colPick"></div>
     <input type="hidden" id="cmpCols" value="x,labor,f_g,f_hs,min">
     <div id="cmpOut"></div>
@@ -2862,13 +2863,16 @@ var TP_LOC='114 年地方特考錄取人員訓練計畫（保訓會 115.1.20 公
 var TP_POL='115 年一般警察特考、警察特考錄取人員訓練計畫（保訓會 115.3.31 公訓字第1150006105號等）';
 var TL={3:{grade:'委5',point:370,t:'委任第五職等本俸五級'}, 4:{grade:'委3',point:280,t:'委任第三職等本俸一級'}, 5:{grade:'委1',point:160,t:'委任第一職等本俸一級'}};
 function tph(m,label,lv,extra){ var x=ext({m:m,label:label,full:true},TL[lv]); return extra?ext(x,extra):x; }
-function tlv(lv,src,m,label,extra){ return {src:src, paths:[{label:'', phases:[tph(m||4,label||'基礎訓練＋實務訓練',lv,extra)]}]}; }
+/* 基礎訓練 4 週（文官訓）約 1 個月，其餘 3 個月在分配的機關實務訓練；兩段津貼一樣，但分開跟正式任用比 */
+function tgen(lv,extra,first){ return [tph(1,first||'基礎訓練（文官訓，4 週）',lv,extra), tph(3,'實務訓練（在分配的機關上班）',lv,extra)]; }
+function tlv(lv,src,m,label,extra){ if(!label || label==='基礎訓練 4 週＋實務訓練') return {src:src, paths:[{label:'', phases:tgen(lv,extra)}]};
+  return {src:src, paths:[{label:'', phases:[tph(m||4,label||'基礎訓練＋實務訓練',lv,extra)]}]}; }
 var TRAIN={
-  'g:薦6':{src:TP_GEN, paths:[{label:'',phases:[tph(4,'基礎訓練 4 週＋實務訓練',3)]}], note:'高考三級受訓比照委任第五職等本俸五級，比正式任用的薦任第六職等本俸一級低。'},
-  'g:委3':{src:TP_GEN, paths:[{label:'',phases:[tph(4,'基礎訓練 4 週＋實務訓練',4)]}], note:'普考受訓的俸級和正式任用一樣。'},
-  'g:委1':{src:'115 年初等考試錄取人員訓練計畫（保訓會公訓字第1150000557號）', paths:[{label:'',phases:[tph(4,'基礎訓練 4 週＋實務訓練',5)]}], note:'初考受訓的俸級和正式任用一樣。'},
-  'g:薦7':{src:TP_GEN, paths:[{label:'',phases:[{m:4,label:'基礎訓練 4 週＋實務訓練',full:true,grade:'薦6',point:415,t:'薦任第六職等本俸三級'}]}]},
-  'g:薦9':{src:TP_GEN, paths:[{label:'',phases:[{m:4,label:'基礎訓練 4 週＋實務訓練',full:true,grade:'薦8',point:490,t:'薦任第八職等本俸四級'}]}]},
+  'g:薦6':{src:TP_GEN, paths:[{label:'',phases:tgen(3)}], note:'高考三級受訓比照委任第五職等本俸五級，比正式任用的薦任第六職等本俸一級低。'},
+  'g:委3':{src:TP_GEN, paths:[{label:'',phases:tgen(4)}], note:'普考受訓的俸級和正式任用一樣。'},
+  'g:委1':{src:'115 年初等考試錄取人員訓練計畫（保訓會公訓字第1150000557號）', paths:[{label:'',phases:tgen(5)}], note:'初考受訓的俸級和正式任用一樣。'},
+  'g:薦7':{src:TP_GEN, paths:[{label:'',phases:[{m:1,label:'基礎訓練（文官訓，4 週）',full:true,grade:'薦6',point:415,t:'薦任第六職等本俸三級'},{m:3,label:'實務訓練（在分配的機關上班）',full:true,grade:'薦6',point:415,t:'薦任第六職等本俸三級'}]}]},
+  'g:薦9':{src:TP_GEN, paths:[{label:'',phases:[{m:1,label:'基礎訓練（文官訓，4 週）',full:true,grade:'薦8',point:490,t:'薦任第八職等本俸四級'},{m:3,label:'實務訓練（在分配的機關上班）',full:true,grade:'薦8',point:490,t:'薦任第八職等本俸四級'}]}]},
   p3:{src:TP_POL, paths:[
     {label:'一般警察特考三等（沒有讀過警大）', phases:[tph(22,'中央警察大學教育訓練（供膳宿、服裝）',3,{full:false}), tph(2,'實務訓練',3,{pro:'t2',duty:true,t:'警佐一階本俸一級'})]},
     {label:'警察特考三等（警大畢業，免教育訓練）', phases:[tph(2,'實務訓練',3,{pro:'t2',duty:true,t:'警佐一階本俸一級'})]}],
@@ -2879,12 +2883,14 @@ var TRAIN={
     note:'警專畢業超過 3 年或跨考不同類別，警察特考也要先受 12 個月教育訓練。實務訓練的警勤加給依分配單位，這裡用你選的等級。'},
   cg3:{src:'115 年海巡特考錄取人員訓練計畫（保訓會 115.6.26 公訓字第1150018538號）', paths:[{label:'',phases:[tph(8,'專業訓練（海巡署教育訓練測考中心，供膳宿、服裝）',3,{full:false}), tph(4,'實務訓練',3,{pro:'t2',duty:true})]}], note:'實務訓練期間可依規定支領危險職務加給，這裡用你選的等級。'},
   cg4:{src:'115 年海巡特考錄取人員訓練計畫（保訓會 115.6.26 公訓字第1150018538號）', paths:[{label:'',phases:[tph(8,'專業訓練（海巡署教育訓練測考中心，供膳宿、服裝）',4,{full:false}), tph(4,'實務訓練',4,{pro:'t2',duty:true})]}], note:'實務訓練期間可依規定支領危險職務加給，這裡用你選的等級。'},
+  im3:{src:'113 年移民特考錄取人員訓練計畫（考試院主管法規系統；之後年度的還沒查到，先照用）', paths:[{label:'',phases:[tph(9,'專業訓練（移民署，住宿）',3,{pro:'t2'}), tph(3,'實務訓練（含參訪研習）',3,{pro:'t2',duty:true})]}], note:'實務訓練期間可依規定支領危險職務加給，這裡用你選的等級。'},
+  im4:{src:'113 年移民特考錄取人員訓練計畫（考試院主管法規系統；之後年度的還沒查到，先照用）', paths:[{label:'',phases:[tph(6,'專業訓練（移民署，住宿）',4,{pro:'t2'}), tph(3,'實務訓練（含參訪研習）',4,{pro:'t2',duty:true})]}], note:'實務訓練期間可依規定支領危險職務加給，這裡用你選的等級。'},
   inv3:tlv(3,'114 年調查人員特考錄取人員訓練計畫（保訓會 114.12.31 公訓字第1140022753號）',12,'專業訓練 1 年（住宿）',{pro:'t2'}),
-  cus3:tlv(3,'115 年關務特考錄取人員訓練計畫（保訓會 115.4.28 公訓字第1150011544號）',4,null,{pro:null,proName:'專業加給表（十八）'}),
-  cus4:tlv(4,'115 年關務特考錄取人員訓練計畫（保訓會 115.4.28 公訓字第1150011544號）',4,null,{pro:null,proName:'專業加給表（十八）'}),
-  j4:tlv(4,'115 年司法特考四等法院書記官訓練計畫（保訓會 115.8.27 公訓字第1150023433號）',4,'專業訓練＋實務訓練',{pro:'t11'}),
+  cus3:{src:'115 年關務特考錄取人員訓練計畫（保訓會 115.4.28 公訓字第1150011544號）', paths:[{label:'', phases:tgen(3,{pro:null,proName:'專業加給表（十八）'},'專業訓練（4 週）')}]},
+  cus4:{src:'115 年關務特考錄取人員訓練計畫（保訓會 115.4.28 公訓字第1150011544號）', paths:[{label:'', phases:tgen(4,{pro:null,proName:'專業加給表（十八）'},'專業訓練（4 週）')}]},
+  j4:tlv(4,'115 年司法特考四等法院書記官訓練計畫（保訓會 115.8.27 公訓字第1150023433號）',4,'專業訓練 2～4 週＋實務訓練',{pro:'t11'}),
   j4x:tlv(4,'114 年司法特考四等執行員訓練計畫',4,'專業訓練＋實務訓練',{pro:'t2'}),
-  jBail:tlv(4,'115 年司法特考四等法警訓練計畫（保訓會 115.9.23 公訓字第1150024603號）',4,'專業訓練＋實務訓練',{pro:'t11'}),
+  jBail:tlv(4,'115 年司法特考四等法警訓練計畫（保訓會 115.9.23 公訓字第1150024603號）',4,'專業訓練 1～3 週＋實務訓練',{pro:'t11'}),
   jJail:{src:'115 年司法特考四等監所管理員訓練計畫（保訓會 115.10.15 公訓字第1150025624號）', paths:[{label:'',phases:[tph(2,'專業訓練（矯正署，住宿）',4,{pro:'t2'}), tph(2,'實習訓練',4,{pro:'t2'})]}], note:'實習期間實際擔任直接戒護的人，另可支領危險職務加給，這裡沒有算。'},
   jProb:tlv(3,'司法特考三等觀護人訓練計畫（保訓會 113.12.30 公訓字第1130021166號）',4,'專業訓練＋實務訓練',{pro:null,proName:'專業加給表（二十七）之二'}),
   jFam:tlv(3,'司法特考三等家事調查官訓練計畫（保訓會 114.12.11 公訓字第1140021523號）',4,'專業訓練＋實務訓練',{pro:null,proName:'專業加給表（二十七）之二'}),
@@ -2900,7 +2906,7 @@ TRAIN.le_3.note=TRAIN.le_4.note=TRAIN.le_5.note='工程人員增支加給與工�
 [3,4,5].forEach(function(lv){
   TRAIN['ind'+lv]=tlv(lv,'115 年原住民族特考錄取人員訓練計畫（保訓會 115.10.13 公訓字第1150026148號）');
   TRAIN['dis'+lv]=tlv(lv,'115 年身心障礙特考錄取人員訓練計畫（保訓會 115.5.12 公訓字第1150015027號）'); });
-var TRAIN_MISS={j3:'司法特考三等法院書記官', jPros:'司法特考三等檢察事務官', nsb3:'國安特考三等', nsb4:'國安特考四等', nsb5:'國安特考五等', im3:'移民特考三等', im4:'移民特考四等'};
+var TRAIN_MISS={j3:'司法特考三等法院書記官', jPros:'司法特考三等檢察事務官', nsb3:'國安特考三等', nsb4:'國安特考四等', nsb5:'國安特考五等'};
 
 function trainKey(o){
   if(state.preset) return state.preset;
@@ -2934,14 +2940,12 @@ function renderTrain(o,c){
       h+=kv('健保','−'+fmt(t.nhi),'minus');
       h+=kv('退撫','不扣','','受訓期間不繳退撫，也不算退休年資');
       h+=kv('每月實領', fmt(t.net)+(t.proMissing?'<br><small>（未含專業加給）</small>':''),'total');
+      if(!t.proMissing && formalOk){ var dp=(t.net-c.net)*ph.m;
+        h+=kv('正式任用後每月實領', fmt(c.net),'','第 1 步選的考試、正式起敘的實領（已扣退撫）');
+        h+=kv('這 '+ph.m+' 個月比正式任用'+(dp<0?'少領':'多領'), fmt(Math.abs(dp)),'total', '（'+fmt(t.net)+' − '+fmt(c.net)+'）× '+ph.m+' 個月'+(dp>=0?'。受訓不扣退撫，所以現金反而多':'')); }
     });
     if(!miss && formalOk){
-      var d=sum-c.net*M;
-      h+='<div class="sec">跟正式任用比</div>';
-      h+=kv('正式任用後每月實領', fmt(c.net),'','第 1 步選的考試、正式起敘的實領（已扣退撫）');
-      h+=kv('受訓 '+M+' 個月共實領', fmt(sum));
-      h+=kv('同樣 '+M+' 個月如果已正式任用', fmt(c.net*M));
-      h+=kv(d<0?'受訓期間現金少領':'受訓期間現金多領', fmt(Math.abs(d)),'total', d>=0?'受訓不扣退撫，所以現金反而多；但正式任用每月會存進退休帳戶 '+fmt(c.pensionTotal)+' 元（自付＋政府），受訓期間這筆是 0。':'正式任用另外每月會存進退休帳戶 '+fmt(c.pensionTotal)+' 元（自付＋政府），受訓期間這筆是 0。');
+      h+='<p class="note">'+(P.phases.length>1?'每一段的津貼不一樣或訓練地點不同，所以分開比，不混在一起平均。':'')+'正式任用每月另外會存進退休帳戶 '+fmt(c.pensionTotal)+' 元（自付＋政府），受訓期間這筆是 0。</p>';
     } else if(miss){
       h+='<p class="note">專業加給的現行金額官方沒有公開，所以沒辦法算出受訓和正式任用差多少。</p>';
     } else {
@@ -3499,7 +3503,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
   var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(fold,30); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="./extra.js?v=20261230" defer></script>
+<script src="./extra.js?v=20261231" defer></script>
 <script id="qtjs">
 /* ===== 一張表比完：沿用上面的 calc、calcLabor、civilCareer、laborCareer，不另寫算法 ===== */
 (function(){
@@ -3793,10 +3797,13 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     if(r.kind!=='civ' || r.cs.jud) return null;
     var k=r.cs.preset?r.cs.preset:(r.key==='h:薦7'||r.key==='h:薦9')?'g:'+r.key.slice(2):'g:'+EXAM[r.cs.exam].grade;
     var T=(typeof TRAIN!=='undefined')?TRAIN[k]:null; if(!T || !T.paths || !T.paths[0]) return null;
-    return memo('T|'+r.key+'|'+Q.year,function(){ var ms=[], sum=0;
-      T.paths[0].phases.forEach(function(ph){ var t=calcTrainee(r.oo, ph); if(t.proMissing) return; sum+=t.net*ph.m; for(var q=0;q<ph.m;q++) ms.push({net:t.net, gross:t.gross, ye:t.yearEnd/12}); });
-      return ms.length?{m:ms.length, net:sum/ms.length, ms:ms, label:T.paths[0].label||''}:null; });
+    return memo('T|'+r.key+'|'+Q.year,function(){ var ms=[], sum=0, segs=[];
+      T.paths[0].phases.forEach(function(ph){ var t=calcTrainee(r.oo, ph); if(t.proMissing) return; sum+=t.net*ph.m; segs.push({n:ph.label.replace(/（.*?）|中央警察大學|臺灣警察專科學校/g,''), m:ph.m, net:t.net}); for(var q=0;q<ph.m;q++) ms.push({net:t.net, gross:t.gross, ye:t.yearEnd/12}); });
+      return ms.length?{m:ms.length, net:sum/ms.length, ms:ms, segs:segs, label:T.paths[0].label||''}:null; });
   }
+  /* 受訓每一段各自跟正式任用比，不混成一個平均數 */
+  function segRows(T,net,L,F){ return T.segs.map(function(g){ var d=(g.net-net)*g.m; return L(g.n+' '+g.m+' 個月，每月領',fmtN(g.net))+F('這 '+g.m+' 個月比正式任用'+(d<0?'少':'多')+'領 '+fmtN(Math.abs(d))+' 元。'); }).join(''); }
+  function trHint(r){ var T=trainOf(r), g=T&&T.segs[0]; return g&&g.m>=6?'<small class="trh">先受訓 '+g.m+' 個月<br>月領 '+fmtN(g.net)+'</small>':''; }
   function capR(r,R){ var c=RET_CAP[r.key]; return c?Math.min(c,R):R; }   /* 警察、消防、移民、法警、監所管理員 59／60 歲屆齡退休 */
   function jobPart(r,a0,R,ci,o){
     var cap=RET_CAP[r.key]; if(!cap || R<cap) return jobPart1(r,a0,R,ci,o);
@@ -3986,7 +3993,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
         +'<td class="tl"><span class="qn">'+r.name+'<span class="qtc"><span class="qtag '+t[1]+'">'+t[0]+'</span>'+(r.none||(TT&&TT.key===r.key)?'':'<span class="qchev">'+(open?'收起 ▴':'明細 ▾')+'</span>')+'</span><small>'+r.sub+'</small></span>'+(TT&&TT.key===r.key&&!r.none?'<span class="qtap">點我看領多少、扣了什麼 ▾</span>':'')+'</td>'
         +(r.none?'<td colspan="6" class="na" data-l="">查無公開資料</td>'
           : r.missing?'<td class="na mo" data-l="月薪（扣前）">未公開</td><td class="na" data-l="每月實領">點開填</td><td class="hsm na">—</td><td class="na" data-l="第 10 年年收">—</td><td class="na" data-l="退休領多少">—</td><td data-l="現在開始準備，幾年內考上還划算">'+prep+'</td>'
-          : '<td class="mo" data-l="月薪（扣前）">'+fmtN(r.month)+'</td><td data-l="每月實領"><b>'+fmtN(r.net)+'</b></td><td class="hsm" data-l="第 1 年年收">'+fmtN(r.y1)+'</td>'
+          : '<td class="mo" data-l="月薪（扣前）">'+fmtN(r.month)+'</td><td data-l="每月實領"><b>'+fmtN(r.net)+'</b>'+trHint(r)+'</td><td class="hsm" data-l="第 1 年年收">'+fmtN(r.y1)+'</td>'
             +'<td class="y10" data-l="第 10 年年收">'+(r.y10?fmtN(r.y10)+(r.soe?'<small class="na"> 估</small>':''):'<span class="na">'+(r.soe?'未公開':r.fresh?'—':'（平均值）')+'</span>')+'</td>'
             +'<td class="rt" data-l="'+(r.ret&&r.ret.mil?'退伍領（估）':r.ret&&r.ret.cap?r.ret.cap+' 歲屆齡退休領（估）':qR()+' 歲退休領（估）')+'">'+(r.ret?'<span class="rta">'+(r.ret.mil?(r.ret.total>0?'退休俸':wan(r.ret.lump)+' 退伍金'):wan(r.ret.lump))+'</span><span class="rtm">'+(r.ret.mil?(r.ret.total>0?r.ret.exit+' 歲起每月 '+fmtN(r.ret.tM):'只有退伍金'):retMon(r.ret))+'</span>'+(r.ret.cap?'<span class="rtm capt">（'+r.ret.cap+' 歲屆齡退休）</span>':'')+(r.ret.warn&&!r.ret.canRetire&&r.ret.civ&&!r.ret.mil?'<span class="rtm" style="color:var(--bad)">'+r.ret.warn+'</span>':''):'<span class="na">'+(r.soe?'未公開':'—')+'</span>')+'</td>'
             +'<td class="pp'+(r.kind==='civ'||r.kind==='soe'?'':' np')+'" data-l="幾年內'+(r.cs&&r.cs.mil?'入伍':'考上')+'還划算">'+prep+'</td>')
@@ -4007,7 +4014,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
     $('qtCmp').textContent='並排比勾選的（'+n+'／5）：逐年累計、準備幾年還划算 ›';
     var lm=laborModel(), S=AGE(), N=PLAN();
     var yrT=Q.year==='now'?(YR_WAIT?'現在實際領的薪水（116 年加薪要等總預算三讀，通過後補發）；民間的最低工資、勞保已照 116 年':'115 年 7 月 1 日起的俸給表'):(YR_NEW?'116 年俸給表':'116 年加薪後（行政院 12/24 通過：加 4%、一般行政的加給表二併入表三），要等立法院審完預算');
-    $('qtNote').innerHTML='<b>公職</b>：'+yrT+'；非主管，不含地域加給、加班費。第 1 年年收＝月薪 × 12＋年終 1.5 個月＋考績獎金。考上第 1 年通常不滿一整年，不晉級；之後每年晉一級、每 4 年 1 次乙等，升職等照「'+routeName()+'」路線，每年調薪 '+careerInput(baseOpts()).raise+'%。'
+    $('qtNote').innerHTML='<b>公職</b>：'+yrT+'；非主管，不含地域加給、加班費。第 1 年年收＝正式任用後做滿一年：月薪 × 12＋年終 1.5 個月＋考績獎金，不含受訓那幾個月。考上第 1 年通常不滿一整年，不晉級；之後每年晉一級、每 4 年 1 次乙等，升職等照「'+routeName()+'」路線，每年調薪 '+careerInput(baseOpts()).raise+'%。'
       +'<br><b>民間</b>：年收＝月薪 × 12＋年終 '+lm.bonus+' 個月；之後'+(labMode()==='age'?'照各年齡薪資中位數的比例成長（新鮮人那幾列不管你幾歲，都從剛出社會算起），再加每年 '+lm.growth+'%':'每年加 '+lm.growth+'%')+'。上市公司和「平均」那幾列是全體員工，不是起薪。'
       +(VW.soe===false?'':'<br><b>國營、銀行、捷運</b>：獎金用各家自己的月數，寫在每一列。4.4 個月是規定的上限，這裡假設每年都領滿；個人考績乙等、公司沒達標的年度會比較少。薪點表沒有公開，第 10 年和退休是照年資、用一般勞工剛出社會後的加薪速度估的（幾歲考上都一樣）。')
       +'<br><b>'+qR()+' 歲退休領多少</b>：公職、國營從 '+(S+N)+' 歲考上算起，民間從現在 '+S+' 歲算起，做到 '+qR()+' 歲。一次領的是個人專戶或勞退帳戶，每月領的是公保或勞保年金（領到終身）。之前累積的勞保、勞退沒有算。都換成今天的錢（物價每年 1.6%，主計總處 107～114 年平均）。'
@@ -4027,7 +4034,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
       +L('準備 '+p.N+' 年再考上，'+(capR(r,p.R)<p.R?'到 ':'做到 ')+p.R+' 歲累計',wan(p.tot))
       +(p.inc?L('　其中準備期間的收入',wan(p.inc)):'')+(p.cost?L('　已扣掉準備花費','−'+wan(p.cost)):'')
       +(p.hni?L('　已扣掉全職準備自付的健保、國民年金','−'+wan(p.hni)):'')+(p.rent?L('　已扣掉分發外地多付的房租','−'+wan(p.rent)):'')
-      +(p.train?L('　考上後受訓 '+p.train.m+' 個月，月領約',fmtN(p.train.net)):'')
+      +(p.train?p.train.segs.map(function(g){ return L('　考上後'+g.n+' '+g.m+' 個月，每月領',fmtN(g.net)); }).join(''):'')
       +L((soe?'考上'+(r.tag||'國營'):cs.mil?'從軍':cs.teach?'當老師':'考公職')+(p.diff>=0?'多':'少'),wan(Math.abs(p.diff)),'t')
       +L('　不換算（未來的錢直接加總）',(p.diffNom>=0?'多 ':'少 ')+wan(Math.abs(p.diffNom)))
       +L('　平均每月（'+p.S+'～'+p.R+' 歲）',(p.diff>=0?'多 ':'少 ')+fmtN(Math.abs(p.diff)/Math.max(1,(p.R-p.S)*12)))
@@ -4136,7 +4143,7 @@ document.getElementById('fs1Body').addEventListener('click',function(e){ var b=e
           +(cs.jud?'<h4 style="margin-top:8px">一年</h4>'+L('第 1、2 年 司法官學院受訓，月領約',fmtN(JUD.train.m))+L('第 1 年年收（受訓，估）',fmtN(r.y1),'t')
              +L('當上候補、做滿一年後：月薪 × 12 ＋ 年終 1.5 個月 ＋ 職務評定獎金 1 個月',fmtN(c.gross*13+c.yearEnd))+L('10 年後（第 10 年）年收',fmtN(r.y10))
              +F('第 10 年：法官俸表第 '+(24-JUD.L.indexOf(r.r10.point))+' 級（'+r.r10.point+' 點），月薪 '+fmtN(r.r10.gross)+'。專業加給越資深越高。')+'</div>':'')
-          +(cs.jud?'':'<h4 style="margin-top:8px">一年</h4>'+L('月薪 × 12',fmtN(c.gross*12))+L('年終 1.5 個月',fmtN(c.yearEnd))+L('考績獎金（甲等）',fmtN(r.y1-c.gross*12-c.yearEnd))+L('第 1 年年收（扣前）',fmtN(r.y1),'t')
+          +(cs.jud?'':(trainOf(r)?'<h4 style="margin-top:8px">考上後先受訓</h4>'+segRows(trainOf(r),c.net,L,F):'')+'<h4 style="margin-top:8px">正式任用後，做滿一年</h4>'+L('月薪 × 12',fmtN(c.gross*12))+L('年終 1.5 個月',fmtN(c.yearEnd))+L('考績獎金（甲等）',fmtN(r.y1-c.gross*12-c.yearEnd))+L('第 1 年年收（扣前）',fmtN(r.y1),'t')
           +L('10 年後（第 10 年）年收',fmtN(r.y10))+F('第 10 年：'+r.r10.grade+r.r10.step+'，月薪 '+fmtN(r.r10.gross)+'（升職等速度可在「10 年後與升官」頁裡改）')+'</div>');
       }
       if(r.ret) h+=retBlock(r.ret);
