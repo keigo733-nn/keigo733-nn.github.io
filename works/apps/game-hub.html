@@ -25,13 +25,24 @@ button{font:inherit;cursor:pointer}
   transition:transform .15s,border-color .15s,box-shadow .15s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-4px);border-color:var(--yellow);box-shadow:0 12px 30px rgba(0,0,0,.45)}
 .card:active{transform:translateY(-1px)}
-.cover{height:130px;display:grid;place-items:center;font-size:64px;position:relative}
-.cover .tag{position:absolute;top:10px;left:10px;font-size:12px;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:3px 10px}
+/* ==CLIPS== */
+.cover{aspect-ratio:16/10;display:grid;place-items:center;font-size:64px;position:relative;overflow:hidden}
+.cover img,.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover video{opacity:0;transition:opacity .25s}
+.cover video.on{opacity:1}
+.tag{margin-left:auto;flex:none;font-size:12px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
 .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.body h2{margin:0;font-size:20px}
-.body .desc{color:var(--muted);font-size:13.5px;line-height:1.6;flex:1}
-.body .rec{font-size:12.5px;color:var(--yellow);min-height:1.2em}
-.play{margin-top:6px;align-self:flex-start;background:var(--yellow);color:#1d1600;font-weight:800;border-radius:10px;padding:7px 16px;font-size:14px}
+.body h2{margin:0;font-size:20px;line-height:1.3;display:flex;align-items:center;gap:7px;text-wrap:balance}
+.body h2 i{font-style:normal;font-size:18px}
+.body .hook{font-size:16.5px;line-height:1.5;font-weight:700;text-wrap:pretty}
+.body .hook span{display:inline-block}
+.body .desc{color:var(--muted);font-size:13px;line-height:1.6;flex:1}
+.act{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.act .rec{font-size:12.5px;color:var(--yellow)}
+.play{background:var(--yellow);color:#1d1600;font-weight:800;border-radius:10px;padding:7px 16px;font-size:14px}
+.filters .mv{margin-left:auto}
+@media (max-width:480px){.filters .mv{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.cover video,.card{transition:none}}
 .foot{margin-top:30px;text-align:center;color:#6f6987;font-size:12.5px}
 
 #stage{position:fixed;inset:0;display:none;flex-direction:column;background:#000}
@@ -83,49 +94,66 @@ button{font:inherit;cursor:pointer}
 /* =========================================================
    遊戲清單：以後加新遊戲，只要在這裡加一筆，
    再在檔案最下面加一段 <script type="application/json" id="game-代號">
+   hook＝一句讓人想點的話，desc＝一行補充。
+   卡片畫面放在 clips 資料夾：代號.webp（靜態圖）、代號.mp4（幾秒無聲短片），
+   沒有這兩個檔也沒關係，會顯示原本的圖示。
    ========================================================= */
 const GAMES = [
   {id:'monopoly', name:'地王爭霸', icon:'👑', cat:'桌遊', bg:'linear-gradient(135deg,#2f5d42,#13261b)',
-   desc:'台灣地名的買地蓋房遊戲。五人同桌搶地蓋房，打錦標賽一路挑戰到地王盃。',
+   hook:'台南安平、台北 101，先搶哪一塊？',
+   desc:'五人同桌買地蓋房，打錦標賽一路挑戰到地王盃。',
    rec:()=>{const t=+get('baodao_monopoly_trophy_v1')||0,h=+get('baodao_monopoly_hard_v1')||0;return t?`🏆 地王盃 ×${t}`+(h?`　👑 硬派 ×${h}`:''):''}},
   {id:'holdem', name:'德州撲克', icon:'♠️', cat:'牌類', bg:'linear-gradient(135deg,#1a8352,#093d26)',
-   desc:'跟 20 位個性不同的電腦對手同桌，闖關模式一路打到龍爺的牌桌。',
+   hook:'20 個怪對手，這把是誰在唬你？',
+   desc:'闖關模式一共十關，一路打到龍爺的牌桌。',
    rec:()=>{try{const p=JSON.parse(get('holdem_progress')||'null');if(p&&p.cleared&&p.cleared.length)return `🏆 已通過 ${p.cleared.length} / 10 關`}catch(e){}return ''}},
   {id:'zoo', name:'星星動物園', icon:'🦁', cat:'桌遊', bg:'linear-gradient(135deg,#7fbf6a,#2f5d46)',
-   desc:'暗標拍賣板塊、拼出自己的動物園。參考桌遊《我的動物園》，有練功教練模式。',
+   hook:'暗標喊價搶地，誰的動物園最熱鬧？',
+   desc:'參考桌遊《我的動物園》，有練功教練模式。',
    rec:()=>get('starzoo.save.v1')?'💾 有上一局的存檔':''},
   {id:'elevator', name:'電梯戰線', icon:'🛗', cat:'動作', bg:'linear-gradient(135deg,#2a2f66,#0e1124)',
-   desc:'電梯大樓潛入偷文件，再開坦克突破前線。六個關卡輪流登場的復古射擊。',
+   hook:'搭電梯偷文件，開坦克衝出去。',
+   desc:'六個關卡輪流登場的復古射擊。',
    rec:()=>{const h=+get('elevfront-hi')||0;return h?`🎯 最高分 ${h}`:''}},
   {id:'uno', name:'五肉卡牌', icon:'🃏', cat:'牌類', bg:'linear-gradient(135deg,#e5383b 0 25%,#f4b400 25% 50%,#2a9d50 50% 75%,#2b6cd4 75%)',
-   desc:'照標準規則跟電腦對戰，也可以開家規疊牌。還有特別加入的 💥爆炸卡。',
+   hook:'有人抽到爆炸卡，全桌跟著遭殃。',
+   desc:'照標準規則跟電腦對戰，也可以開家規疊牌。',
    rec:()=>{try{const s=JSON.parse(get('unoScore')||'null');if(s&&s.g)return `🏆 ${s.w} 勝 / ${s.g} 局`}catch(e){}return ''}},
   {id:'bigtwo', name:'大老二', icon:'🀄', cat:'牌類', bg:'linear-gradient(135deg,#1d6b4a,#0c3324)',
-   desc:'四人對戰的台味大老二。順子、同花、葫蘆、鐵支都有，打五局比總分。',
+   hook:'湊不滿四個人，照樣開一桌。',
+   desc:'順子、同花、葫蘆、鐵支都有，打五局比總分。',
    rec:()=>{try{const s=JSON.parse(get('bigtwo_stats')||'null');if(s&&s.g)return `🏆 ${s.w} 冠 / ${s.g} 場`}catch(e){}return ''}},
   {id:'rummikub', name:'拉米數字牌', icon:'🔢', cat:'桌遊', bg:'linear-gradient(135deg,#286372,#143740)',
-   desc:'跟 1～3 位電腦一起拉米。同數字或同色連號出牌，破冰後還能拆桌上的牌重組。',
+   hook:'桌上的牌都能拆開重排，你排得出來嗎？',
+   desc:'跟 1～3 位電腦一起拉米，同數字或同色連號就能出牌。',
    rec:()=>''},
   {id:'triangle', name:'三角形圈圈', icon:'🔺', cat:'益智', bg:'linear-gradient(135deg,#1d4ed8 0 50%,#d6332a 50%)',
-   desc:'下課在作業簿背面玩的紙筆遊戲。輪流畫直線劃掉圈圈，畫到最後一個的人輸。',
+   hook:'下課十分鐘，畫到最後一圈的人輸。',
+   desc:'小時候在作業簿背面玩的紙筆遊戲，輪流畫直線劃掉圈圈。',
    rec:()=>{try{const s=JSON.parse(get('tri-score')||'null');if(s&&(s.y||s.c))return `🏆 ${s.y} 勝 / ${s.y+s.c} 局`}catch(e){}return ''}},
   {id:'jirai', name:'地雷爬樓梯', icon:'💣', cat:'心理戰', bg:'linear-gradient(135deg,#f2b84b,#c23a24)',
-   desc:'樓梯猜拳，但階梯上埋了對方的地雷。剛好停在雷上就往下退。玩法靈感來自青崎有吾的小說《地雷格力高》。',
+   hook:'猜拳贏了往上爬，踩到地雷往下退。',
+   desc:'開局前先偷偷埋好地雷。玩法靈感來自青崎有吾的小說《地雷格力高》。',
    rec:()=>{try{const s=JSON.parse(get('jirai-glico-score')||'null');if(s&&(s.y||s.c))return `🏆 ${s.y} 勝 / ${s.y+s.c} 局`}catch(e){}return ''}},
   {id:'bouzu', name:'坊主衰弱', icon:'📿', cat:'心理戰', bg:'linear-gradient(135deg,#1f6b45,#0f3a26)',
-   desc:'用百人一首繪札玩記憶翻牌，配對拿分，翻到「坊主」就出局。玩法靈感來自青崎有吾的小說《地雷格力高》。',
+   hook:'翻牌配對，翻到和尚就出局。',
+   desc:'用百人一首繪札玩記憶翻牌。玩法靈感來自青崎有吾的小說《地雷格力高》。',
    rec:()=>{try{const s=JSON.parse(get('bouzu-score')||'null');if(s&&(s.y||s.c))return `🏆 ${s.y} 勝 / ${s.y+s.c} 局`}catch(e){}return ''}},
   {id:'jiyu', name:'自由律猜拳', icon:'🌀', cat:'心理戰', bg:'linear-gradient(135deg,#3b2a6b,#0f0c1d)',
-   desc:'自己發明第四種拳、加上技能。對手的原創拳規則是秘密，邊打邊猜。玩法靈感來自青崎有吾的小說《地雷格力高》。',
+   hook:'剪刀石頭布不夠玩？自己發明第四種拳。',
+   desc:'對手的原創拳規則是秘密，邊打邊猜。玩法靈感來自青崎有吾的小說《地雷格力高》。',
    rec:()=>{try{const s=JSON.parse(get('jiyuritsu-score')||'null');if(s&&(s.y||s.c))return `🏆 ${s.y} 勝 / ${s.y+s.c} 局`}catch(e){}return ''}},
   {id:'flick', name:'筆尖彈射', icon:'✒️', cat:'動作', bg:'linear-gradient(135deg,#1d4ed8 0 50%,#d6332a 50%)',
-   desc:'小時候在作業簿上彈筆的遊戲。往後拉、放開，線會碰壁反彈；碰到任何畫過的線就出局。',
+   hook:'在作業簿上彈筆，碰到線就出局。',
+   desc:'小時候的紙筆遊戲：往後拉、放開，線碰到紙邊會反彈。',
    rec:()=>{try{const s=JSON.parse(get('flick-score')||'null');if(s&&(s.y||s.c))return `🏆 ${s.y} 勝 / ${s.y+s.c} 局`}catch(e){}return ''}},
   {id:'werewolf', name:'狼人殺・邊玩邊學', icon:'🐺', cat:'心理戰', bg:'linear-gradient(135deg,#17213a,#3d5290)',
-   desc:'跟 7 位電腦玩 8 人局：狼人、預言家、女巫、獵人、村民。每個階段都有說明，第一次玩也看得懂。',
+   hook:'天亮了，八個人裡誰在說謊？',
+   desc:'狼人、預言家、女巫、獵人都有，每個階段都有說明，第一次玩也看得懂。',
    rec:()=>{try{const s=JSON.parse(get('wolf-score')||'null');if(s&&(s.w||s.l))return `🏆 ${s.w} 勝 / ${s.w+s.l} 局`}catch(e){}return ''}},
   {id:'teppan', name:'鐵板燒煎台', icon:'🔥', cat:'療癒', bg:'linear-gradient(135deg,#6b4527,#241710)',
-   desc:'一整片鐵板讓你慢慢煎：牛排、鮮蝦、干貝、荷包蛋……聽著滋滋聲翻面，煎到剛好就上桌。',
+   hook:'牛排滋滋響，再等一下才翻面。',
+   desc:'牛排、鮮蝦、干貝、荷包蛋，煎到剛好就上桌。',
    rec:()=>{try{const s=JSON.parse(get('teppan-score')||'null');if(s&&s.s)return `🍽️ 出餐 ${s.s} 份`}catch(e){}return ''}},
 ];
 
@@ -133,16 +161,64 @@ function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 const $=id=>document.getElementById(id);
 let cat='全部', current=null;
 
+/* ---------- 卡片短片：輪到誰才載入誰，一次只播一支 ----------
+   電腦：滑鼠移到哪張就播哪張，沒移的時候看得到的卡片輪流播。
+   手機：播最靠近畫面中間那張。
+   系統設定「減少動態效果」或開了省流量，就先不播，按上面的按鈕才播。 */
+const clips=(()=>{
+  const KEY='hub_clips',hover=matchMedia('(hover:hover) and (pointer:fine)');
+  const save=get(KEY),calm=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData);
+  let on=save?save==='on':!calm,now=null,pointed=null,seen=new Map(),io=null,turn=0;
+  const cards=()=>[...document.querySelectorAll('#grid .card')];
+  const halt=()=>{if(!now)return;const v=now.querySelector('video');if(v){v.onended=null;v.pause();v.classList.remove('on')}now=null};
+  function play(c){
+    if(c===now)return;halt();if(!c)return;now=c;
+    let v=c.querySelector('video');
+    if(!v){v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='none';
+      v.onplaying=()=>{if(now===c)v.classList.add('on')};
+      v.onerror=()=>{c.dataset.bad=1;if(now===c){now=null;setTimeout(next,60)}};
+      v.src=`clips/${c.dataset.id}.mp4`;c.querySelector('.cover').append(v)}
+    v.onended=()=>{if(now!==c)return;if(pointed===c||!hover.matches){v.currentTime=0;v.play().catch(()=>{})}else next()};
+    try{v.currentTime=0}catch(e){}
+    const p=v.play();if(p)p.catch(()=>{});
+  }
+  function next(){ // 輪到下一張看得到的
+    if(!on||document.hidden||$('stage').classList.contains('on'))return halt();
+    const vis=cards().filter(c=>(seen.get(c)||0)>=.6&&!c.dataset.bad);
+    if(pointed&&!pointed.dataset.bad)return play(pointed);
+    if(!vis.length)return halt();
+    if(hover.matches){const i=vis.indexOf(now);if(i>=0&&now.querySelector('video')&&!now.querySelector('video').ended)return;
+      const all=cards(),from=turn;const c=vis.find(x=>all.indexOf(x)>=from)||vis[0];turn=all.indexOf(c)+1;if(c===now){now=null}return play(c)}
+    const mid=innerHeight/2,far=c=>{const r=c.getBoundingClientRect();return Math.abs((r.top+r.bottom)/2-mid)};
+    play(vis.reduce((a,b)=>far(b)<far(a)?b:a));
+  }
+  let tick=0;addEventListener('scroll',()=>{if(!on||hover.matches||tick)return;tick=setTimeout(()=>{tick=0;next()},140)},{passive:true});
+  document.addEventListener('visibilitychange',()=>document.hidden?halt():next());
+  return {get on(){return on},
+    toggle(){on=!on;try{localStorage.setItem(KEY,on?'on':'off')}catch(e){}},
+    stop(){halt();pointed=null;seen=new Map();if(io)io.disconnect();io=null},
+    start(){if(!on||!('IntersectionObserver' in window)||$('stage').classList.contains('on'))return;
+      turn=0;io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting?e.intersectionRatio:0));if(now&&(seen.get(now)||0)<.6&&now!==pointed)halt();next()},{threshold:[0,.6,.9]});
+      cards().forEach(c=>{io.observe(c.querySelector('.cover').parentNode);
+        if(hover.matches){c.onpointerenter=()=>{pointed=c;play(c)};c.onpointerleave=()=>{if(pointed===c){pointed=null;halt();next()}}}
+        c.onfocus=()=>{if(c.matches(':focus-visible')){pointed=c;play(c)}};c.onblur=()=>{if(pointed===c){pointed=null;halt();next()}}});}
+  };
+})();
+
 function renderHome(){
   const cats=['全部',...new Set(GAMES.map(g=>g.cat))];
-  $('filters').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('');
-  $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderHome()});
+  clips.stop();
+  $('filters').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('')
+    +`<button class="mv" id="mvBtn" aria-pressed="${clips.on}">${clips.on?'⏸ 停止短片':'▶ 播放短片'}</button>`;
+  $('filters').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderHome()});
+  $('mvBtn').onclick=()=>{clips.toggle();renderHome();$('mvBtn').focus()};
   $('grid').innerHTML=GAMES.filter(g=>cat==='全部'||g.cat===cat).map(g=>{
     let r='';try{r=g.rec?g.rec():''}catch(e){}
-    return `<button class="card" data-id="${g.id}"><div class="cover" style="background:${g.bg}"><span class="tag">${g.cat}</span>${g.icon}</div>
-      <div class="body"><h2>${g.name}</h2><div class="desc">${g.desc}</div><div class="rec">${r}</div><span class="play">▶ 開始玩</span></div></button>`;
+    return `<button class="card" data-id="${g.id}"><div class="cover" style="background:${g.bg}">${g.icon}<img src="clips/${g.id}.webp" alt="" width="800" height="500" loading="lazy" onerror="this.remove()"></div>
+      <div class="body"><h2><i aria-hidden="true">${g.icon}</i>${g.name}<span class="tag">${g.cat}</span></h2><div class="hook">${(g.hook||'').replace(/[^，？]+[，？]?/g,'<span>$&</span>')}</div><div class="desc">${g.desc}</div><div class="act"><span class="play">▶ 開始玩</span><span class="rec">${r}</span></div></div></button>`;
   }).join('');
   $('grid').querySelectorAll('.card').forEach(c=>c.onclick=()=>openGame(c.dataset.id));
+  clips.start();
 }
 
 function source(id){
@@ -151,7 +227,7 @@ function source(id){
 }
 function openGame(id){
   const g=GAMES.find(x=>x.id===id);if(!g)return;
-  current=g;
+  current=g;clips.stop();
   $('nowTitle').textContent=g.icon+' '+g.name;
   $('frame').srcdoc=source(id);
   $('stage').classList.add('on');$('home').style.display='none';

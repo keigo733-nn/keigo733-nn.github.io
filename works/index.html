@@ -77,6 +77,14 @@
   .pic{display:block;border:7px solid var(--f);border-radius:10px;overflow:hidden;background:var(--f);position:relative}
   .pic img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0}
   @media (hover:hover) and (prefers-reduced-motion:no-preference){.pic img{transition:transform .25s ease-out}.pic:hover img{transform:scale(1.03)}}
+  .pic>a{display:block}
+  .pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transition:opacity .25s;pointer-events:none}
+  .pic video.on{opacity:1}
+  .pic button{position:absolute;right:0;bottom:0;width:52px;height:52px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+  .pic button svg{width:32px;height:32px;border-radius:50%;background:rgba(10,20,38,.78);fill:#fff}
+  .pic button:focus-visible{outline:4px solid #fff;outline-offset:-6px;border-radius:12px}
+  @media (max-width:899px){.stop .pic[data-clip] img{aspect-ratio:16/10}}
+  @media (prefers-reduced-motion:reduce){.pic video{transition:none}}
   .ask span{display:inline-block}
   .ask{margin:0 0 12px;font-size:29px;line-height:1.32;font-weight:900}
   .who{margin:0 0 2px;font-size:20px;line-height:1.4;font-weight:900;color:var(--c)}
@@ -193,6 +201,7 @@ const CATEGORIES = [
   more     其他連結，例如 [{ text: "itch.io 版", url: "https://..." }]（沒有就留空 []）
   video    介紹影片網址（沒有就不用寫）
   img      作品的畫面，寬高 16:10 最剛好，例如 "images/near/hero.jpg"
+  clip     幾秒的無聲短片，例如 "images/clips/hub.mp4"（沒有就不用寫；走到那一站才會載入）
   status   "ok" = 完成；"wip" = 製作中（沒有網址會顯示「前方施工中」，有網址會標「試作中」）
   feature  填 true 圖片會比較大，而且排在這段路的第一站（建議同一分類只放一個）
   open     主要按鈕的文字（不填就用分類的，例如「開始玩」）
@@ -231,16 +240,16 @@ const PROJECTS = [
   { cat: "遊戲", title: "火柴勇者", ask: "國中寫的小說，能不能變成遊戲？", feature: true,
     desc: "三十年前三個國中生在筆記本寫下的小說《超時空の傘》，變成一款動作冒險網頁遊戲。可以選角色、養寵物、挖礦升級武器、騎北極熊游過大海。中文、English 都能玩。",
     link: "https://keigo733-nn.github.io/stickhero/", more: [{ text: "itch.io 版", url: "https://keigo733-nn.itch.io/stickhero" }],
-    img: "images/near/stickhero.jpg", status: "ok" },
+    img: "images/near/stickhero.jpg", clip: "images/clips/stickhero.mp4", status: "ok" },
   { cat: "遊戲", title: "Yellow 的遊戲台", ask: "想玩桌遊，湊不到人怎麼辦？",
     desc: "桌遊、牌類、紙筆、猜拳和療癒小遊戲都收在這裡：地王爭霸、德州撲克、星星動物園、五肉卡牌、狼人殺、鐵板燒煎台……大多可以跟電腦對戰。",
-    link: "apps/game-hub.html", more: [], img: "images/near/hub.jpg", status: "ok", emoji: "🃏" },
+    link: "apps/game-hub.html", more: [], img: "images/near/hub.jpg", clip: "images/clips/hub.mp4", status: "ok", emoji: "🃏" },
   { cat: "遊戲", title: "骰出人生", ask: "人生可以重骰一次嗎？",
     desc: "向小時候玩的《虛擬人生》致敬的擲骰人生遊戲：籃球篇從校隊打到職籃、旅外；台灣篇從 18 歲讀書、國考、買房。",
-    link: "apps/dice-life.html", more: [], img: "images/near/dice.jpg", status: "ok", emoji: "🎲" },
+    link: "apps/dice-life.html", more: [], img: "images/near/dice.jpg", clip: "images/clips/dice.mp4", status: "ok", emoji: "🎲" },
   { cat: "遊戲", title: "二度押模擬器（實況野球練習用）", ask: "二度押的時機，要怎麼練？", sign: "二度押模擬器", sub: "實況野球練習用",
     desc: "練投球「二度押」時機的非官方模擬器：圈圈縮到球的那一刻出手，還有控球飄移、指定落點和手把支援。",
-    link: "apps/pawapuro-pitch.html", more: [], img: "images/near/pitch.jpg", status: "ok", emoji: "⚾" },
+    link: "apps/pawapuro-pitch.html", more: [], img: "images/near/pitch.jpg", clip: "images/clips/pitch.mp4", status: "ok", emoji: "⚾" },
   { cat: "遊戲", title: "霓虹市賽車手", ask: "偵探遊戲做到一半，改成賽車？",
     desc: "原本在做偵探遊戲，後來改成賽車：在霓門町街區裡走動，城市外圈就是環形賽道，還有加油站和修車廠。",
     link: "", more: [], img: "", status: "wip", art: "car", emoji: "🏎️" },
@@ -391,7 +400,8 @@ let side = 0;
 function stop(p, c) {
   const at = side++ % 2 ? "l" : "r", to = url => `href="${esc(url)}" target="_blank" rel="noopener"`;
   const more = (p.more || []).filter(m => m && m.url), name = p.sign || p.title;
-  const pic = p.link ? `<a class="pic" ${to(p.link)} tabindex="-1" aria-hidden="true">${p.img ? `<img src="${esc(p.img)}" alt="" width="880" height="550" loading="lazy">` : `<span class="fill">${esc(p.emoji || "✨")}</span>`}</a>` : `<div class="pic"><div class="work"><b>前方施工中</b></div></div>`;
+  const shot = p.img ? `<img src="${esc(p.img)}" alt="" width="880" height="550" loading="lazy">` : `<span class="fill">${esc(p.emoji || "✨")}</span>`;
+  const pic = p.link && p.clip ? `<div class="pic" data-clip="${esc(p.clip)}"><a ${to(p.link)} tabindex="-1" aria-hidden="true">${shot}</a><button type="button"></button></div>` : p.link ? `<a class="pic" ${to(p.link)} tabindex="-1" aria-hidden="true">${shot}</a>` : `<div class="pic"><div class="work"><b>前方施工中</b></div></div>`;
   const go = p.link ? `<a ${to(p.link)}>${esc(p.open || c.open)}</a>` + (more.length === 1 ? `<a class="alt" ${to(more[0].url)}>${esc(more[0].text)}</a>` : "") + (p.video ? `<a class="alt" ${to(p.video)}>看介紹影片</a>` : "") + (p.status === "wip" ? "<span>試作中</span>" : "") : "<span>做好就通車</span>";
   const also = more.length > 1 ? `<p class="also">也可以看：${more.map(m => `<span><a ${to(m.url)}>${esc(m.text)}</a></span>`).join("")}</p>` : "";
   return `<article class="stop ${at}${p.feature ? " big" : ""}">${pic}<div class="txt"><h3 class="ask">${esc(p.ask || p.title).replace(/[^，]+，?/g, "<span>$&</span>")}</h3><div class="rest"><p class="who">${esc(name)}${p.sub ? ` <small>${esc(p.sub)}</small>` : ""}</p><p>${esc(p.desc)}</p>${also}<div class="go${/<\/a><|also/.test(go) ? " multi" : ""}">${go}</div></div></div><span class="mark" aria-hidden="true"></span></article>`;
@@ -457,6 +467,36 @@ function walk() {
   stops.forEach((el, n) => el.classList.toggle("on", still.matches || s >= keys[n + 1][1] - (wide.matches ? 90 : 40)));
   parts.forEach((el, n) => { const b = el.getBoundingClientRect(); signLinks[n].classList.toggle("on", b.top < innerHeight * .45 && b.bottom > innerHeight * .45); });
 }
+/* ===== 短片：走到那一站才載入，一次只播一支，右下角可以停 ===== */
+const clips = [...document.querySelectorAll("[data-clip]")];
+let paused = still.matches || !!(navigator.connection && navigator.connection.saveData), rolling = null;
+const ICON = { play: "M12 8.5v15l12-7.5z", stop: "M10.5 9h4v14h-4zM17.5 9h4v14h-4z" };
+function face(el) { const b = el.querySelector("button"), run = rolling === el;
+  b.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${run ? ICON.stop : ICON.play}"/></svg>`;
+  b.setAttribute("aria-label", (run ? "停止短片：" : "播放短片：") + el.closest(".stop").querySelector(".who").textContent); }
+function halt() { const el = rolling; if (!el) return; rolling = null; const v = el.querySelector("video"); if (v) { v.pause(); v.classList.remove("on"); } face(el); }
+function roll(el) {
+  if (el === rolling) return; halt(); if (!el || el.dataset.bad) return; rolling = el;
+  let v = el.querySelector("video");
+  if (!v) { v = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.preload = "none";
+    v.onplaying = () => { if (rolling === el) v.classList.add("on"); };
+    v.onerror = () => { el.dataset.bad = 1; if (rolling === el) rolling = null; el.querySelector("button").hidden = true; v.remove(); };   // 播不出來就留原本的圖
+    v.src = el.dataset.clip; el.querySelector("a").after(v); }
+  try { v.currentTime = 0; } catch (e) {}
+  const p = v.play(); if (p) p.catch(() => { if (rolling === el && v.paused) halt(); });
+  face(el);
+}
+function pickClip() {
+  if (paused || document.hidden) return halt();
+  let best = null, near = innerHeight * .34;
+  for (const el of clips) { const b = el.getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - innerHeight / 2); if (d < near && !el.dataset.bad) { near = d; best = el; } }
+  best ? roll(best) : halt();
+}
+clips.forEach(el => { face(el); el.querySelector("button").onclick = () => { if (rolling === el) { paused = true; halt(); } else { paused = still.matches; roll(el); } }; });
+let clipWait = 0;
+addEventListener("scroll", () => { if (!clipWait) clipWait = setTimeout(() => { clipWait = 0; if (paused) { if (rolling) { const b = rolling.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) halt(); } } else pickClip(); }, 160); }, { passive: true });
+document.addEventListener("visibilitychange", pickClip);
+pickClip();
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(walk); } }, { passive: true });
 land(); pave();
 wide.addEventListener("change", land);
