@@ -1064,11 +1064,358 @@ html[data-theme="dark"] .save-alert small { color: #f2b7aa; }
 }
 @media print{.bg-btn,.bzbig-row{display:none!important}}
 /* ==BZ-BIG-END== */
+/* ==SKETCH-START== 手繪風（畫風開關）：只有 <html class="sk"> 時才有作用，預設關著。
+   html.sk body:not(#_a):not(#_b):not(#_c) 在建置時換成高優先權的選擇器；全部包在 @media screen，列印和公文紙不受影響 */
+.sk-style { margin: 2px 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.sk-style > b { display: block; font-size: .95rem; margin-bottom: 6px; }
+.sk-opts { display: flex; gap: 8px; }
+.sk-opts button { flex: 1 1 0; min-width: 96px; display: flex; flex-direction: column; gap: 1px; text-align: left; padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.sk-opts button b { font-size: .88rem; } .sk-opts button small { font-size: .74rem; color: var(--ink-3); line-height: 1.4; }
+.sk-opts button.on { border-color: var(--primary); box-shadow: inset 0 0 0 2px var(--primary); }
+.set-row .sk-opts { flex: none; min-width: 240px; }
+@media (max-width: 639px) { .set-row:has(.sk-opts) { flex-direction: column; align-items: stretch; } }
+@media print { .sk-style { display: none !important; } }
+@media screen {
+/* ---------- 1. 紙、字 ---------- */
+html.sk body:not(#_a):not(#_b):not(#_c) {
+    --sk-hand: "Iansui", "LXGW WenKai TC", "HanziPen TC", "Hannotate TC", "Kaiti TC", "BiauKai", "DFKai-SB", cursive;
+    --sk-mark: "LXGW Marker Gothic", "Hannotate TC", "HanziPen TC", "Iansui", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    --serif: var(--sk-hand);
+}
+html.sk[data-big] body:not(#_a):not(#_b):not(#_c) { --sk-hand: var(--sans); --sk-mark: var(--sans); --serif: var(--sans); }
+html.sk body:not(#_a):not(#_b):not(#_c) { background: var(--sk-paper), var(--paper); }
+@media (min-width: 1400px) and (min-height: 700px) { html.sk body:not(#_a):not(#_b):not(#_c) .main:has(.home.lay-b, .cal-wrap, .split, .vault-lock, .lw-add) { background: var(--sk-desk) right 22px bottom calc(76px + var(--stdock, 0px)) / 142px 80px no-repeat fixed; } }
+
+/* 標題、按鈕、分頁用手寫字；表格、數字、自己打的字維持原本清楚的字 */
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.btn, .chip, .seg button, .nav-btn, .tabbar button, .lnav button, .lnav .lh, .hx-chip, .nv-chip, .grp-h, .linkbtn, .st-tab, .sticky-all, .field, .stat span, .kpi > span, .tpl-card b, .sk-opts b, .wd-skin b, .cal .wh, .dcard .dw, .empty) { font-family: var(--sk-hand); letter-spacing: .03em; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.btn, .chip, .seg button, .lnav button, .hx-chip, .nv-chip, .linkbtn, .sticky-all) { font-size: .94rem; }
+html.sk body:not(#_a):not(#_b):not(#_c) .btn.sm { font-size: .88rem; } html.sk body:not(#_a):not(#_b):not(#_c) .stat span { letter-spacing: 0; }
+html.sk body:not(#_a):not(#_b):not(#_c) .field :is(input, select, textarea) { font-family: var(--sans); letter-spacing: .01em; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.top h1, .dayhead h2, .cal-top h2, .dcard .dn, .stat b, .kpi b, .hx-progrow > b, .cc .n > span:first-child, .mini-h) { font-family: var(--sk-mark); font-weight: 400; }
+html.sk body:not(#_a):not(#_b):not(#_c) .top h1 { font-size: 1.5rem; padding: 0 4px 7px; background: var(--sk-ul) left bottom / 240px 8px repeat-x; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.card-h h2, .card-h h3, .sec-h h3, .dlg h3, .hx-grp h3, .lw-h b) { font-size: 1.18rem; }
+html.sk body:not(#_a):not(#_b):not(#_c) .card-h .ic, html.sk body:not(#_a):not(#_b):not(#_c) .empty .ei, html.sk body:not(#_a):not(#_b):not(#_c) .vault-lock .big { background: var(--sk-hl) center / 100% 88% no-repeat; border-radius: 0; color: var(--ink); }
+html.sk body:not(#_a):not(#_b):not(#_c) svg.i { stroke-width: 2; }
+
+/* ---------- 2. 手畫框線（都畫在原本的邊框位置，不會推動版面） ---------- */
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.card, .dlg, .skpop, .search-pop, .dcard, .vt, .lk, .lk-add, .addbar, .tpl-card, .rem-card, .mobile-note, .lay-b .page) { border: 1px solid transparent; border-image: var(--sk-b1) 24 / 17px / 2px stretch; border-radius: 15px 20px 14px 22px / 20px 14px 22px 15px; box-shadow: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.dcard:nth-child(3n+2), .lk:nth-child(even), .vt:nth-child(even), .tpl-card:nth-child(even), .kpi:nth-child(even), .set > .card:nth-child(even)) { border-image-source: var(--sk-b2); }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.dcard:nth-child(3n), .kpi:nth-child(3n), .lay-b .page) { border-image-source: var(--sk-b3); }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.dlg, .skpop, .search-pop, .rem-card, .mobile-note) { box-shadow: var(--sh-lg); }
+html.sk body:not(#_a):not(#_b):not(#_c) .dlg-wrap { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(45, 37, 28, .45); }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.empty, .dcard.empty-day) { border: 1px solid transparent; border-image: var(--sk-bd) 24 / 15px / 2px round; background: transparent; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.ics-help, .todo-edit, .gw-paperwrap, .wd-skin, .sk-opts button, .hx-orig, .ob-pro, .cc) { border: 1px solid transparent; border-image: var(--sk-bs) 24 / 14px / 1px stretch; box-shadow: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.wd-skin.on, .sk-opts button.on) { border-image: var(--sk-bp) 24 / 17px / 3px stretch; box-shadow: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .card[style*="--accent"] { border-image-source: var(--sk-ba); }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.card, .dcard, .lk, .vt, .tpl-card, .cc):hover { box-shadow: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .dcard:hover { transform: translateY(-2px) rotate(-.7deg); }
+
+@media (min-width: 640px) and (max-width: 1180px) { html.sk body:not(#_a):not(#_b):not(#_c) .top h1 { font-size: 1.36rem; } html.sk body:not(#_a):not(#_b):not(#_c) .top .chip { font-size: .88rem; padding: 6px 10px; } html.sk body:not(#_a):not(#_b):not(#_c) .search input:not(:focus) { width: 176px; } }
+
+/* 小框：按鈕、標籤、欄位 */
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.btn, .chip, .seg, .nview, .hx-chip, .nv-chip, .sticky-all, .hx-src) { border: 1px solid transparent; border-image: var(--sk-s1) 14 / 10px / 2px stretch; border-radius: 10px 14px 9px 15px / 14px 9px 15px 10px; box-shadow: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.btn, .hx-chip, .nv-chip):nth-child(even) { border-image-source: var(--sk-s2); }
+html.sk body:not(#_a):not(#_b):not(#_c) .hx-src { border-image-width: 8px; } html.sk body:not(#_a):not(#_b):not(#_c) .hx-src.org { border-image-source: var(--sk-sd); }
+html.sk body:not(#_a):not(#_b):not(#_c) .btn.ghost { border-image: none; } html.sk body:not(#_a):not(#_b):not(#_c) .btn.ghost:hover { border-image: var(--sk-sd) 14 / 10px / 2px stretch; }
+html.sk body:not(#_a):not(#_b):not(#_c) .chip.warn { border-image-source: var(--sk-sr); }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.btn, .chip, .hx-chip):active { transform: translate(1px, 1px) rotate(-.6deg); }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.btn, .chip):hover { transform: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.inp, .search input, .strip-ctl select, .addbar :where(input[type="date"], input[type="time"], select), .field :is(select, textarea, input:where(:not([type="checkbox"], [type="radio"], [type="color"])))) { border: 1px solid transparent; border-image: var(--sk-sl) 14 / 9px / 1px stretch; box-shadow: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.inp, .search input, .strip-ctl select, .addbar :where(input:not([type="text"]), select), .field :is(select, textarea, input)):focus { border-image: var(--sk-sp) 14 / 10px / 2px stretch; box-shadow: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.addbar, .lk-add):focus-within { border-image-source: var(--sk-bp); box-shadow: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.addbar input[type="text"], .lk-add input) { border-image: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .lk-add .nm { border-left: 1px dashed var(--line-2); }
+html.sk body:not(#_a):not(#_b):not(#_c) .home.lay-b .quick .inp { border-image: none; border-color: transparent; background: var(--sk-line) left bottom / 240px 6px repeat-x; }
+html.sk body:not(#_a):not(#_b):not(#_c) .home.lay-b .quick .inp:focus { background-image: var(--sk-ulp); }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.inp, .field select, .strip-ctl select, .addbar select, .nmeta select):is(select) { -webkit-appearance: none; appearance: none; background: var(--sk-arrow) right 7px center / 13px 13px no-repeat, var(--sunken); padding-right: 25px; }
+
+/* 塗滿蠟筆的：主要按鈕、選到的 */
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.btn.primary, .hx-chip.on, .dcard.on, .seg button.on) { background: var(--sk-crayon), var(--sk-solid); color: var(--on-primary); }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.btn.primary, .hx-chip.on) { border-image: var(--sk-s2) 14 / 10px / 3px stretch; }
+html.sk[data-theme="dark"]:not([data-big]) body:not(#_a):not(#_b):not(#_c) :is(.btn.primary, .hx-chip.on, .dcard.on, .seg button.on) { color: #fff; }
+html.sk body:not(#_a):not(#_b):not(#_c) .seg { background: transparent; } html.sk body:not(#_a):not(#_b):not(#_c) .seg button { border-radius: 8px 11px 8px 12px / 11px 8px 12px 8px; }
+html.sk body:not(#_a):not(#_b):not(#_c) .seg button.on { box-shadow: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .nview { background: transparent; } html.sk body:not(#_a):not(#_b):not(#_c) .nview button { font-family: var(--sk-hand); } html.sk body:not(#_a):not(#_b):not(#_c) .nview button.on { background: var(--sk-hl) center / 100% 92% no-repeat; color: var(--ink); box-shadow: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .mini-g button.on { background: var(--sk-crayon), var(--sk-solid); border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.kpi .bar, .hx-progrow .bar, .ob-gl .bar) { height: 12px; border-radius: 6px 9px 6px 9px; box-shadow: inset 0 0 0 1.4px var(--sk-soft); background: transparent; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.kpi .bar i, .hx-progrow .bar i, .ob-gl .bar i) { background: var(--sk-crayon), var(--sk-solid); border-radius: 6px 3px 5px 7px; }
+html.sk body:not(#_a):not(#_b):not(#_c) .sw-t span { background: transparent; box-shadow: inset 0 0 0 1.6px var(--sk-ink); border-radius: 13px 11px 14px 12px; }
+html.sk body:not(#_a):not(#_b):not(#_c) .sw-t span::after { background: var(--sk-ink); box-shadow: none; border-radius: 50% 46% 52% 47%; }
+html.sk body:not(#_a):not(#_b):not(#_c) .sw-t input:checked + span { background: var(--sk-crayon), var(--sk-solid); } html.sk body:not(#_a):not(#_b):not(#_c) .sw-t input:checked + span::after { background: #fff; }
+
+/* 打勾的格子 */
+html.sk body:not(#_a):not(#_b):not(#_c) input[type="checkbox"]:not(.sw-t input), html.sk body:not(#_a):not(#_b):not(#_c) .todo .ck { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; min-width: 20px; padding: 0; border: 0; border-radius: 0; background: var(--sk-c0) center / 23px 23px no-repeat; box-shadow: none; vertical-align: -4px; cursor: pointer; }
+html.sk body:not(#_a):not(#_b):not(#_c) input[type="checkbox"]:checked:not(.sw-t input), html.sk body:not(#_a):not(#_b):not(#_c) .todo .ck:checked { background-image: var(--sk-c1); }
+html.sk body:not(#_a):not(#_b):not(#_c) .todo .ck:checked::after { display: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .nv-chip input[type="checkbox"] { width: 16px; height: 16px; min-width: 16px; background-size: 19px 19px; }
+html.sk body:not(#_a):not(#_b):not(#_c) input[type="radio"]:not(.colors input) { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; min-width: 18px; border: 0; background: var(--sk-r0) center / 21px 21px no-repeat; vertical-align: -4px; }
+html.sk body:not(#_a):not(#_b):not(#_c) input[type="radio"]:checked:not(.colors input) { background-image: var(--sk-r1); }
+
+/* ---------- 3. 左邊選單：素描本的側邊；圖和字之間留空 ---------- */
+html.sk body:not(#_a):not(#_b):not(#_c) .side { background: var(--sk-paper), color-mix(in oklab, var(--primary) 5%, color-mix(in oklab, #eadcb8 62%, var(--paper))); box-shadow: inset -1.6px 0 0 var(--sk-soft); justify-content: flex-start; gap: 3px; padding: 14px 8px 12px; overflow: hidden auto; scrollbar-width: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .side::-webkit-scrollbar { display: none; }
+html.sk[data-theme="dark"]:not([data-big]) body:not(#_a):not(#_b):not(#_c) .side { background: var(--sk-paper), color-mix(in oklab, var(--primary) 8%, #19211d); }
+html.sk body:not(#_a):not(#_b):not(#_c) .side > * { flex: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .side-logo.brandmark { margin-bottom: 10px; }
+html.sk body:not(#_a):not(#_b):not(#_c) .side-logo.brandmark svg { box-shadow: none; border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px; }
+html.sk body:not(#_a):not(#_b):not(#_c) .nav-btn { color: var(--ink-2); font-weight: 700; border-radius: 0; padding: 7px 0; width: 48px; }
+html.sk body:not(#_a):not(#_b):not(#_c) .nav-btn > svg { visibility: hidden; }
+html.sk body:not(#_a):not(#_b):not(#_c) .nav-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; background: var(--ski) center / 30px 30px no-repeat; }
+html.sk body:not(#_a):not(#_b):not(#_c) .nav-btn > svg { width: 26px; height: 26px; }
+html.sk body:not(#_a):not(#_b):not(#_c) .nav-btn:hover { background: transparent; color: var(--ink); }
+html.sk body:not(#_a):not(#_b):not(#_c) .nav-btn:hover > svg { transform: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .nav-btn:hover::after { animation: skWig .45s steps(3) infinite; }
+@keyframes skWig { 0% { transform: rotate(-4deg); } 50% { transform: rotate(3deg) translateY(-1px); } 100% { transform: rotate(-3deg); } }
+html.sk body:not(#_a):not(#_b):not(#_c) .nav-btn.on { background: var(--sk-hl) center / 100% 100% no-repeat; color: var(--ink); box-shadow: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .nav-btn.on::before { display: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .nav-btn .badge { top: 0; right: 0; }
+html.sk body:not(#_a):not(#_b):not(#_c) .nav-toggle { background: transparent; color: var(--ink-2); border: 1px solid transparent; border-image: var(--sk-s1) 14 / 9px / 1px stretch; margin: auto 0 0; }
+html.sk body:not(#_a):not(#_b):not(#_c) .nav-toggle:hover { background: transparent; color: var(--ink); }
+/* 有字的時候：欄寬多一點，圖在左、字在中、數字靠右，三個各有自己的位置 */
+@media (min-width: 640px) {
+    html.sk body:not(#_a):not(#_b):not(#_c).nav-lbl .app { grid-template-columns: 188px minmax(0, 1fr); }
+    html.sk[data-big] body.nav-lbl:not(#_a):not(#_b):not(#_c) .app { grid-template-columns: 236px minmax(0, 1fr); }
+    html.sk body:not(#_a):not(#_b):not(#_c).nav-lbl .side { padding: 14px 12px 12px; gap: 5px; }
+    html.sk body:not(#_a):not(#_b):not(#_c).nav-lbl .nav-btn { width: 100%; gap: 15px; padding: 7px 12px; font-size: 1.02rem; line-height: 1.3; letter-spacing: .08em; }
+    html.sk body:not(#_a):not(#_b):not(#_c).nav-lbl .nav-btn::after { left: 10px; margin-left: 0; }
+    html.sk body:not(#_a):not(#_b):not(#_c).nav-lbl .nav-btn > span:not(.badge) { flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    html.sk body:not(#_a):not(#_b):not(#_c).nav-lbl .nav-btn .badge { position: static; flex: none; margin: 0; display: inline-block; text-align: center; }
+    html.sk body:not(#_a):not(#_b):not(#_c).nav-lbl .nav-toggle { margin: auto auto 0; }
+}
+/* 高一點的螢幕鬆開來；矮的筆電收緊一點，再矮就可以捲 */
+@media (min-height: 760px) { html.sk body:not(#_a):not(#_b):not(#_c) .side { gap: 9px; } html.sk body:not(#_a):not(#_b):not(#_c).nav-lbl .side { gap: 10px; } }
+@media (min-height: 880px) { html.sk body:not(#_a):not(#_b):not(#_c) .side { gap: 14px; } html.sk body:not(#_a):not(#_b):not(#_c).nav-lbl .side { gap: 15px; } }
+@media (max-height: 640px) { html.sk body:not(#_a):not(#_b):not(#_c) .nav-btn, html.sk body:not(#_a):not(#_b):not(#_c).nav-lbl .nav-btn { padding-top: 4px; padding-bottom: 4px; } html.sk body:not(#_a):not(#_b):not(#_c) .side, html.sk body:not(#_a):not(#_b):not(#_c).nav-lbl .side { gap: 2px; padding-top: 8px; padding-bottom: 8px; } html.sk body:not(#_a):not(#_b):not(#_c) .side-logo.brandmark { margin-bottom: 4px; } }
+
+/* ---------- 4. 各頁 ---------- */
+html.sk body:not(#_a):not(#_b):not(#_c) .dayhead::before { filter: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .lay-b .page { box-shadow: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .lay-a .dayhead { background: var(--surface); }
+html.sk body:not(#_a):not(#_b):not(#_c) .dcard .dinfo { border-top: 0; background: var(--sk-line) left top / 240px 6px repeat-x; padding-top: 10px; }
+html.sk body:not(#_a):not(#_b):not(#_c) .dcard .dn { font-size: 1.6rem; } html.sk body:not(#_a):not(#_b):not(#_c) .dcard.wk2 .dn { font-size: 1.2rem; }
+html.sk body:not(#_a):not(#_b):not(#_c) .dcard.on .dl.todo span::before { color: inherit; }
+html.sk body:not(#_a):not(#_b):not(#_c) .dcard.on .dinfo { background-image: none; border-top: 1px dashed rgba(255, 255, 255, .45); }
+html.sk body:not(#_a):not(#_b):not(#_c) .lay-b .page .sec + .sec { border-top: 0; background: var(--sk-line) left top / 240px 6px repeat-x; }
+html.sk body:not(#_a):not(#_b):not(#_c) .lnav button.on, html.sk body:not(#_a):not(#_b):not(#_c) .ni.on { background: var(--sk-hl) center / 100% 100% no-repeat; color: var(--ink); }
+html.sk body:not(#_a):not(#_b):not(#_c) .lnav .sep { height: 6px; background: var(--sk-line) left center / 240px 6px repeat-x; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.set-row:not(:last-child), .tbl tr:not(:last-child), .tbl thead tr, .nmeta, .lw-h) { background: var(--sk-line) left bottom / 240px 6px repeat-x; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.set-row, .tbl th, .tbl td, .nmeta, .lw-h) { border-color: transparent; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.hx-it, .hx-pad, .hx-pt, .ob-dt) { border-top-color: transparent; background: var(--sk-line) left top / 240px 6px repeat-x; }
+html.sk body:not(#_a):not(#_b):not(#_c) :is(.hx-grp h3 + .hx-it, .hx-pad:first-child, .ob-dt:first-of-type) { background-image: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .cc { background: var(--surface); border-radius: 12px; } html.sk body:not(#_a):not(#_b):not(#_c) .cc:nth-child(even) { border-image-source: var(--sk-b3); }
+html.sk body:not(#_a):not(#_b):not(#_c) .cc.today { background: color-mix(in oklab, #ffdf5e 26%, var(--surface)); }
+html.sk[data-theme="dark"]:not([data-big]) body:not(#_a):not(#_b):not(#_c) .cc.today { background: color-mix(in oklab, #e8c24a 15%, var(--surface)); }
+html.sk[data-theme="dark"]:not([data-big]) body:not(#_a):not(#_b):not(#_c) .cc .ev:not(.td):not(.lv) { color: color-mix(in oklab, var(--c, var(--primary)) 42%, var(--ink)); background: color-mix(in oklab, var(--c, var(--primary)) 34%, transparent); }
+html.sk body:not(#_a):not(#_b):not(#_c) .cc.on { border-image: var(--sk-bp) 24 / 16px / 2px stretch; box-shadow: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .cc .n > span:first-child { font-size: 1.12rem; }
+html.sk body:not(#_a):not(#_b):not(#_c) .pill { border-radius: 8px 10px 7px 11px / 10px 7px 11px 8px; }
+html.sk body:not(#_a):not(#_b):not(#_c) .lw-row:hover, html.sk body:not(#_a):not(#_b):not(#_c) .todo:hover, html.sk body:not(#_a):not(#_b):not(#_c) .ni:hover, html.sk body:not(#_a):not(#_b):not(#_c) .ag:hover { border-radius: 10px 14px 9px 13px; }
+html.sk body:not(#_a):not(#_b):not(#_c) .toast { border-radius: 12px 16px 11px 17px / 16px 11px 17px 12px; font-family: var(--sk-hand); font-size: .98rem; }
+/* 便利貼：貼一段紙膠帶 */
+html.sk body:not(#_a):not(#_b):not(#_c) .sticky { border-radius: 2px 3px 16px 3px / 3px 2px 6px 3px; box-shadow: 3px 5px 0 rgba(60, 45, 30, .16); transform: rotate(-1.1deg); }
+html.sk body:not(#_a):not(#_b):not(#_c) .sticky:is(:hover, :focus-within, .drag) { transform: none; }
+html.sk body:not(#_a):not(#_b):not(#_c) .st-h { background: var(--sk-tape) center 1px / 82px 25px no-repeat; }
+html.sk body:not(#_a):not(#_b):not(#_c) .st-tab { box-shadow: none; border-radius: 4px 0 0 9px; }
+html.sk body:not(#_a):not(#_b):not(#_c) .sticky-fab { border-radius: 3px 4px 13px 4px; box-shadow: 2px 4px 0 rgba(60, 45, 30, .2); }
+
+/* ---------- 5. 手機：下面的分頁、「更多」選單 ---------- */
+html.sk body:not(#_a):not(#_b):not(#_c) .btn[data-mv] { gap: 12px; }
+html.sk body:not(#_a):not(#_b):not(#_c) .btn[data-mv] > svg { visibility: hidden; width: 26px; height: 26px; }
+html.sk body:not(#_a):not(#_b):not(#_c) .btn[data-mv] { background: var(--ski) 11px center / 28px 28px no-repeat, var(--surface); font-size: 1rem; }
+@media (max-width: 639px) {
+    html.sk body:not(#_a):not(#_b):not(#_c) .tabbar { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid transparent; border-image: var(--sk-b1) 24 / 17px / 3px stretch; border-radius: 15px 20px 14px 22px / 20px 14px 22px 15px; box-shadow: none; }
+    html.sk body:not(#_a):not(#_b):not(#_c) .tabbar button { color: var(--ink-2); font-size: .8rem; font-weight: 700; gap: 4px; padding: 6px 0 5px; border-radius: 0; background: var(--ski) center 4px / 27px 27px no-repeat; }
+    html.sk body:not(#_a):not(#_b):not(#_c) .tabbar button > svg { visibility: hidden; height: 25px; }
+    html.sk body:not(#_a):not(#_b):not(#_c) .tabbar button.on { color: var(--ink); background: var(--ski) center 4px / 27px 27px no-repeat, var(--sk-hl) center / 92% 96% no-repeat; }
+    html.sk body:not(#_a):not(#_b):not(#_c) .top { gap: 8px 9px; } html.sk body:not(#_a):not(#_b):not(#_c) .top h1 { font-size: 1.22rem; letter-spacing: .03em; padding-right: 0; } html.sk body:not(#_a):not(#_b):not(#_c) .top .chip { font-size: .86rem; padding: 6px 9px; } html.sk body:not(#_a):not(#_b):not(#_c) .search input:not(:focus) { width: 124px; }
+    html.sk body:not(#_a):not(#_b):not(#_c) .cc { border-image-width: 10px; } html.sk body:not(#_a):not(#_b):not(#_c) .cc .n > span:first-child { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html.sk body:not(#_a):not(#_b):not(#_c) .nav-btn:hover::after { animation: none; } }
+}
+/* ==SKETCH-END== */
 </style>
 <script id="bzBigEarly" nonce="wd">try{var bg=localStorage.getItem("bz-big");if(bg==="dark"||bg==="light")document.documentElement.setAttribute("data-big",bg)}catch(e){}</script>
 </head>
 <body>
 <noscript>白紙手邊是免費的工作筆記工具：待辦事項、筆記、行事曆、公文範本、墊付核銷都放在同一頁，資料只存在你的電腦。需要開啟瀏覽器的 JavaScript 才能使用。</noscript>
+<script nonce="wd">
+/* ===================== 手繪風（畫風開關）=====================
+   只改畫面外觀：開的時候在 <html> 加上 class「sk」，所有手繪樣式都掛在它底下；關掉就完全回到原本的樣子。
+   線條、蠟筆、紙紋、小圖示都是這段程式現場畫的 SVG（原創），跟著目前的風格、日夜、大字畫面換顏色。
+   開或關記在這台裝置（localStorage 的 wd-sketch），不放進待辦、筆記那些資料，也不進備份；列印不套用（樣式都包在 @media screen）。
+   手寫字只有打開手繪風才會下載；沒網路就用電腦內建的手寫字。 */
+(function () {
+    'use strict';
+    const KEY = 'wd-sketch', root = document.documentElement;
+    let lastKey = '';
+    const get = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return root.classList.contains('sk'); } };
+
+    /* ---------- 顏色 ---------- */
+    function rgb(c) {
+        c = String(c || '').trim(); let m;
+        if ((m = c.match(/^#([0-9a-f]{3})$/i))) return m[1].split('').map(x => parseInt(x + x, 16));
+        if ((m = c.match(/^#([0-9a-f]{6})/i))) return [0, 2, 4].map(i => parseInt(m[1].substr(i, 2), 16));
+        if ((m = c.match(/rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/i))) return [+m[1], +m[2], +m[3]];
+        return null;
+    }
+    const mix = (a, b, t) => a.map((v, i) => v * t + b[i] * (1 - t));
+    const hex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+
+    /* ---------- 會抖的筆 ---------- */
+    function rnd(seed) { let s = seed * 9301 + 49297; return () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }; }
+    const f1 = n => Math.round(n * 10) / 10;
+    // 一條從 a 到 b、中間微微歪掉的線
+    function wob(ax, ay, bx, by, amp, r, n) {
+        n = n || 3; let d = '', px = ax, py = ay; const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+        for (let i = 1; i <= n; i++) {
+            const t = i / n, o = i === n ? 0 : (r() - .5) * 2 * amp, x = ax + dx * t + nx * o, y = ay + dy * t + ny * o, c = (r() - .5) * 2 * amp;
+            d += ` Q${f1((px + x) / 2 + nx * c)} ${f1((py + y) / 2 + ny * c)} ${f1(x)} ${f1(y)}`; px = x; py = y;
+        }
+        return d;
+    }
+    // 手畫的方框：四個角有點圓、收筆會超過一點點
+    function box(W, H, pad, rad, amp, seed, over) {
+        const r = rnd(seed), j = () => (r() - .5) * amp * 1.6;
+        const x0 = pad + j(), y0 = pad + j(), x1 = W - pad + j(), y1 = pad + j(), x2 = W - pad + j(), y2 = H - pad + j(), x3 = pad + j(), y3 = H - pad + j();
+        let d = `M${f1(x0 + rad)} ${f1(y0)}`;
+        d += wob(x0 + rad, y0, x1 - rad, y1, amp, r) + ` Q${f1(x1 + j())} ${f1(y1 + j())} ${f1(x1)} ${f1(y1 + rad)}`;
+        d += wob(x1, y1 + rad, x2, y2 - rad, amp, r) + ` Q${f1(x2 + j())} ${f1(y2 + j())} ${f1(x2 - rad)} ${f1(y2)}`;
+        d += wob(x2 - rad, y2, x3 + rad, y3, amp, r) + ` Q${f1(x3 + j())} ${f1(y3 + j())} ${f1(x3)} ${f1(y3 - rad)}`;
+        d += wob(x3, y3 - rad, x0 + j() * .5, y0 + rad, amp, r) + ` Q${f1(x0 + j())} ${f1(y0 + j() * .6)} ${f1(x0 + rad + (over || 0))} ${f1(y0 + j())}`;
+        return d;
+    }
+    const uri = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+    const svg = (w, h, body, extra) => uri(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" ${extra || ''}>${body}</svg>`);
+    const pen = (d, c, w, more) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${more || ''}/>`;
+
+    // 大框（卡片、視窗）：九宮格切 24；小框（按鈕、欄位）：切 14
+    function big(c, w, seed, dash) {
+        const a = pen(box(150, 150, 6, 9, 1.5, seed, 4), c, w, dash ? 'stroke-dasharray="7 6"' : '');
+        return svg(150, 150, a + (dash ? '' : pen(box(150, 150, 7, 10, 1.9, seed + 31, 0), c, w * .5, 'opacity=".5"')));
+    }
+    function small(c, w, seed, dash) { return svg(90, 60, pen(box(90, 60, 3.6, 8, 1.1, seed, 3), c, w, dash ? 'stroke-dasharray="5 4.5"' : '')); }
+
+    /* ---------- 小圖示（原創手繪，先塗蠟筆再描線）---------- */
+    const Y = '#ffd766', O = '#ffb27a', R = '#f79a8f', G = '#a9d18e', B = '#9ccbe8', P = '#cdb5e6', W = '#fff3d6';
+    const ICON = {
+        today: [[W, 'M8.6 15 24.8 14.6 24.8 27 8.8 27.2Z'], [R, 'M5.4 16 16.6 5.8 27.8 15.8 24.6 15.4 16.6 8.4 8.6 15.6Z'], [B, 'M14 19 19.4 18.6 19.5 27 14 27.2Z']],
+        todo: [[G, 'M8.6 9 26 7.6 26.8 26 9.4 27.6Z']], calendar: [[R, 'M6.4 8.6 27.2 7.4 27.4 13 6.8 13.8Z']], notes: [[Y, 'M7.6 7 26.4 6 26.6 20.6 20.4 27 8.4 27.4Z']],
+        laws: [[Y, 'M3.8 18.4 10.4 18C9.4 21 5.4 21.2 3.8 18.4Z'], [Y, 'M23.4 17.2 29.8 16.8C28.8 19.8 24.8 20 23.4 17.2Z'], [O, 'M10.4 27.4 22.8 27 19 24.4 14 24.6Z']],
+        gw: [[W, 'M8.2 5.6 24.6 5 25 26.8 8.8 27.8Z'], [R, 'M16.8 19 22 18.6 22 24 16.9 24.4Z']],
+        hx: [[W, 'M9 5.6 24.6 5 25 26.4 9.4 27Z']],
+        onboard: [[P, 'M4 12.8 16.4 6.8 28.8 12.2 16.4 18.4Z'], [B, 'M9.2 15.6 16.4 18.8 23.8 15.2 23.6 22.8C19.4 26 13.6 26.2 9.4 23.2Z']],
+        vault: [[Y, 'M10.6 13.6C15 13.4 17 17 16 20.4 15 24 10.4 25 7.8 22.4 5.2 19.4 6.6 14.2 10.6 13.6Z']], leave: [[O, 'M7 14 22.4 13.4 21.4 25.6 9.2 26.2Z']],
+        reports: [[R, 'M7.8 18.4 11.6 18 11.8 26 8 26.2Z'], [Y, 'M14.4 12.4 18.6 12 18.6 26 14.6 26Z'], [B, 'M21.4 7.6 25.4 7.4 25.6 25.8 21.6 26Z']],
+        settings: [[P, 'M16.2 10.4C20 10.2 22.2 13 21.8 16.4 21.4 20 18 22 14.8 21.2 11.4 20.4 9.8 17 10.8 14 11.6 11.8 13.6 10.6 16.2 10.4Z']], more: []
+    };
+    const LINE = {
+        today: 'M4.8 16.4C8.8 12.7 12.6 9.1 16.6 5.4 20.5 9 24.3 12.4 28.4 16M8.2 14C8.4 18.6 8 22.8 8.4 27.3 13.8 27.9 19.4 27.2 25 27.6 25.4 23.2 25 18.8 25.2 13.8M13.8 27.4C14 24.4 13.7 21.6 14 18.8 15.8 18.4 17.6 18.7 19.4 18.4 19.6 21.4 19.3 24.4 19.5 27.4M22.6 10.6 22.7 5.8 25 5.7 25.1 12.8',
+        laws: 'M16.4 4.6C16.8 12 16.2 19.4 16.6 26.8M10 27.7C14.2 27 18.8 27.6 23.2 26.9M6 9.7C12.8 8.6 20.2 9.2 27 8.2M6.8 9.7C5.8 12.6 4.8 15.4 3.6 18.4 5.4 21.4 9.4 21.2 10.8 18 9.4 15.2 8.2 12.4 7 9.9M3.8 18.3C6 18 8.2 18.3 10.4 18M26.4 8.4C25.4 11.4 24.4 14.2 23.2 17.2 25 20.2 29 20 30.2 16.8 28.9 14 27.7 11.2 26.6 8.6M23.4 17C25.6 16.7 27.6 17 29.8 16.7',
+        gw: 'M8 5.6C13.4 4.7 19 5.3 24.6 4.6 25.2 12 24.7 19.6 25.2 27 19.6 27.9 14 27.3 8.5 28.1 7.9 20.6 8.4 13 7.8 5.2M12 10.4C15 9.9 18 10.4 21 9.9M12.2 14.6C14.4 14.2 16.4 14.6 18.6 14.2M16.6 18.9C18.4 18.5 20.2 18.8 22 18.4 22.2 20.4 22 22.2 22.2 24.2 20.4 24.4 18.6 24.2 16.8 24.5 16.6 22.6 16.8 20.8 16.5 18.6',
+        onboard: 'M3.8 12.6C8 10.6 12.2 8.6 16.4 6.6 20.6 8.4 24.8 10.2 29 12.2 24.8 14.4 20.6 16.6 16.4 18.6 12.2 16.6 8 14.6 3.6 12.8M9 15.4C9.2 18 8.9 20.6 9.2 23.2 13.6 26.4 19.4 26.2 23.8 22.8 24 20.2 23.7 17.6 23.9 15M28.6 12.6C28.9 15.4 28.5 18.2 28.8 21M27.6 21.2C27.7 23 27.3 24.4 26.9 25.8M29.9 21 30.4 25.4',
+        todo: 'M7.2 8.2C13 7.2 18 7.8 22 7.3M25.4 14.6C25.5 18.6 25.2 22.4 25.7 26.2 19.6 27.2 13.6 26.5 7.9 27.4 7.1 21 7.6 14 7 7.7M11.6 16.4C13.2 18.4 14.4 20.2 15.6 22 18.6 15.2 23 9 28.6 4.6',
+        calendar: 'M5.8 8C13 7 20.4 7.6 27.2 6.8 27.8 13.6 27.2 20.4 27.7 26.8 20.6 27.8 13.2 27.1 6.3 28 5.6 21.4 6.2 14.6 5.7 7.6M6 13.8C13 13.1 20.4 13.7 27.4 13M11 4.4 11.2 10M21.6 4 21.7 9.6M11 18.4 11.3 18.6M16.4 18.2 16.7 18.4M21.8 18 22 18.2M11.2 23 11.5 23.2M16.6 22.8 16.9 23',
+        notes: 'M7 6.4C13.4 5.5 20 6.1 26.2 5.4 26.8 10.6 26.3 15.4 26.7 20.4 24.4 22.8 22.6 24.8 20.2 27 16 27.6 12 27.2 7.7 27.8 7 20.8 7.5 13.4 6.9 6M20.2 27C20.6 24.8 20.4 22.8 20.6 20.6 22.6 20.3 24.6 20.6 26.6 20.3M11.4 11.6C14.4 11.1 18 11.6 21.8 11M11.6 16C13.6 15.6 16 16 18.4 15.6',
+        hx: 'M8.6 5.4C14 4.5 19.2 5.1 24.4 4.5 25 11.8 24.5 19 25 26.4L22.4 24.4 19.8 27 17 24.8 14.2 27.2 11.6 25 9 27.4C8.3 20 8.8 12.6 8.4 5M19.4 10.2C17.4 8.6 13.8 9.4 14 11.8 14.2 14.2 19.6 13.4 19.6 16.2 19.6 18.8 15.4 19.4 13.6 17.4M16.6 7.6 16.8 20.4',
+        vault: 'M10.8 13.2C15.4 13 17.4 16.8 16.2 20.4 15 24.4 10.2 25.4 7.4 22.4 4.8 19.4 6 13.8 11.2 13.3M15 15.4C18.6 12 22.4 8.6 26.4 5.2M22 9 25.4 12.6M25.4 6.2 28.6 9.4M10 18.2C10.8 17.8 11.6 18.6 11 19.4 10.2 20 9.4 19 10.2 18.2',
+        leave: 'M6.6 13.6C12 12.9 17.4 13.5 22.8 12.9 22.8 17.6 22.4 21.6 21 25.6 17.2 26.4 13 26 9.4 26.4 7.4 22.4 6.8 18 6.5 13.2M22.6 15.2C26 14.4 28 16.4 27 19 26.2 21.2 24 22 22 21.8M10.6 10C9.4 8.4 12 7 10.8 4.8M15 9.8C13.8 8 16.4 6.6 15.2 4.4M19.2 9.6C18.2 8 20.6 6.8 19.6 4.8M4.6 28.8C11 28.1 18 28.7 25 28',
+        reports: 'M4.6 5.4C5 13 4.5 20.4 5 27.6 12.6 28.3 20.4 27.5 28.4 27.8M8 18.2C9.4 17.8 10.6 18.1 11.8 17.8 12.1 21 11.8 24 12 27.4M8 18.2C8.2 21.4 7.9 24.4 8.2 27.4M14.6 12.4C16 12 17.4 12.3 18.6 12 18.9 17 18.5 22 18.8 27.4M14.6 12.4C14.9 17.4 14.5 22.4 14.8 27.4M21.4 7.4C22.8 7 24.2 7.3 25.6 7 25.9 13.8 25.4 20.6 25.7 27.4M21.4 7.4C21.8 14 21.3 20.8 21.6 27.4',
+        settings: 'M16.2 9.8C20.4 9.6 22.6 13 22 16.6 21.4 20.4 17.8 22.6 14.4 21.6 11 20.4 9.4 16.8 10.4 13.6 11.4 11 13.6 9.9 16.6 9.9M16.2 13.6C18 13.6 18.8 15.2 18.2 16.6 17.4 18 15.4 18 14.6 16.8 14 15.2 14.8 13.7 16.4 13.6M16 3.8 16.2 7M16 24.6 16.2 28.2M3.8 16.4 7.4 16.2M25 15.8 28.6 15.6M7.4 7.8 9.8 10M22.6 21.6 25 24M24.8 7.4 22.6 9.6M9.8 21.8 7.4 24.4',
+        more: 'M7 14.4C9 14 10 15.6 9.4 17 8.6 18.4 6.4 18 6 16.4 5.8 15.2 6.2 14.6 7.2 14.4M16 14C18 13.8 19 15.4 18.4 16.8 17.6 18.2 15.4 17.8 15 16.2 14.8 15 15.2 14.2 16.2 14M25 13.8C27 13.6 28 15.2 27.4 16.6 26.6 18 24.4 17.6 24 16 23.8 14.8 24.2 14 25.2 13.8'
+    };
+    function icon(k, ink, dark, w) {
+        const fill = (ICON[k] || []).map(([c, d]) => `<path d="${d}" fill="${c}" opacity="${dark ? .5 : .95}" transform="translate(1.1 .9)"/>`).join('');
+        return svg(33, 33, fill + pen(LINE[k], ink, w || 1.75));
+    }
+
+    /* ---------- 角落的小書桌：馬克杯、筆筒、盆栽、一疊紙 ---------- */
+    function desk(ink, dark) {
+        const f = (d, c) => `<path d="${d}" fill="${c}" opacity="${dark ? .42 : .9}"/>`, l = (d, w) => pen(d, ink, w || 1.9);
+        return svg(230, 130,
+            f('M22 74 62 72 60 114 27 115Z', O) + l('M20 73C34 71 48 73 63 71 63 86 62 100 59 114 48 116 37 115 27 116 23 102 21 88 20 72M62 80C74 77 80 84 77 92 74 100 66 102 60 100M32 62C28 56 37 52 33 45M46 60C42 54 51 50 47 42')
+            + f('M94 80 124 78 122 114 97 115Z', B) + l('M92 79C103 77 114 79 126 77 126 90 125 102 122 114 113 116 105 115 97 116 94 104 93 92 92 78M100 78 95 46 101 38 105 45 107 77M112 77C113 64 114 52 117 38M117 38 113 30 120 29 118 38M120 77 130 48M99 90C107 89 115 90 122 89')
+            + f('M142 104 206 102 206 114 142 115Z', W) + l('M141 104C162 102 184 104 206 102 206 106 205 110 206 114 184 116 162 114 142 116 141 112 142 108 141 103M142 110C164 108 186 110 205 108')
+            + f('M158 82 190 81 187 102 162 103Z', R) + l('M156 82C168 80 180 82 192 80 191 88 189 95 187 102 179 104 170 102 162 104 159 96 157 89 156 81')
+            + f('M173 80C154 76 148 60 152 50 166 52 175 64 174 80Z', G) + f('M174 80C172 62 182 48 198 46 200 62 190 76 174 80Z', G) + f('M173 78C164 62 166 42 176 34 184 46 183 64 174 78Z', G)
+            + l('M173 80C154 76 148 60 152 50 166 52 175 64 174 80M174 80C172 62 182 48 198 46 200 62 190 76 175 80M173 74C164 60 166 42 176 34 183 45 183 60 176 72M156 56C162 62 168 70 172 78M193 51C186 58 180 68 176 77M175 44C175 54 174 62 174 70', 1.6)
+            + l('M4 118C70 115 150 121 226 117', 2.6));
+    }
+
+    /* ---------- 把目前的風格畫成一整套筆觸 ---------- */
+    function paint() {
+        const cs = getComputedStyle(root), v = n => cs.getPropertyValue(n), bigNow = root.hasAttribute('data-big');
+        const pri = rgb(v('--primary')) || [47, 111, 168], acc = rgb(v('--accent')) || [224, 89, 42];
+        const pap = rgb(v('--paper')) || [243, 246, 249], sur = rgb(v('--surface')) || [255, 255, 255], ink0 = rgb(v('--ink')) || [25, 34, 46], sub0 = rgb(v('--ink-2')) || [93, 105, 119];
+        const dark = pap[0] * .3 + pap[1] * .59 + pap[2] * .11 < 110;
+        const key = [pri, acc, pap, sur, ink0, dark, bigNow].join('|'); if (key === lastKey && document.getElementById('skVars')) return; lastKey = key;
+        // 紙和墨：白天是暖一點的素描紙，夜裡是黑板；大字畫面的顏色不動，對比才夠
+        const C = {}, cream = [247, 240, 224];
+        let T = '';
+        if (!bigNow) {
+            if (dark) {
+                Object.assign(C, { paper: mix(pri, [32, 41, 37], .08), surface: mix(pri, [39, 49, 44], .07), sunken: mix(pri, [33, 42, 38], .08), ink: [241, 237, 224], 'ink-2': [207, 202, 187], 'ink-3': [170, 167, 152], line: mix(pri, [74, 85, 78], .16), 'line-2': mix(pri, [104, 116, 107], .2) });
+                C.tint = mix(pri, C.surface, .16); C['tint-2'] = mix(pri, C.surface, .28); C['zb-paper'] = C.surface; C['zb-paper-2'] = C.sunken; C['zb-hole'] = [22, 29, 26]; C['zb-rule'] = C.line;
+            } else {
+                Object.assign(C, { paper: mix(pap, cream, .5), surface: mix(sur, [255, 253, 246], .4), ink: mix(ink0, [56, 49, 43], .55), 'ink-2': mix(sub0, [86, 76, 66], .5) });
+                C.sunken = mix(C.paper, C.surface, .5); C['ink-3'] = mix(C['ink-2'], C.surface, .84); C.line = mix(pri, [216, 204, 182], .12); C['line-2'] = mix(pri, [185, 171, 147], .2);
+                C.tint = mix(pri, C.surface, .1); C['tint-2'] = mix(pri, C.surface, .18); C['zb-paper'] = C.surface; C['zb-paper-2'] = C.paper; C['zb-hole'] = C['line-2']; C['zb-rule'] = C.line;
+            }
+            T = Object.entries(C).map(([k, c]) => `--${k}:${hex(c)}`).join(';') + ';--sh-sm:none;--sh:none;--sh-lg:5px 7px 0 ' + (dark ? 'rgba(0,0,0,.28)' : 'rgba(60,45,30,.14)') + ';';
+        }
+        const ink = bigNow ? hex(ink0) : dark ? hex(mix(pri, [238, 234, 220], .12)) : hex(mix(pri, [58, 50, 44], .16));
+        const soft = bigNow ? hex(ink0) : dark ? hex(mix(pri, [150, 152, 142], .2)) : hex(mix(pri, [150, 138, 122], .18));
+        const p = hex(pri), a = hex(acc), solid = dark ? hex(mix(pri, [30, 40, 35], .46)) : p;
+        const hl = (c, o, seed) => { const r = rnd(seed); let d = `M3 ${f1(9 + r() * 3)}` + wob(3, 9, 197, 6, 1.6, r, 5) + ` L${f1(196 - r() * 4)} 17 L199 22 L195 33` + wob(195, 33, 4, 35, 1.6, r, 5) + ' L7 26 L1 19 Z'; return uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="${d}" fill="${c}" opacity="${o}"/><path d="M6 14Q100 9 194 12M5 28Q90 31 195 27" stroke="${c}" stroke-width="5" opacity="${o * .55}" fill="none"/></svg>`); };
+        const wave = (c, w, h) => { let d = `M0 ${h}`; for (let x = 0; x < 240; x += 40) d += ` Q${x + 10} ${f1(h - [1.1, .5, 1.4, .3, .9, 1.2][x / 40])} ${x + 20} ${h} T${x + 40} ${h}`; return svg(240, h * 2, pen(d, c, w)); };
+        const cb = extra => svg(24, 24, pen(box(24, 24, 4, 3, .7, 5, 2), ink, 1.7) + (extra || ''));
+        const ring = 'M12.4 4C17.6 3.6 20.6 7.8 20 12.2 19.4 17 15.4 20.2 11 19.6 6.4 19 3.6 14.8 4.4 10.4 5.2 6.4 8.6 3.9 13 4.1';
+        let crayon = ''; { const r = rnd(12); for (let i = -72; i < 72; i += 6) crayon += `<path d="M${i} 72L${i + 72} 0" stroke="#fff" stroke-width="${f1(1 + r() * 2.4)}" opacity="${f1(.05 + r() * .14) || .1}"/>`; }
+        const noise = (n, f, m) => uri(`<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="${m}"/></filter><rect width="${n}" height="${n}" filter="url(#n)"/></svg>`);
+        const V = {
+            '--sk-ink': ink, '--sk-soft': soft, '--sk-solid': solid,
+            '--sk-b1': big(ink, 1.9, 3), '--sk-b2': big(ink, 1.9, 8), '--sk-b3': big(ink, 1.9, 21), '--sk-bp': big(p, 2.6, 14), '--sk-bd': big(soft, 1.7, 17, true), '--sk-bs': big(soft, 1.7, 26), '--sk-ba': big(a, 2.2, 12),
+            '--sk-s1': small(ink, 1.5, 2), '--sk-s2': small(ink, 1.5, 11), '--sk-s3': small(ink, 1.5, 19), '--sk-sl': small(soft, 1.3, 7), '--sk-sp': small(p, 2, 4), '--sk-sr': small(dark ? '#ff9c8f' : '#c8402f', 1.7, 6), '--sk-sd': small(soft, 1.4, 9, true),
+            '--sk-hl': hl(dark ? '#e8c24a' : '#ffdf5e', dark ? .34 : .74, 4), '--sk-hlp': hl(p, dark ? .3 : .2, 9),
+            '--sk-line': wave(soft, 1.3, 3), '--sk-lineink': wave(ink, 1.7, 3), '--sk-ul': wave(a, 2.4, 4), '--sk-ulp': wave(p, 2.6, 3),
+            '--sk-crayon': svg(72, 72, crayon),
+            '--sk-c0': cb(), '--sk-c1': cb(pen('M5.4 12.6C7.4 14.4 8.6 16.2 9.8 18.4 12.6 12.4 16.4 6.6 21.6 2.6', dark && !bigNow ? hex(mix(pri, [255, 255, 255], .7)) : p, 3)),
+            '--sk-r0': svg(24, 24, pen(ring, ink, 1.7)), '--sk-r1': svg(24, 24, pen(ring, ink, 1.7) + `<path d="M12 8.2C14.6 8 16 10 15.6 12.2 15 14.8 12.6 16 10.6 15.2 8.4 14.2 7.8 11.4 9 9.6 9.8 8.6 10.8 8.2 12 8.2Z" fill="${p}"/>`),
+            '--sk-tape': uri(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="28" viewBox="0 0 96 28"><path d="M3 3L93 1 95 6 92 10 95 15 92 20 94 26 2 27 4 21 1 16 4 11 1 7Z" fill="#b98f3c" opacity=".34"/><path d="M14 2 6 26M30 2 22 26M46 2 38 26M62 2 54 26M78 2 70 26M92 4 86 26" stroke="#fff" stroke-width="3.4" opacity=".4"/></svg>`),
+            '--sk-arrow': svg(16, 16, pen('M2.6 5C4.4 7.2 6.2 9.2 8 11.4 9.8 9 11.6 7 13.6 4.6', ink, 2)),
+            '--sk-desk': bigNow ? 'none' : desk(ink, dark),
+            '--sk-paper': bigNow ? 'none' : dark ? noise(260, '.012 .03', '0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .18 0 0 0 -.05') : noise(240, '.7', '0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .24 .22 0 0 0 -.05')
+        };
+        Object.keys(LINE).forEach(k => { V['--ski-' + k] = icon(k, ink, dark); });
+        let el = document.getElementById('skVars'); if (!el) { el = document.createElement('style'); el.id = 'skVars'; document.head.appendChild(el); }
+        el.textContent = `@media screen{html.sk body{${T}${Object.entries(V).map(([k, x]) => k + ':' + x).join(';')}}`
+            + Object.keys(LINE).map(k => `html.sk :is([data-v="${k}"],[data-mv="${k}"]){--ski:var(--ski-${k})}`).join('') + '}';
+    }
+
+    /* ---------- 手寫字 ---------- */
+    function fonts() {
+        if (document.getElementById('skFont')) return;
+        const l = document.createElement('link'); l.id = 'skFont'; l.rel = 'stylesheet';
+        l.href = 'https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+Marker+Gothic&display=swap';
+        l.onerror = () => l.remove(); document.head.appendChild(l);
+    }
+    function marks() {
+        const on = root.classList.contains('sk');
+        document.querySelectorAll('[data-sk-set]').forEach(b => { const me = (b.dataset.skSet === '1') === on, s = String(me); if (b.getAttribute('aria-checked') !== s) { b.setAttribute('aria-checked', s); b.classList.toggle('on', me); } });
+    }
+    function apply(on) { root.classList.toggle('sk', on); if (on) { fonts(); paint(); } marks(); }
+    function set(on) { try { localStorage.setItem(KEY, on ? '1' : ''); } catch (e) {} apply(!!on); }
+    window.WD_SK = { get, set, row: () => { const on = root.classList.contains('sk'); return `<div class="sk-opts" role="radiogroup" aria-label="畫風">${[[0, '一般', '原本的樣子'], [1, '✏️ 手繪', '素描紙和蠟筆']].map(([k, n, d]) => `<button type="button" role="radio" data-sk-set="${k}" aria-checked="${!!k === on}" class="${!!k === on ? 'on' : ''}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>`; } };
+
+    document.addEventListener('click', e => {
+        const b = e.target.closest && e.target.closest('[data-sk-set]'); if (!b) return;
+        e.preventDefault(); e.stopPropagation(); set(b.dataset.skSet === '1');
+    }, true);
+    addEventListener('storage', e => { if (e.key === KEY) apply(get()); });
+    // 換風格、日夜、大字時，線條的顏色跟著重畫
+    new MutationObserver(() => { if (root.classList.contains('sk')) paint(); }).observe(root, { attributes: true, attributeFilter: ['style', 'data-theme', 'data-skin', 'data-big'] });
+    apply(get());
+})();
+</script>
 <script nonce="wd">
 /* ============ 工作台：核心（資料、圖示、導覽、對話框、搜尋） ============ */
 'use strict';
@@ -1131,7 +1478,7 @@ const IC = {
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
 /* ---------- 資料庫（IndexedDB，打不開就退回 localStorage） ---------- */
-const WD_VERSION = '1.5.6・2026-12-30';
+const WD_VERSION = '1.6.0・2027-01-01';
 const REPORT_TO = 'keigo733@gmail.com';             // 回報信寄到哪裡
 const DB = (() => {
     const NAME = 'workdesk_demo', STORE = 'kv', PREFIX = 'workdesk_demo:';   // 示範版用自己的資料庫，不會動到正式版的資料
@@ -1603,7 +1950,7 @@ const skPlace = (b, pop) => {
 let skPop = null;
 function skRender() {
     const cur = holiSkin() || skinOf(S.settings);
-    skPop.innerHTML = `<div class="skpop-h"><b>配色</b><button type="button" class="skpop-x" aria-label="關閉">✕</button></div><p>跟白紙六法、白紙書房同一套；「自動切換」白天用晨光自習室、晚上 6 點後換夜讀館。</p>${window.BZ_HOLI && BZ_HOLI.note() ? `<p class="wd-holi">${BZ_HOLI.note()}</p>` : ''}<div class="wd-skins" role="radiogroup" aria-label="配色">${Object.entries(SKINS).map(([k, x]) => `<button type="button" class="wd-skin${cur === k ? ' on' : ''}" role="radio" aria-checked="${cur === k}" data-skp="${k}">${skinSw(x.sw)}<b>${x.name}</b><small>${x.desc}</small></button>`).join('')}</div>`;
+    skPop.innerHTML = `<div class="skpop-h"><b>配色</b><button type="button" class="skpop-x" aria-label="關閉">✕</button></div><div class="sk-style"><b>畫風</b>${WD_SK.row()}</div><p>跟白紙六法、白紙書房同一套；「自動切換」白天用晨光自習室、晚上 6 點後換夜讀館。</p>${window.BZ_HOLI && BZ_HOLI.note() ? `<p class="wd-holi">${BZ_HOLI.note()}</p>` : ''}<div class="wd-skins" role="radiogroup" aria-label="配色">${Object.entries(SKINS).map(([k, x]) => `<button type="button" class="wd-skin${cur === k ? ' on' : ''}" role="radio" aria-checked="${cur === k}" data-skp="${k}">${skinSw(x.sw)}<b>${x.name}</b><small>${x.desc}</small></button>`).join('')}</div>`;
 }
 const skPlaceNow = () => { const b = $('#skBtn'); if (b && skPop) skPlace(b, skPop); };
 function skOpen(v) {
@@ -3793,6 +4140,7 @@ RENDER.settings = function (v) {
             <div class="set-row"><div><b>行事曆匯出</b><small>產生 .ics 檔，匯入手機日曆</small></div><button class="btn sm" id="setIcs">📱 匯出</button></div>
             <div class="set-row"><div><b>日期條天數</b></div><select class="inp" data-s="stripDays" style="width:110px"><option value="7" ${st.stripDays == 7 ? 'selected' : ''}>7 天</option><option value="14" ${st.stripDays == 14 ? 'selected' : ''}>14 天</option></select></div></div>
         <div class="card"><div class="card-h"><span class="ic">${ic('sun')}</span><h3>外觀</h3></div>
+            <div class="set-row"><div><b>畫風</b><small>「手繪」把整個畫面換成素描紙、鉛筆線和蠟筆；資料和印出來的樣子都不變</small></div>${WD_SK.row()}</div>
             <div class="set-row set-col"><div><b>風格</b><small>跟白紙六法、白紙書房同一套；「自動切換」白天用晨光自習室、晚上 6 點後換夜讀館</small>${window.BZ_HOLI && BZ_HOLI.note() ? `<small class="wd-holi">${BZ_HOLI.note()}</small>` : ''}</div><div class="wd-skins" role="radiogroup" aria-label="風格">${Object.entries(SKINS).map(([k, x]) => `<button type="button" class="wd-skin${(holiSkin() || skinOf(st)) === k ? ' on' : ''}" role="radio" aria-checked="${(holiSkin() || skinOf(st)) === k}" data-skin-b="${k}">${skinSw(x.sw)}<b>${x.name}</b><small>${x.desc}</small></button>`).join('')}</div></div>
             <div class="set-row"><div><b>手寫字形</b><small>筆記和日記本的標題用比較像手寫的楷體，跟白紙系列其他產品一樣</small></div><label class="sw-t"><input type="checkbox" id="handFont" ${st.handFont !== false ? 'checked' : ''}><span></span></label></div>
             <div class="set-row"><div><b>內容寬度</b><small>日記本 ${st.homeW}・儀表板 ${st.homeWA}，也可以在首頁拖兩側的細線</small></div><button class="btn sm" id="resetW">恢復預設</button></div></div>
@@ -4530,6 +4878,8 @@ function postBoot() {
 
 /* ============ 更新紀錄（跟白紙技檢、白紙打字同一種樣子；新的加在最上面） ============ */
 const LOG = [
+    ['2027/01/01', ['新增「手繪風」：右上角 🎨 配色選單最上面的「畫風」選「手繪」，整個畫面換成素描紙、鉛筆線和蠟筆，晚上的夜讀館會變成黑板；選「一般」就回到原本的樣子',
+        '手繪風的左邊選單圖示都重畫過，圖、字和數字之間留了空間。只換外觀，資料、公文和印出來的樣子都不變']],
     ['2026/12/30', ['修正 iPhone 上公文預覽的字忽大忽小、疊在一起，現在整張照比例縮小',
         '行事曆補上政府公布的補假，115、116 年都有，116 年是 2/9、2/10、3/1、4/6、4/30、10/11、12/24、12/31。提醒設「只在上班日」的，補假那天也不會叫你',
         '設定頁的「回報問題、建議」換成許願板：按「貼到許願板」會帶著你寫的字開新分頁，在那裡按「貼上去」才送出。不能上網的電腦，還是可以改用寫信']],
